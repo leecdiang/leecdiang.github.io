@@ -77,7 +77,8 @@
 .album-reading a { display: inline-block; padding: .35rem 0; color: var(--ink); font-size: .9rem; }
 .album-heading a { font: inherit; font-size: 14px; color: var(--ink); }
 .album-reading a, .album-heading a { text-decoration: underline; text-underline-offset: .32em; }
-.album-heading { display: flex; align-items: baseline; gap: 1.3rem; }
+.album-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.3rem; }
+.album-heading p { flex-basis: 100%; color: var(--muted); }
 .album-heading h1 { font: 500 24px/1.4 var(--photo-serif); }
 .photo-work {
   display: grid;

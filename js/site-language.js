@@ -3,42 +3,11 @@
   const pairs = [
     ['回到主页','Back to homepage'],
     ["摄影主页", "Photography home"],
-    ["青甘", "Qinghai and Gansu"],
-    ["塔尔寺", "Kumbum Monastery"],
-    ["塔尔寺院落中的白塔与红衣僧人。", "A red-robed monk beside the white stupas in the courtyard of Kumbum Monastery."],
-    ["下午去看了塔尔寺的香火、白塔、转经筒。", "That afternoon we went to Kumbum Monastery to see the incense, white stupas and prayer wheels."],
     ["相关文字", "Related writing"],
     ["八千里路", "Eight Thousand Li on the Road"],
     ["带着宝丽来 636 去西北看了看", "Northwest China with a Polaroid 636"],
     ["展览现场", "Exhibition views"],
-    ["《云径花园》", "The Garden in the Clouds"],
-    ["《万物可爱》", "All Things Delightful"],
-    ["一位身穿黑裙的观众走过《云径花园》的展墙，身后的彩色影像在画面中交叠。", "A visitor in a black dress walks past overlapping color images at The Garden in the Clouds."],
-    ["《万物可爱》展览现场，观众在银杏树下观看悬挂的照片。", "A visitor looks at photographs hung beneath ginkgo trees at All Things Delightful."],
     ["返回画廊", "Back to gallery"],
-    ["2005 年出生于广东汕头，现就读于电子科技大学，攻读微电子。在校期间担任尘摄影工作室负责人，策划多次摄影展，担任《摄影基础》助教，我致力于为工科院校带来更多美育及人文关怀，也正因此获得电子科技大学银杏勋章。", "I was born in Shantou, Guangdong, in 2005 and am now studying microelectronics at the University of Electronic Science and Technology of China. At university, I led Ash Studio, curated several photography exhibitions, and served as a teaching assistant for Fundamentals of Photography. I am committed to bringing more arts education and humanistic care to engineering schools. It was for this work that I received the university’s Ginkgo Medal."],
-    ["暮色中，Chengzhan Li 把相机放在桌上，身后是城市和晚霞。", "Chengzhan Li with his camera on a table, the city and evening sky behind him."],
-    ["柏树山", "Baishu Mountain"],
-    ["二郎剑", "Erlangjian"],
-    ["后视镜", "Rearview mirror"],
-    ["光棱塔", "Solar tower"],
-    ["昆仑山下", "Below the Kunlun Mountains"],
-    ["黄河滩", "Yellow River bank"],
-    ["茶摊", "Riverside teahouse"],
-    ["在垭口上待到了日落。", "We stayed at the pass until sunset."],
-    ["青海湖边，这张相纸漏了液。", "At Qinghai Lake, the chemistry leaked on this print."],
-    ["通往哈拉湖的路，拐过山腰。", "The road to Hala Lake winds around the mountainside."],
-    ["德令哈。塔尖在相纸上留下一个亮点。", "In Delingha, the tip of the tower left a point of light on the print."],
-    ["藏羚羊散在雪山前的草地上。", "Tibetan antelope dot the grassland below the snowy peaks."],
-    ["看到在黄河边长大的孩子们，想到海边长大的自己。", "Seeing children growing up by the Yellow River reminded me of growing up by the sea."],
-    ["兰州，棚子外面就是黄河。", "In Lanzhou, the Yellow River runs right past the tea stall."],
-    ["柏树山的盘山路，后视镜里映着举相机的人。", "A winding mountain road and the photographer in the rearview mirror."],
-    ["夕阳越过山脊，照亮柏树山的山谷。", "The setting sun lights the valley on Baishu Mountain."],
-    ["宝丽来相纸上的青海湖，画面留着显影痕迹。", "A Polaroid of Qinghai Lake with traces of developing fluid."],
-    ["宝丽来画面中，光热塔矗立在荒地上。", "A solar tower on open ground, photographed on Polaroid film."],
-    ["雪山前的褐色草地上，散布着几只藏羚羊。", "Tibetan antelope on brown grassland beneath snow-covered mountains."],
-    ["宝丽来照片里的兰州黄河滩与游人。", "A Polaroid of visitors on the Yellow River bank in Lanzhou."],
-    ["黄河边的茶棚里，几个人影面向河岸。", "Figures in a tea stall look out over the Yellow River."],
     ['查看研究图大图','View full-size research figure'],['查看大图 ↗','Enlarge ↗'],
     ['ASV 附录散点图：直接增益与生成视图增益','ASV appendix scatter plot: direct gain versus generated-view gain'],
     ['直接增益与生成视图增益','Direct gain vs. generated-view gain'],
@@ -103,7 +72,8 @@
     const value=node.nodeValue;
     let entry=records.get(node);
     if(!entry || value!==entry.last)entry={original:value};
-    entry.last=t(entry.original);
+    const english = node.parentElement?.dataset.photoEn;
+    entry.last = english === undefined ? t(entry.original) : (language === 'en' && english || entry.original);
     if(value!==entry.last)node.nodeValue=entry.last;
     records.set(node,entry);
   }
@@ -112,7 +82,8 @@
     const saved=attributes.get(el)||{};
     for(const key of ['aria-label','title','placeholder','alt'])if(el.hasAttribute(key)){
       const value=el.getAttribute(key);if(!saved[key]||value!==saved[key].last)saved[key]={original:value};
-      saved[key].last=t(saved[key].original);
+      const english = key === 'alt' ? el.dataset.photoAltEn : undefined;
+      saved[key].last = english === undefined ? t(saved[key].original) : (language === 'en' && english || saved[key].original);
       if(value!==saved[key].last)el.setAttribute(key,saved[key].last);
     }
     attributes.set(el,saved);
@@ -139,7 +110,8 @@
       for(const [key,value] of [['title',label],['aria-label',label],['lang',language==='zh'?'en':'zh-CN']])if(button.getAttribute(key)!==value)button.setAttribute(key,value);
     }
     if(!document.querySelector('main.post')){
-      const title=originalTitle.split(' | ').map(t).join(' | ');
+      const heading = document.querySelector('.album-heading h1');
+      const title=originalTitle.split(' | ').map((part, i) => i === 0 && heading ? heading.textContent : t(part)).join(' | ');
       if(document.title!==title)document.title=title;
     }
   }

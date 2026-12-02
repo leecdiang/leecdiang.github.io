@@ -11,7 +11,9 @@
     const caption = print.closest('figure').querySelector('figcaption');
     image.src = print.href;
     image.alt = print.querySelector('img').alt;
-    viewer.querySelector('p').replaceChildren(caption.querySelector('h2').textContent, '　', caption.querySelector('time').cloneNode(true));
+    const date = caption.querySelector('time');
+    viewer.querySelector('p').replaceChildren(caption.querySelector('h2').textContent);
+    if (date) viewer.querySelector('p').append('　', date.cloneNode(true));
     viewer.querySelector('form').append(themeButton);
     viewer.showModal();
   });
