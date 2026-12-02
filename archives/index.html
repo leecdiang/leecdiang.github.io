@@ -1,15 +1,40 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-eP73EqIpZgCP+vsQJCyjEJe6kgdxUKDjcgwJNUm4NqI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
-  <script>(function(){var l;try{l=localStorage.getItem('leecdiang-language')}catch(e){}if(l!=='zh'&&l!=='en')l=/^zh\b/i.test(navigator.language||'zh')?'zh':'en';document.documentElement.dataset.language=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';})();</script>
+  <script>
+  (() => {
+    const key = 'leecdiang-language';
+    function read() {
+      let value;
+      try {
+        value = localStorage.getItem(key);
+        const oldKey = 'leecdiang-photography-language';
+        const oldValue = localStorage.getItem(oldKey);
+        if (oldValue !== null) {
+          if (value !== 'en' && value !== 'zh' && (oldValue === 'en' || oldValue === 'zh')) {
+            value = oldValue;
+            localStorage.setItem(key, value);
+          }
+          localStorage.removeItem(oldKey);
+        }
+      } catch {}
+      return value === 'en' ? 'en' : 'zh';
+    }
+    window.StudioLanguagePreference = {key, read};
+    const language = read();
+    document.documentElement.dataset.language = language;
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+  })();
+  </script>
 
   <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter='';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f0810c8a098a.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.97bafb4f2e29.css">
+  
   
   
     <meta name="description" content="Beyond the Clock — LEEcDiang personal archive on microelectronics, digital IC, computer architecture, AI infrastructure, tools, and visual narratives.">
@@ -43,7 +68,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.e41d95e0cd09.js"></script>
+  <script defer="" src="/assets/studio/core.82f93841862b.js"></script>
   
   
 
@@ -55,12 +80,14 @@
   <header class="studio-header">
     <a class="studio-brand" href="/" translate="no" aria-label="LEEcDiang 首页">LEEcDiang<span>.</span></a>
     <nav aria-label="主导航">
+      
       <a href="/photography/">摄影</a>
       <a href="/archives/" aria-current="page">文章</a>
       <a href="/about/">关于</a>
+      
     </nav>
     <div class="header-controls">
-      <button type="button" id="language-mode" class="language-toggle" aria-label="Switch to English" title="Switch to English">EN</button>
+      <button type="button" id="language-mode" class="language-toggle" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
       <button type="button" id="color-mode" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
         <svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
         <svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
@@ -118,7 +145,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="集合通信 RDMA PCIe AI Infrastructure 网卡 ">
+              <li data-section="technology" data-search-tags="RDMA PCIe 集合通信 AI Infrastructure 网卡 ">
                 <a class="btc-archive-row" href="/2026/11/25/rdma-four-operations/">
                   <time datetime="2026-11-25T18:00:00+08:00" aria-label="2026年11月25日">11.25</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">通信原语背后的 RDMA ——理解四种 RDMA 操作</span><span class="archive-excerpt">跟踪一条 4 KiB 消息的队列项、PCIe 事务和网络包，对照 SEND、WRITE、READ 和 Atomic，再从 RecoNIC 和 NCCL 源码看接收地址与完成通知怎样传递。</span></span>
@@ -129,7 +156,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="分布式训练 集合通信 RDMA GPU 大模型推理 AI Infrastructure ">
+              <li data-section="technology" data-search-tags="RDMA 分布式训练 集合通信 GPU 大模型推理 AI Infrastructure ">
                 <a class="btc-archive-row" href="/2026/11/25/llm-training-inference-communication/">
                   <time datetime="2026-11-25T13:00:00+08:00" aria-label="2026年11月25日">11.25</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">大模型训练和推理中的通信</span><span class="archive-excerpt">两张 GPU 各算一批样本，怎么用梯度更新同一个模型？用同一组梯度对照 DDP 和 FSDP，再看张量并行和 MoE 分别要传什么，以及生成一个 token 要等哪些通信。</span></span>
@@ -140,7 +167,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="计算机体系结构 RDMA GPU 大模型推理 AI Infrastructure ">
+              <li data-section="technology" data-search-tags="RDMA 计算机体系结构 GPU 大模型推理 AI Infrastructure ">
                 <a class="btc-archive-row" href="/2026/11/08/llm-inference-from-token-to-cluster/">
                   <time datetime="2026-11-08T13:00:00+08:00" aria-label="2026年11月08日">11.08</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">大模型推理的执行机制与性能约束</span><span class="archive-excerpt">从一次请求的 prefill 和 decode 出发，解释稠密与 MoE 模型、KV Cache、量化、并发、推理框架、投机解码，以及从 Mac 到多机 GPU 集群的性能差异。</span></span>
@@ -162,7 +189,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="计算机体系结构 RDMA 网络流控 FPGA 以太网 ">
+              <li data-section="technology" data-search-tags="RDMA 计算机体系结构 网络流控 FPGA 以太网 ">
                 <a class="btc-archive-row" href="/2026/11/05/flow-control-from-pfc-to-backpressure/">
                   <time datetime="2026-11-05T17:30:00+08:00" aria-label="2026年11月05日">11.05</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">PFC、Credit 与 ready/valid：流控机制比较</span><span class="archive-excerpt">有限缓冲与反馈延迟决定流控的作用边界。本文比较 PAUSE、PFC、ECN/DCQCN、credit、ready/valid、TCP 接收窗口与流量整形的控制对象和生效范围。</span></span>
@@ -173,7 +200,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="x86 ARM RISC-V 指令集 计算机体系结构 ">
+              <li data-section="technology" data-search-tags="计算机体系结构 x86 ARM RISC-V 指令集 ">
                 <a class="btc-archive-row" href="/2026/11/04/why-x86-is-a-mess/">
                   <time datetime="2026-11-04T18:30:00+08:00" aria-label="2026年11月04日">11.04</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">为什么我觉得 X86 指令集 就是一坨狗屎</span><span class="archive-excerpt">不规则编码与历史兼容性增加了 x86 前端实现的复杂度。结合 x86S 提案的搁置，讨论这些工程代价及多架构发展的条件。</span></span>
@@ -272,7 +299,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="智算网络 RoCE RDMA 拥塞控制 数据中心网络 PFC ECN Ultra-Ethernet TTPoE In-Network-Computing ">
+              <li data-section="technology" data-search-tags="RDMA 智算网络 RoCE 拥塞控制 数据中心网络 PFC ECN Ultra-Ethernet TTPoE In-Network-Computing ">
                 <a class="btc-archive-row" href="/2026/06/28/ai-compute-interconnect-part2-reliability-rethink/">
                   <time datetime="2026-06-28T22:39:00+08:00" aria-label="2026年06月28日">06.28</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">智算互联（中）：RDMA 可靠性与拥塞控制</span><span class="archive-excerpt">区分 Fabric 容损、端到端可靠性与排序语义，分析 PFC、ECN、DCQCN 的职责，并比较 IRN、TTPoE 与 Ultra Ethernet 对恢复和拥塞控制的不同安排。</span></span>
@@ -283,7 +310,7 @@
       
         
         
-              <li data-section="technology" data-search-tags="RDMA 智能网卡 SmartNIC SerDes 芯片设计 沐创 国产芯片 可编程网络 PCIe Network-on-Chip CPO ">
+              <li data-section="technology" data-search-tags="智能网卡 SmartNIC SerDes RDMA 芯片设计 沐创 国产芯片 可编程网络 PCIe Network-on-Chip CPO ">
                 <a class="btc-archive-row" href="/2026/06/28/ai-compute-interconnect-part3-smart-nic-chip/">
                   <time datetime="2026-06-28T22:38:30+08:00" aria-label="2026年06月28日">06.28</time>
                   <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">智算互联（下）：高性能网卡的芯片架构</span><span class="archive-excerpt">沿 RNIC 数据路径分析 PCIe、DMA、Transport 状态、NoC 与 SRAM 的吞吐约束，进一步讨论 112G/224G SerDes、FEC、软件栈和光互联的工程取舍。</span></span>

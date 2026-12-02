@@ -1,15 +1,43 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-eP73EqIpZgCP+vsQJCyjEJe6kgdxUKDjcgwJNUm4NqI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
-  <script>(function(){var l;try{l=localStorage.getItem('leecdiang-language')}catch(e){}if(l!=='zh'&&l!=='en')l=/^zh\b/i.test(navigator.language||'zh')?'zh':'en';document.documentElement.dataset.language=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';})();</script>
+  <script>
+  (() => {
+    const key = 'leecdiang-language';
+    function read() {
+      let value;
+      try {
+        value = localStorage.getItem(key);
+        const oldKey = 'leecdiang-photography-language';
+        const oldValue = localStorage.getItem(oldKey);
+        if (oldValue !== null) {
+          if (value !== 'en' && value !== 'zh' && (oldValue === 'en' || oldValue === 'zh')) {
+            value = oldValue;
+            localStorage.setItem(key, value);
+          }
+          localStorage.removeItem(oldKey);
+        }
+      } catch {}
+      return value === 'en' ? 'en' : 'zh';
+    }
+    window.StudioLanguagePreference = {key, read};
+    const language = read();
+    document.documentElement.dataset.language = language;
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+  })();
+  </script>
 
   <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter='';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.612c7e967edd.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.97bafb4f2e29.css">
+  
+  <link rel="stylesheet" href="/assets/studio/photography.c8d5ccd24570.css">
+  
+  
   
   
     <meta name="description" content="LEEcDiang 的摄影记录：胶片、宝丽来与旅行。">
@@ -20,7 +48,7 @@
 <meta property="og:description" content="LEEcDiang 的摄影记录：胶片、宝丽来与旅行。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-05T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-05T13:33:19.194Z">
+<meta property="article:modified_time" content="2026-12-02T09:54:07.248Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="ic, tech, design, photography ">
 <meta name="twitter:card" content="summary">
@@ -45,39 +73,135 @@
   
   
   
-  <script defer="" src="/assets/studio/core.811ecf2d3148.js"></script>
+  <script defer="" src="/assets/studio/core.82f93841862b.js"></script>
   
   
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Beyond the Clock" type="application/atom+xml">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="security-policy-version" content="2026-11-07"></head>
-<body class="studio-site studio-halo">
+<body class="studio-site studio-halo studio-photography">
   <div class="ambient-halo" aria-hidden="true"><div class="ambient-art ambient-art--light is-ready"></div><div class="ambient-art ambient-art--dark is-ready"></div></div>
   <a class="skip-link" href="#main-content">跳到正文</a>
   <header class="studio-header">
     <a class="studio-brand" href="/" translate="no" aria-label="LEEcDiang 首页">LEEcDiang<span>.</span></a>
     <nav aria-label="主导航">
-      <a href="/photography/" aria-current="page">摄影</a>
-      <a href="/archives/">文章</a>
-      <a href="/about/">关于</a>
+      
+      <a href="/">回到主页</a>
+      
     </nav>
-    <div class="header-controls"><button type="button" id="language-mode" class="language-toggle" aria-label="Switch to English" title="Switch to English">EN</button>
-    <button type="button" id="color-mode" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
-      <svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
-      <svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
-    </button></div>
+    <div class="header-controls">
+      <button type="button" id="language-mode" class="language-toggle" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+      <button type="button" id="color-mode" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+      </button>
+    </div>
   </header>
-  <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane gallery-page">
+  <main id="main-content" tabindex="-1" class="studio-main main-inner gallery-page">
     
 
-<header class="section-heading gallery-heading"><h1>摄影</h1><p>2 组作品</p></header>
-<div class="photo-series">
+<h1 class="photo-overture" lang="en" translate="no">that inward eye</h1>
+<section class="photographer" aria-labelledby="photographer-name">
+  <figure><img src="/images/photographer-portrait-1440.webp" srcset="/images/photographer-portrait-720.webp 720w, /images/photographer-portrait-1440.webp 1440w" sizes="(min-width: 46em) 17.5rem, min(66vw, 15rem)" width="1440" height="963" alt="暮色中，Chengzhan Li 把相机放在桌上，身后是城市和晚霞。" decoding="async"></figure>
+  <div class="photographer-copy">
+    <h2 id="photographer-name" translate="no"><span lang="zh-CN">李承展</span> <span aria-hidden="true">｜</span> <span lang="en">Chengzhan Li</span></h2>
+    <p>2005 年出生于广东汕头，现就读于电子科技大学，攻读微电子。在校期间担任尘摄影工作室负责人，策划多次摄影展，担任《摄影基础》助教，我致力于为工科院校带来更多美育及人文关怀，也正因此获得电子科技大学银杏勋章。</p>
+  </div>
+</section>
+<nav class="photo-collection album-index" aria-labelledby="photo-albums">
+  <h2 id="photo-albums">摄影画廊</h2>
+  <div class="album-list">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a class="album-cover" href="/photography/qinggan/">
+      <img src="/2026/06/06/eight-thousand-miles/eight-thousand-miles-20260606.jpg" width="1600" height="1066" alt="塔尔寺院落中的白塔与红衣僧人。" loading="lazy" decoding="async">
+      <span class="album-caption"><span>青甘</span><time datetime="2026-05">2026.05</time><span>8 幅</span></span>
+    </a>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </div>
+</nav>
+<section class="photo-collection" aria-labelledby="photo-exhibitions">
+  <h2 id="photo-exhibitions">展览现场</h2>
+  <div class="exhibition-list">
+    
+    <figure>
+      <img src="/images/photography/exhibitions/garden-in-the-clouds-4398.webp" width="1600" height="1067" alt="一位身穿黑裙的观众走过《云径花园》的展墙，身后的彩色影像在画面中交叠。" loading="lazy" decoding="async">
+      <figcaption>《云径花园》</figcaption>
+    </figure>
+    
+    <figure>
+      <img src="/images/photography/exhibitions/all-things-delightful.webp" width="465" height="698" alt="《万物可爱》展览现场，观众在银杏树下观看悬挂的照片。" loading="lazy" decoding="async">
+      <figcaption>《万物可爱》</figcaption>
+    </figure>
+    
+  </div>
+</section>
 
-<a class="photo-series-item" lang="zh-CN" href="/2026/06/06/eight-thousand-miles/"><figure><img src="/2026/06/06/eight-thousand-miles/000008-2.jpg" alt="八千里路" width="1600" height="1066" fetchpriority="high" decoding="async"></figure><div><h2>八千里路</h2><span>2026 <span aria-hidden="true">↗</span></span></div><p>两卷胶片走完青甘大环线。</p></a>
 
-<a class="photo-series-item" lang="zh-CN" href="/2026/06/04/polaroid-636-northwest/"><figure><img src="/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.jpg" alt="带着宝丽来 636 去西北看了看" width="1600" height="1067" loading="lazy" decoding="async"></figure><div><h2>带着宝丽来 636 去西北看了看</h2><span>2026 <span aria-hidden="true">↗</span></span></div><p>一趟自驾青甘大环线的宝丽来胶片记录，使用我从第比利斯旱桥集市上带回来的宝丽来 636。</p></a>
-
-</div>
 
 </main>
   <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email ↗</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
