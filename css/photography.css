@@ -46,13 +46,17 @@
 .photographer-copy p + p { margin-top: .8em; }
 .photo-collection { margin-block-start: clamp(2.75rem, 7vw, 5.25rem); }
 .photo-collection > h2 { margin-bottom: 1rem; font: 550 .9375rem/1.45 var(--font-ui); }
-.album-index {
-  width: min(100%, 32rem);
+.photo-collection.album-index {
+  width: min(100%, 72rem);
   margin-block-start: clamp(6rem, 13vw, 11.5rem);
 }
-.album-list, .exhibition-list { display: grid; gap: 2rem; }
-.album-cover { display: block; color: var(--ink); }
-.album-cover[href$="/photography/qinggan/"] { width: 85%; }
+.exhibition-list { display: grid; gap: 2rem; }
+.album-list, .album-spread { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+.album-cover { display: block; min-width: 0; max-width: 100%; color: var(--ink); overflow-wrap: anywhere; }
+.album-cover:has(img) { width: fit-content; }
+.album-cover img { width: auto; max-width: 100%; max-height: 78svh; }
+.album-cover:has(img) .album-caption { contain: inline-size; }
+.album-cover:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .album-cover:hover { text-decoration: none; }
 .album-cover:is(:hover, :focus-visible) .album-caption > :first-child { text-decoration: underline; text-underline-offset: .25em; }
 .album-caption {
@@ -153,7 +157,7 @@
 
 @media (min-width: 46em) {
   .photo-overture, .photographer, .photo-collection { width: min(100%, 56rem); }
-  .photographer, .album-index, .exhibition-list {
+  .photographer, .exhibition-list {
     display: grid;
     align-items: start;
     gap: clamp(2rem, 5vw, 4.5rem);
@@ -161,10 +165,27 @@
   .photographer, .exhibition-list { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
   .photographer > figure { width: min(100%, 17.5rem); justify-self: start; }
   .photographer-copy { max-width: 25rem; justify-self: end; }
-  .album-index { grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr); }
-  .album-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .album-cover:first-child { grid-column: 1 / -1; }
-  .album-cover[href$="/photography/qinggan/"] { justify-self: end; }
+}
+@media (min-width: 36em) and (max-width: 59.999em) {
+  .album-spread > :first-child { max-width: 90%; justify-self: end; }
+  .album-spread > :nth-child(2) { max-width: 82%; }
+}
+@media (min-width: 60em) {
+  .album-index { display: grid; grid-template-areas: "albums"; }
+  .album-index > h2, .album-list { grid-area: albums; }
+  .album-index > h2 { place-self: start; z-index: 1; max-width: 30%; }
+  .album-spread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    column-gap: clamp(2rem, 4.2vw, 4.5rem);
+    align-items: start;
+  }
+  .album-spread > :first-child { grid-area: 1 / 2; justify-self: end; }
+  .album-spread > :nth-child(2) { grid-area: 1 / 1; margin-block-start: clamp(9rem, 19vw, 17rem); }
+  .album-spread:nth-child(even) { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); }
+  .album-spread:nth-child(even) > :first-child { grid-column: 1; justify-self: start; }
+  .album-spread:nth-child(even) > :nth-child(2) { grid-column: 2; justify-self: end; }
+  .album-spread:not(:first-child):has(> :only-child) { width: 55%; justify-self: center; grid-template-columns: minmax(0,1fr); }
+  .album-spread:not(:first-child) > :only-child { grid-column: 1; justify-self: center; }
 }
 @media (max-width: 420px) {
   .studio-photography:has(.photo-overture) .studio-header { min-height: 3.5rem; padding-block: .375rem; }
