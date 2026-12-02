@@ -2769,7 +2769,9 @@
       if (mountCard()) return;
       if (++tries < 40) setTimeout(attempt, 120);
     }
-    attempt();
+    var projectButton = document.querySelector('#orrery [data-orrery-open]');
+    if (projectButton) projectButton.addEventListener('click', openModal);
+    else attempt();
 
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -2785,7 +2787,7 @@
       if (state.open && Date.now() - lastMini > 30000) renderPanel(snap);
     }, 30000);
 
-    if (location.hash === '#orrery') {
+    if (!projectButton && location.hash === '#orrery') {
       setTimeout(openModal, 160);
     }
 
