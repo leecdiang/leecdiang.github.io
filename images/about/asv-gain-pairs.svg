@@ -20,7 +20,7 @@
   @media (max-width: 300px) {
     .axis-value, .axis-title { transform-box: fill-box; transform-origin: center; }
     .axis-value { transform: scale(1.5); }
-    .axis-value.y { transform-origin: right center; }
+    .axis-value.y { transform-origin: right center; transform: scale(1.27,1.45); }
     .axis-title { transform: scale(1.32); }
     .axis-labels use[data-text] { stroke: var(--ink); stroke-width: .018; stroke-linejoin: round; }
     .axis-frame, .axis-labels > path[stroke] { stroke: var(--ink); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
