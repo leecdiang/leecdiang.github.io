@@ -1,5 +1,6 @@
 (() => {
   const picker = document.getElementById('color-mode');
+  const paperFigures = document.querySelectorAll('.paper-study .study-print');
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const themeState = window.StudioThemeState;
 
@@ -23,6 +24,7 @@
     const preference=themeState.preference;
     const mode=preference==='system'?(mq.matches?'dark':'light'):preference;
     document.documentElement.dataset.color=mode;
+    for (const figure of paperFigures) figure.hash = 'figure-' + mode;
     document.documentElement.dataset.themePreference=preference;
     const label=window.StudioLanguage.t(mode==='dark'?'切换到浅色主题':'切换到深色主题');
     picker.setAttribute('aria-label',label);
