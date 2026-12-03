@@ -1,7 +1,15 @@
 (() => {
   function mount() {
     const launch = document.querySelector('#orrery [data-orrery-open]');
-    if (!launch) return;
+    if (!launch) {
+      // Preserve bookmarks to the former About entry.
+      function followBookmark() {
+        if (location.hash === '#orrery') location.replace('/links/#orrery');
+      }
+      window.addEventListener('hashchange', followBookmark);
+      followBookmark();
+      return;
+    }
     const status = document.getElementById('studio-orrery-status');
     const assets = new Map();
     let state = 'idle';

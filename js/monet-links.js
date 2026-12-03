@@ -1,10 +1,4 @@
 (() => {
-  function redirectOrrery() {
-    if (location.hash === '#orrery') location.replace('/about/#orrery');
-  }
-  window.addEventListener('hashchange', redirectOrrery);
-  redirectOrrery();
-
   const room = document.querySelector('.monet-room');
   if (!room) return;
 

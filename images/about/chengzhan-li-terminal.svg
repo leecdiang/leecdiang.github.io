@@ -23,18 +23,17 @@
     @media (prefers-reduced-motion: no-preference) {
       svg:not(:target) .original { mask: url(#shade) }
       svg:not(:target) .alternate { display: inline; mask: url(#light) }
-      .light-field { animation: passing-light var(--sweep-time, 3.8s) ease-in-out infinite alternate }
+      svg:not(:target) .light-field { animation: passing-light 6.2s cubic-bezier(.36,.12,.39,.9) infinite }
     }
     @keyframes passing-light {
-      from { transform: translate(var(--sweep-from, -54px), 8px) }
-      to   { transform: translate(var(--sweep-to, 64px), -7px) }
+      0% { transform: translate(-24px,-65px) }
+      78%, 100% { transform: translate(10px,236px) }
     }
-    .silver { fill: #93a7bb }
-    .copper { fill: #dc995c }
+    .silver { fill: #62859a }
+    .copper { fill: #c67a47 }
     @media (prefers-color-scheme: dark) {
-      :root { --sweep-time: 6.4s; --sweep-from: -32px; --sweep-to: 48px }
-      .silver { fill: #bed5e6 }
-      .copper { fill: #ffcca0 }
+      .silver { fill: #a9c0d1 }
+      .copper { fill: #d4ac89 }
     }
   </style>
   <defs>
@@ -44,8 +43,7 @@
       <stop stop-color="white" offset="1" stop-opacity="0"/>
     </radialGradient>
     <g id="spots" fill="url(#falloff)">
-      <ellipse cx="86" cy="74" rx="67" ry="44"/>
-      <ellipse cx="52" cy="170" rx="62" ry="37"/>
+      <ellipse cx="84" cy="0" rx="110" ry="37" transform="rotate(-17 84 0)"/>
     </g>
     <filter id="black-ink" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
