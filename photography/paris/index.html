@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>
+  (() => {
+    const key = 'leecdiang-language';
+    function read() {
+      let value;
+      try {
+        value = localStorage.getItem(key);
+        const oldKey = 'leecdiang-photography-language';
+        const oldValue = localStorage.getItem(oldKey);
+        if (oldValue !== null) {
+          if (value !== 'en' && value !== 'zh' && (oldValue === 'en' || oldValue === 'zh')) {
+            value = oldValue;
+            localStorage.setItem(key, value);
+          }
+          localStorage.removeItem(oldKey);
+        }
+      } catch {}
+      return value === 'en' ? 'en' : 'zh';
+    }
+    window.StudioLanguagePreference = {key, read};
+    const language = read();
+    document.documentElement.dataset.language = language;
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+  })();
+  </script>
+
+  <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter='';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.987d7fbb8911.css">
+  
+  <link rel="stylesheet" href="/assets/studio/photography.613c5f5a2105.css">
+  <script defer="" src="/js/photo-viewer.js"></script>
+  
+  
+  
+    <meta name="description" content="Beyond the Clock — LEEcDiang personal archive on microelectronics, digital IC, computer architecture, AI infrastructure, tools, and visual narratives.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paris">
+<meta property="og:url" content="https://leecdiang.com/photography/paris/">
+<meta property="og:site_name" content="Beyond the Clock">
+<meta property="og:description" content="Beyond the Clock — LEEcDiang personal archive on microelectronics, digital IC, computer architecture, AI infrastructure, tools, and visual narratives.">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-03T08:10:13.000Z">
+<meta property="article:modified_time" content="2026-12-03T08:12:36.906Z">
+<meta property="article:author" content="LEEcDiang">
+<meta property="article:tag" content="ic, tech, design, photography ">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leecdiang.com/photography/paris/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":"","permalink":"https://leecdiang.com/photography/paris/","path":"photography/paris/index.html","title":"Paris"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Paris | LEEcDiang</title>
+  
+
+
+
+
+
+
+
+
+  
+  
+  
+  <script defer="" src="/assets/studio/core.b3306af90510.js"></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Beyond the Clock" type="application/atom+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="security-policy-version" content="2026-11-07"></head>
+<body class="studio-site studio-halo studio-photography">
+  <div class="ambient-halo" aria-hidden="true"><div class="ambient-art ambient-art--light is-ready"></div><div class="ambient-art ambient-art--dark is-ready"></div></div>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="studio-header">
+    <a class="studio-brand" href="/" translate="no" aria-label="LEEcDiang 首页">LEEcDiang<span>.</span></a>
+    <nav aria-label="主导航">
+      
+      <a href="/">回到主页</a>
+      
+    </nav>
+    <div class="header-controls">
+      <button type="button" id="language-mode" class="language-toggle" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+      <button type="button" id="color-mode" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="studio-main main-inner gallery-page">
+    
+
+<header class="album-heading"><a href="/photography/">摄影主页</a><h1 data-photo-en="">Paris</h1></header>
+<div class="photo-wall">
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/1Paris-2-f468e734-6154-4794-9589-f963376603ca.webp" aria-haspopup="dialog" aria-describedby="caption-1">
+      <img src="/images/photography/albums/paris/1Paris-2-f468e734-6154-4794-9589-f963376603ca.webp" alt="" data-photo-alt-en="" width="2400" height="1600" fetchpriority="high" decoding="async">
+    </a>
+    <figcaption id="caption-1"><h2 data-photo-en="">1Paris-2</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/1Paris-9-12f80b51-83a7-4307-a27b-214cceb33794.webp" aria-haspopup="dialog" aria-describedby="caption-2">
+      <img src="/images/photography/albums/paris/1Paris-9-12f80b51-83a7-4307-a27b-214cceb33794.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-2"><h2 data-photo-en="">1Paris-9</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/1Paris-13-2ef75e5f-33cd-44fe-bcf8-1af58f740c83.webp" aria-haspopup="dialog" aria-describedby="caption-3">
+      <img src="/images/photography/albums/paris/1Paris-13-2ef75e5f-33cd-44fe-bcf8-1af58f740c83.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-3"><h2 data-photo-en="">1Paris-13</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/1Paris-22-f122f116-22b8-4a99-b05e-8fab457cbf69.webp" aria-haspopup="dialog" aria-describedby="caption-4">
+      <img src="/images/photography/albums/paris/1Paris-22-f122f116-22b8-4a99-b05e-8fab457cbf69.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-4"><h2 data-photo-en="">1Paris-22</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000002-2-9ddf9dab-c1e0-4ea4-955d-f9cecd750231.webp" aria-haspopup="dialog" aria-describedby="caption-5">
+      <img src="/images/photography/albums/paris/000002-2-9ddf9dab-c1e0-4ea4-955d-f9cecd750231.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-5"><h2 data-photo-en="">000002 2</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp" aria-haspopup="dialog" aria-describedby="caption-6">
+      <img src="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-6"><h2 data-photo-en="">2Paris-2</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/2Paris-4-cd166af5-7e7c-4238-94c4-65c871dce056.webp" aria-haspopup="dialog" aria-describedby="caption-7">
+      <img src="/images/photography/albums/paris/2Paris-4-cd166af5-7e7c-4238-94c4-65c871dce056.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-7"><h2 data-photo-en="">2Paris-4</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/2Paris-16-09959ffa-623c-44a1-ab83-7ad43ad474ae.webp" aria-haspopup="dialog" aria-describedby="caption-8">
+      <img src="/images/photography/albums/paris/2Paris-16-09959ffa-623c-44a1-ab83-7ad43ad474ae.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-8"><h2 data-photo-en="">2Paris-16</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/2Paris-19-8ea203b6-eb2d-4d07-ba41-3126e6df9e57.webp" aria-haspopup="dialog" aria-describedby="caption-9">
+      <img src="/images/photography/albums/paris/2Paris-19-8ea203b6-eb2d-4d07-ba41-3126e6df9e57.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-9"><h2 data-photo-en="">2Paris-19</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/2Paris-25-24801364-50e7-425e-b463-3e0d0c3170c9.webp" aria-haspopup="dialog" aria-describedby="caption-10">
+      <img src="/images/photography/albums/paris/2Paris-25-24801364-50e7-425e-b463-3e0d0c3170c9.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-10"><h2 data-photo-en="">2Paris-25</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-2-fc286eaf-d2af-45da-9c86-4b4115351f68.webp" aria-haspopup="dialog" aria-describedby="caption-11">
+      <img src="/images/photography/albums/paris/3Paris-2-fc286eaf-d2af-45da-9c86-4b4115351f68.webp" alt="" data-photo-alt-en="" width="1800" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-11"><h2 data-photo-en="">3Paris-2</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-11-26b40fe2-dbcd-4b69-9ba3-12a06b338206.webp" aria-haspopup="dialog" aria-describedby="caption-12">
+      <img src="/images/photography/albums/paris/3Paris-11-26b40fe2-dbcd-4b69-9ba3-12a06b338206.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-12"><h2 data-photo-en="">3Paris-11</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-12-2a0695ae-775b-4974-ab5f-b07188c86c26.webp" aria-haspopup="dialog" aria-describedby="caption-13">
+      <img src="/images/photography/albums/paris/3Paris-12-2a0695ae-775b-4974-ab5f-b07188c86c26.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-13"><h2 data-photo-en="">3Paris-12</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-13-005968de-b17b-4112-8352-bd04847bc4da.webp" aria-haspopup="dialog" aria-describedby="caption-14">
+      <img src="/images/photography/albums/paris/3Paris-13-005968de-b17b-4112-8352-bd04847bc4da.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-14"><h2 data-photo-en="">3Paris-13</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-14-e1b26afa-fd74-4e1a-8e03-9281f40f19fa.webp" aria-haspopup="dialog" aria-describedby="caption-15">
+      <img src="/images/photography/albums/paris/3Paris-14-e1b26afa-fd74-4e1a-8e03-9281f40f19fa.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-15"><h2 data-photo-en="">3Paris-14</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-19-d51d0eea-39e6-42d5-ad16-438a0b38b89d.webp" aria-haspopup="dialog" aria-describedby="caption-16">
+      <img src="/images/photography/albums/paris/3Paris-19-d51d0eea-39e6-42d5-ad16-438a0b38b89d.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-16"><h2 data-photo-en="">3Paris-19</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-22-4a97368d-3c87-4215-b584-f2bb6bb38464.webp" aria-haspopup="dialog" aria-describedby="caption-17">
+      <img src="/images/photography/albums/paris/3Paris-22-4a97368d-3c87-4215-b584-f2bb6bb38464.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-17"><h2 data-photo-en="">3Paris-22</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/3Paris-28-8ad4c694-1fc1-4aff-bb0c-74d837101435.webp" aria-haspopup="dialog" aria-describedby="caption-18">
+      <img src="/images/photography/albums/paris/3Paris-28-8ad4c694-1fc1-4aff-bb0c-74d837101435.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-18"><h2 data-photo-en="">3Paris-28</h2><time datetime="2025-01">2025.01</time></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000007-2-a0a334e1-5306-4fbc-bb00-4fdbdf418235.webp" aria-haspopup="dialog" aria-describedby="caption-19">
+      <img src="/images/photography/albums/paris/000007-2-a0a334e1-5306-4fbc-bb00-4fdbdf418235.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-19"><h2 data-photo-en="">000007 2</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/000007-b4974e51-06d9-42a1-8d85-2e894a5c922a.webp" aria-haspopup="dialog" aria-describedby="caption-20">
+      <img src="/images/photography/albums/paris/000007-b4974e51-06d9-42a1-8d85-2e894a5c922a.webp" alt="" data-photo-alt-en="" width="1605" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-20"><h2 data-photo-en="">000007</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000009-2-853158cf-2fba-4761-9e3b-2dc98f14f865.webp" aria-haspopup="dialog" aria-describedby="caption-21">
+      <img src="/images/photography/albums/paris/000009-2-853158cf-2fba-4761-9e3b-2dc98f14f865.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-21"><h2 data-photo-en="">000009 2</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/000009-35b63d02-4489-446d-9af4-625ef56e50c2.webp" aria-haspopup="dialog" aria-describedby="caption-22">
+      <img src="/images/photography/albums/paris/000009-35b63d02-4489-446d-9af4-625ef56e50c2.webp" alt="" data-photo-alt-en="" width="1605" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-22"><h2 data-photo-en="">000009</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work photo-work--small">
+    <a class="photo-print" href="/images/photography/albums/paris/000015-2-f81b876b-3ca9-49ac-af58-d9e325496db7.webp" aria-haspopup="dialog" aria-describedby="caption-23">
+      <img src="/images/photography/albums/paris/000015-2-f81b876b-3ca9-49ac-af58-d9e325496db7.webp" alt="" data-photo-alt-en="" width="1605" height="2400" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-23"><h2 data-photo-en="">000015 2</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000016-86cc7ceb-ddff-46aa-a2a0-9608b2528bc2.webp" aria-haspopup="dialog" aria-describedby="caption-24">
+      <img src="/images/photography/albums/paris/000016-86cc7ceb-ddff-46aa-a2a0-9608b2528bc2.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-24"><h2 data-photo-en="">000016</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000026-ad4c5362-f7c9-493a-bf6d-ee0130e302b7.webp" aria-haspopup="dialog" aria-describedby="caption-25">
+      <img src="/images/photography/albums/paris/000026-ad4c5362-f7c9-493a-bf6d-ee0130e302b7.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-25"><h2 data-photo-en="">000026</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000028-016c5df5-98a0-4d31-b6eb-eb050cf8bffa.webp" aria-haspopup="dialog" aria-describedby="caption-26">
+      <img src="/images/photography/albums/paris/000028-016c5df5-98a0-4d31-b6eb-eb050cf8bffa.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-26"><h2 data-photo-en="">000028</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000035-2-c5046f12-a1a3-41ea-8e44-e4c2fa5a31e3.webp" aria-haspopup="dialog" aria-describedby="caption-27">
+      <img src="/images/photography/albums/paris/000035-2-c5046f12-a1a3-41ea-8e44-e4c2fa5a31e3.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-27"><h2 data-photo-en="">000035 2</h2></figcaption>
+  </figure>
+  
+  <figure class="photo-work">
+    <a class="photo-print" href="/images/photography/albums/paris/000039-50dab9d0-9661-4c67-9837-0ea8086e5f8a.webp" aria-haspopup="dialog" aria-describedby="caption-28">
+      <img src="/images/photography/albums/paris/000039-50dab9d0-9661-4c67-9837-0ea8086e5f8a.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    </a>
+    <figcaption id="caption-28"><h2 data-photo-en="">000039</h2></figcaption>
+  </figure>
+  
+</div>
+
+<nav class="album-reading" aria-labelledby="album-reading-title">
+  <h2 id="album-reading-title">相关文字</h2>
+  <ul>
+    
+  </ul>
+</nav>
+
+<dialog class="photo-viewer" aria-label="查看大图">
+  <form method="dialog"><button class="viewer-close" autofocus="">返回画廊</button></form>
+  <img alt="">
+  <p></p>
+</dialog>
+
+
+</main>
+  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email ↗</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
+
+</body></html>

@@ -233,17 +233,6 @@
         }
       });
     }
-    const sectionNav = document.querySelector('.about-section-nav');
-    if (sectionNav) {
-      const links = [...sectionNav.querySelectorAll('a')];
-      const sections = links.map(link => document.querySelector(link.hash)).filter(Boolean);
-      trackSection(sections, section => {
-        links.forEach(link => {
-          if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }
   });
 
   // Cache geometry when layout changes, not on every scroll frame.

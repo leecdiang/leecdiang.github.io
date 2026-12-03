@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.949ec9fc0c67.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.987d7fbb8911.css">
   
   
   
@@ -71,7 +71,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.63228973c7f4.js"></script>
+  <script defer="" src="/assets/studio/core.b3306af90510.js"></script>
   <script defer="" src="/assets/studio/orrery.659e55fb0b59.js"></script>
   
 
@@ -97,12 +97,24 @@
       </button>
     </div>
   </header>
-  <main id="main-content" tabindex="-1" class="studio-main main-inner page posts-expand about-page">
+  <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane page posts-expand about-page">
     
 
   
     
-<header class="about-frontispiece about-reading-plane">
+<header class="about-frontispiece">
+  <div class="about-signature">
+    <label class="portrait-motion">
+      <input type="checkbox" aria-label="暂停头像动画">
+      <img class="about-terminal" src="/images/about/chengzhan-li-terminal.svg#still" width="168" height="198" alt="LEEcDiang in profile, in colored terminal characters.">
+      <span class="portrait-control" aria-hidden="true"></span>
+    </label>
+    <div class="about-byline" lang="en" translate="no">
+      <h1>LEEcDiang</h1>
+      <div class="about-contact"><a href="mailto:simonlee820@gmail.com">simonlee820@gmail.com</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <p class="about-interests" lang="en" translate="no">My interests include digital IC front-end design, CPU / GPU architecture, and systems connecting chips with software tools.</p>
+  </div>
   <div class="about-studies" id="research">
     
   <figure class="paper-study paper-study--refbound" id="heterospec-title">
@@ -141,62 +153,90 @@
   </figure>
 
   </div>
-  <div class="about-signature">
-    <label class="portrait-motion">
-      <input type="checkbox" aria-label="暂停头像动画">
-      <img class="about-terminal" src="/images/about/chengzhan-li-terminal.svg#still" width="168" height="198" alt="LEEcDiang in profile, in colored terminal characters.">
-      <span class="portrait-control" aria-hidden="true"></span>
-    </label>
-    <div lang="en" translate="no">
-      <h1>LEEcDiang</h1>
-      <div class="about-contact"><a href="mailto:simonlee820@gmail.com">simonlee820@gmail.com</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </div>
 </header>
-<div class="about-layout about-editorial">
-  <aside class="about-contents">
-    <nav class="about-section-nav" aria-label="关于页目录"><a href="#education">教育</a><a href="#experience">经历</a><a href="#projects">项目</a><a href="#beyond-the-clock">关于网站</a></nav>
-  </aside>
-  <div class="about-details about-reading-plane">
-    <section id="education" class="about-section">
-      <h2>教育</h2>
-      <div class="about-education" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><img class="organization-logo organization-logo--vector" src="/images/organizations/uestc.svg?v=20261106-white" alt="电子科技大学校徽" width="36" height="36"></span><h3 translate="no" lang="en">University of Electronic Science and Technology of China</h3></div><div class="organization-description"><div class="organization-facts"><span>B.Eng. in Microelectronics Science and Engineering</span></div><p>My interests include digital IC front-end design, CPU / GPU architecture, and systems connecting chips with software tools.</p></div></div>
-    </section>
-    <section id="experience" class="about-section">
-      <h2>经历</h2>
-      <article class="about-experience" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><img class="organization-logo organization-logo--vector" src="/images/organizations/mucse-mark.svg?v=20261106-clean" alt="沐创 MUCSE 标志" width="36" height="36"></span><h3 translate="no" lang="en">Wuxi Micro Innovation Integrated Circuit Design Co., Ltd.</h3></div><div class="organization-description"><div class="organization-facts"><span>IC Hardware Intern</span><time>Jun 2026 – Present</time></div><p>Contributing to RTL development, datapath debugging and board-level validation for a 400G RDMA NIC.</p></div></article>
-      <article class="about-experience" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><img class="organization-logo organization-logo--vector" src="/images/organizations/fury-mark.svg" alt="Fury Racing" width="36" height="36"></span><h3 translate="no" lang="en">UESTC Fury Formula Student Electric Team</h3></div><div class="organization-description"><div class="organization-facts"><span>Mechanical / suspension development and electrical integration</span><time>2024–2025</time></div><p>Worked on suspension design, kinematic simulation, fabrication, vehicle testing and PCB / STM32 integration.</p></div></article>
-      <article class="about-experience" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><span class="organization-logo organization-logo--vector organization-logo--ash" role="img" aria-label="尘摄影工作室 · Ash Studio"></span></span><h3 translate="no" lang="en">Ash Studio</h3></div><div class="organization-description"><div class="organization-facts"><span>President</span><time>2023–2025</time></div><p>Led the photography team and campus media projects, coordinating shoots and team activities.</p></div></article>
-    </section>
-    <section id="projects" class="about-section">
-      <h2>项目</h2>
-      <article class="about-entry"><h3>Silemetry</h3><p class="about-meta">SwiftUI / Rust / C / Metal</p><p>面向 Apple Silicon 的 macOS 遥测与持续负载测试工具，记录温度、功耗、频率与 CPU / GPU 负载变化。</p><div class="about-entry-links"><a href="/2026/08/03/silemetry-from-zero-to-one/">开发记录</a><a href="https://github.com/leecdiang/Silemetry-mac" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></article>
-      <article class="about-entry"><h3>EdgeControl</h3><p class="about-meta">macOS / Swift / 触控板手势</p><p>用触控板边缘手势调节音量与亮度，结合触觉反馈，并通过手势状态机减少误触。</p><div class="about-entry-links"><a href="/2026/08/30/edgecontrol-trackpad-edge-gestures/">开发记录</a><a href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></article>
-      <article class="about-entry"><h3 translate="no">Apple Health Pro</h3><p class="about-meta">Python / macOS · Windows · Linux</p><p>Apple Health 导出数据转换工具，将 ZIP / XML 转为分类 CSV，支持来源与日期筛选、设备名隐藏及大文件分卷。</p><div class="about-entry-links"><a href="/2026/04/05/Apple-Health-Pro/">开发记录</a><a href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></article>
-      <article class="about-entry" id="orrery">
-        <h3>实时天象仪</h3>
-        <p>太阳系 3D、二十八宿、七政与黄道相位。</p>
-        <div class="about-entry-links">
-          <button type="button" data-orrery-open="" aria-haspopup="dialog" aria-describedby="studio-orrery-status" hidden="">打开天象仪</button>
-          <span id="studio-orrery-status" role="status" data-site-dynamic=""></span>
-          <noscript>天象仪需要启用 JavaScript。</noscript>
-        </div>
-      </article>
-    </section>
-  </div>
+
+
+<div class="about-register">
+  <section class="about-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">教育与经历</h2>
+    <ul class="about-rows" lang="en" translate="no">
+      <li class="about-row" id="education">
+        <span class="record-name"><img src="/images/organizations/uestc.svg?v=20261106-white" alt="" width="22" height="22"><abbr title="University of Electronic Science and Technology of China">UESTC</abbr></span>
+        <span class="record-description">B.Eng. · <abbr title="Microelectronics Science and Engineering">Microelectronics</abbr></span>
+      </li>
+      <li>
+        <details class="record-detail">
+          <summary class="about-row">
+            <span class="record-name"><img src="/images/organizations/mucse-mark.svg?v=20261106-clean" alt="" width="22" height="22"><abbr title="Wuxi Micro Innovation Integrated Circuit Design Co., Ltd.">MUCSE</abbr></span>
+            <span class="record-description">IC hardware intern<span class="record-context"> · 400G RDMA NIC</span></span>
+            <span class="record-period">Jun 2026 – present</span>
+            <span class="record-toggle" aria-hidden="true"></span>
+          </summary>
+          <p>I work on RTL development, datapath debugging and board-level validation for a 400G RDMA NIC.</p>
+        </details>
+      </li>
+      <li class="about-row">
+        <span class="record-name"><img src="/images/organizations/fury-mark.svg" alt="" width="22" height="22"><abbr title="UESTC Fury Formula Student Electric Team">Fury Racing</abbr></span>
+        <span class="record-description">Suspension design</span>
+        <span class="record-period">2024–25</span>
+      </li>
+      <li class="about-row">
+        <span class="record-name"><span class="record-ash-mark" aria-hidden="true"></span>Ash Studio</span>
+        <span class="record-description">President</span>
+        <span class="record-period">2023–25</span>
+      </li>
+    </ul>
+  </section>
+  <section class="about-chapter" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">项目</h2>
+    <ul class="about-rows project-rows">
+      
+  <li class="about-row">
+    <a class="project-name" href="/2026/08/03/silemetry-from-zero-to-one/" title="开发记录"><span translate="no">Silemetry</span></a>
+    <span class="record-description">监测 Apple Silicon 的温度、功耗与负载</span>
+    <a class="project-action" href="https://github.com/leecdiang/Silemetry-mac" target="_blank" rel="noopener" aria-label="Silemetry · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+  </li>
+
+      
+  <li class="about-row">
+    <a class="project-name" href="/2026/08/30/edgecontrol-trackpad-edge-gestures/" title="开发记录"><span translate="no">EdgeControl</span></a>
+    <span class="record-description">沿触控板边缘滑动，调节音量与亮度</span>
+    <a class="project-action" href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener" aria-label="EdgeControl · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+  </li>
+
+      
+  <li class="about-row">
+    <a class="project-name" href="/2026/04/05/Apple-Health-Pro/" title="开发记录"><span translate="no">Apple Health Pro</span></a>
+    <span class="record-description">筛选 Apple 健康记录，导出 CSV</span>
+    <a class="project-action" href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener" aria-label="Apple Health Pro · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+  </li>
+
+      <li class="about-row" id="orrery">
+        <span class="project-name">实时天象仪</span>
+        <span class="record-description">太阳系 3D、二十八宿、七政与黄道相位。</span>
+        <button class="project-action" type="button" data-orrery-open="" aria-haspopup="dialog" aria-describedby="studio-orrery-status" hidden="">打开天象仪</button>
+        <span id="studio-orrery-status" role="status" data-site-dynamic=""></span>
+        <noscript>天象仪需要启用 JavaScript。</noscript>
+      </li>
+    </ul>
+  </section>
+  <section id="beyond-the-clock" class="about-chapter about-site" aria-labelledby="about-site-title">
+    <h2 id="about-site-title" lang="en" translate="no">Beyond the Clock</h2>
+    <div>
+      <p>在数字系统里，时钟定义节奏、顺序与同步。这个网站记录时钟两侧的事：电路与计算、日常工具，以及摄影和旅行。</p>
+      <div class="about-site-links">
+        <a href="/archives/">文章列表</a>
+        <a href="/photography/">摄影画廊</a>
+        <a class="about-friends" href="/links/">有链 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </div>
-<section id="beyond-the-clock" class="about-site" aria-labelledby="about-site-title">
-  <h2 id="about-site-title" lang="en" translate="no">Beyond the Clock</h2>
-  <div>
-    <p>在数字系统里，时钟定义节奏、顺序与同步。这个网站记录时钟两侧的事：电路与计算、日常工具，以及摄影和旅行。</p>
-    <div class="about-entry-links"><a href="/archives/">文章列表</a><a href="/photography/">摄影画廊</a></div>
-  </div>
-</section>
 
   
 
 
 </main>
-  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email ↗</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
+  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="mailto:simonlee820@gmail.com">Email ↗</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
 
 </body></html>
