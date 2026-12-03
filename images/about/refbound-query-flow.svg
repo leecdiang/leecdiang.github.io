@@ -4,21 +4,49 @@
 <style>
   :root {
     color-scheme: light dark;
-    --paper: light-dark(#fff, #202a32);
-    --ink: light-dark(#24272b, #a4aeb9);
-    --local: light-dark(#174a6e, #8498a9);
-    --simple: light-dark(#c65f15, #a7866d);
-    --orange-ink: light-dark(#8f440f, #b7987f);
-    --rule: light-dark(#d7d7d7, #535e67);
-    --blue-wash: light-dark(#dfe6eb, #2a3741);
-    --orange-wash: light-dark(#f7e9de, #36302d);
+    --paper-day: #fff; --paper-night: #202a32;
+    --paper: light-dark(var(--paper-day), var(--paper-night));
+    --ink-day: #24272b; --ink-night: #a4aeb9;
+    --ink: light-dark(var(--ink-day), var(--ink-night));
+    --local-day: #174a6e; --local-night: #8498a9;
+    --local: light-dark(var(--local-day), var(--local-night));
+    --simple-day: #c65f15; --simple-night: #a7866d;
+    --simple: light-dark(var(--simple-day), var(--simple-night));
+    --orange-ink-day: #8f440f; --orange-ink-night: #b7987f;
+    --orange-ink: light-dark(var(--orange-ink-day), var(--orange-ink-night));
+    --rule-day: #d7d7d7; --rule-night: #535e67;
+    --rule: light-dark(var(--rule-day), var(--rule-night));
+    --blue-wash-day: #dfe6eb; --blue-wash-night: #2a3741;
+    --blue-wash: light-dark(var(--blue-wash-day), var(--blue-wash-night));
+    --orange-wash-day: #f7e9de; --orange-wash-night: #36302d;
+    --orange-wash: light-dark(var(--orange-wash-day), var(--orange-wash-night));
     fill: var(--ink);
   }
-  :root:has(#figure-light:target) { color-scheme: light }
-  :root:has(#figure-dark:target) { color-scheme: dark }
-  :root:target, :root:has(view:target) { background: var(--paper) }
+  :root:has(#figure-light:target, #thumb-light:target) {
+    color-scheme: light;
+    --paper: var(--paper-day);
+    --ink: var(--ink-day);
+    --local: var(--local-day);
+    --simple: var(--simple-day);
+    --orange-ink: var(--orange-ink-day);
+    --rule: var(--rule-day);
+    --blue-wash: var(--blue-wash-day);
+    --orange-wash: var(--orange-wash-day);
+  }
+  :root:has(#figure-dark:target, #thumb-dark:target) {
+    color-scheme: dark;
+    --paper: var(--paper-night);
+    --ink: var(--ink-night);
+    --local: var(--local-night);
+    --simple: var(--simple-night);
+    --orange-ink: var(--orange-ink-night);
+    --rule: var(--rule-night);
+    --blue-wash: var(--blue-wash-night);
+    --orange-wash: var(--orange-wash-night);
+  }
+  :root:target, :root:has(#figure-light:target, #figure-dark:target) { background: var(--paper) }
 </style>
-<view id="figure-light"/><view id="figure-dark"/>
+<view id="figure-light"/><view id="figure-dark"/><view id="thumb-light"/><view id="thumb-dark"/>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>

@@ -24,7 +24,12 @@
     const preference=themeState.preference;
     const mode=preference==='system'?(mq.matches?'dark':'light'):preference;
     document.documentElement.dataset.color=mode;
-    for (const figure of paperFigures) figure.hash = 'figure-' + mode;
+    for (const figure of paperFigures) {
+      figure.hash = 'figure-' + mode;
+      const thumbnail = figure.querySelector('img');
+      const source = figure.pathname + '#thumb-' + mode;
+      if (thumbnail.getAttribute('src') !== source) thumbnail.src = source;
+    }
     document.documentElement.dataset.themePreference=preference;
     const label=window.StudioLanguage.t(mode==='dark'?'切换到浅色主题':'切换到深色主题');
     picker.setAttribute('aria-label',label);
