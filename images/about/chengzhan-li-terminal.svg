@@ -1,56 +1,33 @@
 <svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 198" role="img" aria-labelledby="portrait-title" font-family="Menlo, Consolas, monospace" font-size="10" font-weight="700">
   <title id="portrait-title">LEEcDiang in profile, in colored terminal characters</title>
   <style>
-    .graphite { fill: #2b3035 }
-    .navy { fill: #293e53 }
-    .slate { fill: #496981 }
-    .umber { fill: #715141 }
-    .sienna { fill: #a15d40 }
-    .peach { fill: #bb7955 }
-    .stone { fill: #796d61 }
-    .linen { fill: #97816a }
-    @media (prefers-color-scheme: dark) {
-      .graphite { fill: #767a7b }
-      .navy { fill: #6d8fa9 }
-      .slate { fill: #9ab5c4 }
-      .umber { fill: #a37f68 }
-      .sienna { fill: #d09270 }
-      .peach { fill: #f4bc92 }
-      .stone { fill: #ac9e92 }
-      .linen { fill: #d3c0a4 }
+    :root:has(#dark:target, #keys-dark:target) {
+      --graphite: #767a7b;
+      --navy: #6d8fa9;
+      --slate: #9ab5c4;
+      --umber: #a37f68;
+      --sienna: #d09270;
+      --peach: #f4bc92;
+      --stone: #ac9e92;
+      --linen: #d3c0a4;
+      --silver: #a9c0d1;
+      --copper: #d4ac89;
     }
+    .graphite { fill: var(--graphite,#2b3035) }
+    .navy { fill: var(--navy,#293e53) }
+    .slate { fill: var(--slate,#496981) }
+    .umber { fill: var(--umber,#715141) }
+    .sienna { fill: var(--sienna,#a15d40) }
+    .peach { fill: var(--peach,#bb7955) }
+    .stone { fill: var(--stone,#796d61) }
+    .linen { fill: var(--linen,#97816a) }
+    .silver { fill: var(--silver,#62859a) }
+    .copper { fill: var(--copper,#c67a47) }
     .alternate { display: none }
-    @media (prefers-reduced-motion: no-preference) {
-      svg:not(:target) .original { mask: url(#shade) }
-      svg:not(:target) .alternate { display: inline; mask: url(#light) }
-      svg:not(:target) .light-field { animation: passing-light 6.2s cubic-bezier(.36,.12,.39,.9) infinite }
-    }
-    @keyframes passing-light {
-      0% { transform: translate(-24px,-65px) }
-      78%, 100% { transform: translate(10px,236px) }
-    }
-    .silver { fill: #62859a }
-    .copper { fill: #c67a47 }
-    @media (prefers-color-scheme: dark) {
-      .silver { fill: #a9c0d1 }
-      .copper { fill: #d4ac89 }
-    }
+    :root:has(#keys-light:target, #keys-dark:target) .original { display: none }
+    :root:has(#keys-light:target, #keys-dark:target) .alternate { display: inline }
   </style>
-  <defs>
-    <radialGradient id="falloff">
-      <stop stop-color="white" offset="0"/>
-      <stop stop-color="white" offset=".48" stop-opacity=".9"/>
-      <stop stop-color="white" offset="1" stop-opacity="0"/>
-    </radialGradient>
-    <g id="spots" fill="url(#falloff)">
-      <ellipse cx="84" cy="0" rx="110" ry="37" transform="rotate(-17 84 0)"/>
-    </g>
-    <filter id="black-ink" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
-    </filter>
-    <mask id="light" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="198"><g class="light-field"><use href="#spots"/></g></mask>
-    <mask id="shade" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="198"><rect width="168" height="198" fill="white"/><g class="light-field"><use href="#spots" filter="url(#black-ink)"/></g></mask>
-  </defs>
+  <view id="light"/><view id="dark"/><view id="keys-light"/><view id="keys-dark"/>
   <g class="original">
   <text y="17"><tspan x="78" class="stone">:+</tspan><tspan x="90" class="graphite">o*ooo</tspan><tspan x="120" class="stone">*+</tspan></text>
   <text y="26"><tspan x="60" class="graphite">oo#@###@#####o*</tspan><tspan x="150" class="stone">+</tspan></text>

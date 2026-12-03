@@ -176,13 +176,10 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 }
 .monet-stage img { display: block; width: 100%; height: auto; }
 .monet-lines, .monet-pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.monet-lines { overflow: visible; fill: none; }
-.monet-lines path {
-  vector-effect: non-scaling-stroke;
-  stroke: #fffae8; stroke-width: 1px; stroke-opacity: .62;
-}
-.monet-lines .monet-outer { stroke: var(--ink); stroke-opacity: .50; }
-.monet-lines :is(.is-located,.is-selected) path { stroke-width: 1.5px; stroke-opacity: 1; }
+.monet-lines { overflow: visible; fill: none; stroke: #918573; }
+:root[data-color=dark] .monet-lines { stroke: #b4a891; }
+.monet-lines path { vector-effect: non-scaling-stroke; stroke-width: 1.4px; stroke-linejoin: round; }
+.monet-lines :is(.is-located,.is-selected) path { stroke-width: 1.9px; }
 .monet-vertical { display: none; }
 .monet-pin {
   position: absolute; transform: translate(-50%, -50%);
@@ -301,9 +298,10 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* A shared inset links the opening composition to the short lists below. */
 .studio-main.about-page {
   --reading-plane: rgba(255,255,255,.40); --about-inset: clamp(8px,calc(6vw - 14px),48px);
+  --portrait-keys: url("/images/about/chengzhan-li-terminal.svg#keys-light");
   --about-gutter: clamp(24px,4vw,48px); max-width: 1080px;
 }
-:root[data-color=dark] .studio-main.about-page { --reading-plane: rgba(29,38,49,.32); }
+:root[data-color=dark] .studio-main.about-page { --reading-plane: rgba(29,38,49,.32); --portrait-keys: url("/images/about/chengzhan-li-terminal.svg#keys-dark"); }
 .about-register {
   container: about-register / inline-size; padding-inline: var(--about-inset);
   display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); row-gap: clamp(44px,6vw,76px);
@@ -446,8 +444,23 @@ a.project-name { text-decoration: underline; text-decoration-color: var(--contro
   .portrait-motion { cursor: pointer; }
   .portrait-motion input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
   .portrait-motion:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .portrait-motion:has(input:not(:checked))::after { content: ""; position: absolute; inset: 0; background: center / contain no-repeat url('/images/about/chengzhan-li-terminal.svg'); pointer-events: none; }
-  .portrait-motion:has(input:not(:checked)) img { opacity: 0; }
+  .portrait-motion:has(input:not(:checked))::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: center / contain no-repeat var(--portrait-keys);
+    mask-image: linear-gradient(165deg,transparent 39%, black 47% 52%, transparent 60%);
+  }
+  .portrait-motion:has(input:not(:checked)) .about-terminal {
+    mask-image: linear-gradient(165deg,black 39%, transparent 47% 52%, black 60%);
+  }
+  .portrait-motion:has(input:not(:checked)) .about-terminal,
+  .portrait-motion:has(input:not(:checked))::after {
+    mask-size: 100% 300%; mask-repeat: no-repeat;
+    animation: portrait-scan 5.4s cubic-bezier(.38,.12,.42,.9) infinite;
+  }
+  @keyframes portrait-scan {
+    0% { mask-position: center 100%; }
+    82%,100% { mask-position: center 0%; }
+  }
   .portrait-control { display: block; position: absolute; bottom: 0; left: 0; width: 8px; height: 10px; border-inline: 2px solid var(--muted); opacity: 0; pointer-events: none; }
   .portrait-motion:hover .portrait-control, .portrait-motion:focus-within .portrait-control, .portrait-motion:has(:checked) .portrait-control { opacity: 1; }
   .portrait-motion:has(:checked) .portrait-control { width: 0; border: 5px solid transparent; border-right: 0; border-left: 8px solid var(--muted); }

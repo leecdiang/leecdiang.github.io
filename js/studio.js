@@ -1,5 +1,6 @@
 (() => {
   const picker = document.getElementById('color-mode');
+  const portrait = document.querySelector('.about-terminal');
   const paperFigures = document.querySelectorAll('.paper-study .study-print');
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const themeState = window.StudioThemeState;
@@ -24,6 +25,10 @@
     const preference=themeState.preference;
     const mode=preference==='system'?(mq.matches?'dark':'light'):preference;
     document.documentElement.dataset.color=mode;
+    if (portrait) {
+      const source = '/images/about/chengzhan-li-terminal.svg#' + mode;
+      if (portrait.getAttribute('src') !== source) portrait.src = source;
+    }
     for (const figure of paperFigures) {
       figure.hash = 'figure-' + mode;
       const thumbnail = figure.querySelector('img');
