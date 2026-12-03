@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8f5e886d7c7c.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.949ec9fc0c67.css">
   
   
   
@@ -45,7 +45,7 @@
 <meta property="og:description" content="LEEcDiang   A final-year undergraduate student majoring in Microelectronics Science and Engineering at UESTC — University of Electronic Science and Technology of China.   My work and notes current">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-06-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-02T15:20:41.082Z">
+<meta property="article:modified_time" content="2026-12-03T03:44:07.853Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="ic, tech, design, photography ">
 <meta name="twitter:card" content="summary">
@@ -71,7 +71,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.0c5e9149555e.js"></script>
+  <script defer="" src="/assets/studio/core.7d262cea5ee0.js"></script>
   <script defer="" src="/assets/studio/orrery.659e55fb0b59.js"></script>
   
 
@@ -101,16 +101,63 @@
     
 
   
-    <div class="about-layout about-editorial">
-  <aside class="about-profile" aria-label="个人资料">
-    <img class="about-avatar" src="/images/avatar-snow.jpg" width="400" height="400" alt="雪地里戴着墨镜的 LEEcDiang" fetchpriority="high">
-    <h1 translate="no">LEEcDiang</h1>
-    <p class="about-real-name" translate="no">Chengzhan Li</p>
-    <p class="about-affiliation"><span translate="no" lang="en">University of Electronic Science and Technology of China</span><br><span translate="no" lang="en">Microelectronics Science and Engineering</span></p>
-    <div class="about-contact"><a href="mailto:simonlee820@gmail.com">simonlee820@gmail.com</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    <nav class="about-section-nav" aria-label="关于页目录"><a href="#education">教育</a><a href="#experience">经历</a><a href="#research">研究</a><a href="#projects">项目</a><a href="#beyond-the-clock">关于网站</a></nav>
+    
+<header class="about-frontispiece about-reading-plane">
+  <div class="about-studies" id="research">
+    
+  <figure class="paper-study paper-study--refbound" id="heterospec-title">
+    <a class="study-print" href="/images/about/refbound-query-flow.svg#figure" target="_blank" rel="noopener" title="查看研究图大图">
+      <img src="/images/about/refbound-query-flow.svg" width="394" height="304" alt="SIMPLE 拆成两次解码调用。LOCAL 保留一次四列投影，在注意力内部按 3+1 拆分查询。图中也展示了状态提交和后续调用。">
+    </a>
+    <figcaption class="study-note">
+      <div class="study-heading">
+        <a class="study-pin" href="#refbound-note" aria-labelledby="refbound-note"></a>
+        <h2 id="refbound-note" tabindex="-1" lang="en" translate="no">RefBound</h2>
+      </div>
+      <p>在固定数值参考下，LOCAL 将查询按 3+1 拆分，保留四列并行投影。</p>
+      <div class="study-links">
+        <a href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/leecdiang/RefBound" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </figcaption>
+  </figure>
+
+    
+  <figure class="paper-study paper-study--asv">
+    <a class="study-print" href="/images/about/asv-gain-pairs.svg#figure" target="_blank" rel="noopener" title="查看研究图大图">
+      <img src="/images/about/asv-gain-pairs.svg" width="235" height="210" alt="ASV 附录散点图：直接增益与生成视图增益">
+    </a>
+    <figcaption class="study-note">
+      <div class="study-heading">
+        <a class="study-pin" href="#asv-note" aria-labelledby="asv-note"></a>
+        <h2 id="asv-note" tabindex="-1" lang="en" translate="no">Agent Step Value</h2>
+      </div>
+      <p>在 1,004 对增益中，有 507 对在两种评估通道下符号相反。</p>
+      <div class="study-links">
+        <a href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener">ACL <span aria-hidden="true">↗</span></a>
+        <a href="/2026/10/14/agent-step-value/">站内解读</a>
+      </div>
+    </figcaption>
+  </figure>
+
+  </div>
+  <div class="about-signature">
+    <label class="portrait-motion">
+      <input type="checkbox" aria-label="暂停头像动画">
+      <img class="about-terminal" src="/images/about/chengzhan-li-terminal.svg#still" width="168" height="198" alt="LEEcDiang in profile, in colored terminal characters.">
+      <span class="portrait-control" aria-hidden="true"></span>
+    </label>
+    <div lang="en" translate="no">
+      <h1>LEEcDiang</h1>
+      <div class="about-contact"><a href="mailto:simonlee820@gmail.com">simonlee820@gmail.com</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</header>
+<div class="about-layout about-editorial">
+  <aside class="about-contents">
+    <nav class="about-section-nav" aria-label="关于页目录"><a href="#education">教育</a><a href="#experience">经历</a><a href="#projects">项目</a><a href="#beyond-the-clock">关于网站</a></nav>
   </aside>
-  <div class="about-details">
+  <div class="about-details about-reading-plane">
     <section id="education" class="about-section">
       <h2>教育</h2>
       <div class="about-education" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><img class="organization-logo organization-logo--vector" src="/images/organizations/uestc.svg?v=20261106-white" alt="电子科技大学校徽" width="36" height="36"></span><h3 translate="no" lang="en">University of Electronic Science and Technology of China</h3></div><div class="organization-description"><div class="organization-facts"><span>B.Eng. in Microelectronics Science and Engineering</span></div><p>My interests include digital IC front-end design, CPU / GPU architecture, and systems connecting chips with software tools.</p></div></div>
@@ -120,39 +167,6 @@
       <article class="about-experience" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><img class="organization-logo organization-logo--vector" src="/images/organizations/mucse-mark.svg?v=20261106-clean" alt="沐创 MUCSE 标志" width="36" height="36"></span><h3 translate="no" lang="en">Wuxi Micro Innovation Integrated Circuit Design Co., Ltd.</h3></div><div class="organization-description"><div class="organization-facts"><span>IC Hardware Intern</span><time>Jun 2026 – Present</time></div><p>Contributing to RTL development, datapath debugging and board-level validation for a 400G RDMA NIC.</p></div></article>
       <article class="about-experience" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><img class="organization-logo organization-logo--vector" src="/images/organizations/fury-mark.svg" alt="Fury Racing" width="36" height="36"></span><h3 translate="no" lang="en">UESTC Fury Formula Student Electric Team</h3></div><div class="organization-description"><div class="organization-facts"><span>Mechanical / suspension development and electrical integration</span><time>2024–2025</time></div><p>Worked on suspension design, kinematic simulation, fabrication, vehicle testing and PCB / STM32 integration.</p></div></article>
       <article class="about-experience" translate="no" lang="en"><div class="organization-heading"><span class="organization-mark"><span class="organization-logo organization-logo--vector organization-logo--ash" role="img" aria-label="尘摄影工作室 · Ash Studio"></span></span><h3 translate="no" lang="en">Ash Studio</h3></div><div class="organization-description"><div class="organization-facts"><span>President</span><time>2023–2025</time></div><p>Led the photography team and campus media projects, coordinating shoots and team activities.</p></div></article>
-    </section>
-    <section id="research" class="about-section">
-      <h2>研究</h2>
-      <article class="research-feature">
-        <header class="research-header">
-          <p class="about-meta">REALM Workshop · EMNLP 2026</p>
-          <h3 lang="en" translate="no">Agent Step Value: Auditing Evaluation-Channel Sensitivity in Black-Box Agent Traces</h3>
-        </header>
-        <div class="research-copy">
-          <p class="about-role">共同第一作者 · Poster</p>
-          <p>研究同一个智能体步骤在不同评估通道下，为什么会得到方向相反的奖励判断。</p>
-          <div class="about-entry-links"><a href="https://doi.org/10.18653/2026.realm-1.12" target="_blank" rel="noopener">DOI ↗</a><a href="/2026/10/14/agent-step-value/">阅读研究介绍</a><a href="https://arxiv.org/abs/2607.04419v5" target="_blank" rel="noopener">arXiv ↗</a></div>
-        </div>
-        <figure class="research-figure">
-          <a href="/images/research/asv-effect-anatomy.png" target="_blank" rel="noopener" aria-label="查看研究图大图"><img src="/images/research/asv-effect-anatomy.webp" width="1000" height="895" alt="ASV 附录散点图：直接增益与生成视图增益" loading="lazy"></a>
-          <figcaption><span>直接增益与生成视图增益</span><a href="/images/research/asv-effect-anatomy.png" target="_blank" rel="noopener">查看大图 ↗</a></figcaption>
-        </figure>
-      </article>
-      <article class="research-feature">
-        <header class="research-header">
-          <p class="about-meta">RefBound · arXiv:2610.03228v8</p>
-          <h3 id="heterospec-title" lang="en" translate="no">Recovering Parallelism under Fixed Numerical References in Quantized LLM Decoders</h3>
-        </header>
-        <div class="research-copy">
-          <p class="about-role">独著 · 预印本</p>
-          <p>LOCAL 按 KV 缓存的物理视图拆分注意力查询，同时保留符合固定数值参考的并行投影组。</p>
-          <div class="about-entry-links"><a href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener">arXiv ↗</a><a href="https://github.com/leecdiang/RefBound/tree/de2192a5" target="_blank" rel="noopener">代码与实验材料 ↗</a></div>
-        </div>
-        <figure class="research-figure">
-          <a href="/images/research/refbound-v8-figure-2.png" target="_blank" rel="noopener"><img src="/images/research/refbound-v8-figure-2.webp" width="1808" height="1302" alt="SIMPLE 拆成两次解码调用。LOCAL 保留一次四列投影，在注意力内部按 3+1 拆分查询。图中也展示了状态提交和后续调用。" loading="lazy"></a>
-          <figcaption><span>图 2 · LOCAL 跨视图执行</span><a href="/images/research/refbound-v8-figure-2.png" target="_blank" rel="noopener">查看大图 ↗</a></figcaption>
-        </figure>
-      </article>
     </section>
     <section id="projects" class="about-section">
       <h2>项目</h2>

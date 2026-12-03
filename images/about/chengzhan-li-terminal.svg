@@ -1,0 +1,102 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 198" role="img" aria-labelledby="portrait-title" font-family="Menlo, Consolas, monospace" font-size="10" font-weight="700">
+  <title id="portrait-title">LEEcDiang in profile, in colored terminal characters</title>
+  <style>
+    .graphite { fill: #2b3035 }
+    .navy { fill: #293e53 }
+    .slate { fill: #496981 }
+    .umber { fill: #715141 }
+    .sienna { fill: #a15d40 }
+    .peach { fill: #bb7955 }
+    .stone { fill: #796d61 }
+    .linen { fill: #97816a }
+    @media (prefers-color-scheme: dark) {
+      .graphite { fill: #767a7b }
+      .navy { fill: #6d8fa9 }
+      .slate { fill: #9ab5c4 }
+      .umber { fill: #a37f68 }
+      .sienna { fill: #d09270 }
+      .peach { fill: #f4bc92 }
+      .stone { fill: #ac9e92 }
+      .linen { fill: #d3c0a4 }
+    }
+    .alternate { display: none }
+    @media (prefers-reduced-motion: no-preference) {
+      svg:not(:target) .original { mask: url(#shade) }
+      svg:not(:target) .alternate { display: inline; mask: url(#light) }
+      .light-field { animation: passing-light var(--sweep-time, 3.8s) ease-in-out infinite alternate }
+    }
+    @keyframes passing-light {
+      from { transform: translate(var(--sweep-from, -54px), 8px) }
+      to   { transform: translate(var(--sweep-to, 64px), -7px) }
+    }
+    .silver { fill: #93a7bb }
+    .copper { fill: #dc995c }
+    @media (prefers-color-scheme: dark) {
+      :root { --sweep-time: 6.4s; --sweep-from: -32px; --sweep-to: 48px }
+      .silver { fill: #bed5e6 }
+      .copper { fill: #ffcca0 }
+    }
+  </style>
+  <defs>
+    <radialGradient id="falloff">
+      <stop stop-color="white" offset="0"/>
+      <stop stop-color="white" offset=".48" stop-opacity=".9"/>
+      <stop stop-color="white" offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spots" fill="url(#falloff)">
+      <ellipse cx="86" cy="74" rx="67" ry="44"/>
+      <ellipse cx="52" cy="170" rx="62" ry="37"/>
+    </g>
+    <filter id="black-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+    </filter>
+    <mask id="light" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="198"><g class="light-field"><use href="#spots"/></g></mask>
+    <mask id="shade" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="198"><rect width="168" height="198" fill="white"/><g class="light-field"><use href="#spots" filter="url(#black-ink)"/></g></mask>
+  </defs>
+  <g class="original">
+  <text y="17"><tspan x="78" class="stone">:+</tspan><tspan x="90" class="graphite">o*ooo</tspan><tspan x="120" class="stone">*+</tspan></text>
+  <text y="26"><tspan x="60" class="graphite">oo#@###@#####o*</tspan><tspan x="150" class="stone">+</tspan></text>
+  <text y="35"><tspan x="54" class="graphite">oo#@@#@@@#@@@@@#o*</tspan></text>
+  <text y="44"><tspan x="54" class="graphite">o@@</tspan><tspan x="72" class="umber">ooo#</tspan><tspan x="96" class="graphite">#@@@@@@@@##</tspan><tspan x="162" class="stone">-</tspan></text>
+  <text y="53"><tspan x="54" class="graphite">o</tspan><tspan x="60" class="umber">o</tspan><tspan x="66" class="sienna">:</tspan><tspan x="72" class="peach">:</tspan><tspan x="78" class="sienna">-+**</tspan><tspan x="102" class="graphite">@###@@@@@#</tspan><tspan x="162" class="stone">-</tspan></text>
+  <text y="62"><tspan x="54" class="sienna">-</tspan><tspan x="60" class="peach">.</tspan><tspan x="66" class="sienna">o+</tspan><tspan x="78" class="peach">--</tspan><tspan x="90" class="sienna">--+</tspan><tspan x="108" class="umber">o</tspan><tspan x="114" class="graphite">###@@@@@o</tspan></text>
+  <text y="71"><tspan x="54" class="sienna">**</tspan><tspan x="66" class="umber">#</tspan><tspan x="72" class="sienna">oo+</tspan><tspan x="90" class="peach">-</tspan><tspan x="96" class="sienna">-+*</tspan><tspan x="114" class="umber">o</tspan><tspan x="120" class="graphite">o##@@@@o</tspan></text>
+  <text y="80"><tspan x="54" class="sienna">*</tspan><tspan x="60" class="peach">.</tspan><tspan x="66" class="sienna">+</tspan><tspan x="72" class="peach">-..:-</tspan><tspan x="102" class="sienna">-*</tspan><tspan x="114" class="umber">ooo</tspan><tspan x="132" class="graphite">#@@@@#</tspan></text>
+  <text y="89"><tspan x="48" class="peach">..:.:-</tspan><tspan x="84" class="sienna">++++</tspan><tspan x="108" class="umber">o</tspan><tspan x="114" class="sienna">*-</tspan><tspan x="126" class="umber">o*o</tspan><tspan x="144" class="graphite">@@#*</tspan></text>
+  <text y="98"><tspan x="48" class="umber">@#</tspan><tspan x="60" class="sienna">*</tspan><tspan x="66" class="peach">:-</tspan><tspan x="78" class="sienna">+****+</tspan><tspan x="114" class="peach">.</tspan><tspan x="120" class="sienna">o*+</tspan><tspan x="138" class="umber">o</tspan><tspan x="144" class="graphite">@#</tspan></text>
+  <text y="107"><tspan x="48" class="sienna">+-</tspan><tspan x="60" class="peach">:-</tspan><tspan x="72" class="sienna">+++***+--+</tspan><tspan x="132" class="umber">o</tspan><tspan x="138" class="graphite">@#</tspan></text>
+  <text y="116"><tspan x="48" class="umber">oo</tspan><tspan x="60" class="sienna">*++*</tspan><tspan x="84" class="umber">*</tspan><tspan x="90" class="sienna">***</tspan><tspan x="108" class="umber">oo#</tspan><tspan x="126" class="sienna">o*</tspan><tspan x="138" class="linen">:</tspan></text>
+  <text y="125"><tspan x="48" class="sienna">*--+*</tspan><tspan x="78" class="umber">*ooo</tspan><tspan x="102" class="sienna">o+-</tspan><tspan x="120" class="peach">-.</tspan><tspan x="132" class="linen">..:</tspan></text>
+  <text y="134"><tspan x="48" class="sienna">++*</tspan><tspan x="66" class="umber">o#@o</tspan><tspan x="90" class="sienna">+</tspan><tspan x="96" class="peach">:</tspan><tspan x="102" class="linen">....-</tspan><tspan x="132" class="stone">*+</tspan><tspan x="144" class="slate">@</tspan></text>
+  <text y="143"><tspan x="48" class="stone">+</tspan><tspan x="54" class="graphite">@@@</tspan><tspan x="72" class="stone">*</tspan><tspan x="78" class="linen">:.</tspan><tspan x="90" class="peach">:</tspan><tspan x="96" class="linen">::-:</tspan><tspan x="120" class="stone">*++</tspan><tspan x="138" class="slate">##*</tspan></text>
+  <text y="152"><tspan x="48" class="stone">-*o</tspan><tspan x="66" class="linen">::.---+-</tspan><tspan x="114" class="stone">o+</tspan><tspan x="126" class="slate">o@#o*+</tspan></text>
+  <text y="161"><tspan x="42" class="linen">.-</tspan><tspan x="54" class="stone">-+</tspan><tspan x="66" class="linen">+-+--</tspan><tspan x="96" class="stone">++**</tspan><tspan x="120" class="slate">##ooo</tspan><tspan x="150" class="navy">@</tspan><tspan x="156" class="slate">@-</tspan></text>
+  <text y="170"><tspan x="36" class="slate">o</tspan><tspan x="42" class="stone">**o*+*</tspan><tspan x="78" class="linen">-+</tspan><tspan x="90" class="stone">***</tspan><tspan x="108" class="umber">o</tspan><tspan x="114" class="slate">@###o##oo</tspan></text>
+  <text y="179"><tspan x="30" class="slate">*#o</tspan><tspan x="48" class="linen">:</tspan><tspan x="54" class="stone">o**+++++</tspan><tspan x="102" class="slate">o#oooo</tspan><tspan x="138" class="navy">@@</tspan><tspan x="150" class="slate">ooo</tspan></text>
+  <text y="188"><tspan x="18" class="slate">+*o*#</tspan><tspan x="48" class="stone">+</tspan><tspan x="54" class="linen">..-</tspan><tspan x="72" class="peach">-</tspan><tspan x="78" class="stone">*-</tspan><tspan x="90" class="umber">*</tspan><tspan x="96" class="slate">@</tspan><tspan x="102" class="navy">@@@@@@@</tspan><tspan x="144" class="slate">#ooo</tspan></text>
+  <text y="197"><tspan x="12" class="slate">o@o#*##</tspan><tspan x="54" class="linen">-</tspan><tspan x="60" class="peach">+</tspan><tspan x="66" class="linen">++:</tspan><tspan x="84" class="slate">@</tspan><tspan x="90" class="navy">@@@@@@@#</tspan><tspan x="138" class="slate">##o##</tspan></text>
+  </g>
+  <g class="alternate" aria-hidden="true">
+  <text y="17"><tspan x="78" class="silver">.:</tspan><tspan x="90" class="silver">*****</tspan><tspan x="120" class="silver">*:</tspan></text>
+  <text y="26"><tspan x="60" class="silver">**##oo##oo#oo**</tspan><tspan x="150" class="silver">:</tspan></text>
+  <text y="35"><tspan x="54" class="silver">**o@#o#@#o#@####*+</tspan></text>
+  <text y="44"><tspan x="54" class="silver">*##</tspan><tspan x="72" class="copper">o**o</tspan><tspan x="96" class="silver">####@###@oo</tspan><tspan x="162" class="silver">+</tspan></text>
+  <text y="53"><tspan x="54" class="silver">*</tspan><tspan x="60" class="copper">*</tspan><tspan x="66" class="copper">.</tspan><tspan x="72" class="copper">:</tspan><tspan x="78" class="copper">+:+*</tspan><tspan x="102" class="silver">#oo####@#o</tspan><tspan x="162" class="silver">+</tspan></text>
+  <text y="62"><tspan x="54" class="copper">+</tspan><tspan x="60" class="copper">:</tspan><tspan x="66" class="copper">*+</tspan><tspan x="78" class="copper">++</tspan><tspan x="90" class="copper">+-:</tspan><tspan x="108" class="copper">*</tspan><tspan x="114" class="silver">o#o##@##*</tspan></text>
+  <text y="71"><tspan x="54" class="copper">++</tspan><tspan x="66" class="copper">o</tspan><tspan x="72" class="copper">o*:</tspan><tspan x="90" class="copper">+</tspan><tspan x="96" class="copper">-:+</tspan><tspan x="114" class="copper">*</tspan><tspan x="120" class="silver">ooo#@##*</tspan></text>
+  <text y="80"><tspan x="54" class="copper">+</tspan><tspan x="60" class="copper">:</tspan><tspan x="66" class="copper">:</tspan><tspan x="72" class="copper">-::.-</tspan><tspan x="102" class="copper">++</tspan><tspan x="114" class="copper">*o*</tspan><tspan x="132" class="silver">o#@##o</tspan></text>
+  <text y="89"><tspan x="48" class="copper">.:.::+</tspan><tspan x="84" class="copper">::+:</tspan><tspan x="108" class="copper">*</tspan><tspan x="114" class="copper">+-</tspan><tspan x="126" class="copper">*+*</tspan><tspan x="144" class="silver">@#o+</tspan></text>
+  <text y="98"><tspan x="48" class="copper">@o</tspan><tspan x="60" class="copper">+</tspan><tspan x="66" class="copper">.-</tspan><tspan x="78" class="copper">:++*+:</tspan><tspan x="114" class="copper">:</tspan><tspan x="120" class="copper">o+:</tspan><tspan x="138" class="copper">*</tspan><tspan x="144" class="silver">@o</tspan></text>
+  <text y="107"><tspan x="48" class="copper">++</tspan><tspan x="60" class="copper">.+</tspan><tspan x="72" class="copper">+::+*+:+-:</tspan><tspan x="132" class="copper">*</tspan><tspan x="138" class="silver">##</tspan></text>
+  <text y="116"><tspan x="48" class="copper">o*</tspan><tspan x="60" class="copper">+:++</tspan><tspan x="84" class="copper">+</tspan><tspan x="90" class="copper">+*+</tspan><tspan x="108" class="copper">**#</tspan><tspan x="126" class="copper">*+</tspan><tspan x="138" class="silver">.</tspan></text>
+  <text y="125"><tspan x="48" class="copper">*++:*</tspan><tspan x="78" class="copper">+**o</tspan><tspan x="102" class="copper">*:+</tspan><tspan x="120" class="copper">-:</tspan><tspan x="132" class="silver">:::</tspan></text>
+  <text y="134"><tspan x="48" class="copper">+:+</tspan><tspan x="66" class="copper">*##*</tspan><tspan x="90" class="copper">:</tspan><tspan x="96" class="copper">:</tspan><tspan x="102" class="silver">:::.+</tspan><tspan x="132" class="silver">+:</tspan><tspan x="144" class="silver">@</tspan></text>
+  <text y="143"><tspan x="48" class="silver">+</tspan><tspan x="54" class="silver">###</tspan><tspan x="72" class="silver">*</tspan><tspan x="78" class="silver">.:</tspan><tspan x="90" class="copper">.</tspan><tspan x="96" class="silver">:.+.</tspan><tspan x="120" class="silver">*::</tspan><tspan x="138" class="silver">o#+</tspan></text>
+  <text y="152"><tspan x="48" class="silver">-+*</tspan><tspan x="66" class="silver">.::++-:+</tspan><tspan x="114" class="silver">*+</tspan><tspan x="126" class="silver">*#oo+:</tspan></text>
+  <text y="161"><tspan x="42" class="silver">:-</tspan><tspan x="54" class="silver">+:</tspan><tspan x="66" class="silver">:-:++</tspan><tspan x="96" class="silver">+:++</tspan><tspan x="120" class="silver">#o**o</tspan><tspan x="150" class="silver">#</tspan><tspan x="156" class="silver">#+</tspan></text>
+  <text y="170"><tspan x="36" class="silver">*</tspan><tspan x="42" class="silver">+**+:*</tspan><tspan x="78" class="silver">+:</tspan><tspan x="90" class="silver">+*+</tspan><tspan x="108" class="copper">*</tspan><tspan x="114" class="silver">##oo*#o**</tspan></text>
+  <text y="179"><tspan x="30" class="silver">+o*</tspan><tspan x="48" class="silver">:</tspan><tspan x="54" class="silver">*+++:::+</tspan><tspan x="102" class="silver">*o*o**</tspan><tspan x="138" class="silver">#@</tspan><tspan x="150" class="silver">***</tspan></text>
+  <text y="188"><tspan x="18" class="silver">:**+o</tspan><tspan x="48" class="silver">+</tspan><tspan x="54" class="silver">::+</tspan><tspan x="72" class="copper">-</tspan><tspan x="78" class="silver">++</tspan><tspan x="90" class="copper">+</tspan><tspan x="96" class="silver">@</tspan><tspan x="102" class="silver">###@###</tspan><tspan x="144" class="silver">#***</tspan></text>
+  <text y="197"><tspan x="12" class="silver">*#oo+o#</tspan><tspan x="54" class="silver">+</tspan><tspan x="60" class="copper">:</tspan><tspan x="66" class="silver">:+.</tspan><tspan x="84" class="silver">#</tspan><tspan x="90" class="silver">#@###@#o</tspan><tspan x="138" class="silver">o#*oo</tspan></text>
+  </g>
+</svg>
