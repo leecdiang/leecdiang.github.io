@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.ab559d458d42.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.e6755066c6b9.css">
   
   
   
@@ -45,7 +45,7 @@
 <meta property="og:description" content="LEEcDiang   A final-year undergraduate student majoring in Microelectronics Science and Engineering at UESTC — University of Electronic Science and Technology of China.   My work and notes current">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-06-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-08T15:06:05.810Z">
+<meta property="article:modified_time" content="2026-12-09T03:33:50.592Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="ic, tech, design, photography ">
 <meta name="twitter:card" content="summary">
@@ -72,7 +72,7 @@
   
   
   <script defer="" src="/assets/studio/core.f0811aa5b526.js"></script>
-  <script defer="" src="/assets/studio/research-art.6deb51f8197a.js" data-research-source="/assets/studio/research-data.ff43ffe83897.json"></script>
+  <script defer="" src="/assets/studio/research-art.4487ece5b81f.js" data-research-source="/assets/studio/research-data.ff43ffe83897.json"></script>
   <script defer="" src="/assets/studio/orrery.770f16c86246.js"></script>
   
 
@@ -136,9 +136,8 @@
       <p class="research-abstract">Changing the execution of a quantized language model can change its numerical output. RefBound identifies where parallelism can be recovered while preserving a fixed numerical reference.</p>
       <p class="research-assist" lang="zh-CN">在固定数值参考下，重新发掘量化大模型推理中的并行性。</p>
       <div class="study-links">
-        <a href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+        <a href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener" data-research-paper="">arXiv <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/leecdiang/RefBound" target="_blank" rel="noopener">Artifacts <span aria-hidden="true">↗</span></a>
-        <a href="/images/about/refbound-query-flow.svg#figure" target="_blank" rel="noopener" data-research-figure="">Paper figure <span aria-hidden="true">↗</span></a>
       </div>
     </figcaption>
     
@@ -196,7 +195,7 @@
       <p class="research-evidence" id="refbound-art-evidence">
         
           <span class="sr-only">SIMPLE makes two whole decoder calls, grouped 3+1. LOCAL keeps all four projection columns, groups 3+1 inside attention, then rejoins in query order.</span>
-          Lanes show operator order. Query 4 enters a different attention view. In this fixed crossing, LOCAL matched the independent reference for outputs and state; the time ratio is normalized from published paired measurements.
+          Lanes show operator order, not time. LOCAL matched independent-reference outputs and state in this crossing. The clock uses normalized published paired timings.
         
       </p>
     </div>
@@ -219,9 +218,8 @@
       <p class="research-abstract">Does an agent step have a stable measured value? We compare direct evaluation with evaluation through a model-generated view to test how the choice of channel can reverse the measured gain.</p>
       <p class="research-assist" lang="zh-CN">步骤本身未变，评价方式的改变却可能使增益方向反转。</p>
       <div class="study-links">
-        <a href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener">ACL paper <span aria-hidden="true">↗</span></a>
+        <a href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener" data-research-paper="">ACL paper <span aria-hidden="true">↗</span></a>
         <a href="/2026/10/14/agent-step-value/">Notes &amp; talk</a>
-        <a href="/images/about/asv-gain-pairs.svg#figure" target="_blank" rel="noopener" data-research-figure="">Paper figure <span aria-hidden="true">↗</span></a>
       </div>
     </figcaption>
     
@@ -271,7 +269,7 @@
       </div>
       <p class="research-evidence" id="asv-art-evidence">
         
-          Gain is the change in target margin across a step. The retry sketch mirrors direct gains. Fig. 5 supplies 104 sampled first-acquisition pairs (52 cross zero) from 1,004; the 975-step replay statistic is separate. Curves connect paired endpoints.
+          Gain: change in target margin across a step. Strands join 104 of 1,004 first-acquisition pairs (52 cross zero; Fig. 5). Retry mirrors direct gains (schematic); replay rates are separate.
         
       </p>
     </div>
@@ -286,29 +284,32 @@
 </header>
 
 
-<div class="about-register">
+<div class="about-register" lang="en" translate="no">
   <section class="about-chapter" id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title">教育与经历</h2>
-    <ul class="about-rows" lang="en" translate="no">
+    <h2 id="experience-title">Experience</h2>
+    <ul class="about-rows experience-rows">
       <li class="about-row" id="education">
         <span class="record-name"><img src="/images/organizations/uestc.svg?v=20261106-white" alt="" width="22" height="22"><abbr title="University of Electronic Science and Technology of China">UESTC</abbr></span>
-        <span class="record-description">B.Eng. · <abbr title="Microelectronics Science and Engineering">Microelectronics</abbr></span>
+        <span class="record-description">B.Eng.<span class="record-divider"> · </span><abbr title="Microelectronics Science and Engineering">Microelectronics</abbr></span>
         <span class="record-period">2023–2027</span>
       </li>
       <li>
         <details class="record-detail">
           <summary class="about-row">
             <span class="record-name"><img src="/images/organizations/mucse-mark.svg?v=20261106-clean" alt="" width="22" height="22"><abbr title="Wuxi Micro Innovation Integrated Circuit Design Co., Ltd.">MUCSE</abbr></span>
-            <span class="record-description">IC hardware intern<span class="record-context"> · 400G RDMA NIC</span></span>
+            <span class="record-description">IC Hardware Intern<span class="record-divider"> · </span><span class="record-context">400G RDMA NIC</span></span>
             <span class="record-period">Jun 2026 – present</span>
             <span class="record-toggle" aria-hidden="true"></span>
           </summary>
-          <p>I develop RTL  and validate the datapath on FPGA boards for a 400G RDMA NIC，also implementing RoCEv2 RC SEND support and verify it in simulation.</p>
+          <div class="record-copy">
+            <p class="record-description">I develop and validate RTL datapaths for a 400G RDMA NIC on FPGA platforms. My work also includes implementing and verifying RoCEv2 RC SEND support.</p>
+            <p class="about-assist" lang="zh-CN">在 FPGA 上开发和验证 400G RDMA 网卡数据通路，并实现和验证 RoCEv2 RC SEND。</p>
+          </div>
         </details>
       </li>
       <li class="about-row">
         <span class="record-name"><img src="/images/organizations/fury-mark.svg" alt="" width="22" height="22"><abbr title="UESTC Fury Formula Student Electric Team">Fury Racing</abbr></span>
-        <span class="record-description">Suspension design</span>
+        <span class="record-description">Suspension Design</span>
         <span class="record-period">2024–25</span>
       </li>
       <li class="about-row">
@@ -319,59 +320,76 @@
     </ul>
   </section>
   <section class="about-chapter" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">项目</h2>
+    <h2 id="projects-title">Projects</h2>
     <ul class="about-rows project-rows">
       
   <li class="about-row">
     <div class="project-heading">
-      <a class="project-name" href="/2026/08/03/silemetry-from-zero-to-one/" title="开发记录"><span translate="no">Silemetry</span></a>
-      <a class="project-action" href="https://github.com/leecdiang/Silemetry-mac" target="_blank" rel="noopener"><span class="sr-only" translate="no">Silemetry · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-name" href="/2026/08/03/silemetry-from-zero-to-one/">Silemetry</a>
+      <a class="project-action" href="https://github.com/leecdiang/Silemetry-mac" target="_blank" rel="noopener"><span class="sr-only">Silemetry · </span>GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <span class="record-description" data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>起因是我折腾我的 mba 散热，</span></span><span class="about-clause"><span>没有一个可以量化前后区别的软件，</span></span><span class="about-clause"><span>于是开发了 Silemetry，</span></span><span class="about-clause"><span>可以进行压测、监控以及记录。</span></span></span>
+    <div class="project-copy">
+      <p class="record-description">Performance monitoring and stress testing for Apple Silicon Macs.</p>
+      <p class="about-assist" lang="zh-CN">源于一次对 MacBook Air 散热的折腾。</p>
+    </div>
   </li>
 
   <li class="about-row">
     <div class="project-heading">
-      <a class="project-name" href="/2026/08/30/edgecontrol-trackpad-edge-gestures/" title="开发记录"><span translate="no">EdgeControl</span></a>
-      <a class="project-action" href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener"><span class="sr-only" translate="no">EdgeControl · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-name" href="/2026/08/30/edgecontrol-trackpad-edge-gestures/">EdgeControl</a>
+      <a class="project-action" href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener"><span class="sr-only">EdgeControl · </span>GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <span class="record-description" data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>看到一些 win 本的压感触控板</span><span>支持边缘调节亮度、音量，</span></span><span class="about-clause"><span>于是在 mac 上也实现了这个功能</span></span></span>
+    <div class="project-copy">
+      <p class="record-description">Trackpad edge gestures for brightness and volume on macOS.</p>
+      <p class="about-assist" lang="zh-CN">把喜欢的 Windows 触控板手势带到 Mac。</p>
+    </div>
   </li>
 
   <li class="about-row">
     <div class="project-heading">
-      <a class="project-name" href="/2026/04/05/Apple-Health-Pro/" title="开发记录"><span translate="no">Apple Health Pro</span></a>
-      <a class="project-action" href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener"><span class="sr-only" translate="no">Apple Health Pro · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-name" href="/2026/04/05/Apple-Health-Pro/">Apple Health Pro</a>
+      <a class="project-action" href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener"><span class="sr-only">Apple Health Pro · </span>GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <span class="record-description" data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>实现解析 Apple 健康导出的 XML</span><span>并保存为 CSV。</span></span><span class="about-clause"><span>让 AI 数据分析离用户更近一些。</span></span></span>
+    <div class="project-copy">
+      <p class="record-description">Converts Apple Health XML exports into structured CSV data.</p>
+      <p class="about-assist" lang="zh-CN">让个人健康数据更容易分析。</p>
+    </div>
   </li>
 
   <li class="about-row">
     <div class="project-heading">
-      <a class="project-name" href="/2026/06/19/openclaw-reliable-search/" title="开发记录"><span translate="no">reliable-web-search</span></a>
-      <a class="project-action" href="https://github.com/leecdiang/reliable-web-search" target="_blank" rel="noopener"><span class="sr-only" translate="no">reliable-web-search · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-name" href="/2026/06/19/openclaw-reliable-search/">reliable-web-search</a>
+      <a class="project-action" href="https://github.com/leecdiang/reliable-web-search" target="_blank" rel="noopener"><span class="sr-only">reliable-web-search · </span>GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <span class="record-description" data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>给 OpenClaw 开发的搜索引擎路由插件，</span></span><span class="about-clause"><span>便于我使用多个免费账户</span><span>薅免费次数羊毛并自动路由</span></span></span>
+    <div class="project-copy">
+      <p class="record-description">Multi-provider search routing for OpenClaw.</p>
+      <p class="about-assist" lang="zh-CN">让几个搜索服务的免费额度各尽其用。</p>
+    </div>
   </li>
 
   <li class="about-row">
     <div class="project-heading">
-      <a class="project-name" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"><span translate="no">OpenClaw</span></a>
-      <a class="project-action" href="https://github.com/openclaw/openclaw/pull/190100" target="_blank" rel="noopener"><span class="sr-only" translate="no">OpenClaw · </span>合并记录 <span aria-hidden="true">↗</span></a>
+      <a class="project-name" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw</a>
+      <a class="project-action" href="https://github.com/openclaw/openclaw/pull/190100" target="_blank" rel="noopener"><span class="sr-only">OpenClaw · </span>Merged PR #190100 <span aria-hidden="true">↗</span></a>
     </div>
-    <span class="record-description" data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>参与修复了聊天窗口滚动时的卡死、</span><span>提交了 PR 并已经被合并，</span></span><span class="about-clause"><span>成为了贡献者之一！</span></span></span>
+    <div class="project-copy">
+      <p class="record-description">Contributed a fix for a chat-scroll freeze in OpenClaw.</p>
+      <p class="about-assist" lang="zh-CN">一次合入主分支的开源贡献。</p>
+    </div>
   </li>
 
     </ul>
   </section>
   <section id="beyond-the-clock" class="about-chapter about-site" aria-labelledby="about-site-title">
-    <h2 id="about-site-title" lang="en" translate="no">Beyond the Clock</h2>
+    <h2 id="about-site-title">Beyond the Clock</h2>
     <div>
-      <p>由于我喜欢数字电路，而Digital design 里最重要的一个元素是时钟，本站因技术博客而建站，后续又延伸出摄影副站以及多样的博文和友链，记录了全面的我；故起名“Beyond the Clock” </p>
+      <p class="about-site-lead"><em>A clock sets the rhythm of a digital circuit.</em></p>
+      <p class="about-site-body">This site began with engineering notes, then grew to include photography, essays, and friendships. It is a record of what I build, what I observe, and the world beyond engineering.</p>
+      <p class="about-assist" lang="zh-CN">时钟定义了数字电路的节奏。这个网站从技术笔记出发，逐渐延伸至摄影、随笔与友谊，记录我的创造、观察，以及时钟之外的生活。</p>
       <div class="about-site-links">
-        <a href="/archives/">文章列表</a>
-        <a href="/photography/">摄影画廊</a>
-        <a class="about-friends" href="/links/">友链 <span aria-hidden="true">→</span></a>
+        <a href="/archives/">Writing</a>
+        <a href="/photography/">Photography</a>
+        <a class="about-friends" href="/links/">Friends <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
