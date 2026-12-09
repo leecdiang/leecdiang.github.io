@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c28d2bd52f91.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.ab559d458d42.css">
   
   
   
@@ -45,7 +45,7 @@
 <meta property="og:description" content="LEEcDiang   A final-year undergraduate student majoring in Microelectronics Science and Engineering at UESTC — University of Electronic Science and Technology of China.   My work and notes current">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-06-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-01T11:18:10.964Z">
+<meta property="article:modified_time" content="2026-12-08T15:06:05.810Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="ic, tech, design, photography ">
 <meta name="twitter:card" content="summary">
@@ -71,7 +71,8 @@
   
   
   
-  <script defer="" src="/assets/studio/core.3e2b92e9b532.js"></script>
+  <script defer="" src="/assets/studio/core.f0811aa5b526.js"></script>
+  <script defer="" src="/assets/studio/research-art.6deb51f8197a.js" data-research-source="/assets/studio/research-data.ff43ffe83897.json"></script>
   <script defer="" src="/assets/studio/orrery.770f16c86246.js"></script>
   
 
@@ -104,6 +105,7 @@
     
 
 
+
 <header class="about-frontispiece">
   <div class="about-signature">
     <label class="portrait-motion">
@@ -117,43 +119,170 @@
     </div>
     <p class="about-interests" lang="en" translate="no">My interests span digital IC front-end design, CPU and GPU architecture, RDMA NIC, hardware–software co-design, and AI for chip. My research explores reference-preserving parallelism in LLM inference and the evaluation methods for AI agents.</p>
   </div>
-  <div class="about-studies" id="research">
+  <section class="about-research" id="research" aria-labelledby="research-title">
+    <h2 class="research-section-title" id="research-title" lang="en" translate="no">Research</h2>
+    <div class="about-studies">
     
-  <figure class="paper-study paper-study--refbound" id="heterospec-title">
-    <a class="study-print" href="/images/about/refbound-query-flow.svg#figure" target="_blank" rel="noopener" title="查看研究图大图">
-      <img src="/images/about/refbound-query-flow.svg" width="394" height="304" alt="SIMPLE 拆成两次解码调用。LOCAL 保留一次四列投影，在注意力内部按 3+1 拆分查询。图中也展示了状态提交和后续调用。">
-    </a>
-    <figcaption class="study-note">
+      
+        
+  <figure class="paper-study research-study research-study--refbound" id="heterospec-title">
+    <figcaption class="study-note" lang="en" translate="no">
+      <p class="research-publication">arXiv preprint · 2026</p>
       <div class="study-heading">
-        <a class="study-pin" href="#refbound-note" aria-labelledby="refbound-note"></a>
-        <h2 id="refbound-note" tabindex="-1" lang="en" translate="no">RefBound</h2>
+        <h3 id="refbound-note" tabindex="-1">Recovering Parallelism under Fixed Numerical References in Quantized LLM Decoders</h3>
       </div>
-      <p data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>用同一个基准</span><span>评估解码方式：</span></span><span class="about-clause"><span>LOCAL 先把四列一起投影，</span></span><span class="about-clause"><span>算注意力时才按 3+1 分开。</span></span><span class="about-clause"><span>最终量化了</span><span>这种并行化的加速效果。</span></span></p>
+      <p class="research-authors"><strong>Chengzhan Li</strong>
+      </p>
+      <p class="research-abstract">Changing the execution of a quantized language model can change its numerical output. RefBound identifies where parallelism can be recovered while preserving a fixed numerical reference.</p>
+      <p class="research-assist" lang="zh-CN">在固定数值参考下，重新发掘量化大模型推理中的并行性。</p>
       <div class="study-links">
         <a href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/leecdiang/RefBound" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/leecdiang/RefBound" target="_blank" rel="noopener">Artifacts <span aria-hidden="true">↗</span></a>
+        <a href="/images/about/refbound-query-flow.svg#figure" target="_blank" rel="noopener" data-research-figure="">Paper figure <span aria-hidden="true">↗</span></a>
       </div>
     </figcaption>
-  </figure>
-
-  <figure class="paper-study paper-study--asv">
-    <a class="study-print" href="/images/about/asv-gain-pairs.svg#figure" target="_blank" rel="noopener" title="查看研究图大图">
-      <img src="/images/about/asv-gain-pairs.svg" width="235" height="210" alt="ASV 附录散点图：直接增益与生成视图增益">
-    </a>
-    <figcaption class="study-note">
-      <div class="study-heading">
-        <a class="study-pin" href="#asv-note" aria-labelledby="asv-note"></a>
-        <h2 id="asv-note" tabindex="-1" lang="en" translate="no">Agent Step Value</h2>
+    
+  <div class="research-art" data-research-art="refbound">
+    <div class="research-window">
+      <a class="study-print research-fallback" href="/images/about/refbound-query-flow.svg#figure" target="_blank" rel="noopener">
+        <img src="/images/about/refbound-query-flow.svg" width="394" height="304" alt="SIMPLE 拆成两次解码调用。LOCAL 保留一次四列投影，在注意力内部按 3+1 拆分查询。图中也展示了状态提交和后续调用。" loading="lazy" decoding="async">
+      </a>
+      <button class="research-playback" type="button" hidden="" aria-label="RefBound" aria-describedby="refbound-art-evidence" data-study-name="RefBound">
+        <canvas aria-hidden="true"></canvas>
+        
+          <span class="research-loom" lang="en" translate="no" aria-hidden="true">
+            <span class="research-loom-stage research-loom-stage--projection">Projection</span>
+            <span class="research-loom-stage research-loom-stage--attention">Attention</span>
+            <span class="research-loom-stage research-loom-stage--output">Output/FFN</span>
+            <span class="research-loom-row research-loom-row--simple"><strong>SIMPLE</strong>2 calls</span>
+            <span class="research-loom-row research-loom-row--local"><strong>LOCAL</strong>1 call</span>
+            <span class="research-loom-count research-loom-count--split">3+1</span>
+            <span class="research-loom-count research-loom-count--four">4</span>
+            <span class="research-loom-count research-loom-count--rejoin">4</span>
+          </span>
+          <span class="research-clock" lang="en" translate="no" aria-hidden="true">
+            <span class="research-clock-heading">Normalized time</span>
+            <span class="research-clock-label research-clock-label--simple">SIMPLE</span>
+            <span class="research-clock-label research-clock-label--local">LOCAL</span>
+            <span class="research-clock-value research-clock-value--simple">100</span>
+            <span class="research-clock-value research-clock-value--local" data-art-ratio=""></span>
+          </span>
+        
+        <span class="research-control" aria-hidden="true">
+          <span class="research-control-symbol"></span>
+          <span data-art-play="pause"><span data-art-locale="zh" lang="zh-CN" translate="no">暂停</span><span data-art-locale="en" lang="en" translate="no">Pause</span></span>
+          <span data-art-play="resume"><span data-art-locale="zh" lang="zh-CN" translate="no">播放</span><span data-art-locale="en" lang="en" translate="no">Play</span></span>
+        </span>
+      </button>
+    </div>
+    <div class="research-captions" lang="en" translate="no">
+      <p class="research-finding">Same reference. Less time.</p>
+      
+        <p class="research-result"><strong>−21.56%</strong> verification-to-commit time</p>
+        <p class="research-scope">A5000 · 32B · Fixed crossing · LOCAL vs. SIMPLE</p>
+      
+      <div class="research-phases">
+        
+          <span class="research-title-still"><span lang="en">Four projection columns; attention grouped 3+1.</span>
+  <span class="research-assist" lang="zh-CN">四列投影，注意力按 3+1 分组。</span></span>
+          <span aria-hidden="true" data-art-phase="constraint"><span lang="en">Split only within attention.</span>
+  <span class="research-assist" lang="zh-CN">只在注意力内分组。</span></span>
+          <span aria-hidden="true" data-art-phase="regroup"><span lang="en">Rejoin in query order.</span>
+  <span class="research-assist" lang="zh-CN">按原查询顺序合回。</span></span>
+          <span aria-hidden="true" data-art-phase="finish"><span lang="en">Compare completion under the same reference.</span>
+  <span class="research-assist" lang="zh-CN">比较同一数值参考下的完成时间。</span></span>
+        
       </div>
-      <p data-about-copy="" data-site-dynamic=""><span class="about-clause"><span>对 Agent 的同一步骤，</span></span><span class="about-clause"><span>直接打分</span><span>和附上模型写的解读再评。</span></span><span class="about-clause"><span>1,004 个步骤里，</span></span><span class="about-clause"><span>有 507 个</span><span>在一种评法下涨分，</span></span><span class="about-clause"><span>在另一种评法下掉分。</span></span><span class="about-clause"><span>我们设计消融实验</span><span>评估了这种趋势的原因。</span></span></p>
-      <div class="study-links">
-        <a href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener">ACL <span aria-hidden="true">↗</span></a>
-        <a href="/2026/10/14/agent-step-value/">站内解读</a>
-      </div>
-    </figcaption>
-  </figure>
-
+      <p class="research-evidence" id="refbound-art-evidence">
+        
+          <span class="sr-only">SIMPLE makes two whole decoder calls, grouped 3+1. LOCAL keeps all four projection columns, groups 3+1 inside attention, then rejoins in query order.</span>
+          Lanes show operator order. Query 4 enters a different attention view. In this fixed crossing, LOCAL matched the independent reference for outputs and state; the time ratio is normalized from published paired measurements.
+        
+      </p>
+    </div>
   </div>
+
+  </figure>
+
+      
+    
+      
+        
+  <figure class="paper-study research-study research-study--asv">
+    <figcaption class="study-note" lang="en" translate="no">
+      <p class="research-publication">REALM 2026 · EMNLP workshop poster</p>
+      <div class="study-heading">
+        <h3 id="asv-note" tabindex="-1">Agent Step Value: Auditing Evaluation-Channel Sensitivity in Black-Box Agent Traces</h3>
+      </div>
+      <p class="research-authors">Andrew Zhang, <strong>Chengzhan Li</strong><span class="research-contribution"> · Equal contribution</span>
+      </p>
+      <p class="research-abstract">Does an agent step have a stable measured value? We compare direct evaluation with evaluation through a model-generated view to test how the choice of channel can reverse the measured gain.</p>
+      <p class="research-assist" lang="zh-CN">步骤本身未变，评价方式的改变却可能使增益方向反转。</p>
+      <div class="study-links">
+        <a href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener">ACL paper <span aria-hidden="true">↗</span></a>
+        <a href="/2026/10/14/agent-step-value/">Notes &amp; talk</a>
+        <a href="/images/about/asv-gain-pairs.svg#figure" target="_blank" rel="noopener" data-research-figure="">Paper figure <span aria-hidden="true">↗</span></a>
+      </div>
+    </figcaption>
+    
+  <div class="research-art" data-research-art="asv">
+    <div class="research-window">
+      <a class="study-print research-fallback" href="/images/about/asv-gain-pairs.svg#figure" target="_blank" rel="noopener">
+        <img src="/images/about/asv-gain-pairs.svg" width="235" height="210" alt="ASV 附录散点图：直接增益与生成视图增益" loading="lazy" decoding="async">
+      </a>
+      <button class="research-playback" type="button" hidden="" aria-label="Agent Step Value" aria-describedby="asv-art-evidence asv-art-replay" data-study-name="Agent Step Value">
+        <canvas aria-hidden="true"></canvas>
+        
+          <span class="research-axis research-axis--zero" aria-hidden="true">0</span>
+          <span class="research-axis research-axis--left" lang="en" translate="no" aria-hidden="true">Direct</span>
+          <span class="research-axis research-axis--right" lang="en" translate="no" aria-hidden="true">
+            <span data-art-channel="repeat">Retry sketch</span>
+            <span data-art-channel="transition">Changing channel</span>
+            <span data-art-channel="cross">Generated view</span>
+          </span>
+        
+        <span class="research-control" aria-hidden="true">
+          <span class="research-control-symbol"></span>
+          <span data-art-play="pause"><span data-art-locale="zh" lang="zh-CN" translate="no">暂停</span><span data-art-locale="en" lang="en" translate="no">Pause</span></span>
+          <span data-art-play="resume"><span data-art-locale="zh" lang="zh-CN" translate="no">播放</span><span data-art-locale="en" lang="en" translate="no">Play</span></span>
+        </span>
+      </button>
+    </div>
+    <div class="research-captions" lang="en" translate="no">
+      <p class="research-finding">Same action. Different judgment.</p>
+      
+        <div class="research-replay" id="asv-art-replay">
+          <span>Gain sign disagreement · 975 replayed steps<span class="sr-only"> complete in both waves</span></span>
+          <span><strong>0.3%</strong> within channel</span>
+          <span><strong>48.3%</strong> across channels</span>
+        </div>
+      
+      <div class="research-phases">
+        
+          <span class="research-title-still"><span lang="en">Direct and generated-view gain pairs.</span>
+  <span class="research-assist" lang="zh-CN">直接评分与生成视图的增益配对。</span></span>
+          <span aria-hidden="true" data-art-phase="stability"><span lang="en">Same-channel retry · schematic.</span>
+  <span class="research-assist" lang="zh-CN">同通道重评示意。</span></span>
+          <span aria-hidden="true" data-art-phase="transition"><span lang="en">Switch the evaluation channel.</span>
+  <span class="research-assist" lang="zh-CN">固定步骤，切换评分通道。</span></span>
+          <span aria-hidden="true" data-art-phase="instability"><span lang="en">Crossing zero marks a change in gain sign.</span>
+  <span class="research-assist" lang="zh-CN">跨过零线表示增益方向反转。</span></span>
+        
+      </div>
+      <p class="research-evidence" id="asv-art-evidence">
+        
+          Gain is the change in target margin across a step. The retry sketch mirrors direct gains. Fig. 5 supplies 104 sampled first-acquisition pairs (52 cross zero) from 1,004; the 975-step replay statistic is separate. Curves connect paired endpoints.
+        
+      </p>
+    </div>
+  </div>
+
+  </figure>
+
+      
+    
+    </div>
+  </section>
 </header>
 
 
