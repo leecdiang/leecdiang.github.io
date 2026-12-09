@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.e6755066c6b9.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
   
   
   
@@ -45,7 +45,7 @@
 <meta property="og:description" content="LEEcDiang   A final-year undergraduate student majoring in Microelectronics Science and Engineering at UESTC — University of Electronic Science and Technology of China.   My work and notes current">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-06-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T03:33:50.592Z">
+<meta property="article:modified_time" content="2026-12-09T06:31:01.332Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="ic, tech, design, photography ">
 <meta name="twitter:card" content="summary">
@@ -71,7 +71,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.f0811aa5b526.js"></script>
+  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
   <script defer="" src="/assets/studio/research-art.4487ece5b81f.js" data-research-source="/assets/studio/research-data.ff43ffe83897.json"></script>
   <script defer="" src="/assets/studio/orrery.770f16c86246.js"></script>
   
@@ -91,10 +91,10 @@
       
     </nav>
     <div class="header-controls">
-      <button type="button" id="language-mode" class="language-toggle" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
-      <button type="button" id="color-mode" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
-        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
-        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+      <button type="button" id="language-mode" class="language-toggle studio-utility" lang="en" aria-label="Switch to English" title="Switch to English"><svg class="studio-glyph studio-glyph--language" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span class="language-code" translate="no">EN</span></button>
+      <button type="button" id="color-mode" class="theme-toggle studio-utility" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="studio-glyph studio-glyph--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
+        <svg class="studio-glyph studio-glyph--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
       </button>
     </div>
   </header>
@@ -115,7 +115,7 @@
     </label>
     <div class="about-byline" lang="en" translate="no">
       <h1>LEEcDiang</h1>
-      <div class="about-contact"><a href="mailto:simonlee820@gmail.com">simonlee820@gmail.com</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="about-contact"><a href="mailto:simonlee820@gmail.com">simonlee820@gmail.com</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div>
     </div>
     <p class="about-interests" lang="en" translate="no">My interests span digital IC front-end design, CPU and GPU architecture, RDMA NIC, hardware–software co-design, and AI for chip. My research explores reference-preserving parallelism in LLM inference and the evaluation methods for AI agents.</p>
   </div>
@@ -136,8 +136,8 @@
       <p class="research-abstract">Changing the execution of a quantized language model can change its numerical output. RefBound identifies where parallelism can be recovered while preserving a fixed numerical reference.</p>
       <p class="research-assist" lang="zh-CN">在固定数值参考下，重新发掘量化大模型推理中的并行性。</p>
       <div class="study-links">
-        <a href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener" data-research-paper="">arXiv <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/leecdiang/RefBound" target="_blank" rel="noopener">Artifacts <span aria-hidden="true">↗</span></a>
+        <a class="studio-reference" href="https://arxiv.org/abs/2610.03228v8" target="_blank" rel="noopener" data-research-paper="">arXiv <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
+        <a href="https://github.com/leecdiang/RefBound" class="studio-reference" target="_blank" rel="noopener">Artifacts <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
       </div>
     </figcaption>
     
@@ -168,7 +168,7 @@
           </span>
         
         <span class="research-control" aria-hidden="true">
-          <span class="research-control-symbol"></span>
+          <span class="research-control-symbol"><svg class="studio-glyph studio-glyph--pause" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14 M15 5v14"></path></svg><svg class="studio-glyph studio-glyph--play" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z"></path></svg></span>
           <span data-art-play="pause"><span data-art-locale="zh" lang="zh-CN" translate="no">暂停</span><span data-art-locale="en" lang="en" translate="no">Pause</span></span>
           <span data-art-play="resume"><span data-art-locale="zh" lang="zh-CN" translate="no">播放</span><span data-art-locale="en" lang="en" translate="no">Play</span></span>
         </span>
@@ -218,7 +218,7 @@
       <p class="research-abstract">Does an agent step have a stable measured value? We compare direct evaluation with evaluation through a model-generated view to test how the choice of channel can reverse the measured gain.</p>
       <p class="research-assist" lang="zh-CN">步骤本身未变，评价方式的改变却可能使增益方向反转。</p>
       <div class="study-links">
-        <a href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener" data-research-paper="">ACL paper <span aria-hidden="true">↗</span></a>
+        <a class="studio-reference" href="https://aclanthology.org/2026.realm-1.12/" target="_blank" rel="noopener" data-research-paper="">ACL paper <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
         <a href="/2026/10/14/agent-step-value/">Notes &amp; talk</a>
       </div>
     </figcaption>
@@ -240,7 +240,7 @@
           </span>
         
         <span class="research-control" aria-hidden="true">
-          <span class="research-control-symbol"></span>
+          <span class="research-control-symbol"><svg class="studio-glyph studio-glyph--pause" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14 M15 5v14"></path></svg><svg class="studio-glyph studio-glyph--play" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z"></path></svg></span>
           <span data-art-play="pause"><span data-art-locale="zh" lang="zh-CN" translate="no">暂停</span><span data-art-locale="en" lang="en" translate="no">Pause</span></span>
           <span data-art-play="resume"><span data-art-locale="zh" lang="zh-CN" translate="no">播放</span><span data-art-locale="en" lang="en" translate="no">Play</span></span>
         </span>
@@ -326,7 +326,7 @@
   <li class="about-row">
     <div class="project-heading">
       <a class="project-name" href="/2026/08/03/silemetry-from-zero-to-one/">Silemetry</a>
-      <a class="project-action" href="https://github.com/leecdiang/Silemetry-mac" target="_blank" rel="noopener"><span class="sr-only">Silemetry · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-action studio-reference" href="https://github.com/leecdiang/Silemetry-mac" target="_blank" rel="noopener"><span class="sr-only">Silemetry · </span>GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
     </div>
     <div class="project-copy">
       <p class="record-description">Performance monitoring and stress testing for Apple Silicon Macs.</p>
@@ -337,7 +337,7 @@
   <li class="about-row">
     <div class="project-heading">
       <a class="project-name" href="/2026/08/30/edgecontrol-trackpad-edge-gestures/">EdgeControl</a>
-      <a class="project-action" href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener"><span class="sr-only">EdgeControl · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-action studio-reference" href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener"><span class="sr-only">EdgeControl · </span>GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
     </div>
     <div class="project-copy">
       <p class="record-description">Trackpad edge gestures for brightness and volume on macOS.</p>
@@ -348,7 +348,7 @@
   <li class="about-row">
     <div class="project-heading">
       <a class="project-name" href="/2026/04/05/Apple-Health-Pro/">Apple Health Pro</a>
-      <a class="project-action" href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener"><span class="sr-only">Apple Health Pro · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-action studio-reference" href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener"><span class="sr-only">Apple Health Pro · </span>GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
     </div>
     <div class="project-copy">
       <p class="record-description">Converts Apple Health XML exports into structured CSV data.</p>
@@ -359,7 +359,7 @@
   <li class="about-row">
     <div class="project-heading">
       <a class="project-name" href="/2026/06/19/openclaw-reliable-search/">reliable-web-search</a>
-      <a class="project-action" href="https://github.com/leecdiang/reliable-web-search" target="_blank" rel="noopener"><span class="sr-only">reliable-web-search · </span>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="project-action studio-reference" href="https://github.com/leecdiang/reliable-web-search" target="_blank" rel="noopener"><span class="sr-only">reliable-web-search · </span>GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
     </div>
     <div class="project-copy">
       <p class="record-description">Multi-provider search routing for OpenClaw.</p>
@@ -369,8 +369,8 @@
 
   <li class="about-row">
     <div class="project-heading">
-      <a class="project-name" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw</a>
-      <a class="project-action" href="https://github.com/openclaw/openclaw/pull/190100" target="_blank" rel="noopener"><span class="sr-only">OpenClaw · </span>Merged PR #190100 <span aria-hidden="true">↗</span></a>
+      <a class="project-name studio-reference" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
+      <a class="project-action studio-reference" href="https://github.com/openclaw/openclaw/pull/190100" target="_blank" rel="noopener"><span class="sr-only">OpenClaw · </span>Merged PR #190100 <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a>
     </div>
     <div class="project-copy">
       <p class="record-description">Contributed a fix for a chat-scroll freeze in OpenClaw.</p>
@@ -399,6 +399,6 @@
 
 
 </main>
-  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="mailto:simonlee820@gmail.com">Email ↗</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
+  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="mailto:simonlee820@gmail.com">Email</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
 
 </body></html>

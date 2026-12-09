@@ -39,32 +39,24 @@ NexT.utils = {
     // One-click copy code support.
     target.insertAdjacentHTML('beforeend', '<button type="button" class="copy-btn"><i class="fa fa-copy fa-fw" aria-hidden="true"></i></button>');
     const button = target.querySelector('.copy-btn');
+    const icon = button.querySelector('i');
+    let resetIcon;
     button.addEventListener('click', async () => {
       if (!code) {
         const lines = element.querySelector('.code') || element.querySelector('code');
         code = lines.innerText;
       }
-      if (navigator.clipboard) {
-        // https://caniuse.com/mdn-api_clipboard_writetext
-        try {
+      let success = false;
+      try {
+        if (navigator.clipboard) {
           await navigator.clipboard.writeText(code);
-          button.querySelector('i').className = 'fa fa-check-circle fa-fw';
-          button.dispatchEvent(new CustomEvent('studio:copy-result', {bubbles: true, detail: {success: true}}));
-        } catch {
-          button.querySelector('i').className = 'fa fa-times-circle fa-fw';
-        button.dispatchEvent(new CustomEvent('studio:copy-result', {bubbles: true, detail: {success: false}}));
+          success = true;
         }
-      } else {
-        button.querySelector('i').className = 'fa fa-times-circle fa-fw';
-        button.dispatchEvent(new CustomEvent('studio:copy-result', {bubbles: true, detail: {success: false}}));
-      }
-    });
-    // If copycode.style is not mac, element is larger than target
-    // So we need to accept both of them as parameters
-    element.addEventListener('mouseleave', () => {
-      setTimeout(() => {
-        button.querySelector('i').className = 'fa fa-copy fa-fw';
-      }, 300);
+      } catch { /* The Studio status announces failure and the source remains selectable. */ }
+      icon.className = success ? 'fa fa-check-circle fa-fw' : 'fa fa-times-circle fa-fw';
+      button.dispatchEvent(new CustomEvent('studio:copy-result', {bubbles: true, detail: {success}}));
+      clearTimeout(resetIcon);
+      resetIcon = setTimeout(() => { icon.className = 'fa fa-copy fa-fw'; }, 2200);
     });
   },
 

@@ -34,12 +34,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.db5a22fb54a2.css"><link rel="stylesheet" data-static-math-style="" href="/assets/studio/math.4d032b484e1b.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css"><link rel="stylesheet" data-static-math-style="" href="/assets/studio/math.4d032b484e1b.css">
   
   
   
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
-  <script defer="" src="/assets/studio/content.00c2f4bc61fe.js"></script>
+  <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
     <meta name="description" content="比较 Gloam、Dazz、No Fusion、Indigo 与 SpektraLab 的胶片模拟链路，区分输入处理、显影、光谱建模和空间效果，并讨论模型复杂度与成片偏好的关系。">
 <meta property="og:type" content="article">
@@ -80,7 +80,8 @@
 
   
   <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.1863f9bacb8c.js"></script>
+  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  
   
   
 
@@ -99,11 +100,11 @@
       
     </nav>
     <div class="header-controls">
-      <button type="button" id="language-mode" class="language-toggle" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
-      <button type="button" class="reading-width-toggle" aria-pressed="false" hidden="">宽版阅读</button>
-      <button type="button" id="color-mode" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
-        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
-        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+      <button type="button" id="language-mode" class="language-toggle studio-utility" lang="en" aria-label="Switch to English" title="Switch to English"><svg class="studio-glyph studio-glyph--language" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span class="language-code" translate="no">EN</span></button>
+      <button type="button" class="reading-width-toggle studio-utility" aria-pressed="false" hidden=""><svg class="studio-glyph studio-glyph--width" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14M21 5v14M7 12h10M10 9l-3 3 3 3m4-6 3 3-3 3"></path></svg><span class="reading-width-label">宽版阅读</span></button>
+      <button type="button" id="color-mode" class="theme-toggle studio-utility" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="studio-glyph studio-glyph--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
+        <svg class="studio-glyph studio-glyph--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
       </button>
     </div>
   </header>
@@ -1179,6 +1180,6 @@ D(\lambda)=D_{\mathrm{base}}(\lambda)+\sum_i d_i a_i(\lambda),
 
 
 </main>
-  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email ↗</a><a href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub ↗</a></div></footer>
+  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
 
 </body></html>

@@ -79,7 +79,20 @@
   document.addEventListener('click', async event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const url = destination(event.target.closest?.('a[href]'));
-    if (!url || instant() || !main()?.animate) return;
+    if (!url) return;
+    const about = url.pathname === '/about/';
+    const edgeAbout = about && root.hasAttribute('data-edge-about');
+    function rememberAboutEntry() {
+      if (!about) return;
+      try {
+        if (edgeAbout) sessionStorage.setItem('studio-edge-about', String(Date.now()));
+        else sessionStorage.removeItem('studio-edge-about');
+      } catch {}
+    }
+    if (instant() || !main()?.animate) {
+      rememberAboutEntry();
+      return;
+    }
     event.preventDefault();
     clearTimeout(hoverTimer);
     const current = ++turn;
@@ -102,6 +115,7 @@
     if (!instant()) {
       try { sessionStorage.setItem(entryKey, JSON.stringify({path: url.pathname + url.search, at: Date.now()})); } catch {}
     }
+    rememberAboutEntry();
     location.assign(url.href);
   });
   window.addEventListener('pageshow', event => {
