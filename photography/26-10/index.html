@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -33,7 +33,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   <link rel="stylesheet" href="/assets/studio/photography.613c5f5a2105.css">
   <script defer="" src="/js/photo-viewer.js"></script>
@@ -73,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -105,64 +106,64 @@
 <div class="photo-wall">
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/000785080021-06b922b5-7582-4cd7-acf3-1c5ee0322500.webp" aria-haspopup="dialog" aria-describedby="caption-1">
-      <img src="/images/photography/albums/26-10/000785080021-06b922b5-7582-4cd7-acf3-1c5ee0322500.webp" alt="" data-photo-alt-en="" width="2400" height="1592" fetchpriority="high" decoding="async">
+    <a class="photo-print" href="/assets/photos/f793e3e3c22c7a7e-1920.webp" aria-haspopup="dialog" aria-describedby="caption-1">
+      <img src="/assets/photos/451cd2e9d4b1f279-960.webp" alt="" data-photo-alt-en="" width="1920" height="1273" fetchpriority="high" decoding="async" srcset="/assets/photos/3466da5b2c7b9aa6-640.webp 640w, /assets/photos/451cd2e9d4b1f279-960.webp 960w, /assets/photos/e4da3984bf9f3b57-1440.webp 1440w, /assets/photos/f793e3e3c22c7a7e-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/000785080021-06b922b5-7582-4cd7-acf3-1c5ee0322500.webp">
     </a>
     <figcaption id="caption-1"><h2 data-photo-en="">雍和宫01</h2><time datetime="2026-10">2026.10</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/A78509-05-b756e632-68ff-4c3d-be0b-3e496044824f.webp" aria-haspopup="dialog" aria-describedby="caption-2">
-      <img src="/images/photography/albums/26-10/A78509-05-b756e632-68ff-4c3d-be0b-3e496044824f.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/60e1e3ebf9abdb5e-1920.webp" aria-haspopup="dialog" aria-describedby="caption-2">
+      <img src="/assets/photos/6ea3adaa5f75b130-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/daf2ff38b926625d-640.webp 640w, /assets/photos/6ea3adaa5f75b130-960.webp 960w, /assets/photos/ebce27bb48528f1c-1440.webp 1440w, /assets/photos/60e1e3ebf9abdb5e-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/A78509-05-b756e632-68ff-4c3d-be0b-3e496044824f.webp">
     </a>
     <figcaption id="caption-2"><h2 data-photo-en="">颐和园 01</h2><time datetime="2026-10">2026.10</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/A78509-01-b3a156c8-3844-4768-9a8b-92afc9800961.webp" aria-haspopup="dialog" aria-describedby="caption-3">
-      <img src="/images/photography/albums/26-10/A78509-01-b3a156c8-3844-4768-9a8b-92afc9800961.webp" alt="" data-photo-alt-en="" width="2400" height="1800" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/091a3971ae10abab-1920.webp" aria-haspopup="dialog" aria-describedby="caption-3">
+      <img src="/assets/photos/86fc8091cbe1d131-960.webp" alt="" data-photo-alt-en="" width="1920" height="1440" loading="lazy" decoding="async" srcset="/assets/photos/0a640a5fd43c5d09-640.webp 640w, /assets/photos/86fc8091cbe1d131-960.webp 960w, /assets/photos/0b0b9aee29d5d79b-1440.webp 1440w, /assets/photos/091a3971ae10abab-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/A78509-01-b3a156c8-3844-4768-9a8b-92afc9800961.webp">
     </a>
     <figcaption id="caption-3"><h2 data-photo-en="">颐和园 02</h2><p data-photo-en="">昆明湖</p><time datetime="2026-10">2026.10</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/A78509-07-a2730e9e-3c2a-4d60-b57f-ec4c0439315e.webp" aria-haspopup="dialog" aria-describedby="caption-4">
-      <img src="/images/photography/albums/26-10/A78509-07-a2730e9e-3c2a-4d60-b57f-ec4c0439315e.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/d1563a4655b6c074-1920.webp" aria-haspopup="dialog" aria-describedby="caption-4">
+      <img src="/assets/photos/5b0f8dfce7bd2ed9-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/452b17fc0626ec53-640.webp 640w, /assets/photos/5b0f8dfce7bd2ed9-960.webp 960w, /assets/photos/884d7156a48bfb7f-1440.webp 1440w, /assets/photos/d1563a4655b6c074-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/A78509-07-a2730e9e-3c2a-4d60-b57f-ec4c0439315e.webp">
     </a>
     <figcaption id="caption-4"><h2 data-photo-en="">颐和园 03</h2><p data-photo-en="">远眺十七孔桥</p><time datetime="2026-10">2026.10</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/A78509-06-e8c601c8-763a-471b-a782-e2a937a08b4f.webp" aria-haspopup="dialog" aria-describedby="caption-5">
-      <img src="/images/photography/albums/26-10/A78509-06-e8c601c8-763a-471b-a782-e2a937a08b4f.webp" alt="" data-photo-alt-en="" width="2400" height="1592" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/95a1c576395a9b94-1920.webp" aria-haspopup="dialog" aria-describedby="caption-5">
+      <img src="/assets/photos/b142edc78152d3f6-960.webp" alt="" data-photo-alt-en="" width="1920" height="1273" loading="lazy" decoding="async" srcset="/assets/photos/6fb6b0b0d517698b-640.webp 640w, /assets/photos/b142edc78152d3f6-960.webp 960w, /assets/photos/d402c742fcbb8e40-1440.webp 1440w, /assets/photos/95a1c576395a9b94-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/A78509-06-e8c601c8-763a-471b-a782-e2a937a08b4f.webp">
     </a>
     <figcaption id="caption-5"><h2 data-photo-en="">颐和园 04</h2><time datetime="福祥阁">福祥阁</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/000785060039-ee2bf2c8-e842-42c8-8eb5-1bbb5816c8bf.webp" aria-haspopup="dialog" aria-describedby="caption-6">
-      <img src="/images/photography/albums/26-10/000785060039-ee2bf2c8-e842-42c8-8eb5-1bbb5816c8bf.webp" alt="" data-photo-alt-en="" width="2400" height="1591" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/ba46e79e67d022e8-1920.webp" aria-haspopup="dialog" aria-describedby="caption-6">
+      <img src="/assets/photos/d23c14af91f723c9-960.webp" alt="" data-photo-alt-en="" width="1920" height="1273" loading="lazy" decoding="async" srcset="/assets/photos/3cd2f66e104df20b-640.webp 640w, /assets/photos/d23c14af91f723c9-960.webp 960w, /assets/photos/634db451a61dd4c5-1440.webp 1440w, /assets/photos/ba46e79e67d022e8-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/000785060039-ee2bf2c8-e842-42c8-8eb5-1bbb5816c8bf.webp">
     </a>
     <figcaption id="caption-6"><h2 data-photo-en="">颐和园 05</h2><time datetime="2026-10">2026.10</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/000785060033-5cfb8a3c-189a-4465-8fad-cce67c669523.webp" aria-haspopup="dialog" aria-describedby="caption-7">
-      <img src="/images/photography/albums/26-10/000785060033-5cfb8a3c-189a-4465-8fad-cce67c669523.webp" alt="" data-photo-alt-en="" width="2400" height="1591" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/4814f328dd673892-1920.webp" aria-haspopup="dialog" aria-describedby="caption-7">
+      <img src="/assets/photos/1501e2ceff2c6d8d-960.webp" alt="" data-photo-alt-en="" width="1920" height="1273" loading="lazy" decoding="async" srcset="/assets/photos/b5f3d29dc40efab6-640.webp 640w, /assets/photos/1501e2ceff2c6d8d-960.webp 960w, /assets/photos/94e9a659c6e6fcba-1440.webp 1440w, /assets/photos/4814f328dd673892-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/000785060033-5cfb8a3c-189a-4465-8fad-cce67c669523.webp">
     </a>
     <figcaption id="caption-7"><h2 data-photo-en="">颐和园 06</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/000785080031-bffdee61-58f3-4850-af7d-7252accbfdab.webp" aria-haspopup="dialog" aria-describedby="caption-8">
-      <img src="/images/photography/albums/26-10/000785080031-bffdee61-58f3-4850-af7d-7252accbfdab.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/35ba29259ded06fc-1920.webp" aria-haspopup="dialog" aria-describedby="caption-8">
+      <img src="/assets/photos/baeff61e2c56ee2a-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/19b5f3de56860a70-640.webp 640w, /assets/photos/baeff61e2c56ee2a-960.webp 960w, /assets/photos/f749661bda689ab6-1440.webp 1440w, /assets/photos/35ba29259ded06fc-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/000785080031-bffdee61-58f3-4850-af7d-7252accbfdab.webp">
     </a>
     <figcaption id="caption-8"><h2 data-photo-en="">地铁</h2><p data-photo-en="">北京的地铁站有一种在柏林的严肃感</p></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/26-10/000785060032-da0e6f90-77e9-4c7a-9579-35f8ffc30b2b.webp" aria-haspopup="dialog" aria-describedby="caption-9">
-      <img src="/images/photography/albums/26-10/000785060032-da0e6f90-77e9-4c7a-9579-35f8ffc30b2b.webp" alt="" data-photo-alt-en="" width="2400" height="1591" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/1508a2ebda8b932a-1920.webp" aria-haspopup="dialog" aria-describedby="caption-9">
+      <img src="/assets/photos/e31ae1185976bbf8-960.webp" alt="" data-photo-alt-en="" width="1920" height="1273" loading="lazy" decoding="async" srcset="/assets/photos/1cc75201467dacd4-640.webp 640w, /assets/photos/e31ae1185976bbf8-960.webp 960w, /assets/photos/b0a5b8bd2164b956-1440.webp 1440w, /assets/photos/1508a2ebda8b932a-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/000785060032-da0e6f90-77e9-4c7a-9579-35f8ffc30b2b.webp">
     </a>
     <figcaption id="caption-9"><h2 data-photo-en="">颐和园南如意门外</h2></figcaption>
   </figure>

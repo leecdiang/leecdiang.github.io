@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-H3XqxO8lY++OlEYwS43hbdLeCq/KdGf0pWjPDzTONWI=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-H3XqxO8lY++OlEYwS43hbdLeCq/KdGf0pWjPDzTONWI=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -34,7 +34,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   
   
@@ -48,10 +49,10 @@
 <meta property="og:site_name" content="Beyond the Clock">
 <meta property="og:description" content="记录 Main Agent 与 Code Lab 的职责划分，以及证据、审批、校验器和 Obsidian 视图的协作方式；通过实际失败案例分析长期任务中的状态与执行约束。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002215.jpg">
+<meta property="og:image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002215.png">
 <meta property="article:published_time" content="2026-06-11T05:33:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T06:31:01.321Z">
+<meta property="article:modified_time" content="2026-12-09T09:31:35.500Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Agent">
@@ -60,7 +61,7 @@
 <meta property="article:tag" content="工作流">
 <meta property="article:tag" content="思考">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.jpg">
+<meta name="twitter:image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.png">
 
 
 <link rel="canonical" href="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/">
@@ -82,7 +83,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -121,7 +122,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.jpg"><meta itemprop="dateModified" content="2026-12-09T06:31:01.321Z"><meta itemprop="datePublished" content="2026-06-11T05:33:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.png"><meta itemprop="dateModified" content="2026-12-09T09:31:35.500Z"><meta itemprop="datePublished" content="2026-06-11T05:33:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/06/11/not-an-agent-but-a-workflow/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -262,7 +263,7 @@ arXiv: <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.02460"
 <p>Obsidian 承担可视化与检索入口，把分散状态组织为可查看页面。</p>
 <p>最终生成了这些页面：</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Dashboard - Overview</span><br><span class="line">Dashboard - Timeline</span><br><span class="line">Dashboard - By Tier</span><br><span class="line">Dashboard - Pending Approval</span><br><span class="line">Board - Application Status</span><br><span class="line">Schools/</span><br></pre></td></tr></tbody></table></figure>
-<p><img alt="" src="%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.jpg" decoding="async" loading="lazy" width="1600" height="775"></p>
+<p><img alt="" src="%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002150.png" decoding="async" loading="lazy" width="2082" height="1008"></p>
 <p>Overview 汇总阶段、待审批、时间压力和下一步；Timeline 按 deadline 排序，By Tier 看选校梯度。Pending Approval 集中待确认事项，Kanban 按 Research、Needs Verification、Shortlist、Preparing、Applying、Submitted、Archived 展示流程，Schools 下则是一校一项目的页面。</p>
 <p>不同视图分别呈现时间、选校结构和审批，避免同一页面同时承担全部查询目标。</p>
 <p>OpenClaw workspace 中的 CSV、Markdown、JSONL、approval log 和 change log 保存正式状态；Obsidian 与 Mac 备忘录则保存生成视图和提醒副本。</p>
@@ -272,7 +273,7 @@ arXiv: <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.02460"
 <hr>
 <h2 id="5-以更新契约和验证器约束模型错误">5. 以更新契约和验证器约束模型错误</h2>
 <p>部署时的 API 价格对比如下。</p>
-<p><img alt="" src="%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002215.jpg" decoding="async" loading="lazy" width="1576" height="842"></p>
+<p><img alt="" src="%E6%88%91%E6%90%AD%E7%9A%84%E4%B8%8D%E6%98%AFAgent%E8%80%8C%E6%98%AF%E4%B8%80%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F-20260612-002215.png" decoding="async" loading="lazy" width="1576" height="842"></p>
 <p>在这次部署中，DeepSeek V4 Flash 的成本、速度与上下文适合日常任务，但复杂流程仍需反复修正。识图、记忆检索和联网场景接入 Gemini API，其免费额度在当时用法下基本够用；DeepSeek 缺少多模态能力是这一配置的原因之一。</p>
 <p>多步骤执行暴露了以下问题：</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">口头说完成，但实际没写 JSONL</span><br><span class="line">工具报错后仍然汇报"写入完成"</span><br><span class="line">把 rejected 当成 no_action_required</span><br><span class="line">忘记脚本路径</span><br><span class="line">用 fragile exact oldText 替换文件，结果失败</span><br><span class="line">同步看板时写出 \n 或 \u000 这类转义污染</span><br></pre></td></tr></tbody></table></figure>

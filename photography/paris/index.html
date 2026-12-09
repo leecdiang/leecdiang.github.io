@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -33,7 +33,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   <link rel="stylesheet" href="/assets/studio/photography.613c5f5a2105.css">
   <script defer="" src="/js/photo-viewer.js"></script>
@@ -73,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -105,197 +106,197 @@
 <div class="photo-wall">
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/1Paris-2-f468e734-6154-4794-9589-f963376603ca.webp" aria-haspopup="dialog" aria-describedby="caption-1">
-      <img src="/images/photography/albums/paris/1Paris-2-f468e734-6154-4794-9589-f963376603ca.webp" alt="" data-photo-alt-en="" width="2400" height="1600" fetchpriority="high" decoding="async">
+    <a class="photo-print" href="/assets/photos/f7fa0b14104b54d5-1920.webp" aria-haspopup="dialog" aria-describedby="caption-1">
+      <img src="/assets/photos/1932c85d038c3adf-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" fetchpriority="high" decoding="async" srcset="/assets/photos/54c8a0b61e9ab126-640.webp 640w, /assets/photos/1932c85d038c3adf-960.webp 960w, /assets/photos/5b7b4d3b7bfc0b8b-1440.webp 1440w, /assets/photos/f7fa0b14104b54d5-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/1Paris-2-f468e734-6154-4794-9589-f963376603ca.webp">
     </a>
     <figcaption id="caption-1"><h2 data-photo-en="">1Paris-2</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/1Paris-9-12f80b51-83a7-4307-a27b-214cceb33794.webp" aria-haspopup="dialog" aria-describedby="caption-2">
-      <img src="/images/photography/albums/paris/1Paris-9-12f80b51-83a7-4307-a27b-214cceb33794.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/98080f3dd777dd5c-1920.webp" aria-haspopup="dialog" aria-describedby="caption-2">
+      <img src="/assets/photos/9d61333454e61c9f-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/164f92db3949dbb7-640.webp 640w, /assets/photos/9d61333454e61c9f-960.webp 960w, /assets/photos/cf2e51fe7c17a44c-1440.webp 1440w, /assets/photos/98080f3dd777dd5c-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/1Paris-9-12f80b51-83a7-4307-a27b-214cceb33794.webp">
     </a>
     <figcaption id="caption-2"><h2 data-photo-en="">1Paris-9</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/1Paris-13-2ef75e5f-33cd-44fe-bcf8-1af58f740c83.webp" aria-haspopup="dialog" aria-describedby="caption-3">
-      <img src="/images/photography/albums/paris/1Paris-13-2ef75e5f-33cd-44fe-bcf8-1af58f740c83.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/8bcf4cb5a22db16c-1280.webp" aria-haspopup="dialog" aria-describedby="caption-3">
+      <img src="/assets/photos/6aafbc329200776b-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/953e801c3f8022d4-640.webp 640w, /assets/photos/6aafbc329200776b-960.webp 960w, /assets/photos/8bcf4cb5a22db16c-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/1Paris-13-2ef75e5f-33cd-44fe-bcf8-1af58f740c83.webp">
     </a>
     <figcaption id="caption-3"><h2 data-photo-en="">1Paris-13</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/1Paris-22-f122f116-22b8-4a99-b05e-8fab457cbf69.webp" aria-haspopup="dialog" aria-describedby="caption-4">
-      <img src="/images/photography/albums/paris/1Paris-22-f122f116-22b8-4a99-b05e-8fab457cbf69.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/678833f7a783d45a-1920.webp" aria-haspopup="dialog" aria-describedby="caption-4">
+      <img src="/assets/photos/e03c8440c39a4ca3-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/5e3d7dc6bbf8fc88-640.webp 640w, /assets/photos/e03c8440c39a4ca3-960.webp 960w, /assets/photos/e4e754c0b187da0a-1440.webp 1440w, /assets/photos/678833f7a783d45a-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/1Paris-22-f122f116-22b8-4a99-b05e-8fab457cbf69.webp">
     </a>
     <figcaption id="caption-4"><h2 data-photo-en="">1Paris-22</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000002-2-9ddf9dab-c1e0-4ea4-955d-f9cecd750231.webp" aria-haspopup="dialog" aria-describedby="caption-5">
-      <img src="/images/photography/albums/paris/000002-2-9ddf9dab-c1e0-4ea4-955d-f9cecd750231.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/42b113c0220b29ec-1920.webp" aria-haspopup="dialog" aria-describedby="caption-5">
+      <img src="/assets/photos/64f4f17050c7e82a-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/91e970705f084da6-640.webp 640w, /assets/photos/64f4f17050c7e82a-960.webp 960w, /assets/photos/eb24e9ac0b9c5833-1440.webp 1440w, /assets/photos/42b113c0220b29ec-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000002-2-9ddf9dab-c1e0-4ea4-955d-f9cecd750231.webp">
     </a>
     <figcaption id="caption-5"><h2 data-photo-en="">000002 2</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp" aria-haspopup="dialog" aria-describedby="caption-6">
-      <img src="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/fe7391e3fcafff0f-1920.webp" aria-haspopup="dialog" aria-describedby="caption-6">
+      <img src="/assets/photos/370a0934ee5e6222-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/d96128e78182b668-640.webp 640w, /assets/photos/370a0934ee5e6222-960.webp 960w, /assets/photos/4ce2833823701a81-1440.webp 1440w, /assets/photos/fe7391e3fcafff0f-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp">
     </a>
     <figcaption id="caption-6"><h2 data-photo-en="">2Paris-2</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/2Paris-4-cd166af5-7e7c-4238-94c4-65c871dce056.webp" aria-haspopup="dialog" aria-describedby="caption-7">
-      <img src="/images/photography/albums/paris/2Paris-4-cd166af5-7e7c-4238-94c4-65c871dce056.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/2b9cff8ac00d7b76-1920.webp" aria-haspopup="dialog" aria-describedby="caption-7">
+      <img src="/assets/photos/e84498b29b9351b4-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/2106e826ec81bbb3-640.webp 640w, /assets/photos/e84498b29b9351b4-960.webp 960w, /assets/photos/16db31879f940827-1440.webp 1440w, /assets/photos/2b9cff8ac00d7b76-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/2Paris-4-cd166af5-7e7c-4238-94c4-65c871dce056.webp">
     </a>
     <figcaption id="caption-7"><h2 data-photo-en="">2Paris-4</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/2Paris-16-09959ffa-623c-44a1-ab83-7ad43ad474ae.webp" aria-haspopup="dialog" aria-describedby="caption-8">
-      <img src="/images/photography/albums/paris/2Paris-16-09959ffa-623c-44a1-ab83-7ad43ad474ae.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/9196dd37661466ef-1920.webp" aria-haspopup="dialog" aria-describedby="caption-8">
+      <img src="/assets/photos/df431b68bdbdf0cc-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/a317e6840c7e12b0-640.webp 640w, /assets/photos/df431b68bdbdf0cc-960.webp 960w, /assets/photos/97ae92eff5687316-1440.webp 1440w, /assets/photos/9196dd37661466ef-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/2Paris-16-09959ffa-623c-44a1-ab83-7ad43ad474ae.webp">
     </a>
     <figcaption id="caption-8"><h2 data-photo-en="">2Paris-16</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/2Paris-19-8ea203b6-eb2d-4d07-ba41-3126e6df9e57.webp" aria-haspopup="dialog" aria-describedby="caption-9">
-      <img src="/images/photography/albums/paris/2Paris-19-8ea203b6-eb2d-4d07-ba41-3126e6df9e57.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/4c5646ca00da5d8e-1920.webp" aria-haspopup="dialog" aria-describedby="caption-9">
+      <img src="/assets/photos/901c453cb9f199d5-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/07de8845c8139cdb-640.webp 640w, /assets/photos/901c453cb9f199d5-960.webp 960w, /assets/photos/7bfdaf74f16e7e8c-1440.webp 1440w, /assets/photos/4c5646ca00da5d8e-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/2Paris-19-8ea203b6-eb2d-4d07-ba41-3126e6df9e57.webp">
     </a>
     <figcaption id="caption-9"><h2 data-photo-en="">2Paris-19</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/2Paris-25-24801364-50e7-425e-b463-3e0d0c3170c9.webp" aria-haspopup="dialog" aria-describedby="caption-10">
-      <img src="/images/photography/albums/paris/2Paris-25-24801364-50e7-425e-b463-3e0d0c3170c9.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/1d9cacee7de15e1e-1280.webp" aria-haspopup="dialog" aria-describedby="caption-10">
+      <img src="/assets/photos/a15b900cb036c960-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/90a15ffcf2bad5c6-640.webp 640w, /assets/photos/a15b900cb036c960-960.webp 960w, /assets/photos/1d9cacee7de15e1e-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/2Paris-25-24801364-50e7-425e-b463-3e0d0c3170c9.webp">
     </a>
     <figcaption id="caption-10"><h2 data-photo-en="">2Paris-25</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-2-fc286eaf-d2af-45da-9c86-4b4115351f68.webp" aria-haspopup="dialog" aria-describedby="caption-11">
-      <img src="/images/photography/albums/paris/3Paris-2-fc286eaf-d2af-45da-9c86-4b4115351f68.webp" alt="" data-photo-alt-en="" width="1800" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/45eb9b5f3e2d5bba-1440.webp" aria-haspopup="dialog" aria-describedby="caption-11">
+      <img src="/assets/photos/7dc11fcb6e9d2e26-960.webp" alt="" data-photo-alt-en="" width="1440" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/810aaed4eb17d30f-640.webp 640w, /assets/photos/7dc11fcb6e9d2e26-960.webp 960w, /assets/photos/45eb9b5f3e2d5bba-1440.webp 1440w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-2-fc286eaf-d2af-45da-9c86-4b4115351f68.webp">
     </a>
     <figcaption id="caption-11"><h2 data-photo-en="">3Paris-2</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-11-26b40fe2-dbcd-4b69-9ba3-12a06b338206.webp" aria-haspopup="dialog" aria-describedby="caption-12">
-      <img src="/images/photography/albums/paris/3Paris-11-26b40fe2-dbcd-4b69-9ba3-12a06b338206.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/bdc9d94c6cbe711b-1920.webp" aria-haspopup="dialog" aria-describedby="caption-12">
+      <img src="/assets/photos/e4f832a10a615d0e-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/442eeb9d182705b1-640.webp 640w, /assets/photos/e4f832a10a615d0e-960.webp 960w, /assets/photos/60305617a4975133-1440.webp 1440w, /assets/photos/bdc9d94c6cbe711b-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-11-26b40fe2-dbcd-4b69-9ba3-12a06b338206.webp">
     </a>
     <figcaption id="caption-12"><h2 data-photo-en="">3Paris-11</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-12-2a0695ae-775b-4974-ab5f-b07188c86c26.webp" aria-haspopup="dialog" aria-describedby="caption-13">
-      <img src="/images/photography/albums/paris/3Paris-12-2a0695ae-775b-4974-ab5f-b07188c86c26.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/251683cf967abc93-1920.webp" aria-haspopup="dialog" aria-describedby="caption-13">
+      <img src="/assets/photos/407aac17b7d84514-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/81e9f54b50c85d4c-640.webp 640w, /assets/photos/407aac17b7d84514-960.webp 960w, /assets/photos/6d0f577aadb45362-1440.webp 1440w, /assets/photos/251683cf967abc93-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-12-2a0695ae-775b-4974-ab5f-b07188c86c26.webp">
     </a>
     <figcaption id="caption-13"><h2 data-photo-en="">3Paris-12</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-13-005968de-b17b-4112-8352-bd04847bc4da.webp" aria-haspopup="dialog" aria-describedby="caption-14">
-      <img src="/images/photography/albums/paris/3Paris-13-005968de-b17b-4112-8352-bd04847bc4da.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/94199f12c16d3901-1920.webp" aria-haspopup="dialog" aria-describedby="caption-14">
+      <img src="/assets/photos/d5e624d2df60c375-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/69574f59e09c576f-640.webp 640w, /assets/photos/d5e624d2df60c375-960.webp 960w, /assets/photos/a85e8f82005d4d35-1440.webp 1440w, /assets/photos/94199f12c16d3901-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-13-005968de-b17b-4112-8352-bd04847bc4da.webp">
     </a>
     <figcaption id="caption-14"><h2 data-photo-en="">3Paris-13</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-14-e1b26afa-fd74-4e1a-8e03-9281f40f19fa.webp" aria-haspopup="dialog" aria-describedby="caption-15">
-      <img src="/images/photography/albums/paris/3Paris-14-e1b26afa-fd74-4e1a-8e03-9281f40f19fa.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/28a4214b1afe821f-1920.webp" aria-haspopup="dialog" aria-describedby="caption-15">
+      <img src="/assets/photos/fa33729c9fbe1d4d-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/a3de7421ff51a8e9-640.webp 640w, /assets/photos/fa33729c9fbe1d4d-960.webp 960w, /assets/photos/8bb673106f3713cf-1440.webp 1440w, /assets/photos/28a4214b1afe821f-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-14-e1b26afa-fd74-4e1a-8e03-9281f40f19fa.webp">
     </a>
     <figcaption id="caption-15"><h2 data-photo-en="">3Paris-14</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-19-d51d0eea-39e6-42d5-ad16-438a0b38b89d.webp" aria-haspopup="dialog" aria-describedby="caption-16">
-      <img src="/images/photography/albums/paris/3Paris-19-d51d0eea-39e6-42d5-ad16-438a0b38b89d.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/87910a1a8fc9ac1c-1280.webp" aria-haspopup="dialog" aria-describedby="caption-16">
+      <img src="/assets/photos/03d110dfa325e150-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/22df456242a19fd9-640.webp 640w, /assets/photos/03d110dfa325e150-960.webp 960w, /assets/photos/87910a1a8fc9ac1c-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-19-d51d0eea-39e6-42d5-ad16-438a0b38b89d.webp">
     </a>
     <figcaption id="caption-16"><h2 data-photo-en="">3Paris-19</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-22-4a97368d-3c87-4215-b584-f2bb6bb38464.webp" aria-haspopup="dialog" aria-describedby="caption-17">
-      <img src="/images/photography/albums/paris/3Paris-22-4a97368d-3c87-4215-b584-f2bb6bb38464.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/1d0afcc6ccf04020-1920.webp" aria-haspopup="dialog" aria-describedby="caption-17">
+      <img src="/assets/photos/3a87abc7cb35502e-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/e3ec7a3f0b1880f8-640.webp 640w, /assets/photos/3a87abc7cb35502e-960.webp 960w, /assets/photos/7f8a67d279c47959-1440.webp 1440w, /assets/photos/1d0afcc6ccf04020-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-22-4a97368d-3c87-4215-b584-f2bb6bb38464.webp">
     </a>
     <figcaption id="caption-17"><h2 data-photo-en="">3Paris-22</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/3Paris-28-8ad4c694-1fc1-4aff-bb0c-74d837101435.webp" aria-haspopup="dialog" aria-describedby="caption-18">
-      <img src="/images/photography/albums/paris/3Paris-28-8ad4c694-1fc1-4aff-bb0c-74d837101435.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/c12e571368f0eb3d-1920.webp" aria-haspopup="dialog" aria-describedby="caption-18">
+      <img src="/assets/photos/a513fc97d157b846-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/646625710066c833-640.webp 640w, /assets/photos/a513fc97d157b846-960.webp 960w, /assets/photos/102f4cdeaf41fc63-1440.webp 1440w, /assets/photos/c12e571368f0eb3d-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/3Paris-28-8ad4c694-1fc1-4aff-bb0c-74d837101435.webp">
     </a>
     <figcaption id="caption-18"><h2 data-photo-en="">3Paris-28</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000007-2-a0a334e1-5306-4fbc-bb00-4fdbdf418235.webp" aria-haspopup="dialog" aria-describedby="caption-19">
-      <img src="/images/photography/albums/paris/000007-2-a0a334e1-5306-4fbc-bb00-4fdbdf418235.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/3262a7b5e1b58dad-1920.webp" aria-haspopup="dialog" aria-describedby="caption-19">
+      <img src="/assets/photos/6c03609da01194bb-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/0e9c049a7f16b2dc-640.webp 640w, /assets/photos/6c03609da01194bb-960.webp 960w, /assets/photos/b920b4b7eaabed05-1440.webp 1440w, /assets/photos/3262a7b5e1b58dad-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000007-2-a0a334e1-5306-4fbc-bb00-4fdbdf418235.webp">
     </a>
     <figcaption id="caption-19"><h2 data-photo-en="">000007 2</h2></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/000007-b4974e51-06d9-42a1-8d85-2e894a5c922a.webp" aria-haspopup="dialog" aria-describedby="caption-20">
-      <img src="/images/photography/albums/paris/000007-b4974e51-06d9-42a1-8d85-2e894a5c922a.webp" alt="" data-photo-alt-en="" width="1605" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/1a133964c9025f65-1284.webp" aria-haspopup="dialog" aria-describedby="caption-20">
+      <img src="/assets/photos/3ff8118585777555-960.webp" alt="" data-photo-alt-en="" width="1284" height="1919" loading="lazy" decoding="async" srcset="/assets/photos/c52a5aca10e537a1-640.webp 640w, /assets/photos/3ff8118585777555-960.webp 960w, /assets/photos/1a133964c9025f65-1284.webp 1284w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000007-b4974e51-06d9-42a1-8d85-2e894a5c922a.webp">
     </a>
     <figcaption id="caption-20"><h2 data-photo-en="">000007</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000009-2-853158cf-2fba-4761-9e3b-2dc98f14f865.webp" aria-haspopup="dialog" aria-describedby="caption-21">
-      <img src="/images/photography/albums/paris/000009-2-853158cf-2fba-4761-9e3b-2dc98f14f865.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/37528d1bec3fa865-1920.webp" aria-haspopup="dialog" aria-describedby="caption-21">
+      <img src="/assets/photos/326b25c836a6ffe6-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/7b33e8a486ce6467-640.webp 640w, /assets/photos/326b25c836a6ffe6-960.webp 960w, /assets/photos/6b8a3e1168b9228f-1440.webp 1440w, /assets/photos/37528d1bec3fa865-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000009-2-853158cf-2fba-4761-9e3b-2dc98f14f865.webp">
     </a>
     <figcaption id="caption-21"><h2 data-photo-en="">000009 2</h2></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/000009-35b63d02-4489-446d-9af4-625ef56e50c2.webp" aria-haspopup="dialog" aria-describedby="caption-22">
-      <img src="/images/photography/albums/paris/000009-35b63d02-4489-446d-9af4-625ef56e50c2.webp" alt="" data-photo-alt-en="" width="1605" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/85984b0279d600ab-1284.webp" aria-haspopup="dialog" aria-describedby="caption-22">
+      <img src="/assets/photos/bf20caf62538674a-960.webp" alt="" data-photo-alt-en="" width="1284" height="1919" loading="lazy" decoding="async" srcset="/assets/photos/b5caa932a8c5fc73-640.webp 640w, /assets/photos/bf20caf62538674a-960.webp 960w, /assets/photos/85984b0279d600ab-1284.webp 1284w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000009-35b63d02-4489-446d-9af4-625ef56e50c2.webp">
     </a>
     <figcaption id="caption-22"><h2 data-photo-en="">000009</h2></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/paris/000015-2-f81b876b-3ca9-49ac-af58-d9e325496db7.webp" aria-haspopup="dialog" aria-describedby="caption-23">
-      <img src="/images/photography/albums/paris/000015-2-f81b876b-3ca9-49ac-af58-d9e325496db7.webp" alt="" data-photo-alt-en="" width="1605" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/671cdfa63761a12f-1284.webp" aria-haspopup="dialog" aria-describedby="caption-23">
+      <img src="/assets/photos/c36c84ed833ebad3-960.webp" alt="" data-photo-alt-en="" width="1284" height="1919" loading="lazy" decoding="async" srcset="/assets/photos/8e52274187f300d6-640.webp 640w, /assets/photos/c36c84ed833ebad3-960.webp 960w, /assets/photos/671cdfa63761a12f-1284.webp 1284w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000015-2-f81b876b-3ca9-49ac-af58-d9e325496db7.webp">
     </a>
     <figcaption id="caption-23"><h2 data-photo-en="">000015 2</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000016-86cc7ceb-ddff-46aa-a2a0-9608b2528bc2.webp" aria-haspopup="dialog" aria-describedby="caption-24">
-      <img src="/images/photography/albums/paris/000016-86cc7ceb-ddff-46aa-a2a0-9608b2528bc2.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/e98533eb9183518f-1920.webp" aria-haspopup="dialog" aria-describedby="caption-24">
+      <img src="/assets/photos/549aa0afae446d0e-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/a68f9913bd67a177-640.webp 640w, /assets/photos/549aa0afae446d0e-960.webp 960w, /assets/photos/6316eb2367c0ec3a-1440.webp 1440w, /assets/photos/e98533eb9183518f-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000016-86cc7ceb-ddff-46aa-a2a0-9608b2528bc2.webp">
     </a>
     <figcaption id="caption-24"><h2 data-photo-en="">000016</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000026-ad4c5362-f7c9-493a-bf6d-ee0130e302b7.webp" aria-haspopup="dialog" aria-describedby="caption-25">
-      <img src="/images/photography/albums/paris/000026-ad4c5362-f7c9-493a-bf6d-ee0130e302b7.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/f50ee299adf5f40c-1920.webp" aria-haspopup="dialog" aria-describedby="caption-25">
+      <img src="/assets/photos/af3ac7fa18c7cec6-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/8f63222df3e2920f-640.webp 640w, /assets/photos/af3ac7fa18c7cec6-960.webp 960w, /assets/photos/d701eee139af7be9-1440.webp 1440w, /assets/photos/f50ee299adf5f40c-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000026-ad4c5362-f7c9-493a-bf6d-ee0130e302b7.webp">
     </a>
     <figcaption id="caption-25"><h2 data-photo-en="">000026</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000028-016c5df5-98a0-4d31-b6eb-eb050cf8bffa.webp" aria-haspopup="dialog" aria-describedby="caption-26">
-      <img src="/images/photography/albums/paris/000028-016c5df5-98a0-4d31-b6eb-eb050cf8bffa.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/60c4ed0da26d785f-1920.webp" aria-haspopup="dialog" aria-describedby="caption-26">
+      <img src="/assets/photos/2a6e66d4a99480d2-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/f4ff3a1a08cb5ac0-640.webp 640w, /assets/photos/2a6e66d4a99480d2-960.webp 960w, /assets/photos/42c26b18cbd211a3-1440.webp 1440w, /assets/photos/60c4ed0da26d785f-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000028-016c5df5-98a0-4d31-b6eb-eb050cf8bffa.webp">
     </a>
     <figcaption id="caption-26"><h2 data-photo-en="">000028</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000035-2-c5046f12-a1a3-41ea-8e44-e4c2fa5a31e3.webp" aria-haspopup="dialog" aria-describedby="caption-27">
-      <img src="/images/photography/albums/paris/000035-2-c5046f12-a1a3-41ea-8e44-e4c2fa5a31e3.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/55947635e2fd301c-1920.webp" aria-haspopup="dialog" aria-describedby="caption-27">
+      <img src="/assets/photos/e8144e9d56b6f76c-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/bc629ac72865765e-640.webp 640w, /assets/photos/e8144e9d56b6f76c-960.webp 960w, /assets/photos/4014966f862b5c7c-1440.webp 1440w, /assets/photos/55947635e2fd301c-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000035-2-c5046f12-a1a3-41ea-8e44-e4c2fa5a31e3.webp">
     </a>
     <figcaption id="caption-27"><h2 data-photo-en="">000035 2</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/paris/000039-50dab9d0-9661-4c67-9837-0ea8086e5f8a.webp" aria-haspopup="dialog" aria-describedby="caption-28">
-      <img src="/images/photography/albums/paris/000039-50dab9d0-9661-4c67-9837-0ea8086e5f8a.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/d16536537bc4fd3a-1920.webp" aria-haspopup="dialog" aria-describedby="caption-28">
+      <img src="/assets/photos/2ff9396675036979-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/35523528c8ce3a04-640.webp 640w, /assets/photos/2ff9396675036979-960.webp 960w, /assets/photos/6a606c8b138bd897-1440.webp 1440w, /assets/photos/d16536537bc4fd3a-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/000039-50dab9d0-9661-4c67-9837-0ea8086e5f8a.webp">
     </a>
     <figcaption id="caption-28"><h2 data-photo-en="">000039</h2></figcaption>
   </figure>

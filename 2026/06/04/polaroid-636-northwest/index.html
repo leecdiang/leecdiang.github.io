@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-H3XqxO8lY++OlEYwS43hbdLeCq/KdGf0pWjPDzTONWI=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-H3XqxO8lY++OlEYwS43hbdLeCq/KdGf0pWjPDzTONWI=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -34,7 +34,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   
   
@@ -48,23 +49,23 @@
 <meta property="og:site_name" content="Beyond the Clock">
 <meta property="og:description" content="一趟自驾青甘大环线的宝丽来胶片记录，使用我从第比利斯旱桥集市上带回来的宝丽来 636。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-1.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-2.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-3.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-4.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-5.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-6.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-7.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-9.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-8.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-10.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-11.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-12.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-13.jpg">
-<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-14.jpg">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-1.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-2.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-3.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-4.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-5.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-6.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-7.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-9.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-8.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-10.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-11.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-12.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-13.png">
+<meta property="og:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604-14.png">
 <meta property="article:published_time" content="2026-06-04T07:02:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T06:31:01.322Z">
+<meta property="article:modified_time" content="2026-12-09T09:31:35.501Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="宝丽来">
 <meta property="article:tag" content="摄影">
@@ -72,7 +73,7 @@
 <meta property="article:tag" content="胶片">
 <meta property="article:tag" content="西北">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.jpg">
+<meta name="twitter:image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.png">
 
 
 <link rel="canonical" href="https://leecdiang.com/2026/06/04/polaroid-636-northwest/">
@@ -94,7 +95,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -133,7 +134,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.jpg"><meta itemprop="dateModified" content="2026-12-09T06:31:01.322Z"><meta itemprop="datePublished" content="2026-06-04T07:02:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/2026/06/04/polaroid-636-northwest/polaroid-636-northwest-20260604.png"><meta itemprop="dateModified" content="2026-12-09T09:31:35.501Z"><meta itemprop="datePublished" content="2026-06-04T07:02:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/06/04/polaroid-636-northwest/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -174,33 +175,33 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><img alt="" src="polaroid-636-northwest-20260604.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
-<img alt="" src="polaroid-636-northwest-20260604-1.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+    <div class="post-body" itemprop="articleBody"><p><img alt="" src="polaroid-636-northwest-20260604.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<img alt="" src="polaroid-636-northwest-20260604-1.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 《白塔》  西宁，塔尔寺</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-2.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-2.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 青海湖二郎剑附近的湖滩，可惜相纸漏液了</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-3.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-3.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 德令哈的光棱塔，学名是太阳能熔盐塔式光热电站</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-4.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-4.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 托素湖，我们的岚图 free 在湖边陷车，困了一个多小时</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-5.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-5.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 柏树山，因长满柏树得名，山清水秀</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-6.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-6.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 冷湖石油小镇，因曾经发现石油兴建，枯竭后又迅速消失在荒漠</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-7.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-7.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 黑独山，确实是独特的风景，风沙很大</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-9.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-9.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 无极龙凤宫，背靠昆仑山，传说中姜子牙飞升的地方</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-8.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-8.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 汉长城的烽火燧，于玉门关</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-10.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-10.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 张掖，七彩丹霞景区，没能拍出丰富的颜色</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-11.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-11.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 西宁，凤凰台。出发时路过了图中的电视塔，于是决定大环线回来一定要拍拍</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-12.jpg" decoding="async" loading="lazy" width="1080" height="1080"></p>
-<p><img alt="" src="polaroid-636-northwest-20260604-13.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-12.png" decoding="async" loading="lazy" width="1080" height="1080"></p>
+<p><img alt="" src="polaroid-636-northwest-20260604-13.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 西宁野生动物园的雪豹和猞猁，两只大猫</p>
-<p><img alt="" src="polaroid-636-northwest-20260604-14.jpg" decoding="async" loading="lazy" width="1080" height="1080"><br>
+<p><img alt="" src="polaroid-636-northwest-20260604-14.png" decoding="async" loading="lazy" width="1080" height="1080"><br>
 兰州，黄河滩。看到在黄河边长大的孩子们，想到海边长大的自己。</p>
 <p>这次旅行因为每天要开车，虽然带了数码相机但实在没有气力拍摄、选片、修图，感谢宝丽来能帮助我留下即时的影像回忆。</p>
 

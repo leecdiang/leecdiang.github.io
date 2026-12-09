@@ -2,9 +2,8 @@
 (() => {
   'use strict';
 
-  const dataURL = document.currentScript.dataset.researchSource;
+  const dataURL = document.currentScript?.dataset.researchSource;
   const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const lifetime = new AbortController();
   const {signal} = lifetime;
   const WIDTH = 560;
@@ -16,7 +15,6 @@
     return t * t * (3 - 2 * t);
   };
   const duration = {refbound: 9, asv: 8};
-  const stillTime = {refbound: 7.5, asv: 4.9};
   const pointMix = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
 
   function prefix(curve, t) {
@@ -257,46 +255,75 @@
       }
       this.paused = false;
       this.visible = false;
+      this.ready = false;
+      this.contextLost = false;
       this.phase = '';
       this.button.addEventListener('click', () => {
         this.paused = !this.paused;
         this.updateControl();
         reconcile();
       }, {signal});
+      this.canvas.addEventListener('contextlost', event => {
+        event.preventDefault();
+        this.contextLost = true;
+        this.fallback();
+        reconcile();
+      }, {signal});
+      this.canvas.addEventListener('contextrestored', () => {
+        this.contextLost = false;
+        this.ctx = null;
+        this.prepare();
+        reconcile();
+      }, {signal});
     }
 
-    reveal() {
+    prepare() {
       this.updateControl();
-      this.size(this.window.clientWidth, this.window.clientHeight);
-      if (!this.canvas.width || !this.canvas.height) return;
-      this.recolor();
+      if (!this.visible || document.hidden || suspended || this.contextLost) return;
+      try {
+        if (!this.ctx) this.ctx = this.canvas.getContext('2d', {alpha: true});
+        if (!this.ctx) throw new Error('Canvas 2D is unavailable');
+        if (!this.size(this.window.clientWidth, this.window.clientHeight)) return;
+        this.palette = getPalette(this.element);
+        this.palette.dark = root.dataset.color === 'dark';
+        this.draw();
+      } catch (error) {
+        this.fallback(error);
+        return;
+      }
       // The published figure stays in place until we can present a painted frame.
       const fallback = this.element.querySelector('.research-fallback');
       this.button.hidden = false;
-      if (document.activeElement === fallback) {
-        const focusTarget = reduced.matches ? this.element.closest('figure').querySelector('[data-research-paper]') : this.button;
-        focusTarget?.focus({preventScroll: true});
-      }
+      if (document.activeElement === fallback) this.button.focus({preventScroll: true});
       fallback.hidden = true;
       this.element.querySelector('.research-title-still').setAttribute('aria-hidden', 'true');
       this.element.dataset.artReady = '';
+      this.ready = true;
+    }
+
+    fallback(error) {
+      this.ready = false;
+      this.phase = '';
+      this.button.hidden = true;
+      const fallback = this.element.querySelector('.research-fallback');
+      fallback.hidden = false;
+      if (document.activeElement === this.button) fallback.focus({preventScroll: true});
+      delete this.element.dataset.artReady;
+      this.element.querySelector('.research-title-still').setAttribute('aria-hidden', 'false');
+      for (const caption of this.captions) caption.setAttribute('aria-hidden', 'true');
+      if (error) console.warn('[research-art] ' + this.key + ' keeps its publication figure.', error);
     }
 
     size(width, height) {
-      if (width < 1 || height < 1) return;
-      const dpr = Math.min(devicePixelRatio || 1, 2, 1400 / width, 900 / height);
+      if (width < 1 || height < 1) return false;
+      const dpr = Math.min(devicePixelRatio || 1, pixelRatioLimit, 1400 / width, 900 / height);
       const w = Math.max(1, Math.round(width * dpr));
       const h = Math.max(1, Math.round(height * dpr));
-      if (this.canvas.width === w && this.canvas.height === h) return;
-      this.canvas.width = w;
-      this.canvas.height = h;
-      if (this.palette) this.draw();
-    }
-
-    recolor() {
-      this.palette = getPalette(this.element);
-      this.palette.dark = root.dataset.color === 'dark';
-      this.draw();
+      if (this.canvas.width !== w || this.canvas.height !== h) {
+        this.canvas.width = w;
+        this.canvas.height = h;
+      }
+      return true;
     }
 
     updateControl() {
@@ -304,15 +331,16 @@
       const name = this.button.dataset.studyName;
       const play = this.paused;
       this.button.dataset.playback = play ? 'paused' : 'playing';
-      this.button.disabled = reduced.matches;
-      const action = reduced.matches ? (english ? 'Still of ' : '静态画面 · ')
-        : english ? (play ? 'Play ' : 'Pause ') : (play ? '播放 ' : '暂停 ');
+      this.button.disabled = false;
+      const action = english ? (play ? 'Play ' : 'Pause ') : (play ? '播放 ' : '暂停 ');
       this.button.setAttribute('aria-label', action + name);
     }
 
     draw() {
-      const still = reduced.matches;
-      const time = still ? stillTime[this.key] : this.time;
+      // These gentle scientific studies play independently of the OS motion
+      // preference, as requested by the author. The native pause button remains.
+      const still = false;
+      const time = this.time;
       const {ctx, canvas, palette} = this;
       ctx.setTransform(canvas.width / WIDTH, 0, 0, canvas.height / HEIGHT, 0, 0);
       ctx.globalAlpha = 1;
@@ -348,17 +376,26 @@
   const plates = [];
   let frame = null;
   let lastTime = null;
+  let lastPaint = null;
   let suspended = false;
   let loading = false;
+  let data;
+  let attempts = 0;
+  let retryTimer = null;
+  let nearby = false;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  let frameInterval = 1000 / (coarse ? 30 : 60);
+  let pixelRatioLimit = coarse ? 1.5 : 2;
+  let slowFrames = 0;
   let observer;
   let sizes;
 
   function active(plate) {
-    return plate.visible && !plate.paused;
+    return plate.ready && plate.visible && !plate.paused && !plate.contextLost;
   }
 
   function canPlay() {
-    return !suspended && !document.hidden && !reduced.matches && plates.some(active);
+    return !suspended && !document.hidden && plates.some(active);
   }
 
   function reconcile() {
@@ -366,96 +403,219 @@
       if (frame === null) frame = requestAnimationFrame(tick);
     } else {
       if (frame !== null) cancelAnimationFrame(frame);
-      frame = lastTime = null;
+      frame = lastTime = lastPaint = null;
     }
   }
 
   function tick(now) {
     frame = null;
     if (!canPlay()) {
-      lastTime = null;
+      lastTime = lastPaint = null;
       return;
     }
-    const delta = lastTime === null ? 0 : (now - lastTime) / 1000;
+    const delta = lastTime === null ? 0 : Math.max(0, now - lastTime) / 1000;
     lastTime = now;
-    for (const plate of plates.filter(active)) {
-      plate.time = (plate.time + (delta < .12 ? delta : 0)) % duration[plate.key];
-      plate.draw();
+    for (const plate of plates) {
+      // Slow foreground frames still advance the scientific clock. Lifecycle
+      // events reset lastTime, so hidden/bfcache time is never added here.
+      if (active(plate)) plate.time = (plate.time + delta) % duration[plate.key];
+    }
+    if (lastPaint === null || now - lastPaint >= frameInterval - .5) {
+      lastPaint = now;
+      const start = performance.now();
+      for (const plate of plates) {
+        if (!active(plate)) continue;
+        try {
+          plate.draw();
+        } catch (error) {
+          plate.fallback(error);
+        }
+      }
+      // Retain every published strand; reduce paint frequency and backing-store
+      // cost if a desktop-class device repeatedly misses the rendering budget.
+      const slow = performance.now() - start > 8 || delta > .035;
+      slowFrames = slow ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      if (frameInterval < 30 && slowFrames >= 8) {
+        frameInterval = 1000 / 30;
+        pixelRatioLimit = 1.5;
+        for (const plate of plates) plate.prepare();
+      }
     }
     reconcile();
   }
 
   function refresh() {
+    for (const plate of plates) plate.prepare();
+    reconcile();
+  }
+
+  function visibleRect(element, margin = 0) {
+    const box = element.getBoundingClientRect();
+    const width = Math.max(0, Math.min(innerWidth + margin, box.right) - Math.max(-margin, box.left));
+    const height = Math.max(0, Math.min(innerHeight + margin, box.bottom) - Math.max(-margin, box.top));
+    return box.width > 0 && box.height > 0 && width * height / (box.width * box.height) >= (margin ? .001 : .12);
+  }
+
+  function syncVisibility() {
+    const wasNearby = nearby;
+    nearby = visibleRect(exhibition, 160);
+    if (nearby && !wasNearby) attempts = 0;
+    if (!nearby) clearRetry();
     for (const plate of plates) {
-      plate.updateControl();
-      plate.recolor();
+      const visible = visibleRect(plate.window);
+      const entering = visible && !plate.visible;
+      plate.visible = visible;
+      if (entering || (visible && !plate.ready)) plate.prepare();
     }
     reconcile();
   }
 
-  async function mount() {
-    if (loading || signal.aborted) return;
-    loading = true;
-    try {
-      const response = await fetch(dataURL, {signal});
-      if (!response.ok) return;
-      const data = await response.json();
-      if (signal.aborted || data.version !== 1 ||
-          !(data.refbound.candidateTimeRatio > 0 && data.refbound.candidateTimeRatio <= 1) || data.asv.pairs.length !== data.asv.firstAcquisition.steps) return;
-      for (const element of document.querySelectorAll('[data-research-art]')) {
+  function installPlates() {
+    for (const element of exhibition.querySelectorAll('[data-research-art]')) {
+      if (plates.some(plate => plate.element === element)) continue;
+      try {
         const plate = new Plate(element, data);
-        if (!plate.ctx) continue;
-        plate.reveal();
         plates.push(plate);
+        plate.visible = visibleRect(plate.window);
+        plate.prepare();
+        observer?.observe(plate.window);
+        sizes?.observe(plate.window);
+      } catch (error) {
+        // One study cannot prevent the other one from mounting.
+        console.warn('[research-art] A study keeps its publication figure.', error);
       }
-      observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          const plate = plates.find(plate => plate.window === entry.target);
-          plate.visible = entry.isIntersecting && entry.intersectionRatio >= .12;
-        }
-        reconcile();
-      }, {threshold: .12});
-      sizes = new ResizeObserver(entries => {
-        for (const {target, contentRect} of entries) {
-          plates.find(plate => plate.window === target).size(contentRect.width, contentRect.height);
-        }
-      });
-      for (const plate of plates) {
-        observer.observe(plate.window);
-        sizes.observe(plate.window);
+    }
+    reconcile();
+  }
+
+  function validData(value) {
+    const asv = value?.asv;
+    const ratio = value?.refbound?.candidateTimeRatio;
+    return value?.version === 1 && Number.isFinite(ratio) && ratio > 0 && ratio <= 1 &&
+      Number.isFinite(asv?.coordinateScale) && asv.coordinateScale > 0 &&
+      Array.isArray(asv.pairs) && asv.pairs.length >= 104 && asv.pairs.length === asv.firstAcquisition?.steps &&
+      asv.pairs.every(pair => Array.isArray(pair) && pair.length === 3 && pair.every(Number.isFinite) &&
+        [-1, 0, 1].includes(pair[2]) && Number.isFinite(pair[0] / asv.coordinateScale) && Number.isFinite(pair[1] / asv.coordinateScale));
+  }
+
+  function clearRetry() {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+  }
+
+  async function mount() {
+    if (loading || signal.aborted || suspended || document.hidden || !nearby) return;
+    if (data) {
+      installPlates();
+      return;
+    }
+    if (attempts >= 3) return;
+    loading = true;
+    attempts++;
+    clearRetry();
+    const request = new AbortController();
+    const abort = () => request.abort();
+    signal.addEventListener('abort', abort, {once: true});
+    const timeout = setTimeout(abort, 12000);
+    try {
+      const response = await fetch(dataURL, {signal: request.signal});
+      if (!response.ok) throw new Error('Observation request returned HTTP ' + response.status);
+      const value = await response.json();
+      if (signal.aborted) return;
+      if (!validData(value)) throw new Error('Invalid research observation data');
+      data = value;
+      installPlates();
+      warm?.disconnect();
+    } catch (error) {
+      if (!signal.aborted) console.warn('[research-art] Publication figures remain available; data load can retry.', error);
+    } finally {
+      clearTimeout(timeout);
+      signal.removeEventListener('abort', abort);
+      loading = false;
+      if (!data && !signal.aborted && !suspended && !document.hidden && nearby && attempts < 3) {
+        retryTimer = setTimeout(mount, attempts === 1 ? 1000 : 4000);
       }
-    } catch {
-      // A static, linked publication figure remains usable when enhancement fails.
     }
   }
 
   const exhibition = document.querySelector('.about-studies');
-  if (!exhibition || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
-  const warm = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    warm.disconnect();
+  if (!exhibition || !dataURL) return;
+  const warm = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    const entering = !nearby && entries.some(entry => entry.isIntersecting);
+    nearby = entries.some(entry => entry.isIntersecting);
+    if (entering) attempts = 0;
+    if (nearby) mount();
+    else clearRetry();
+  }, {rootMargin: '160px'}) : null;
+  if (warm) {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const plate = plates.find(plate => plate.window === entry.target);
+        if (!plate) continue;
+        plate.visible = entry.isIntersecting && entry.intersectionRatio >= .12;
+        if (plate.visible) plate.prepare();
+      }
+      reconcile();
+    }, {threshold: .12});
+    warm.observe(exhibition);
+  }
+  if ('ResizeObserver' in window) {
+    sizes = new ResizeObserver(entries => {
+      for (const {target} of entries) plates.find(plate => plate.window === target)?.prepare();
+      reconcile();
+    });
+  }
+
+  function resume() {
+    if (document.hidden || suspended) {
+      clearRetry();
+      reconcile();
+      return;
+    }
+    // Observers may report stale geometry after Safari restores a cached page.
+    lastTime = lastPaint = null;
+    syncVisibility();
+    refresh();
+    attempts = 0;
     mount();
-  }, {rootMargin: '160px'});
-  warm.observe(exhibition);
-  document.addEventListener('visibilitychange', reconcile, {signal});
-  reduced.addEventListener('change', refresh, {signal});
+  }
+
+  if (!warm) {
+    syncVisibility();
+    mount();
+    let geometryFrame = null;
+    window.addEventListener('scroll', () => {
+      if (geometryFrame !== null || document.hidden || suspended) return;
+      geometryFrame = requestAnimationFrame(() => {
+        geometryFrame = null;
+        syncVisibility();
+        mount();
+      });
+    }, {signal, passive: true});
+    signal.addEventListener('abort', () => cancelAnimationFrame(geometryFrame), {once: true});
+  }
+  document.addEventListener('visibilitychange', resume, {signal});
   window.addEventListener('studio:theme', refresh, {signal});
   window.addEventListener('studio:language', () => plates.forEach(plate => plate.updateControl()), {signal});
   window.addEventListener('resize', () => {
-    for (const plate of plates) plate.size(plate.window.clientWidth, plate.window.clientHeight);
+    syncVisibility();
+    refresh();
+    mount();
   }, {signal, passive: true});
+  window.addEventListener('online', resume, {signal});
   window.addEventListener('pagehide', event => {
     suspended = true;
+    clearRetry();
     reconcile();
     if (!event.persisted) {
       lifetime.abort();
-      warm.disconnect();
+      warm?.disconnect();
       observer?.disconnect();
       sizes?.disconnect();
     }
   }, {signal});
   window.addEventListener('pageshow', () => {
     suspended = false;
-    refresh();
+    resume();
   }, {signal});
 })();

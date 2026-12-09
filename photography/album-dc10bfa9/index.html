@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -33,7 +33,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   <link rel="stylesheet" href="/assets/studio/photography.613c5f5a2105.css">
   <script defer="" src="/js/photo-viewer.js"></script>
@@ -73,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -105,57 +106,57 @@
 <div class="photo-wall">
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-2-0d152891-1276-4fe1-ad73-daa330e9331b.webp" aria-haspopup="dialog" aria-describedby="caption-1">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-2-0d152891-1276-4fe1-ad73-daa330e9331b.webp" alt="" data-photo-alt-en="" width="2400" height="1600" fetchpriority="high" decoding="async">
+    <a class="photo-print" href="/assets/photos/ddad4fdd94ac6960-1920.webp" aria-haspopup="dialog" aria-describedby="caption-1">
+      <img src="/assets/photos/c2673a6ec8ab6e11-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" fetchpriority="high" decoding="async" srcset="/assets/photos/8c2fe5029090abbb-640.webp 640w, /assets/photos/c2673a6ec8ab6e11-960.webp 960w, /assets/photos/2b1ddffc407e2759-1440.webp 1440w, /assets/photos/ddad4fdd94ac6960-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-2-0d152891-1276-4fe1-ad73-daa330e9331b.webp">
     </a>
     <figcaption id="caption-1"><h2 data-photo-en="">shenquan-2</h2><time datetime="2020-01">2020.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-3-143576e8-0c5b-436f-b0a8-964ee85c6847.webp" aria-haspopup="dialog" aria-describedby="caption-2">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-3-143576e8-0c5b-436f-b0a8-964ee85c6847.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/13d3cb39c4b0ed00-1920.webp" aria-haspopup="dialog" aria-describedby="caption-2">
+      <img src="/assets/photos/c011d7a27f7b6599-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/9633666d2ef7d15b-640.webp 640w, /assets/photos/c011d7a27f7b6599-960.webp 960w, /assets/photos/f72ba4da74230b35-1440.webp 1440w, /assets/photos/13d3cb39c4b0ed00-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-3-143576e8-0c5b-436f-b0a8-964ee85c6847.webp">
     </a>
     <figcaption id="caption-2"><h2 data-photo-en="">shenquan-3</h2><time datetime="2020-01">2020.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-4-7d53f5c2-50db-4eda-9a5d-68fce61133b7.webp" aria-haspopup="dialog" aria-describedby="caption-3">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-4-7d53f5c2-50db-4eda-9a5d-68fce61133b7.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/7e28e2c7be06a693-1920.webp" aria-haspopup="dialog" aria-describedby="caption-3">
+      <img src="/assets/photos/f19a31b70b39155a-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/594832fdc3d42eac-640.webp 640w, /assets/photos/f19a31b70b39155a-960.webp 960w, /assets/photos/1e334db33c15150e-1440.webp 1440w, /assets/photos/7e28e2c7be06a693-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-4-7d53f5c2-50db-4eda-9a5d-68fce61133b7.webp">
     </a>
     <figcaption id="caption-3"><h2 data-photo-en="">shenquan-4</h2><time datetime="2020-01">2020.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-7-f086f77e-270a-4702-9e19-dd8ad0a08701.webp" aria-haspopup="dialog" aria-describedby="caption-4">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-7-f086f77e-270a-4702-9e19-dd8ad0a08701.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/69c229a96051fdb9-1920.webp" aria-haspopup="dialog" aria-describedby="caption-4">
+      <img src="/assets/photos/50c871cf6bb3aa56-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/1c10286ddaa7638e-640.webp 640w, /assets/photos/50c871cf6bb3aa56-960.webp 960w, /assets/photos/66a54e609b60ba91-1440.webp 1440w, /assets/photos/69c229a96051fdb9-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-7-f086f77e-270a-4702-9e19-dd8ad0a08701.webp">
     </a>
     <figcaption id="caption-4"><h2 data-photo-en="">shenquan-7</h2><time datetime="2020-01">2020.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-11-71290b44-f966-4154-917d-1d339ca37923.webp" aria-haspopup="dialog" aria-describedby="caption-5">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-11-71290b44-f966-4154-917d-1d339ca37923.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/4ff255e25a34a055-1920.webp" aria-haspopup="dialog" aria-describedby="caption-5">
+      <img src="/assets/photos/65d8eb6cdf721452-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/b23609e802350561-640.webp 640w, /assets/photos/65d8eb6cdf721452-960.webp 960w, /assets/photos/f6c89e1f19666315-1440.webp 1440w, /assets/photos/4ff255e25a34a055-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-11-71290b44-f966-4154-917d-1d339ca37923.webp">
     </a>
     <figcaption id="caption-5"><h2 data-photo-en="">shenquan-11</h2><time datetime="2026-01">2026.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-12-cd285953-77df-46d5-8228-5e8c1ec5ce58.webp" aria-haspopup="dialog" aria-describedby="caption-6">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-12-cd285953-77df-46d5-8228-5e8c1ec5ce58.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/c9d8987f1f88c82a-1920.webp" aria-haspopup="dialog" aria-describedby="caption-6">
+      <img src="/assets/photos/eee6d51e8793ebd6-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/2273b3ed67ecc088-640.webp 640w, /assets/photos/eee6d51e8793ebd6-960.webp 960w, /assets/photos/5d15908bf8176434-1440.webp 1440w, /assets/photos/c9d8987f1f88c82a-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-12-cd285953-77df-46d5-8228-5e8c1ec5ce58.webp">
     </a>
     <figcaption id="caption-6"><h2 data-photo-en="">shenquan-12</h2><time datetime="2026-01">2026.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-13-62c93936-2bf2-483c-8b59-16a9cefbcb8e.webp" aria-haspopup="dialog" aria-describedby="caption-7">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-13-62c93936-2bf2-483c-8b59-16a9cefbcb8e.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/c3c83abee039c708-1920.webp" aria-haspopup="dialog" aria-describedby="caption-7">
+      <img src="/assets/photos/699469fa97aef6d3-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/658e652dd1ef0dd9-640.webp 640w, /assets/photos/699469fa97aef6d3-960.webp 960w, /assets/photos/6cb2cb501811c41e-1440.webp 1440w, /assets/photos/c3c83abee039c708-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-13-62c93936-2bf2-483c-8b59-16a9cefbcb8e.webp">
     </a>
     <figcaption id="caption-7"><h2 data-photo-en="">shenquan-13</h2><time datetime="2026-01">2026.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/album-dc10bfa9/shenquan-14-cb803747-3831-4278-9609-f7a7043df58a.webp" aria-haspopup="dialog" aria-describedby="caption-8">
-      <img src="/images/photography/albums/album-dc10bfa9/shenquan-14-cb803747-3831-4278-9609-f7a7043df58a.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/3054aca3f5d5b9f2-1920.webp" aria-haspopup="dialog" aria-describedby="caption-8">
+      <img src="/assets/photos/c1f9448c675df198-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/c86b50a4fe241f47-640.webp 640w, /assets/photos/c1f9448c675df198-960.webp 960w, /assets/photos/99331286af802170-1440.webp 1440w, /assets/photos/3054aca3f5d5b9f2-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-14-cb803747-3831-4278-9609-f7a7043df58a.webp">
     </a>
     <figcaption id="caption-8"><h2 data-photo-en="">shenquan-14</h2><time datetime="2026-01">2026.01</time></figcaption>
   </figure>

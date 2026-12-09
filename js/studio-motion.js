@@ -119,5 +119,5 @@
       animations.get(element)?.finish();
     });
   });
-  // Backgrounds are embedded in the shared stylesheet and ready at first paint.
+  // The early theme bootstrap selects the matching immutable background image.
 })();

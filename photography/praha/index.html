@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -33,7 +33,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   <link rel="stylesheet" href="/assets/studio/photography.613c5f5a2105.css">
   <script defer="" src="/js/photo-viewer.js"></script>
@@ -73,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -105,204 +106,204 @@
 <div class="photo-wall">
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/000019-e24498f7-5a49-4f88-b13d-06240c5609d1.webp" aria-haspopup="dialog" aria-describedby="caption-1">
-      <img src="/images/photography/albums/praha/000019-e24498f7-5a49-4f88-b13d-06240c5609d1.webp" alt="" data-photo-alt-en="" width="2400" height="1605" fetchpriority="high" decoding="async">
+    <a class="photo-print" href="/assets/photos/8fcc949dc2b46632-1920.webp" aria-haspopup="dialog" aria-describedby="caption-1">
+      <img src="/assets/photos/6cd9ed127d73a408-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" fetchpriority="high" decoding="async" srcset="/assets/photos/00e4a08a0c9747da-640.webp 640w, /assets/photos/6cd9ed127d73a408-960.webp 960w, /assets/photos/d40709ad94bf8796-1440.webp 1440w, /assets/photos/8fcc949dc2b46632-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/000019-e24498f7-5a49-4f88-b13d-06240c5609d1.webp">
     </a>
     <figcaption id="caption-1"><h2 data-photo-en="">000019</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/000041-b1e56da8-f5e2-431b-ae2e-3d58ed13c6e1.webp" aria-haspopup="dialog" aria-describedby="caption-2">
-      <img src="/images/photography/albums/praha/000041-b1e56da8-f5e2-431b-ae2e-3d58ed13c6e1.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/13283de2c985fc11-1920.webp" aria-haspopup="dialog" aria-describedby="caption-2">
+      <img src="/assets/photos/e01b824998db15fb-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/240802e43024390f-640.webp 640w, /assets/photos/e01b824998db15fb-960.webp 960w, /assets/photos/aca1eaa296917602-1440.webp 1440w, /assets/photos/13283de2c985fc11-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/000041-b1e56da8-f5e2-431b-ae2e-3d58ed13c6e1.webp">
     </a>
     <figcaption id="caption-2"><h2 data-photo-en="">000041</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/000042-cee6dba0-d181-4262-b160-95aa9999b08c.webp" aria-haspopup="dialog" aria-describedby="caption-3">
-      <img src="/images/photography/albums/praha/000042-cee6dba0-d181-4262-b160-95aa9999b08c.webp" alt="" data-photo-alt-en="" width="2400" height="1605" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/556bfb354c7b4468-1920.webp" aria-haspopup="dialog" aria-describedby="caption-3">
+      <img src="/assets/photos/38a64e50ae5d42fd-960.webp" alt="" data-photo-alt-en="" width="1920" height="1284" loading="lazy" decoding="async" srcset="/assets/photos/e794eef272e6a91a-640.webp 640w, /assets/photos/38a64e50ae5d42fd-960.webp 960w, /assets/photos/94f81e449ae8395d-1440.webp 1440w, /assets/photos/556bfb354c7b4468-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/000042-cee6dba0-d181-4262-b160-95aa9999b08c.webp">
     </a>
     <figcaption id="caption-3"><h2 data-photo-en="">000042</h2></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/PRAHA-3-f71165d7-ce2d-4322-b3a9-36b4f16a5b19.webp" aria-haspopup="dialog" aria-describedby="caption-4">
-      <img src="/images/photography/albums/praha/PRAHA-3-f71165d7-ce2d-4322-b3a9-36b4f16a5b19.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/164d739f2d3cf68b-1920.webp" aria-haspopup="dialog" aria-describedby="caption-4">
+      <img src="/assets/photos/f8c6c0e6a1ee91fc-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/cb0b44d737e6ad06-640.webp 640w, /assets/photos/f8c6c0e6a1ee91fc-960.webp 960w, /assets/photos/36743a14afa01133-1440.webp 1440w, /assets/photos/164d739f2d3cf68b-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/PRAHA-3-f71165d7-ce2d-4322-b3a9-36b4f16a5b19.webp">
     </a>
     <figcaption id="caption-4"><h2 data-photo-en="">PRAHA-3</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/PRAHA-8-20aeb778-9663-4cf4-a020-57c2143861c8.webp" aria-haspopup="dialog" aria-describedby="caption-5">
-      <img src="/images/photography/albums/praha/PRAHA-8-20aeb778-9663-4cf4-a020-57c2143861c8.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/a520ef88a4e3ddfa-1920.webp" aria-haspopup="dialog" aria-describedby="caption-5">
+      <img src="/assets/photos/ddc865e2a741b41e-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/0184dbb80a2bbadc-640.webp 640w, /assets/photos/ddc865e2a741b41e-960.webp 960w, /assets/photos/3f09a6f0270f3adb-1440.webp 1440w, /assets/photos/a520ef88a4e3ddfa-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/PRAHA-8-20aeb778-9663-4cf4-a020-57c2143861c8.webp">
     </a>
     <figcaption id="caption-5"><h2 data-photo-en="">PRAHA-8</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/PRAHA-12-b9a095d6-dd29-455d-8cc7-a61251724471.webp" aria-haspopup="dialog" aria-describedby="caption-6">
-      <img src="/images/photography/albums/praha/PRAHA-12-b9a095d6-dd29-455d-8cc7-a61251724471.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/09563a77b0622691-1920.webp" aria-haspopup="dialog" aria-describedby="caption-6">
+      <img src="/assets/photos/48e39a74c85a4696-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/a0f2ca97ee9ec7d4-640.webp 640w, /assets/photos/48e39a74c85a4696-960.webp 960w, /assets/photos/ae85ce8326b6f657-1440.webp 1440w, /assets/photos/09563a77b0622691-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/PRAHA-12-b9a095d6-dd29-455d-8cc7-a61251724471.webp">
     </a>
     <figcaption id="caption-6"><h2 data-photo-en="">PRAHA-12</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/PRAHA-35-de7568cc-1f12-4a8d-ac3b-9ec8e71b99e0.webp" aria-haspopup="dialog" aria-describedby="caption-7">
-      <img src="/images/photography/albums/praha/PRAHA-35-de7568cc-1f12-4a8d-ac3b-9ec8e71b99e0.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/1a58ba697da6bf71-1920.webp" aria-haspopup="dialog" aria-describedby="caption-7">
+      <img src="/assets/photos/d45d792a17c6c584-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/a9ac6f3b3dcade30-640.webp 640w, /assets/photos/d45d792a17c6c584-960.webp 960w, /assets/photos/be45a30ac4434c09-1440.webp 1440w, /assets/photos/1a58ba697da6bf71-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/PRAHA-35-de7568cc-1f12-4a8d-ac3b-9ec8e71b99e0.webp">
     </a>
     <figcaption id="caption-7"><h2 data-photo-en="">PRAHA-35</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-2-b85292af-2382-4003-aeda-fa3c0291fc3b.webp" aria-haspopup="dialog" aria-describedby="caption-8">
-      <img src="/images/photography/albums/praha/prahaD2-1-2-b85292af-2382-4003-aeda-fa3c0291fc3b.webp" alt="" data-photo-alt-en="" width="2400" height="1058" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/d5c723633714706c-1920.webp" aria-haspopup="dialog" aria-describedby="caption-8">
+      <img src="/assets/photos/c9625a8e61cedb3c-960.webp" alt="" data-photo-alt-en="" width="1920" height="846" loading="lazy" decoding="async" srcset="/assets/photos/88dfb7b49cf2a097-640.webp 640w, /assets/photos/c9625a8e61cedb3c-960.webp 960w, /assets/photos/b250d2d290bc39f5-1440.webp 1440w, /assets/photos/d5c723633714706c-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-2-b85292af-2382-4003-aeda-fa3c0291fc3b.webp">
     </a>
     <figcaption id="caption-8"><h2 data-photo-en="">prahaD2-1-2</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-5-efd4a60d-51cf-42c0-9e77-e408380db12a.webp" aria-haspopup="dialog" aria-describedby="caption-9">
-      <img src="/images/photography/albums/praha/prahaD2-1-5-efd4a60d-51cf-42c0-9e77-e408380db12a.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/d747687f585c7d19-1920.webp" aria-haspopup="dialog" aria-describedby="caption-9">
+      <img src="/assets/photos/7e2f9fd4a72ac520-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/585960431e579fc9-640.webp 640w, /assets/photos/7e2f9fd4a72ac520-960.webp 960w, /assets/photos/bf06ad9b646d5b7e-1440.webp 1440w, /assets/photos/d747687f585c7d19-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-5-efd4a60d-51cf-42c0-9e77-e408380db12a.webp">
     </a>
     <figcaption id="caption-9"><h2 data-photo-en="">prahaD2-1-5</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-7-f068a1bf-3525-4979-91be-2f2e00c10998.webp" aria-haspopup="dialog" aria-describedby="caption-10">
-      <img src="/images/photography/albums/praha/prahaD2-1-7-f068a1bf-3525-4979-91be-2f2e00c10998.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/62bd24dfeb23f5c7-1280.webp" aria-haspopup="dialog" aria-describedby="caption-10">
+      <img src="/assets/photos/fbcd28967544b721-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/e93222f019cee502-640.webp 640w, /assets/photos/fbcd28967544b721-960.webp 960w, /assets/photos/62bd24dfeb23f5c7-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-7-f068a1bf-3525-4979-91be-2f2e00c10998.webp">
     </a>
     <figcaption id="caption-10"><h2 data-photo-en="">prahaD2-1-7</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-8-58cf39d2-d371-4414-85c1-aa9557417c82.webp" aria-haspopup="dialog" aria-describedby="caption-11">
-      <img src="/images/photography/albums/praha/prahaD2-1-8-58cf39d2-d371-4414-85c1-aa9557417c82.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/511d6e29cf44b1b8-1920.webp" aria-haspopup="dialog" aria-describedby="caption-11">
+      <img src="/assets/photos/5059714164eb8b8c-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/f4ffe951427870bb-640.webp 640w, /assets/photos/5059714164eb8b8c-960.webp 960w, /assets/photos/1ed0f9bd37dd0b2e-1440.webp 1440w, /assets/photos/511d6e29cf44b1b8-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-8-58cf39d2-d371-4414-85c1-aa9557417c82.webp">
     </a>
     <figcaption id="caption-11"><h2 data-photo-en="">prahaD2-1-8</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-9-78ad7710-785c-48f7-95a4-d3735c3e3b92.webp" aria-haspopup="dialog" aria-describedby="caption-12">
-      <img src="/images/photography/albums/praha/prahaD2-1-9-78ad7710-785c-48f7-95a4-d3735c3e3b92.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/c10ebf685ac4307d-1920.webp" aria-haspopup="dialog" aria-describedby="caption-12">
+      <img src="/assets/photos/121755b07668f433-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/554b9a768c120958-640.webp 640w, /assets/photos/121755b07668f433-960.webp 960w, /assets/photos/2237a87facae3cb5-1440.webp 1440w, /assets/photos/c10ebf685ac4307d-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-9-78ad7710-785c-48f7-95a4-d3735c3e3b92.webp">
     </a>
     <figcaption id="caption-12"><h2 data-photo-en="">prahaD2-1-9</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-10-e25a6b2e-515a-4cac-8aec-b1c1a70e56f2.webp" aria-haspopup="dialog" aria-describedby="caption-13">
-      <img src="/images/photography/albums/praha/prahaD2-1-10-e25a6b2e-515a-4cac-8aec-b1c1a70e56f2.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/45bd8ebfb7ddde03-1920.webp" aria-haspopup="dialog" aria-describedby="caption-13">
+      <img src="/assets/photos/72a5a4c5ef5f04a0-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/47659d84d1d96c75-640.webp 640w, /assets/photos/72a5a4c5ef5f04a0-960.webp 960w, /assets/photos/9693796f70846dda-1440.webp 1440w, /assets/photos/45bd8ebfb7ddde03-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-10-e25a6b2e-515a-4cac-8aec-b1c1a70e56f2.webp">
     </a>
     <figcaption id="caption-13"><h2 data-photo-en="">prahaD2-1-10</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-15-7e5a83e4-03fe-4693-97c1-5145cb05a072.webp" aria-haspopup="dialog" aria-describedby="caption-14">
-      <img src="/images/photography/albums/praha/prahaD2-1-15-7e5a83e4-03fe-4693-97c1-5145cb05a072.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/e9e89e36c032b738-1280.webp" aria-haspopup="dialog" aria-describedby="caption-14">
+      <img src="/assets/photos/da9b42a4cadc9b75-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/735e3566fc8f3a08-640.webp 640w, /assets/photos/da9b42a4cadc9b75-960.webp 960w, /assets/photos/e9e89e36c032b738-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-15-7e5a83e4-03fe-4693-97c1-5145cb05a072.webp">
     </a>
     <figcaption id="caption-14"><h2 data-photo-en="">prahaD2-1-15</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-16-6e3da6f5-3e2e-4108-a3ad-c96ebf78b1c5.webp" aria-haspopup="dialog" aria-describedby="caption-15">
-      <img src="/images/photography/albums/praha/prahaD2-1-16-6e3da6f5-3e2e-4108-a3ad-c96ebf78b1c5.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/373765827f1b8dc5-1920.webp" aria-haspopup="dialog" aria-describedby="caption-15">
+      <img src="/assets/photos/d29359bb48cda59a-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/0e07ef0b3e438b37-640.webp 640w, /assets/photos/d29359bb48cda59a-960.webp 960w, /assets/photos/59b6857d3e0fd2b0-1440.webp 1440w, /assets/photos/373765827f1b8dc5-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-16-6e3da6f5-3e2e-4108-a3ad-c96ebf78b1c5.webp">
     </a>
     <figcaption id="caption-15"><h2 data-photo-en="">prahaD2-1-16</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-17-088e7c24-c433-4e24-b1b4-ae0028b64520.webp" aria-haspopup="dialog" aria-describedby="caption-16">
-      <img src="/images/photography/albums/praha/prahaD2-1-17-088e7c24-c433-4e24-b1b4-ae0028b64520.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/b9b2d4f0f5e37105-1920.webp" aria-haspopup="dialog" aria-describedby="caption-16">
+      <img src="/assets/photos/961202ef58337b57-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/7720b7cacc33b58a-640.webp 640w, /assets/photos/961202ef58337b57-960.webp 960w, /assets/photos/99fa3c2cff1b0390-1440.webp 1440w, /assets/photos/b9b2d4f0f5e37105-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-17-088e7c24-c433-4e24-b1b4-ae0028b64520.webp">
     </a>
     <figcaption id="caption-16"><h2 data-photo-en="">prahaD2-1-17</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-18-912b714c-1b63-4bc9-adf3-2973e00829b8.webp" aria-haspopup="dialog" aria-describedby="caption-17">
-      <img src="/images/photography/albums/praha/prahaD2-1-18-912b714c-1b63-4bc9-adf3-2973e00829b8.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/89818de58c5ece49-1280.webp" aria-haspopup="dialog" aria-describedby="caption-17">
+      <img src="/assets/photos/e67dd4a44ec62be1-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/60727ed234c099a1-640.webp 640w, /assets/photos/e67dd4a44ec62be1-960.webp 960w, /assets/photos/89818de58c5ece49-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-18-912b714c-1b63-4bc9-adf3-2973e00829b8.webp">
     </a>
     <figcaption id="caption-17"><h2 data-photo-en="">prahaD2-1-18</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-20-1b77411f-1d40-4708-af79-f6a8cf34cdd0.webp" aria-haspopup="dialog" aria-describedby="caption-18">
-      <img src="/images/photography/albums/praha/prahaD2-1-20-1b77411f-1d40-4708-af79-f6a8cf34cdd0.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/36f16e551d187da8-1920.webp" aria-haspopup="dialog" aria-describedby="caption-18">
+      <img src="/assets/photos/310a5ee60842a3c3-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/c8606cbd18c57de7-640.webp 640w, /assets/photos/310a5ee60842a3c3-960.webp 960w, /assets/photos/1b0e3b409f7b3ee3-1440.webp 1440w, /assets/photos/36f16e551d187da8-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-20-1b77411f-1d40-4708-af79-f6a8cf34cdd0.webp">
     </a>
     <figcaption id="caption-18"><h2 data-photo-en="">prahaD2-1-20</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-23-d98cd75d-9f25-484c-a14a-d74c6f53892b.webp" aria-haspopup="dialog" aria-describedby="caption-19">
-      <img src="/images/photography/albums/praha/prahaD2-1-23-d98cd75d-9f25-484c-a14a-d74c6f53892b.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/6d4d433bb72823ca-1280.webp" aria-haspopup="dialog" aria-describedby="caption-19">
+      <img src="/assets/photos/87d51694a1eb5411-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/b7858d4ec9217734-640.webp 640w, /assets/photos/87d51694a1eb5411-960.webp 960w, /assets/photos/6d4d433bb72823ca-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-23-d98cd75d-9f25-484c-a14a-d74c6f53892b.webp">
     </a>
     <figcaption id="caption-19"><h2 data-photo-en="">prahaD2-1-23</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD2-1-e2472bfd-bf44-48ad-b651-d28f844851a2.webp" aria-haspopup="dialog" aria-describedby="caption-20">
-      <img src="/images/photography/albums/praha/prahaD2-1-e2472bfd-bf44-48ad-b651-d28f844851a2.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/58b1eb2572dc0444-1920.webp" aria-haspopup="dialog" aria-describedby="caption-20">
+      <img src="/assets/photos/0a1ceb72811b5b09-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/3243ee8a3ce297a0-640.webp 640w, /assets/photos/0a1ceb72811b5b09-960.webp 960w, /assets/photos/e060411e28d87e9b-1440.webp 1440w, /assets/photos/58b1eb2572dc0444-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD2-1-e2472bfd-bf44-48ad-b651-d28f844851a2.webp">
     </a>
     <figcaption id="caption-20"><h2 data-photo-en="">prahaD2-1</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/PRAHAd2-8-9b06cd78-8a0c-46f2-bf90-2571c332b3df.webp" aria-haspopup="dialog" aria-describedby="caption-21">
-      <img src="/images/photography/albums/praha/PRAHAd2-8-9b06cd78-8a0c-46f2-bf90-2571c332b3df.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/3511c06fef83fa51-1920.webp" aria-haspopup="dialog" aria-describedby="caption-21">
+      <img src="/assets/photos/b0753ff9e6cf1585-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/82b57d01c370a946-640.webp 640w, /assets/photos/b0753ff9e6cf1585-960.webp 960w, /assets/photos/edfd09fc5f5498e5-1440.webp 1440w, /assets/photos/3511c06fef83fa51-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/PRAHAd2-8-9b06cd78-8a0c-46f2-bf90-2571c332b3df.webp">
     </a>
     <figcaption id="caption-21"><h2 data-photo-en="">PRAHAd2-8</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-31-eac94e8a-db4f-4415-9f6f-ba278d153750.webp" aria-haspopup="dialog" aria-describedby="caption-22">
-      <img src="/images/photography/albums/praha/prahaD3-31-eac94e8a-db4f-4415-9f6f-ba278d153750.webp" alt="" data-photo-alt-en="" width="1600" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/4b6931f8e65f1a34-1280.webp" aria-haspopup="dialog" aria-describedby="caption-22">
+      <img src="/assets/photos/10bc7c288c394469-960.webp" alt="" data-photo-alt-en="" width="1280" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/3adf23e58865eaa4-640.webp 640w, /assets/photos/10bc7c288c394469-960.webp 960w, /assets/photos/4b6931f8e65f1a34-1280.webp 1280w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-31-eac94e8a-db4f-4415-9f6f-ba278d153750.webp">
     </a>
     <figcaption id="caption-22"><h2 data-photo-en="">prahaD3-31</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work photo-work--small">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-40-7a486ada-645b-426e-a8f8-f3974d946691.webp" aria-haspopup="dialog" aria-describedby="caption-23">
-      <img src="/images/photography/albums/praha/prahaD3-40-7a486ada-645b-426e-a8f8-f3974d946691.webp" alt="" data-photo-alt-en="" width="1800" height="2400" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/35586da33c3243e3-1440.webp" aria-haspopup="dialog" aria-describedby="caption-23">
+      <img src="/assets/photos/5ec1dbbf6dd5b596-960.webp" alt="" data-photo-alt-en="" width="1440" height="1920" loading="lazy" decoding="async" srcset="/assets/photos/6b86dd404e5b5120-640.webp 640w, /assets/photos/5ec1dbbf6dd5b596-960.webp 960w, /assets/photos/35586da33c3243e3-1440.webp 1440w" sizes="(max-width: 900px) calc(73vw - 32px), min(38vw, 53vh)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-40-7a486ada-645b-426e-a8f8-f3974d946691.webp">
     </a>
     <figcaption id="caption-23"><h2 data-photo-en="">prahaD3-40</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-43-0f09c565-3103-4e19-9b0a-8833e073a75e.webp" aria-haspopup="dialog" aria-describedby="caption-24">
-      <img src="/images/photography/albums/praha/prahaD3-43-0f09c565-3103-4e19-9b0a-8833e073a75e.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/02cd99527eb94e75-1920.webp" aria-haspopup="dialog" aria-describedby="caption-24">
+      <img src="/assets/photos/68b9285be8fd20ea-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/02860a936220e914-640.webp 640w, /assets/photos/68b9285be8fd20ea-960.webp 960w, /assets/photos/006f5854ad35dc88-1440.webp 1440w, /assets/photos/02cd99527eb94e75-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-43-0f09c565-3103-4e19-9b0a-8833e073a75e.webp">
     </a>
     <figcaption id="caption-24"><h2 data-photo-en="">prahaD3-43</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-44-98a79acf-9b75-4176-bfee-add54a23fd69.webp" aria-haspopup="dialog" aria-describedby="caption-25">
-      <img src="/images/photography/albums/praha/prahaD3-44-98a79acf-9b75-4176-bfee-add54a23fd69.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/dd003b9c68e00ba4-1920.webp" aria-haspopup="dialog" aria-describedby="caption-25">
+      <img src="/assets/photos/02a135fe860f53c9-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/dd98e689e0d3e4ca-640.webp 640w, /assets/photos/02a135fe860f53c9-960.webp 960w, /assets/photos/9a9bef5e831afc1f-1440.webp 1440w, /assets/photos/dd003b9c68e00ba4-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-44-98a79acf-9b75-4176-bfee-add54a23fd69.webp">
     </a>
     <figcaption id="caption-25"><h2 data-photo-en="">prahaD3-44</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-46-e75c2197-8669-4e78-8b2c-f7be13202b45.webp" aria-haspopup="dialog" aria-describedby="caption-26">
-      <img src="/images/photography/albums/praha/prahaD3-46-e75c2197-8669-4e78-8b2c-f7be13202b45.webp" alt="" data-photo-alt-en="" width="2400" height="1350" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/95bcecc0e9d16b63-1920.webp" aria-haspopup="dialog" aria-describedby="caption-26">
+      <img src="/assets/photos/2b0653d13f9fd505-960.webp" alt="" data-photo-alt-en="" width="1920" height="1080" loading="lazy" decoding="async" srcset="/assets/photos/191ce214804cd9da-640.webp 640w, /assets/photos/2b0653d13f9fd505-960.webp 960w, /assets/photos/550cc4f135398a35-1440.webp 1440w, /assets/photos/95bcecc0e9d16b63-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-46-e75c2197-8669-4e78-8b2c-f7be13202b45.webp">
     </a>
     <figcaption id="caption-26"><h2 data-photo-en="">prahaD3-46</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-49-9c4484cc-6b5d-470f-9e64-9d4067054b1b.webp" aria-haspopup="dialog" aria-describedby="caption-27">
-      <img src="/images/photography/albums/praha/prahaD3-49-9c4484cc-6b5d-470f-9e64-9d4067054b1b.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/1035f2a74f327aa9-1920.webp" aria-haspopup="dialog" aria-describedby="caption-27">
+      <img src="/assets/photos/85bffe507bfc387b-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/ea5c2f9c2977d640-640.webp 640w, /assets/photos/85bffe507bfc387b-960.webp 960w, /assets/photos/5ec056dc081bcae5-1440.webp 1440w, /assets/photos/1035f2a74f327aa9-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-49-9c4484cc-6b5d-470f-9e64-9d4067054b1b.webp">
     </a>
     <figcaption id="caption-27"><h2 data-photo-en="">prahaD3-49</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-62-49fae23a-4075-48d2-aa05-430c4b4c4f22.webp" aria-haspopup="dialog" aria-describedby="caption-28">
-      <img src="/images/photography/albums/praha/prahaD3-62-49fae23a-4075-48d2-aa05-430c4b4c4f22.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/d03d89de7ed7f2cf-1920.webp" aria-haspopup="dialog" aria-describedby="caption-28">
+      <img src="/assets/photos/7eded8d78a6a67d3-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/a32cfe9ba0449fa3-640.webp 640w, /assets/photos/7eded8d78a6a67d3-960.webp 960w, /assets/photos/78b7eac2f1863063-1440.webp 1440w, /assets/photos/d03d89de7ed7f2cf-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-62-49fae23a-4075-48d2-aa05-430c4b4c4f22.webp">
     </a>
     <figcaption id="caption-28"><h2 data-photo-en="">prahaD3-62</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>
   
   <figure class="photo-work">
-    <a class="photo-print" href="/images/photography/albums/praha/prahaD3-63-56d50db8-69a6-4593-b82e-c7249e71f796.webp" aria-haspopup="dialog" aria-describedby="caption-29">
-      <img src="/images/photography/albums/praha/prahaD3-63-56d50db8-69a6-4593-b82e-c7249e71f796.webp" alt="" data-photo-alt-en="" width="2400" height="1600" loading="lazy" decoding="async">
+    <a class="photo-print" href="/assets/photos/19b03ab1c2f1a73d-1920.webp" aria-haspopup="dialog" aria-describedby="caption-29">
+      <img src="/assets/photos/1bafdfe2867df3d8-960.webp" alt="" data-photo-alt-en="" width="1920" height="1280" loading="lazy" decoding="async" srcset="/assets/photos/a0bbb9c8880a6582-640.webp 640w, /assets/photos/1bafdfe2867df3d8-960.webp 960w, /assets/photos/9bb7e05b8342535a-1440.webp 1440w, /assets/photos/19b03ab1c2f1a73d-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 44px), min(72vw, 98vh, 960px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-63-56d50db8-69a6-4593-b82e-c7249e71f796.webp">
     </a>
     <figcaption id="caption-29"><h2 data-photo-en="">prahaD3-63</h2><time datetime="2025-01">2025.01</time></figcaption>
   </figure>

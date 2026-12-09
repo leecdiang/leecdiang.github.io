@@ -1,24 +1,32 @@
 /* Native scrolling works without JS; enhance focus and hints only when needed. */
 (() => {
   const mounted = new WeakSet();
+  function update(views) {
+    // Measure every diagram before writing attributes. A long article can
+    // contain many SVG viewports; interleaved reads/writes force extra layout.
+    const measurements = views.filter(view => {
+      if (view.isConnected) return true;
+      observer?.unobserve(view);
+      return false;
+    }).map(view => ({view, scrollable: view.scrollWidth > view.clientWidth + 1}));
+    for (const {view, scrollable} of measurements) {
+      const figure = view.closest('.v-figure');
+      if (figure) figure.dataset.scrollable = String(scrollable);
+      view.tabIndex = scrollable ? 0 : -1;
+    }
+  }
+  // One observer receives a batch for all diagrams resized in the same frame.
+  const observer = 'ResizeObserver' in window
+    ? new ResizeObserver(entries => update(entries.map(entry => entry.target))) : null;
   function mount() {
+    const added = [];
     document.querySelectorAll('.v-chart-viewport').forEach(view => {
       if (mounted.has(view)) return;
       mounted.add(view);
-      const update = () => {
-        const scrollable = view.scrollWidth > view.clientWidth + 1;
-        view.closest('.v-figure').dataset.scrollable = String(scrollable);
-        view.tabIndex = scrollable ? 0 : -1;
-      };
-      update();
-      if ('ResizeObserver' in window) {
-        const observer = new ResizeObserver(() => {
-          if (!view.isConnected) { observer.disconnect(); return; }
-          update();
-        });
-        observer.observe(view);
-      }
+      added.push(view);
+      observer?.observe(view);
     });
+    update(added);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();

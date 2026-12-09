@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-05P4tBYvl1EOQNu6HP+kVmoAqQRn/GDyXlHJGvk8K2w=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,r=matchMedia("(prefers-color-scheme: dark)"),s=e=>["system","light","dark"].includes(e);let n="system";function c(c){n=s(c)?c:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?r.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:r.matches}))}catch{}}function o(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&s(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();c(t&&t.systemDark===r.matches?t.preference:"system")}const a=performance.getEntriesByType("navigation")[0]?.type;let i=!1;try{i=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===a||"back_forward"!==a&&!i?c("system"):o(),window.StudioThemeState={get preference(){return n},select:c,sync:o}})();</script>
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
   (() => {
     const key = 'leecdiang-language';
@@ -33,7 +33,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.682e23cf9d6e.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
   
   <link rel="stylesheet" href="/assets/studio/photography.613c5f5a2105.css">
   
@@ -73,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.d080b571f571.js"></script>
+  <script defer="" src="/assets/studio/core.4cbab01948c3.js"></script>
   
   
   
@@ -117,13 +118,13 @@
       
       
       <a class="album-cover" href="/photography/album-d92d90ef/">
-        <img src="/images/photography/albums/album-d92d90ef/A78510-27-88bd88f2-ca70-4dbd-8b34-30a33e4c9d68.webp" width="2400" height="1592" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/1ae4f37274ad13c1-960.webp" width="1920" height="1273" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/815cee8dd9fe6623-640.webp 640w, /assets/photos/1ae4f37274ad13c1-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-d92d90ef/A78510-27-88bd88f2-ca70-4dbd-8b34-30a33e4c9d68.webp">
         <span class="album-caption"><span data-photo-en="">清名桥街道所见</span><time datetime="2026-11">2026.11</time><span>6 幅</span></span>
       </a>
       
       
       <a class="album-cover" href="/photography/26-10/">
-        <img src="/images/photography/albums/26-10/000785080021-06b922b5-7582-4cd7-acf3-1c5ee0322500.webp" width="2400" height="1592" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/451cd2e9d4b1f279-960.webp" width="1920" height="1273" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/3466da5b2c7b9aa6-640.webp 640w, /assets/photos/451cd2e9d4b1f279-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/26-10/000785080021-06b922b5-7582-4cd7-acf3-1c5ee0322500.webp">
         <span class="album-caption"><span data-photo-en="">北平 26.10</span><time datetime="2026-10">2026.10</time><span>9 幅</span></span>
       </a>
       
@@ -133,13 +134,13 @@
       
       
       <a class="album-cover" href="/photography/album-ac0b5f7d/">
-        <img src="/images/photography/albums/album-ac0b5f7d/20260516-DSC-9517-47d4d256-8a5b-45e7-856c-783526897540.webp" width="2400" height="1600" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/a9e4600e80294592-960.webp" width="1920" height="1280" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/8a7665e534cc6146-640.webp 640w, /assets/photos/a9e4600e80294592-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-ac0b5f7d/20260516-DSC-9517-47d4d256-8a5b-45e7-856c-783526897540.webp">
         <span class="album-caption"><span data-photo-en="">淘金沟重装穿越阿尼玛东</span><time datetime="2026-05">2026.05</time><span>8 幅</span></span>
       </a>
       
       
       <a class="album-cover" href="/photography/qinggan/">
-        <img src="/2026/06/06/eight-thousand-miles/eight-thousand-miles-20260606.jpg" width="1600" height="1066" alt="塔尔寺院落中的白塔与红衣僧人。" data-photo-alt-en="A red-robed monk beside the white stupas in the courtyard of Kumbum Monastery." loading="lazy" decoding="async">
+        <img src="/assets/photos/ffc2cfe171146ad0-960.webp" width="1920" height="1279" alt="塔尔寺院落中的白塔与红衣僧人。" data-photo-alt-en="A red-robed monk beside the white stupas in the courtyard of Kumbum Monastery." loading="lazy" decoding="async" srcset="/assets/photos/f78a6485a4075081-640.webp 640w, /assets/photos/ffc2cfe171146ad0-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/2026/06/06/eight-thousand-miles/eight-thousand-miles-20260606.jpg">
         <span class="album-caption"><span data-photo-en="Qinghai and Gansu">青甘</span><time datetime="2026-05">2026.05</time><span>5 幅</span></span>
       </a>
       
@@ -149,13 +150,13 @@
       
       
       <a class="album-cover" href="/photography/album-dc10bfa9/">
-        <img src="/images/photography/albums/album-dc10bfa9/shenquan-12-cd285953-77df-46d5-8228-5e8c1ec5ce58.webp" width="2400" height="1600" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/eee6d51e8793ebd6-960.webp" width="1920" height="1280" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/2273b3ed67ecc088-640.webp 640w, /assets/photos/eee6d51e8793ebd6-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-dc10bfa9/shenquan-12-cd285953-77df-46d5-8228-5e8c1ec5ce58.webp">
         <span class="album-caption"><span data-photo-en="">神泉港</span><time datetime="2026-02">2026.02</time><span>8 幅</span></span>
       </a>
       
       
       <a class="album-cover" href="/photography/album-a22e3c4b/">
-        <img src="/images/photography/albums/album-a22e3c4b/diang-4-5dd0b86b-073b-42c2-be74-197a44800af2.webp" width="2400" height="1350" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/2892fcdcf65a2d17-960.webp" width="1920" height="1080" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/ee84486a46f3be36-640.webp 640w, /assets/photos/2892fcdcf65a2d17-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-a22e3c4b/diang-4-5dd0b86b-073b-42c2-be74-197a44800af2.webp">
         <span class="album-caption"><span data-photo-en="">北回归线-南澳</span><time datetime="2026-01">2026.01</time><span>7 幅</span></span>
       </a>
       
@@ -165,13 +166,13 @@
       
       
       <a class="album-cover" href="/photography/album-8a16b5dd/">
-        <img src="/images/photography/albums/album-8a16b5dd/D1-8-5999b275-4863-4f66-adec-de5ec105aaea.webp" width="2400" height="1600" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/76f3a3198bfc25d6-960.webp" width="1920" height="1280" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/1e94a296871e168b-640.webp 640w, /assets/photos/76f3a3198bfc25d6-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/album-8a16b5dd/D1-8-5999b275-4863-4f66-adec-de5ec105aaea.webp">
         <span class="album-caption"><span data-photo-en="">格鲁吉亚</span><time datetime="2025-08">2025.08</time><span>25 幅</span></span>
       </a>
       
       
       <a class="album-cover" href="/photography/praha/">
-        <img src="/images/photography/albums/praha/prahaD3-44-98a79acf-9b75-4176-bfee-add54a23fd69.webp" width="2400" height="1600" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/02a135fe860f53c9-960.webp" width="1920" height="1280" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/dd98e689e0d3e4ca-640.webp 640w, /assets/photos/02a135fe860f53c9-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/praha/prahaD3-44-98a79acf-9b75-4176-bfee-add54a23fd69.webp">
         <span class="album-caption"><span data-photo-en="">Praha</span><time datetime="2025-01">2025.01</time><span>29 幅</span></span>
       </a>
       
@@ -181,7 +182,7 @@
       
       
       <a class="album-cover" href="/photography/paris/">
-        <img src="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp" width="2400" height="1350" alt="" data-photo-alt-en="" loading="lazy" decoding="async">
+        <img src="/assets/photos/370a0934ee5e6222-960.webp" width="1920" height="1080" alt="" data-photo-alt-en="" loading="lazy" decoding="async" srcset="/assets/photos/d96128e78182b668-640.webp 640w, /assets/photos/370a0934ee5e6222-960.webp 960w" sizes="(min-width: 60em) min(60vw, 54rem), (min-width: 36em) 90vw, calc(100vw - 44px)" data-photo-output="web-photo-v1" data-photo-source="/images/photography/albums/paris/2Paris-2-25c2ac14-fe36-4338-8b83-d9dbb10f5269.webp">
         <span class="album-caption"><span data-photo-en="">Paris</span><time datetime="2025-01">2025.01</time><span>28 幅</span></span>
       </a>
       
