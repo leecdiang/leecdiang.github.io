@@ -98,6 +98,7 @@
     documents.set(key, entry);
     return entry.promise;
   }
+  window.StudioNavigation = {warmAbout: () => warm(new URL('/about/', location.href))};
   function canSpeculate() {
     const connection = navigator.connection;
     return !document.hidden && (!connection || (!connection.saveData && !/^(slow-2g|2g|3g)$/.test(connection.effectiveType)));
@@ -146,6 +147,12 @@
         else sessionStorage.removeItem('studio-edge-about');
       } catch {}
     }
+    if (edgeAbout) {
+      // The edge recognizer has finished its own departure, warm or cold.
+      rememberAboutEntry();
+      try { sessionStorage.setItem(entryKey, JSON.stringify({path:url.pathname, at:Date.now(), edge:'forward'})); } catch {}
+      return;
+    }
     // A tap on a cold/slow link is ordinary native navigation. In particular,
     // never delay it for an HTML fetch, speculative CSS, or a decorative asset.
     if (instant() || !main()?.animate || !documents.get(url.pathname + url.search)?.ready) {
@@ -183,6 +190,18 @@
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     reset();
+    // A persisted Home document does not rerun the early entry bootstrap.
+    try {
+      const entry = JSON.parse(sessionStorage.getItem(entryKey) || 'null');
+      if (entry?.edge === 'back' && entry.path === location.pathname && Date.now() - entry.at < 8000) {
+        sessionStorage.removeItem(entryKey);
+        if (!reduced.matches) {
+          root.dataset.routeEnter = 'back';
+          finishEntry();
+        }
+        return;
+      }
+    } catch {}
     if (!instant()) window.StudioMotion?.respond(main(), [{opacity: .4, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 260});
   });
   document.addEventListener('keydown', event => {
@@ -194,7 +213,7 @@
   function finishEntry() {
     const node = main();
     if (!node || !root.hasAttribute('data-route-enter')) return;
-    const animation = node.getAnimations().find(item => item.animationName === 'studio-content-enter');
+    const animation = node.getAnimations().find(item => ['studio-content-enter','studio-edge-enter'].includes(item.animationName));
     if (animation) animation.finished.catch(() => {}).then(() => delete root.dataset.routeEnter);
     else delete root.dataset.routeEnter;
   }

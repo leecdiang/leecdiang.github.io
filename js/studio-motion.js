@@ -34,10 +34,10 @@
   }
   function transitionList(container, mutate) {
     if (!container || instant()) {
-      container?.querySelectorAll('.btc-archive-list > li').forEach(row => animations.get(row)?.cancel());
+      container?.querySelectorAll('.register-year li').forEach(row => animations.get(row)?.cancel());
       mutate(); return;
     }
-    const rows = [...container.querySelectorAll('.btc-archive-list > li')];
+    const rows = [...container.querySelectorAll('.register-year li')];
     const previous = new Map(rows.filter(row => !row.hidden && row.getClientRects().length).map(row => [row, row.getBoundingClientRect()]));
     mutate();
     let visible = 0;
@@ -114,7 +114,7 @@
   window.StudioMotion = {instant, setPopover, transitionList, respond};
   reduced.addEventListener('change', () => {
     if (reduced.matches) feedback.forEach(animation => animation.finish());
-    if (reduced.matches) document.querySelectorAll('.btc-archive-list > li').forEach(row => animations.get(row)?.cancel());
+    if (reduced.matches) document.querySelectorAll('.register-year li').forEach(row => animations.get(row)?.cancel());
     document.querySelectorAll('.btc-orrery-menu-pop').forEach(element => {
       animations.get(element)?.finish();
     });

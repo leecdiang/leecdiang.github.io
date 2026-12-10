@@ -1,181 +1,209 @@
-/* Hidden Home–About edge navigation. Native scroll remains unmodified. */
+/* A native document hand-off at the settled Home / About edge. */
 (() => {
   const link = document.querySelector('.studio-home .home-actions a.home-primary[href="/about/"]');
-  if (!link) {
-    if (!document.body.classList?.contains('studio-about') || !hasGestureEntry()) return;
-  }
+  if (!link && (!document.body.classList?.contains('studio-about') || !gestureEntry())) return;
+  const root = document.documentElement;
+  const main = document.getElementById('main-content');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const direction = link ? 1 : -1;
+  const EDGE = 3, NEW_BURST = 235, RELEASE = 95, REBOUND = 360, LEAVE = 145;
+  const clock = () => performance.now();
+  let readyAt = clock() + 620, lastWheel = -Infinity, lastScroll = -Infinity;
+  let distance = edgeDistance(), gesture = null, timer = 0, frame = 0;
+  let wheelContinuation = null;
+  let state = 'idle', offset = 0, animation = null;
 
-  function hasGestureEntry() {
+  function gestureEntry() {
     try {
       const storage = window.sessionStorage;
       const at = Number(storage.getItem('studio-edge-about'));
       storage.removeItem('studio-edge-about');
-      const history = window.history;
-      if (history.state?.studioEdgeAbout === true) return true;
+      if (window.history.state?.studioEdgeAbout === true) return true;
       const age = Date.now() - at;
       if (age < 0 || age >= 8000 || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return false;
       const from = new URL(document.referrer);
       if (from.origin !== window.location.origin || from.pathname !== '/') return false;
-      history.replaceState({...history.state, studioEdgeAbout: true}, '');
+      window.history.replaceState({...window.history.state, studioEdgeAbout: true}, '');
       return true;
-    } catch {
-      return false;
-    }
+    } catch { return false; }
   }
-  const root = document.documentElement;
-  const QUIET = 240, ARM_DELAY = 700, BOTTOM = 3;
-  const SCROLL_QUIET = 180, SETTLE_LIMIT = 1200;
-  let readyAt = performance.now() + ARM_DELAY;
-  let lastScroll = -Infinity, lastWheel = -Infinity;
-  let observedDistance = edgeDistance();
-  let burst = null, touch = null, settle = 0, locked = false;
-  const clock = () => performance.now();
   function edgeDistance() {
     const el = document.scrollingElement;
-    if (!el) return Infinity;
     return link ? el.scrollHeight - el.clientHeight - el.scrollTop : el.scrollTop;
   }
-  const atEdge = () => Math.abs(edgeDistance()) <= BOTTOM;
-  function interactive(target) {
-    return !!target?.closest?.('a,button,input,textarea,select,summary,[role="button"],[role="slider"],[contenteditable],dialog,[data-no-transition]');
-  }
-  function nestedScroller(target, dx, dy) {
+  function excluded(target) {
+    if (target?.closest?.('a,button,input,textarea,select,summary,dialog,[role="button"],[role="slider"],[contenteditable],[data-no-transition]')) return true;
     for (let el = target; el && el !== document.body && el !== root; el = el.parentElement) {
       if (el.nodeType !== 1) continue;
       const style = getComputedStyle(el);
-      if ((dy && /auto|scroll|overlay/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 2) ||
-          (dx && /auto|scroll|overlay/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 2)) return true;
+      if ((/auto|scroll|overlay/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 2) ||
+          (/auto|scroll|overlay/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 2)) return true;
     }
     return false;
   }
-  function clearGesture() {
-    clearTimeout(settle); settle = 0; burst = null; touch = null;
+  function eligible() {
+    return state !== 'committing' && !document.hidden && (link || !window.location.hash) &&
+      (window.visualViewport?.scale ?? 1) <= 1.01 && clock() >= readyAt &&
+      !root.hasAttribute('data-route-leaving') && !root.hasAttribute('data-route-enter');
+  }
+  function settled() { return Math.abs(edgeDistance()) <= EDGE && clock() - lastScroll >= 140; }
+  function stop() {
+    clearTimeout(timer);
+    window.cancelAnimationFrame(frame); frame = 0;
+    animation?.cancel(); animation = null;
   }
   function reset() {
-    clearGesture(); locked = false; lastWheel = lastScroll = -Infinity;
-    observedDistance = edgeDistance();
-    readyAt = clock() + ARM_DELAY;
+    stop(); gesture = null; wheelContinuation = null; state = 'idle'; offset = 0;
+    main.style.removeProperty('transform');
   }
-  function eligible() {
-    return !locked && !document.hidden && (link || !window.location.hash) && (window.visualViewport?.scale ?? 1) <= 1.01 && clock() >= readyAt &&
-      !root.hasAttribute('data-route-pending') && !root.hasAttribute('data-route-leaving');
+  function currentOffset() {
+    if (!animation) return offset;
+    // Sample only when interrupting a transition, never on every input event.
+    const transform = getComputedStyle(main).transform;
+    return transform && transform !== 'none' ? new DOMMatrixReadOnly(transform).m42 : 0;
+  }
+  const translate = value => `translate3d(0,${value}px,0)`;
+  function release(keepWheel = false) {
+    if (keepWheel !== true) wheelContinuation = null;
+    if (!gesture) return;
+    const previous = gesture, from = offset;
+    reset();
+    // Wheel devices supply no release event. Rebound promptly, but retain
+    // evidence from this qualified burst until its inter-event window ends.
+    if (keepWheel === true && previous.kind === 'wheel') wheelContinuation = previous;
+    if (!from || reduce.matches || !main.animate) return;
+    state = 'returning';
+    animation = main.animate([{transform:translate(from)}, {transform:translate(0)}],
+      {duration:REBOUND, easing:'cubic-bezier(.17,.78,.22,1)'});
+    timer = setTimeout(reset, REBOUND);
+  }
+  function begin(kind, target) {
+    if (!eligible() || distance > EDGE || !settled() || excluded(target)) return false;
+    const baseline = currentOffset();
+    reset(); state = 'pulling'; offset = baseline;
+    gesture = {kind, target, start:clock(), sum:0, peak:0, count:0, paintedFrom:0, baseline, native:false};
+    return true;
+  }
+  function paint(event, resistance) {
+    // If the browser owns the overscroll sequence, leave its rubber band alone.
+    if (event.cancelable && !gesture.native) event.preventDefault();
+    else gesture.native = true;
+    if (reduce.matches || gesture.native || edgeDistance() < -EDGE) {
+      offset = 0; main.style.removeProperty('transform'); return;
+    }
+    const travel = 1 - Math.exp(-(gesture.sum - gesture.paintedFrom) / resistance);
+    offset = gesture.baseline + (-direction * 42 - gesture.baseline) * travel;
+    if (!frame) frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      if (gesture && !gesture.native) main.style.transform = translate(offset);
+    });
   }
   function navigate() {
-    if (!eligible() || !atEdge()) { clearGesture(); return; }
-    clearGesture(); locked = true;
-    root.dataset.input = 'pointer';
-    if (!link) {
+    if (link) {
+      root.setAttribute('data-edge-about', '');
+      try { link.click(); } finally { root.removeAttribute('data-edge-about'); }
+    } else {
+      try { window.sessionStorage.setItem('studio-route-entry', JSON.stringify({path:'/', at:Date.now(), edge:'back'})); } catch {}
       window.history.back();
-      return;
     }
-    // Let the ordinary route hand-off mark only this committed gesture entry.
-    root.setAttribute('data-edge-about', '');
-    try { link.click(); }
-    finally { root.removeAttribute('data-edge-about'); }
+    // A cancelled/unavailable browser navigation must leave a usable document.
+    timer = setTimeout(reset, 800);
   }
-  function commitWhenStill(deadline) {
-    if (!eligible() || clock() > deadline || edgeDistance() > BOTTOM) { clearGesture(); return; }
-    if (atEdge() && clock() - lastScroll >= SCROLL_QUIET) { navigate(); return; }
-    // Safari may report a scroll position outside the page while rebounding.
-    settle = setTimeout(() => commitWhenStill(deadline), 60);
+  function commit(deadline) {
+    if (!gesture || state !== 'armed' || !eligible() || edgeDistance() > EDGE || clock() >= deadline) { release(); return; }
+    if (!settled()) { timer = setTimeout(() => commit(deadline), 40); return; }
+    const from = offset;
+    stop(); gesture = null; state = 'committing'; root.dataset.input = 'pointer';
+    if (reduce.matches || !main.animate) { navigate(); return; }
+    animation = main.animate([{transform:translate(from), opacity:1},
+      {transform:translate(from - direction * 27), opacity:.46}],
+      {duration:LEAVE, easing:'cubic-bezier(.28,.12,.65,1)', fill:'forwards'});
+    timer = setTimeout(() => {
+      if (settled()) navigate();
+      else reset();
+    }, LEAVE);
+  }
+  function finish(delay) {
+    clearTimeout(timer);
+    const deadline = clock() + 1200;
+    timer = setTimeout(() => state === 'armed' ? commit(deadline) : release(true), delay);
+  }
+  function arm() {
+    state = 'armed';
+    if (gesture.armedAt !== undefined) return;
+    gesture.armedAt = clock();
+    if (link) window.StudioNavigation?.warmAbout();
   }
   function wheel(event) {
-    const mode = event.deltaMode; // Read mode before deltas (legacy browser normalization).
-    const now = clock(), gap = now - lastWheel;
-    lastWheel = now;
+    const now = clock(), fresh = now - lastWheel >= NEW_BURST, mode = event.deltaMode;
     const dy = event.deltaY * direction;
-    // A burst must start after the document settles at its edge.
-    if (gap > QUIET) { clearGesture(); }
-    if (touch || !eligible() || !event.isTrusted || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || dy <= 0 ||
-        Math.abs(event.deltaX) > dy * .5 ||
-        interactive(event.target)) { clearGesture(); return; }
-    if (gap > QUIET) {
-      if (!atEdge() || observedDistance > BOTTOM || now - lastScroll < 140 ||
-          nestedScroller(event.target, event.deltaX, dy)) return;
-      burst = {start: now, sum: 0, peak: 0, count: 0, armed: false, mode, target: event.target};
+    lastWheel = now;
+    if (!eligible() || !event.isTrusted || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        !(dy > 0) || Math.abs(event.deltaX) > dy * .5) { release(); return; }
+    if (fresh || (!gesture && wheelContinuation)) {
+      const previous = fresh ? null : wheelContinuation;
+      if (!begin('wheel', event.target)) { release(); return; }
+      if (previous && previous.mode === mode) {
+        gesture.start = previous.start; gesture.sum = gesture.paintedFrom = previous.sum;
+        gesture.peak = previous.peak; gesture.count = previous.count;
+      }
+      gesture.mode = mode;
     }
-    // A burst already started at a settled edge may briefly overshoot it.
-    if (!burst || edgeDistance() > BOTTOM || burst.mode !== mode) { clearGesture(); return; }
-    if (event.target !== burst.target) {
-      if (nestedScroller(event.target, event.deltaX, dy)) { clearGesture(); return; }
-      burst.target = event.target;
-    }
-    const value = dy * (mode === 1 ? 16 : mode === 2 ? innerHeight : 1);
-    if (!Number.isFinite(value)) { clearGesture(); return; }
-    if (!burst.armed) {
-      if (now - burst.start > 480) { clearGesture(); return; }
-      burst.sum += value; burst.peak = Math.max(burst.peak, value); burst.count++;
-      // Strong early impulse plus accumulated travel; a long low-amplitude
-      // momentum tail cannot independently qualify. Line/page wheels use
-      // separate thresholds rather than treating units as CSS pixels.
-      burst.armed = mode === 2 ? burst.sum >= innerHeight :
-        mode === 1 ? burst.sum >= 120 && burst.count >= 2 :
-        burst.sum >= 120 && burst.peak >= 32 && burst.count >= 2;
-    }
-    if (burst.armed) {
-      clearTimeout(settle);
-      // Wait for the gesture to settle before changing documents so residual
-      // momentum is less likely to scroll the beginning of About.
-      const deadline = now + SETTLE_LIMIT;
-      settle = setTimeout(() => commitWhenStill(deadline), QUIET);
-    }
+    if (gesture?.kind !== 'wheel') return;
+    if (edgeDistance() > EDGE || (event.target !== gesture.target && excluded(event.target)) ||
+        (state !== 'armed' && now - gesture.start > 500)) { release(); return; }
+    gesture.target = event.target;
+    gesture.sum += dy * (mode === 1 ? 16 : mode === 2 ? innerHeight : 1);
+    gesture.count++; gesture.peak = Math.max(gesture.peak, dy);
+    paint(event, mode === 0 ? 100 : 84);
+    const deliberatePixels = (gesture.peak >= 28 && gesture.sum >= 156) ||
+      (dy >= 18 && dy >= gesture.peak * .85 && gesture.sum >= 205 && gesture.count >= 5);
+    if (mode === 2 || (gesture.count >= 2 && (mode === 1 ? gesture.sum >= 128 : deliberatePixels))) arm();
+    // Commit as the impulse subsides. A long tail cannot prolong the wait.
+    finish(gesture.armedAt ? Math.max(0, Math.min(RELEASE, 145 - (now - gesture.armedAt))) : RELEASE);
   }
   function start(event) {
-    clearGesture();
-    if (!eligible() || !event.isTrusted || event.defaultPrevented || event.touches.length !== 1 ||
-        !atEdge() || clock() - lastScroll < SCROLL_QUIET || interactive(event.target) ||
-        nestedScroller(event.target, 0, 1)) return;
-    const point = event.touches[0];
-    if (point.clientX < 24 || point.clientX > innerWidth - 24) return;
-    touch = {id: point.identifier, x: point.clientX, y: point.clientY, at: clock(), dy: 0};
+    if (state === 'committing') return;
+    release();
+    if (!event.isTrusted || event.defaultPrevented || event.touches.length !== 1) return;
+    const p = event.touches[0];
+    if (p.clientX < 24 || p.clientX > innerWidth - 24 || !begin('touch', event.target)) return;
+    Object.assign(gesture, {id:p.identifier, x:p.clientX, y:p.clientY, high:0});
   }
   function move(event) {
-    if (!touch) return;
-    if (!event.isTrusted || event.defaultPrevented || event.touches.length !== 1 || !eligible()) { clearGesture(); return; }
-    const point = event.touches[0];
-    const dx = point.clientX - touch.x, dy = (touch.y - point.clientY) * direction;
-    if (point.identifier !== touch.id || dy < -10 ||
-        (Math.abs(dx) > 24 && Math.abs(dx) > dy * .6) ||
-        dy < touch.dy - 20) { clearGesture(); return; }
-    touch.dy = Math.max(touch.dy, dy);
+    if (gesture?.kind !== 'touch') return;
+    const p = event.touches[0];
+    if (!eligible() || !event.isTrusted || event.defaultPrevented || event.touches.length !== 1 || p.identifier !== gesture.id) { release(); return; }
+    const dy = (gesture.y - p.clientY) * direction, dx = Math.abs(p.clientX - gesture.x);
+    if (dy < -3 || (dx > 7 && dx > dy * .65) || dy < gesture.high - 16 || edgeDistance() > EDGE) { release(); return; }
+    if (dy <= 0) return;
+    gesture.sum = dy; gesture.high = Math.max(gesture.high, dy);
+    paint(event, 72);
+    if (dy >= Math.max(94,Math.min(145,innerHeight * .145))) arm();
+    else state = 'pulling';
   }
   function end(event) {
-    if (!touch) return;
-    const gesture = touch; touch = null;
-    const point = [...event.changedTouches].find(p => p.identifier === gesture.id);
-    if (!point || !event.isTrusted || event.defaultPrevented || event.touches.length || !eligible() ||
-        edgeDistance() > BOTTOM || gesture.dy <= 0) return;
-    const dy = (gesture.y - point.clientY) * direction, dx = Math.abs(point.clientX - gesture.x);
-    const threshold = Math.max(80, Math.min(140, innerHeight * .14));
-    if (clock() - gesture.at <= 700 && dy >= threshold &&
-        dx <= dy * .45 && gesture.dy <= dy + 20) {
-      const deadline = clock() + SETTLE_LIMIT;
-      settle = setTimeout(() => commitWhenStill(deadline), QUIET);
-    }
+    if (gesture?.kind !== 'touch') return;
+    const p = [...event.changedTouches].find(p => p.identifier === gesture.id);
+    if (!p || !eligible() || !event.isTrusted || event.touches.length || clock() - gesture.start > 1200 ||
+        (gesture.y - p.clientY) * direction < gesture.high - 16) { release(); return; }
+    finish(gesture.native ? RELEASE : 16);
   }
-  window.addEventListener('wheel', wheel, {passive: true});
+  function restore() { reset(); distance = edgeDistance(); lastWheel = lastScroll = -Infinity; readyAt = clock() + 620; }
+  window.addEventListener('wheel', wheel, {passive:false});
+  window.addEventListener('touchstart', start, {passive:true});
+  window.addEventListener('touchmove', move, {passive:false});
+  window.addEventListener('touchend', end, {passive:true});
+  window.addEventListener('touchcancel', release, {passive:true});
   window.addEventListener('scroll', () => {
-    // Compositor scrolling can reach the edge before the wheel listener runs.
-    if (observedDistance > BOTTOM) clearGesture();
-    observedDistance = edgeDistance();
-    lastScroll = clock();
-  }, {passive: true});
-  window.addEventListener('touchstart', start, {passive: true});
-  window.addEventListener('touchmove', move, {passive: true});
-  window.addEventListener('touchend', end, {passive: true});
-  window.addEventListener('touchcancel', clearGesture, {passive: true});
-  window.addEventListener('pointerdown', clearGesture, {passive: true});
-  window.addEventListener('resize', () => {
-    clearGesture();
-    observedDistance = edgeDistance();
-  }, {passive: true});
-  window.addEventListener('pageshow', reset);
-  window.addEventListener('pagehide', reset);
-  document.addEventListener('visibilitychange', reset);
-  document.addEventListener('keydown', event => {
-    clearGesture();
-    if (event.key === 'Escape') reset();
-  });
+    distance = edgeDistance(); lastScroll = clock();
+    if (distance > EDGE) release();
+  }, {passive:true});
+  window.addEventListener('resize', restore, {passive:true});
+  window.addEventListener('pagehide', restore);
+  window.addEventListener('pageshow', restore);
+  document.addEventListener('visibilitychange', restore);
+  document.addEventListener('keydown', reset);
+  document.addEventListener('click', () => { if (!root.hasAttribute('data-edge-about')) reset(); }, true);
+  reduce.addEventListener('change', restore);
 })();

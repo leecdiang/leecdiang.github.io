@@ -503,8 +503,10 @@
     ctx.arc(cx, cy, r, Math.PI - lon0 * DEG, Math.PI - lon1 * DEG, !anti);
   }
 
+  var labelFamily = cssVar('--font-ui', 'system-ui, sans-serif');
+
   function setFont(ctx, size, weight) {
-    ctx.font = (weight ? weight + ' ' : '') + size + 'px -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif';
+    ctx.font = (weight ? weight + ' ' : '') + size + 'px ' + labelFamily;
   }
 
   function setSymbolFont(ctx, size) {

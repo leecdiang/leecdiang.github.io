@@ -34,8 +34,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.80ae8011240e.css">
-  <link rel="stylesheet" data-studio-archive-style="" href="/assets/studio/archive.0ce8b0c84721.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.5dd7d51a8e0d.css">
+  <link rel="stylesheet" data-studio-archive-style="" href="/assets/studio/archive.d4f562e297bb.css">
   
   
   
@@ -71,9 +71,9 @@
   
   
   
-  <script defer="" src="/assets/studio/core.02b9766622ab.js"></script>
+  <script defer="" src="/assets/studio/core.6a964625c745.js"></script>
   
-  <script defer="" src="/assets/studio/archive-art.19f5c2afde7c.js"></script>
+  <script defer="" src="/assets/studio/archive-filter.df7df665074f.js"></script>
   
   
   
@@ -106,53 +106,40 @@
   
   
 
+<div class="reading-register archive-reading-plane" data-editorial-index="">
+  <h1>文章</h1>
 
-
-<div class="post-block archive-reading-plane editorial-index" data-editorial-index="">
-  <header class="btc-archive-heading">
-    <h1>文章</h1>
-    <p><span>2 篇文章</span><span aria-hidden="true"> · </span><span translate="no">2025</span></p>
-    <a class="archive-skip" href="#archive-index" data-archive-search="" hidden=""><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><span>查找文章</span></a>
-  </header>
-
-  <nav class="editorial-categories" aria-label="按主题筛选文章">
-    
-    <a class="editorial-category" href="?category=technology#archive-index" data-archive-section="technology" data-section-label="技术" data-no-transition="" aria-controls="archive-index">
-      <span class="editorial-category-name"><span data-copy-en="Technology">技术</span></span>
-      <span class="editorial-category-count">0<span class="sr-only"> 篇文章</span></span>
-    </a>
-    
-    <a class="editorial-category" href="?category=everyday#archive-index" data-archive-section="everyday" data-section-label="实践" data-no-transition="" aria-controls="archive-index">
-      <span class="editorial-category-name"><span data-copy-en="Practice">实践</span></span>
-      <span class="editorial-category-count">1<span class="sr-only"> 篇文章</span></span>
-    </a>
-    
-    <a class="editorial-category" href="?category=photography#archive-index" data-archive-section="photography" data-section-label="影像" data-no-transition="" aria-controls="archive-index">
-      <span class="editorial-category-name"><span data-copy-en="Photography">影像</span></span>
-      <span class="editorial-category-count">1<span class="sr-only"> 篇文章</span></span>
-    </a>
-    
-  </nav>
-  <noscript><p class="archive-noscript"><a href="#archive-index">完整目录</a> · <a href="/categories/">所有分类</a></p></noscript>
+  <div class="register-tools" inert="">
+    <nav class="register-categories" aria-label="按主题筛选文章">
+      <a href="/archives/2025/" data-section="all" aria-current="true" data-no-transition="">全部</a>
+      
+      <a href="?category=technology" data-section="technology" data-copy-en="Technology" data-no-transition="">技术</a>
+      
+      <a href="?category=everyday" data-section="everyday" data-copy-en="Practice" data-no-transition="">实践</a>
+      
+      <a href="?category=photography" data-section="photography" data-copy-en="Photography" data-no-transition="">影像</a>
+      
+    </nav>
+    <button class="register-icon register-search-toggle" type="button" aria-label="查找文章" aria-controls="register-search" aria-expanded="false">
+      <svg class="studio-glyph studio-glyph--search" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.2" cy="10.2" r="6.8"></circle><path d="m15.3 15.3 5 5"></path></svg><svg class="studio-glyph studio-glyph--close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12 M18 6 6 18"></path></svg>
+    </button>
+    <form id="register-search" role="search" hidden="">
+      <label class="sr-only" for="archive-query">查找文章</label>
+      <input id="archive-query" type="search" name="q" placeholder="查找文章" autocomplete="off" spellcheck="false">
+    </form>
+  </div>
+  <noscript><p><a href="/categories/">按分类浏览文章</a></p></noscript>
 
   
 
-  <section class="editorial-archive" id="archive-index" aria-labelledby="archive-index-heading" tabindex="-1">
-    <div class="editorial-section-heading editorial-list-heading">
-      <h2 id="archive-index-heading" data-copy-en="Index">完整目录</h2>
-      <span class="editorial-total">2 篇文章</span>
+  <div class="register-results" id="archive-index">
+    <output class="register-status" data-site-dynamic="" aria-live="polite" aria-atomic="true"></output>
+    <div class="register-empty" hidden="">
+      <p>没有匹配文章，可更换关键词或清除筛选。</p>
+      <button type="button">清除筛选</button>
     </div>
-    <div class="editorial-list-tools">
-    <nav class="archive-categories" aria-label="按主题筛选文章" hidden="">
-      <button type="button" data-section="all" aria-pressed="true">全部</button>
-      <button type="button" data-section="everyday" aria-pressed="false">实践</button><button type="button" data-section="photography" aria-pressed="false">影像</button>
-    </nav>
-    <div class="editorial-search-slot"></div>
-    </div>
-    <div class="editorial-results">
-      
-      
-      
+    
+    
       
       
       
@@ -160,44 +147,37 @@
       
         
         
-          
-          <section class="btc-archive-year" aria-labelledby="archive-year-2025">
-            <h3 id="archive-year-2025"><span class="archive-year-number" translate="no">2025</span><span class="archive-year-count sr-only" data-site-dynamic="">2 篇</span></h3>
-        
-        
-        
-        
-        <section class="archive-month" aria-labelledby="archive-month-2025-10">
-          <h4 id="archive-month-2025-10" data-copy-en="October">十月</h4>
-          <ul class="btc-archive-list">
+        <section class="register-year" aria-labelledby="archive-year-2025">
+          <h2 id="archive-year-2025" translate="no">2025</h2>
+          <ul>
       
-          <li data-section="everyday" data-search-description="MacBook Air M4 15寸 扩容1tb记录以及建议" data-search-tags="Apple MacBook 硬盘扩容 扩容 MacBookAir Silicon ">
-            <a class="btc-archive-row" href="/2025/10/13/macbook-air-m4-ssd-upgrade/">
-              <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">MacBook Air M4 15寸扩容记录</span></span>
-              <time datetime="2025-10-13T09:15:00+08:00" aria-label="2025年10月13日" translate="no">10.13</time>
-              <span class="btc-archive-category sr-only">实践</span>
-            </a>
-          </li>
+            <li data-section="everyday" data-search-description="MacBook Air M4 15寸 扩容1tb记录以及建议" data-search-tags="Apple MacBook 硬盘扩容 扩容 MacBookAir Silicon ">
+              <a class="register-row" href="/2025/10/13/macbook-air-m4-ssd-upgrade/">
+                <span class="archive-copy" lang="zh-CN">MacBook Air M4 15寸扩容记录</span>
+                <time datetime="2025-10-13T09:15:00+08:00" aria-label="2025年10月13日">10.13</time>
+              </a>
+            </li>
+      
+    
       
       
       
       
       
-          <li data-section="photography" data-search-description="这是我的第一篇博文，用于测试 hexo + next 部署的相关功能" data-search-tags="Hexo 个人博客 ">
-            <a class="btc-archive-row" href="/2025/10/01/hello-world/">
-              <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">你好！欢迎👏</span></span>
-              <time datetime="2025-10-01T09:15:00+08:00" aria-label="2025年10月01日" translate="no">10.01</time>
-              <span class="btc-archive-category sr-only">影像</span>
-            </a>
-          </li>
-      </ul></section></section>
-      
-    </div>
-  </section>
+            <li data-section="photography" data-search-description="这是我的第一篇博文，用于测试 hexo + next 部署的相关功能" data-search-tags="Hexo 个人博客 ">
+              <a class="register-row" href="/2025/10/01/hello-world/">
+                <span class="archive-copy" lang="zh-CN">你好！欢迎👏</span>
+                <time datetime="2025-10-01T09:15:00+08:00" aria-label="2025年10月01日">10.01</time>
+              </a>
+            </li>
+      </ul></section>
+    
+  </div>
 </div>
 
   
 
+    
 </main>
   <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
 

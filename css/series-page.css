@@ -1,8 +1,4 @@
-/* =========================================================
-   系列落地页 — 智算互联
-   Using the same glass-morphism design language as main site
-   ========================================================= */
-
+/* 智算互联系列主页与三篇文章共用的导航。 */
 .series-hero {
   margin-bottom: 40px;
   padding: 20px 0;
@@ -18,13 +14,11 @@
 }
 
 .series-hero-title {
-  font-size: 1.6em;
-  font-weight: 700;
+  font-size: var(--type-page);
+  font-weight: 550;
   color: var(--text-primary) !important;
   margin: 0 0 16px 0;
   line-height: 1.3;
-  letter-spacing: -0.02em;
-  text-shadow: 0 1px 2px var(--shadow-inset);
 }
 
 .series-hero-desc {
@@ -70,42 +64,27 @@
   text-decoration: underline;
 }
 
-.series-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 18px;
-  background: var(--surface-soft) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--accent) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-radius: 50px;
-  font-size: 0.85em;
-  font-weight: 500;
-  text-decoration: none !important;
-  box-shadow: 0 4px 10px var(--shadow);
-  transition: all 0.25s;
-  margin-top: 12px;
+.btc-card-date {
+  font-family: var(--font-mono);
 }
 
-.series-btn:hover {
-  background: var(--surface-card) !important;
-  color: var(--accent-strong) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px var(--shadow-strong);
-  border-color: var(--border) !important;
+.series-btn, .series-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--utility-target);
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: var(--type-control);
+  font-weight: 500;
+  text-underline-offset: .25em;
 }
+.series-btn { margin-top: 12px; }
 
 /* --- Footer note --- */
 .series-footer-note {
   margin-top: 48px;
-  padding: 20px 24px;
-  background: var(--surface-soft) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle) !important;
-  border-radius: 10px;
-  box-shadow: 0 4px 16px var(--shadow);
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .series-footer-note p {
@@ -140,40 +119,10 @@
   justify-content: space-between;
 }
 
-.series-nav__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 16px;
-  background: var(--surface-soft) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-subtle) !important;
-  border-radius: 50px;
-  font-size: 0.85em;
-  font-weight: 500;
-  color: var(--accent) !important;
-  text-decoration: none !important;
-  border-bottom: none !important;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.series-nav__link:hover {
-  background: var(--surface-card) !important;
-  color: var(--accent-strong) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px var(--shadow);
-}
-
 @media (max-width: 767px) {
   .series-nav {
     flex-direction: column;
     align-items: center;
     gap: 8px;
-  }
-
-  .series-hero-title {
-    font-size: 1.3em;
   }
 }

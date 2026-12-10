@@ -1,0 +1,72 @@
+/* Mechanism previews. Motion encodes order only; no duration is a measurement. */
+.archive-art{position:relative;min-width:0;margin:0;color:var(--muted);container-type:inline-size;--art-rule:color-mix(in srgb,var(--muted) 58%,transparent);--art-cycle:8s}
+.archive-art>svg{display:block;width:100%;height:auto;overflow:visible}
+.archive-art-label{fill:var(--muted);font:11px/1.2 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.025em}
+.archive-art-kicker{font-size:10px;letter-spacing:.11em}
+.archive-art-small{font-size:9px;letter-spacing:.055em}
+.archive-art--rdma .archive-art-label,.archive-art--inference .archive-art-label{font-size:13px}
+.archive-art--rdma .archive-art-small{font-size:11px}
+.archive-art--inference .archive-art-small{font-size:12px}
+.archive-art-rule,.archive-art-node,.archive-art-memory,.archive-art-token-outline{fill:none;stroke:var(--art-rule);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.archive-art-node{fill:var(--paper);stroke:var(--muted);stroke-opacity:.65}
+.archive-art-rule path,.archive-art-node rect,.archive-art-token-outline rect{vector-effect:non-scaling-stroke}
+.archive-art-memory{stroke-width:2;stroke-opacity:.7}
+.archive-art-source{fill:none;stroke:var(--chart-blue);stroke-width:3;stroke-linecap:round}
+.archive-art-destination{fill:none;stroke:var(--chart-amber);stroke-width:3;stroke-linecap:round}
+.archive-art-packet{fill:var(--chart-blue);opacity:0;transform:translateX(82px)}
+.archive-art-prompt{fill:var(--chart-blue);fill-opacity:.24;stroke:var(--chart-blue);stroke-width:1}
+.archive-art-prefill-rule,.archive-art-first-outline{stroke:var(--chart-blue)}
+.archive-art-token{fill:var(--chart-amber);opacity:.6}
+.archive-art-token--first{fill:var(--chart-blue)}
+.archive-art-caption{position:absolute;right:0;bottom:0;line-height:1}
+.archive-art-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:12px;border:0;border-radius:50%;color:var(--muted);background:transparent;cursor:pointer}
+.archive-art-toggle:hover{color:var(--heading);background:var(--state-hover, var(--surface))}
+.archive-art-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.archive-art-toggle svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.archive-art-play-icon{display:none}
+.archive-art[data-art-paused=true] .archive-art-play-icon{display:block}
+.archive-art[data-art-paused=true] .archive-art-pause-icon{display:none}
+.archive-art[data-art-ready] .archive-art-animated{animation-duration:var(--art-cycle);animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:paused}
+.archive-art[data-art-running=true] .archive-art-animated{animation-play-state:running}
+.archive-art[data-art-ready] .archive-art-packet{animation-name:archive-write-packet}
+.archive-art[data-art-ready] .archive-art-destination{animation-name:archive-write-destination}
+.archive-art[data-art-ready] .archive-art-prompt{animation-name:archive-prefill}
+.archive-art[data-art-ready] .archive-art-token--first{animation-name:archive-token-first}
+.archive-art[data-art-ready] .archive-art-token--second{animation-name:archive-token-second}
+.archive-art[data-art-ready] .archive-art-token--third{animation-name:archive-token-third}
+.archive-art[data-art-ready] .archive-art-token--fourth{animation-name:archive-token-fourth}
+@keyframes archive-write-packet{
+  0%,6%{transform:translateX(82px);opacity:0}
+  10%{transform:translateX(82px);opacity:.9}
+  25%,32%{transform:translateX(190px);opacity:.9}
+  62%,69%{transform:translateX(410px);opacity:.9}
+  84%{transform:translateX(518px);opacity:.9}
+  90%,100%{transform:translateX(518px);opacity:0}
+}
+@keyframes archive-write-destination{0%,78%{opacity:.18}88%,96%{opacity:1}100%{opacity:.18}}
+@keyframes archive-prefill{0%,4%{fill-opacity:.08}16%,28%{fill-opacity:.52}38%,94%{fill-opacity:.24}100%{fill-opacity:.08}}
+@keyframes archive-token-first{0%,25%{opacity:0}34%,94%{opacity:.65}100%{opacity:0}}
+@keyframes archive-token-second{0%,43%{opacity:0}52%,94%{opacity:.65}100%{opacity:0}}
+@keyframes archive-token-third{0%,61%{opacity:0}70%,94%{opacity:.65}100%{opacity:0}}
+@keyframes archive-token-fourth{0%,79%{opacity:0}88%,94%{opacity:.65}100%{opacity:0}}
+/* SVG units account for the compact three-column plates. */
+.archive-art--rdma .archive-art-label{font-size:22px}
+.archive-art--rdma .archive-art-small,.archive-art--rdma .archive-art-kicker{font-size:18px}
+.archive-art--inference .archive-art-label{font-size:16px}
+.archive-art--inference .archive-art-small,.archive-art--inference .archive-art-kicker{font-size:14px}
+/* The author keeps these gentle illustrations active under reduced motion.
+   Every instance has an independent pause control; none draws while offscreen. */
+@media(forced-colors:active){
+  .archive-art{--art-rule:CanvasText}
+  .archive-art-node{fill:Canvas;stroke:CanvasText;stroke-opacity:1}
+  .archive-art-label{fill:CanvasText}
+  .archive-art-source,.archive-art-destination,.archive-art-prefill-rule,.archive-art-first-outline{stroke:CanvasText}
+  .archive-art-prompt{fill:CanvasText;stroke:CanvasText;fill-opacity:.25}
+  .archive-art-token{fill:CanvasText;opacity:.65}
+  .archive-art-packet,.archive-art-toggle{display:none}
+  .archive-art[data-art-ready] .archive-art-animated{animation:none}
+}
+@media print{
+  .archive-art[data-art-ready] .archive-art-animated{animation:none}
+  .archive-art-packet,.archive-art-toggle{display:none}
+}
