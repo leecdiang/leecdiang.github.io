@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-QmQY1YcV51Tuh4Xa7idkB6m+NC79Plj+tCcuHmhO59U=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE=' 'sha256-g1Hc5H1uG05h0BSgGFBbw/EywKLqp7LjYuSlS0mAoTU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
@@ -28,14 +28,14 @@
   })();
   </script>
 
-  <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter='';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
+  <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter=(v.edge==='forward'||v.edge==='back')?v.edge:'';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.fd3e7b5c121e.css">
-  <link rel="stylesheet" data-studio-archive-style="" href="/assets/studio/archive.e0a5161dfc53.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.80ae8011240e.css">
+  <link rel="stylesheet" data-studio-archive-style="" href="/assets/studio/archive.0ce8b0c84721.css">
   
   
   
@@ -71,7 +71,8 @@
   
   
   
-  <script defer="" src="/assets/studio/core.970b1f8256bd.js"></script>
+  <script defer="" src="/assets/studio/core.02b9766622ab.js"></script>
+  
   <script defer="" src="/assets/studio/archive-art.19f5c2afde7c.js"></script>
   
   
@@ -111,73 +112,85 @@
   <header class="btc-archive-heading">
     <h1>文章</h1>
     <p><span>2 篇文章</span><span aria-hidden="true"> · </span><span translate="no">2025</span></p>
-    <a class="archive-skip" href="#archive-index"><span>完整目录</span><svg class="studio-glyph studio-glyph--down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14 m-6-6 6 6 6-6"></path></svg></a>
+    <a class="archive-skip" href="#archive-index" data-archive-search="" hidden=""><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><span>查找文章</span></a>
   </header>
 
   <nav class="editorial-categories" aria-label="按主题筛选文章">
     
     <a class="editorial-category" href="?category=technology#archive-index" data-archive-section="technology" data-section-label="技术" data-no-transition="" aria-controls="archive-index">
-      <span class="editorial-category-top"><span class="editorial-number" aria-hidden="true">01</span><span class="editorial-category-count">0<span class="sr-only"> 篇文章</span></span></span>
-      <span class="editorial-category-name"><span data-copy-en="Technology">技术</span><svg class="studio-glyph studio-glyph--arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 m-6-6 6 6-6 6"></path></svg></span>
+      <span class="editorial-category-name"><span data-copy-en="Technology">技术</span></span>
+      <span class="editorial-category-count">0<span class="sr-only"> 篇文章</span></span>
     </a>
     
     <a class="editorial-category" href="?category=everyday#archive-index" data-archive-section="everyday" data-section-label="实践" data-no-transition="" aria-controls="archive-index">
-      <span class="editorial-category-top"><span class="editorial-number" aria-hidden="true">02</span><span class="editorial-category-count">1<span class="sr-only"> 篇文章</span></span></span>
-      <span class="editorial-category-name"><span data-copy-en="Practice">实践</span><svg class="studio-glyph studio-glyph--arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 m-6-6 6 6-6 6"></path></svg></span>
+      <span class="editorial-category-name"><span data-copy-en="Practice">实践</span></span>
+      <span class="editorial-category-count">1<span class="sr-only"> 篇文章</span></span>
     </a>
     
     <a class="editorial-category" href="?category=photography#archive-index" data-archive-section="photography" data-section-label="影像" data-no-transition="" aria-controls="archive-index">
-      <span class="editorial-category-top"><span class="editorial-number" aria-hidden="true">03</span><span class="editorial-category-count">1<span class="sr-only"> 篇文章</span></span></span>
-      <span class="editorial-category-name"><span data-copy-en="Photography">影像</span><svg class="studio-glyph studio-glyph--arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 m-6-6 6 6-6 6"></path></svg></span>
+      <span class="editorial-category-name"><span data-copy-en="Photography">影像</span></span>
+      <span class="editorial-category-count">1<span class="sr-only"> 篇文章</span></span>
     </a>
     
   </nav>
-  <noscript><p class="archive-noscript"><a href="/categories/">所有分类</a></p></noscript>
+  <noscript><p class="archive-noscript"><a href="#archive-index">完整目录</a> · <a href="/categories/">所有分类</a></p></noscript>
 
   
 
   <section class="editorial-archive" id="archive-index" aria-labelledby="archive-index-heading" tabindex="-1">
     <div class="editorial-section-heading editorial-list-heading">
-      <h2 id="archive-index-heading">完整目录</h2>
-      <div class="editorial-search-slot"></div>
+      <h2 id="archive-index-heading" data-copy-en="Index">完整目录</h2>
+      <span class="editorial-total">2 篇文章</span>
     </div>
+    <div class="editorial-list-tools">
     <nav class="archive-categories" aria-label="按主题筛选文章" hidden="">
-      <button type="button" data-section="all" aria-pressed="true">全部 <span>2</span></button>
-      <button type="button" data-section="everyday" aria-pressed="false">实践 <span>1</span></button><button type="button" data-section="photography" aria-pressed="false">影像 <span>1</span></button>
-      <a href="/categories/">所有分类</a>
+      <button type="button" data-section="all" aria-pressed="true">全部</button>
+      <button type="button" data-section="everyday" aria-pressed="false">实践</button><button type="button" data-section="photography" aria-pressed="false">影像</button>
     </nav>
+    <div class="editorial-search-slot"></div>
+    </div>
     <div class="editorial-results">
       
       
       
       
+      
+      
+      
+      
         
         
-        <section class="btc-archive-year" aria-labelledby="archive-year-2025">
-          <h3 id="archive-year-2025"><span class="archive-year-number" translate="no">2025</span><span class="archive-year-count" data-site-dynamic="">2 篇</span></h3>
+          
+          <section class="btc-archive-year" aria-labelledby="archive-year-2025">
+            <h3 id="archive-year-2025"><span class="archive-year-number" translate="no">2025</span><span class="archive-year-count sr-only" data-site-dynamic="">2 篇</span></h3>
+        
+        
+        
+        
+        <section class="archive-month" aria-labelledby="archive-month-2025-10">
+          <h4 id="archive-month-2025-10" data-copy-en="October">十月</h4>
           <ul class="btc-archive-list">
       
-          <li data-section="everyday" data-search-description="MacBook Air M4 15寸 扩容1tb记录以及建议" data-search-tags="Apple Silicon MacBook 硬盘扩容 扩容 MacBookAir ">
+          <li data-section="everyday" data-search-description="MacBook Air M4 15寸 扩容1tb记录以及建议" data-search-tags="Apple MacBook 硬盘扩容 扩容 MacBookAir Silicon ">
             <a class="btc-archive-row" href="/2025/10/13/macbook-air-m4-ssd-upgrade/">
-              <time datetime="2025-10-13T09:15:00+08:00" aria-label="2025年10月13日" translate="no">10.13</time>
               <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">MacBook Air M4 15寸扩容记录</span></span>
-              <span class="btc-archive-category">实践</span>
-              <span class="archive-row-arrow" aria-hidden="true"><svg class="studio-glyph studio-glyph--arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 m-6-6 6 6-6 6"></path></svg></span>
+              <time datetime="2025-10-13T09:15:00+08:00" aria-label="2025年10月13日" translate="no">10.13</time>
+              <span class="btc-archive-category sr-only">实践</span>
             </a>
           </li>
+      
       
       
       
       
           <li data-section="photography" data-search-description="这是我的第一篇博文，用于测试 hexo + next 部署的相关功能" data-search-tags="Hexo 个人博客 ">
             <a class="btc-archive-row" href="/2025/10/01/hello-world/">
-              <time datetime="2025-10-01T09:15:00+08:00" aria-label="2025年10月01日" translate="no">10.01</time>
               <span class="archive-copy" lang="zh-CN"><span class="btc-archive-title">你好！欢迎👏</span></span>
-              <span class="btc-archive-category">影像</span>
-              <span class="archive-row-arrow" aria-hidden="true"><svg class="studio-glyph studio-glyph--arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 m-6-6 6 6-6 6"></path></svg></span>
+              <time datetime="2025-10-01T09:15:00+08:00" aria-label="2025年10月01日" translate="no">10.01</time>
+              <span class="btc-archive-category sr-only">影像</span>
             </a>
           </li>
-      </ul></section>
+      </ul></section></section>
       
     </div>
   </section>
