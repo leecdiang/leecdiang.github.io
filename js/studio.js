@@ -13,6 +13,8 @@
         fullPhoto.append(img);
       }
       img.alt = document.querySelector('.print img').alt;
+      // Safari can focus the enclosing main on click. Give the dialog its actual return target.
+      expand.focus({preventScroll: true});
       fullPhoto.showModal();
     });
     fullPhoto.addEventListener('click', () => fullPhoto.close());

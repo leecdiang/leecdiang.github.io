@@ -61,7 +61,7 @@
           loadAsset('script', '/js/orrery-sky.js')
         ]);
         await window.StudioTheme.refreshOrreryStyles();
-        await loadAsset('script', '/js/orrery.js?v=20261212-orbits');
+        await loadAsset('script', '/js/orrery.js?v=20261212-earth');
 
         // The engine now handles clicks on this same button and returns focus to it.
         launch.removeEventListener('click', load);

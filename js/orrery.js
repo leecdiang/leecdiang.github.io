@@ -311,7 +311,7 @@
       selectBody: '选择天体', layersCn: '二十八宿', layersWest: '黄道十二宫', layersSci: '现代星座',
       timeOffset: '时间偏移（天）', live: '实时', now: '今天', age: '月龄', ageUnit: '天',
       body: '天体', position: '黄道位置', distanceStatus: '距地球', direct: '顺行', retro: '逆行', station: '留',
-      sun: '太阳', moon: '月亮', earth: '地球', geocentric: '地心', here: '观测位置', sec: '秒', min: '分', hour: '时',
+      sun: '太阳', moon: '月亮', earth: '地球', geocentric: '地心', here: '博主在这里', sec: '秒', min: '分', hour: '时',
       diameter: '视直径', illum: '亮面占比', mag: '视星等', light: '光行时', solar: '距太阳',
       source: '星表与算法', hint: '拖动改变视角，滚轮或双指缩放。点选天体靠近，双击复位。',
       chartHint: '点选天体，双击放大。角度表示从地球看到的黄经，半径仅用于错开天体。三个图层可叠加对照。',
@@ -326,7 +326,7 @@
       selectBody: 'Choose a body', layersCn: 'Mansions', layersWest: 'Zodiac', layersSci: 'Constellations',
       timeOffset: 'Time offset in days', live: 'Live', now: 'Today', age: 'Moon age', ageUnit: 'd',
       body: 'Body', position: 'Ecliptic', distanceStatus: 'From Earth', direct: 'Direct', retro: 'Retrograde', station: 'Stationary',
-      sun: 'Sun', moon: 'Moon', earth: 'Earth', geocentric: 'Earth', here: 'Observer', sec: 's', min: 'min', hour: 'h',
+      sun: 'Sun', moon: 'Moon', earth: 'Earth', geocentric: 'Earth', here: "I'M HERE", sec: 's', min: 'min', hour: 'h',
       diameter: 'Apparent size', illum: 'Illuminated', mag: 'Magnitude', light: 'Light time', solar: 'From Sun',
       source: 'Data and methods', hint: 'Drag to orbit. Pinch or scroll to zoom. Choose a body to move closer. Double click to reset.',
       chartHint: 'Select a body or double click to zoom. Angles show geocentric longitude. The radius separates markers. Combine layers to compare them.',
@@ -1101,14 +1101,45 @@
     return worldOf(h, EL[key][0], state.trueScale);
   }
 
+  function drawHereCallout(ctx, earth, box, theme) {
+    const {q,r} = earth;
+    const x = box.x + box.w/2, y = box.y + box.h/2;
+    const dx = clampNum(q.x,box.x+5,box.x+box.w-5) - q.x;
+    const dy = clampNum(q.y,box.y+5,box.y+box.h-5) - q.y;
+    const pulse = REDUCED_MOTION ? 0 : Math.sin(performance.now()/700);
+    disc(ctx,q.x,q.y,r+7+pulse*1.5,null,hexA(theme.gold,0.38),0.8);
+    ctx.save();
+    ctx.translate(q.x,q.y);
+    ctx.rotate(Math.atan2(dy,dx));
+    line(ctx,[r+3,0],[Math.hypot(dx,dy),0],theme.gold,1);
+    line(ctx,[r+3,0],[r+7,-2],theme.gold,1);
+    line(ctx,[r+3,0],[r+7,2],theme.gold,1);
+    ctx.restore();
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(box.x,box.y,box.w,box.h,8);
+    else ctx.rect(box.x,box.y,box.w,box.h);
+    ctx.fillStyle = theme.paper;
+    ctx.fill();
+    ctx.lineWidth = 0.85;
+    ctx.strokeStyle = hexA(theme.gold,0.58);
+    ctx.stroke();
+    ctx.fillStyle = theme.gold;
+    ctx.fillText(L('here'),x,y);
+  }
+
   function drawLabels(ctx, hits, theme, w, h, chart) {
     const compact = w < 530 || h < 350;
     const size = compact ? 11 : 13;
     const boxes = hits.map(({q,r}) => ({x:q.x-r-3,y:q.y-r-3,w:r*2+6,h:r*2+6}));
     const order = hits.slice().sort((a,b) =>
       (b.key === selectedKey) - (a.key === selectedKey) || (b.key === 'earth') - (a.key === 'earth') || b.r-a.r);
+    // Place the Easter egg after the planet names so it never covers them.
+    const earth = !chart && hits.find(hit=>hit.key==='earth');
+    if (earth && (selectedKey==='earth' || (w>=600 && orreryCam.dist>=2))) {
+      order.push({q:earth.q, r:earth.r, label:L('here'), here:true});
+    }
     for (const hit of order) {
-      const {q, r, key} = hit;
+      const {q, r, key, here} = hit;
       const active = selectedKey === key;
       if (q.x < 0 || q.x > w || q.y < 0 || q.y > h) continue;
       if (chart && chart<70 && !active) continue;
@@ -1118,22 +1149,29 @@
         disc(ctx,q.x,q.y,r+8,null,hexA(theme.gold,0.35),0.6);
       }
       const text = hit.label;
-      setFont(ctx,size,active ? '650' : '500');
-      const tw = ctx.measureText(text).width, th = size + 3;
+      setFont(ctx,here ? 11 : size,active ? '650' : '500');
+      const tw = ctx.measureText(text).width + (here ? 18 : 0), th = here ? 23 : size + 3;
       // Try neighbouring positions before using a leader. Reserve every body first.
       const sign = q.x < w/2 ? -1 : 1;
       const v = q.y < h/2 ? -1 : 1;
-      const spots = [[0,v],[0,-v],[sign,0],[-sign,0],[sign,v],[-sign,v],[sign,-v],[-sign,-v]];
+      const spots = here ? [[-1,-1],[1,-1],[-1,1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]
+        : [[0,v],[0,-v],[sign,0],[-sign,0],[sign,v],[-sign,v],[sign,-v],[-sign,-v]];
       let found = false;
       for (const extra of (active ? [0,12,28,48] : [0,12,24])) {
         for (const [sx,sy] of spots) {
-          const gap = r + (active ? 12 : 6) + extra;
+          const gap = r + (here ? 22 : active ? 12 : 6) + extra;
           const x = q.x + sx * ((sy ? gap*0.81 : gap) + tw/2);
           const y = q.y + sy * ((sx ? gap*0.81 : gap) + th/2);
           const box = {x:x-tw/2,y:y-th/2,w:tw,h:th};
           if (box.x < 4 || box.y < 4 || box.x+tw>w-4 || box.y+th>h-4) continue;
           if (chart && Math.hypot(Math.abs(x-w/2)+tw/2,Math.abs(y-h/2)+th/2)>chart) continue;
           if (boxes.some(b=>box.x < b.x+b.w+2 && box.x+tw+2>b.x && box.y < b.y+b.h+1 && box.y+th+1>b.y)) continue;
+          if (here) {
+            earth.badge = box;
+            drawHereCallout(ctx,earth,box,theme);
+            found = true;
+            break;
+          }
           if (extra) {
             const dx = x - sx*tw/2 - q.x, dy = y - sy*th/2 - q.y;
             const t = (r+2) / Math.hypot(dx,dy);
@@ -1348,8 +1386,8 @@
         const rect = canvas.getBoundingClientRect();
         const x = e.clientX-rect.left, y = e.clientY-rect.top;
         let best = null, nearest = Infinity;
-        for (const {q,r,key,box} of orreryHits) {
-          const label = box && x>=box.x && x<=box.x+box.w && y>=box.y && y<=box.y+box.h;
+        for (const {q,r,key,box,badge} of orreryHits) {
+          const label = [box,badge].some(b=>b && x>=b.x && x<=b.x+b.w && y>=b.y && y<=b.y+b.h);
           const d = label ? 0 : Math.hypot(q.x-x,q.y-y);
           if (d < Math.max(17,r+9) && d < nearest) { nearest = d; best = key; }
         }
