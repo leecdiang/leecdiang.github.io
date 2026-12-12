@@ -187,7 +187,7 @@ a.project-name { text-decoration: underline; text-decoration-color: var(--contro
   .portrait-motion:has(input:not(:checked))::after {
     -webkit-mask-size: 100% 300%; -webkit-mask-repeat: no-repeat;
     mask-size: 100% 300%; mask-repeat: no-repeat;
-    animation: portrait-scan 5.4s cubic-bezier(.38,.12,.42,.9) infinite;
+    animation: portrait-scan 10s cubic-bezier(.38,.12,.42,.9) infinite;
   }
   @keyframes portrait-scan {
     0% { -webkit-mask-position: center 100%; mask-position: center 100%; }
@@ -442,4 +442,33 @@ a.project-name { text-decoration: underline; text-decoration-color: var(--contro
   .research-playback:focus-visible, .research-fallback:focus-visible { outline-color: Highlight; }
   .portrait-motion .about-terminal { animation: none!important; -webkit-mask-image: none!important; mask-image: none!important; }
   .portrait-motion::after { display: none!important; }
+}
+
+/* Terminal portrait and name share the margin with the research below. */
+.about-signature h1 { font:560 clamp(26px,2.35vw,34px)/1.2 var(--font-ui);letter-spacing:-.035em; }
+.about-signature h1 span {display:block;font-size:.62em;font-weight:500;letter-spacing:.015em;margin-bottom:6px;}
+.about-signature .about-contact {gap:0 18px;font-size:13px}
+.about-signature .about-contact a {overflow-wrap:anywhere}
+.about-interests {max-width:44ch;line-height:1.8}
+.about-frontispiece {row-gap:clamp(56px,7.5vw,88px)}
+@container about-intro (min-width: 52rem) {
+  .about-signature {
+    grid-template-areas:"portrait byline interests";
+    grid-template-columns:auto auto minmax(0,1fr);
+    column-gap:clamp(28px,3.4vw,48px);
+  }
+  .about-byline {min-width:0;}
+  .about-interests {justify-self:end}
+}
+@container about-intro (max-width: 51.99rem) {
+  .about-signature {grid-template-columns:auto minmax(0,1fr);grid-template-areas:"portrait byline" "interests interests";gap:24px}
+  .portrait-motion {width:clamp(88px,20vw,128px)}
+  .about-interests {max-width:58ch}
+  .about-signature .about-contact {gap:0 12px;line-height:1.5}
+}
+@container about-intro (max-width: 26rem) {
+  .about-signature {column-gap:18px}
+  .about-signature h1 {font-size:clamp(20px,6.3vw,26px)}
+  .about-signature h1 span {font-size:17px}
+  .about-signature .about-contact a {font-size:12px;min-height:32px}
 }

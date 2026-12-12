@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE=' 'sha256-g1Hc5H1uG05h0BSgGFBbw/EywKLqp7LjYuSlS0mAoTU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net https://mapmyvisitors.com/map.png; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="color-scheme" content="light dark">
   <script data-studio-home="">(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
@@ -34,7 +36,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.5dd7d51a8e0d.css">
+  <link rel="stylesheet" href="/assets/studio/home.1ca39d6f023e.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8c8d98e1ff08.css">
   
   
   
@@ -73,22 +76,21 @@
   
   
   
-  <script defer="" src="/assets/studio/core.6a964625c745.js"></script>
+  <script defer="" src="/assets/studio/core.fb13f3a61cd3.js"></script>
   <script defer="" src="/assets/studio/edge.041ccbd62e42.js"></script>
   
   
   
-  <link rel="preload" as="image" href="/images/home-portrait-1280.webp" imagesrcset="/images/home-portrait-640.webp 640w, /images/home-portrait-1280.webp 1280w, /images/home-portrait-1920.webp 1920w" media="not all and (max-width:700px) and (max-aspect-ratio:3/4)" imagesizes="(max-width:700px) and (orientation:portrait) max(100vw, 816px, 151svh), (max-width: 700px) calc(151svh - 193px), (max-width: 1000px) 50vw, 560px">
-<link rel="preload" as="image" href="/images/home-portrait-mobile-768.webp" imagesrcset="/images/home-portrait-mobile-480.webp 480w, /images/home-portrait-mobile-768.webp 768w, /images/home-portrait-mobile-1080.webp 1080w, /images/home-portrait-mobile-1440.webp 1440w" imagesizes="max(100vw, 460px, 85svh)" media="(max-width:700px) and (max-aspect-ratio:3/4)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/home-portrait-1280.webp" imagesrcset="/images/home-portrait-640.webp 640w, /images/home-portrait-1280.webp 1280w, /images/home-portrait-1920.webp 1920w" media="not all and (max-width:700px)" imagesizes="(max-width:700px) and (orientation:portrait) max(100vw, 816px, 151svh), (max-width: 700px) calc(151svh - 193px), (max-width: 1000px) 50vw, 560px">
+<link rel="preload" as="image" href="/images/home-portrait-mobile-768.webp" imagesrcset="/images/home-portrait-mobile-480.webp 480w, /images/home-portrait-mobile-768.webp 768w, /images/home-portrait-mobile-1080.webp 1080w, /images/home-portrait-mobile-1440.webp 1440w" imagesizes="max(100vw, 460px, 85svh)" media="(max-width:700px)" fetchpriority="high">
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Beyond the Clock" type="application/atom+xml">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="security-policy-version" content="2026-11-07"></head>
-<body class="studio-site studio-halo studio-home">
+<body id="landing" class="studio-site studio-halo studio-home">
   <div class="ambient-halo" aria-hidden="true"><div class="ambient-art ambient-art--light is-ready"></div><div class="ambient-art ambient-art--dark is-ready"></div></div>
   <a class="skip-link" href="#main-content">跳到正文</a>
-  <header class="studio-header">
-    <a class="studio-brand" href="/" translate="no" aria-label="LEEcDiang 首页">LEEcDiang<span>.</span></a>
+  <header class="top">
     
-    <div class="header-controls">
+    <div class="tools">
       <button type="button" id="language-mode" class="language-toggle studio-utility" lang="en" aria-label="Switch to English" title="Switch to English"><svg class="studio-glyph studio-glyph--language" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span class="language-code" translate="no">EN</span></button>
       <button type="button" id="color-mode" class="theme-toggle studio-utility" aria-label="切换深浅色主题" title="切换深浅色主题">
         <svg class="studio-glyph studio-glyph--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
@@ -96,28 +98,50 @@
       </button>
     </div>
   </header>
-  <main id="main-content" tabindex="-1" class="studio-main main-inner page posts-expand">
+  <main id="main-content" tabindex="-1" class="feature">
     
 
-<section class="home-intro" aria-labelledby="home-name">
-  <figure class="home-photo"><picture><source media="(max-width:700px) and (max-aspect-ratio:3/4)" srcset="/images/home-portrait-mobile-480.webp 480w, /images/home-portrait-mobile-768.webp 768w, /images/home-portrait-mobile-1080.webp 1080w, /images/home-portrait-mobile-1440.webp 1440w" sizes="max(100vw, 460px, 85svh)"><img src="/images/home-portrait-1280.webp" srcset="/images/home-portrait-640.webp 640w, /images/home-portrait-1280.webp 1280w, /images/home-portrait-1920.webp 1920w" sizes="(max-width:700px) and (orientation:portrait) max(100vw, 816px, 151svh), (max-width: 700px) calc(151svh - 193px), (max-width: 1000px) 50vw, 560px" alt="暖色餐厅里的童年照片，坐在餐桌前看向镜头" width="4288" height="2848" fetchpriority="high"></picture></figure>
-  <div class="home-copy"><p class="home-eyebrow" translate="no">Chengzhan Li</p><h1 id="home-name"><span class="home-hello">你好，我是</span>LEEcDiang<span class="home-period">.</span></h1><p class="home-description">UESTC microelectronic &amp; engineering<br>这里记录我的技术博文、摄影作品和一些项目笔记</p><nav class="home-actions" aria-label="首页入口"><a class="home-primary" href="/about/"><svg class="studio-glyph studio-glyph--person" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg><span class="home-action-label">关于</span></a><a href="/archives/"><svg class="studio-glyph studio-glyph--document" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"></path></svg><span class="home-action-label">文章列表</span></a><a href="/photography/"><svg class="studio-glyph studio-glyph--camera" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h4l2-3h4l2 3h4v13H4z"></path><circle cx="12" cy="13.5" r="3.5"></circle></svg><span class="home-action-label">摄影</span></a></nav><p class="home-latest"><span>最新文章</span><time datetime="2026-11-27T20:20:00+08:00">11.27</time><a class="home-latest-title" lang="zh-CN" href="/2026/11/27/code-training-and-reasoning/">读代码能让大模型更会做推理题吗？</a></p></div>
-</section>
-<aside class="home-visitors" aria-labelledby="home-visitors-title">
-  
-  <figure>
-    <figcaption id="home-visitors-title">访客位置</figcaption>
-    <svg class="home-visitors-filters" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="visitor-map-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 3 0"></feColorMatrix></filter></defs></svg>
-    <a class="home-visitors-map" href="https://mapmyvisitors.com/web/1c9cy" target="_blank" rel="noopener noreferrer" aria-label="查看访客位置统计（在新窗口打开）">
-      <img id="mapmyvisitors" src="https://mapmyvisitors.com/map.png?d=ywAGSi1HF3LMqXJUe55SRZHD0hHXrUYrEi1j0a84PKQ&amp;cl=98a7bb&amp;co=ffffff&amp;w=864&amp;t=n&amp;cmo=315c98&amp;cmn=315c98" alt="访客来源的世界地图" width="216" height="106" loading="lazy" decoding="async" fetchpriority="low">
-    </a>
-  </figure>
-</aside>
+<div class="identity home-copy">
+  <h1 id="home-name" translate="no">LEEcDiang<span class="home-period">.</span></h1>
+  <p class="bio"><span data-copy-en="I’m Chengzhan Li. ">我是李承展，</span><span data-copy-en="I study microelectronics at UESTC.">在电子科技大学读微电子。</span></p>
+  <nav class="entries home-actions" aria-label="首页入口">
+    
+    <a href="/photography/"><svg class="studio-glyph studio-glyph--camera" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h4l2-3h4l2 3h4v13H4z"></path><circle cx="12" cy="13.5" r="3.5"></circle></svg><span data-copy-en="Photos">摄影</span></a>
+    
+    <a href="/archives/"><svg class="studio-glyph studio-glyph--document" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"></path></svg><span data-copy-en="Posts">文章</span></a>
+    
+    <a class="home-primary" href="/about/"><svg class="studio-glyph studio-glyph--person" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg><span data-copy-en="About">关于</span></a>
+    
+  </nav>
+</div>
+<figure class="print">
+  <picture><source media="(max-width:700px)" srcset="/images/home-portrait-mobile-480.webp 480w, /images/home-portrait-mobile-768.webp 768w, /images/home-portrait-mobile-1080.webp 1080w, /images/home-portrait-mobile-1440.webp 1440w" sizes="max(100vw, 460px, 85svh)"><img src="/images/home-portrait-1280.webp" srcset="/images/home-portrait-640.webp 640w, /images/home-portrait-1280.webp 1280w, /images/home-portrait-1920.webp 1920w" sizes="(max-width:700px) and (orientation:portrait) max(100vw, 816px, 151svh), (max-width: 700px) calc(151svh - 193px), (max-width: 1000px) 50vw, 560px" alt="暖色餐厅里的童年照片，坐在餐桌前看向镜头" width="4288" height="2848" fetchpriority="high"></picture>
+  <a class="enlarge" href="/images/home-portrait-1920.webp" aria-label="查看完整童年照" aria-haspopup="dialog">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4h4v4m0-4-5 5M4 12v4h4m-4 0 5-5"></path></svg>
+  </a>
+</figure>
+<dialog class="full-photo" aria-label="童年照">
+  <button type="button" aria-label="关闭照片"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"></path></svg></button>
+</dialog>
 
 
 
     
 </main>
-  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
+  <footer class="notes">
+    
+  <p class="recent">
+    <span>最新文章</span>
+    <time datetime="2026-11-27T20:20:00+08:00" data-copy-en="Nov 27">11月27日</time>
+    <a class="home-latest-title" lang="zh-CN" href="/2026/11/27/code-training-and-reasoning/">读代码能让大模型更会做推理题吗？</a>
+  </p>
+  <div class="places">
+    <svg class="home-visitors-filters" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="visitor-map-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 3 0"></feColorMatrix></filter></defs></svg>
+    <a title="访客位置" href="https://mapmyvisitors.com/web/1c9cy" target="_blank" rel="noopener noreferrer" aria-label="查看访客位置统计（在新窗口打开）">
+      <img id="mapmyvisitors" src="https://mapmyvisitors.com/map.png?d=ywAGSi1HF3LMqXJUe55SRZHD0hHXrUYrEi1j0a84PKQ&amp;cl=98a7bb&amp;co=ffffff&amp;w=864&amp;t=n&amp;cmo=315c98&amp;cmn=315c98" alt="访客来源的世界地图" width="216" height="106" loading="lazy" decoding="async" fetchpriority="low">
+    </a>
+  </div>
+
+    <span class="credit">© 2026 LEEcDiang</span><div class="contact"><a href="/links/">链接</a><a href="mailto:simonlee820@gmail.com">邮箱</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
 
 </body></html>

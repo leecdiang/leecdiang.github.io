@@ -1,6 +1,9 @@
 /* UI translations only. Article content, titles, excerpts and TOC headings are excluded. */
 (() => {
   const pairs = [
+    ['查看完整童年照','View full childhood photograph'],['童年照','Childhood photograph'],['关闭照片','Close photo'],
+    ['上一张','Previous photograph'],['下一张','Next photograph'],['查看大图','View photograph'],
+    ['取消','Cancel'],['目录','Contents'],
     ['技术','Technology'],['实践','Practice'],['影像','Photography'],
     ['完整目录','All articles'],['精选','Selected works'],['图解','Interactive'],['篇文章','articles'],
     ['画作信息','Artwork details'],['原画','Painting'],['交换','Exchange'],['画作','Artwork'],

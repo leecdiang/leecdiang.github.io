@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE=' 'sha256-g1Hc5H1uG05h0BSgGFBbw/EywKLqp7LjYuSlS0mAoTU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="color-scheme" content="light dark">
   <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
   <script>
@@ -34,7 +36,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.5dd7d51a8e0d.css">
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8c8d98e1ff08.css">
   
   
   
@@ -71,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.6a964625c745.js"></script>
+  <script defer="" src="/assets/studio/core.fb13f3a61cd3.js"></script>
   
   
   
@@ -84,14 +87,15 @@
   <div class="ambient-halo" aria-hidden="true"><div class="ambient-art ambient-art--light is-ready"></div><div class="ambient-art ambient-art--dark is-ready"></div></div>
   <a class="skip-link" href="#main-content">跳到正文</a>
   <header class="studio-header">
+    
     <a class="studio-brand" href="/" translate="no" aria-label="LEEcDiang 首页">LEEcDiang<span>.</span></a>
     <nav aria-label="主导航">
-      
-      <a href="/photography/">摄影</a>
-      <a href="/archives/" aria-current="page">文章</a>
+      <a href="/photography/" data-copy-en="Photos">摄影</a>
+      <a href="/archives/" data-copy-en="Posts" aria-current="page">文章</a>
       <a href="/about/">关于</a>
-      
+      <i aria-hidden="true"></i>
     </nav>
+    
     <div class="header-controls">
       <button type="button" id="language-mode" class="language-toggle studio-utility" lang="en" aria-label="Switch to English" title="Switch to English"><svg class="studio-glyph studio-glyph--language" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span class="language-code" translate="no">EN</span></button>
       <button type="button" id="color-mode" class="theme-toggle studio-utility" aria-label="切换深浅色主题" title="切换深浅色主题">
@@ -136,6 +140,8 @@
 
     
 </main>
-  <footer class="studio-footer"><span>© 2026 LEEcDiang</span><div><a href="/links/">Links</a><a href="mailto:simonlee820@gmail.com">Email</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
+  <footer class="studio-footer">
+    
+    <span class="credit">© 2026 LEEcDiang</span><div class="contact"><a href="/links/">链接</a><a href="mailto:simonlee820@gmail.com">邮箱</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
 
 </body></html>

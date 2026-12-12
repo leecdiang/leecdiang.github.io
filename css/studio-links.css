@@ -21,9 +21,9 @@
 .links-page .monet-lines > g, .links-page .monet-name, .links-page .monet-pin::after { transition: opacity 180ms ease; }
 .links-page .monet-lines path { transition: stroke-width 180ms ease; }
 .links-page .monet-room.has-location .monet-lines > g:not(.is-located) { opacity: .38; }
-.links-page .monet-room.has-location .monet-stop:not(.is-located) .monet-name { opacity: .64; }
+.links-page .monet-room.has-location .monet-stop:not(.is-located) .monet-name { opacity: .84; }
 .links-page .monet-room.has-location .monet-pin:not(.is-located)::after { opacity: .48; }
-.links-page .monet-lines .is-located path { stroke-width: 2px; }
+.links-page .monet-lines .is-located path { stroke-width: 1.8px; }
 .links-page .monet-room.is-painting-only :is(.monet-lines, .monet-index) { display: none; }
 
 .links-page .monet-tools { position: relative; align-items: flex-start; gap: 4px; margin: 0 auto; color: var(--muted); }
@@ -61,4 +61,29 @@
 @media (forced-colors: active) {
   .links-page .monet-room.has-location .monet-name, .links-page .monet-room.has-location .monet-lines > g, .links-page .monet-room.has-location .monet-pin::after { opacity: 1; }
   .links-page .monet-view:has(input:checked) { outline: 1px solid Highlight; }
+}
+
+/* Leave the water lilies untouched; give the painting tools one shared backing. */
+.links-page .monet-plaque .monet-tools {
+  width:fit-content;
+  max-width:100%;
+  padding:3px;
+  gap:0;
+  border-radius:40px;
+  box-shadow:var(--rim);
+  background:var(--glass);
+}
+.links-page .monet-plaque .monet-tool {border-radius:34px;min-width:52px}
+.links-page .monet-view:has(input:checked) {background:var(--picked)}
+.links-page .monet-plaque .monet-description {min-height:2.35em}
+.links-page .monet-room .monet-pin.is-located::after {box-shadow:0 0 0 4px #ffffff47}
+.links-page .monet-plaque .monet-credit {z-index:3}
+@media(max-width:560px) {
+  .links-page .monet-plaque .monet-tool {min-width:60px;min-height:52px;gap:3px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .links-page .monet-pin::after {transition:opacity .18s,box-shadow .2s}
+  .links-page .monet-credit {animation:studio-content-enter .2s ease-out}
+  .links-page .monet-room:not(.is-painting-only) :is(.monet-lines,.monet-index) {animation:pin-return .24s ease-out}
+  @keyframes pin-return {from{opacity:0}}
 }

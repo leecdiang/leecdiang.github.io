@@ -2,6 +2,16 @@
 (() => {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Let the browser composite the two documents without delaying the link.
+  const crossDocument = 'onpagereveal' in window && 'onpageswap' in window;
+  if (crossDocument) {
+    window.addEventListener('pageswap', event => {
+      if (instant() || root.hasAttribute('data-edge-about')) event.viewTransition?.skipTransition();
+    });
+    window.addEventListener('pagereveal', event => {
+      if (reduced.matches || root.dataset.routeEnter) event.viewTransition?.skipTransition();
+    });
+  }
   const documents = new Map();
   const resources = new Map();
   const entryKey = 'studio-route-entry';
@@ -155,7 +165,7 @@
     }
     // A tap on a cold/slow link is ordinary native navigation. In particular,
     // never delay it for an HTML fetch, speculative CSS, or a decorative asset.
-    if (instant() || !main()?.animate || !documents.get(url.pathname + url.search)?.ready) {
+    if (crossDocument || instant() || !main()?.animate || !documents.get(url.pathname + url.search)?.ready) {
       reset();
       rememberAboutEntry();
       return;
@@ -202,7 +212,7 @@
         return;
       }
     } catch {}
-    if (!instant()) window.StudioMotion?.respond(main(), [{opacity: .4, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 260});
+    if (!crossDocument && !instant()) window.StudioMotion?.respond(main(), [{opacity: .4, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 260});
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && (root.hasAttribute('data-route-pending') || root.hasAttribute('data-route-leaving'))) reset();

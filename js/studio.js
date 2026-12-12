@@ -1,5 +1,22 @@
 (() => {
   const picker = document.getElementById('color-mode');
+  const fullPhoto = document.querySelector('.full-photo');
+  if (fullPhoto) {
+    const expand = document.querySelector('.enlarge');
+    expand.addEventListener('click', event => {
+      if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      let img = fullPhoto.querySelector('img');
+      if (!img) {
+        img = new Image();
+        img.src = expand.href;
+        fullPhoto.append(img);
+      }
+      img.alt = document.querySelector('.print img').alt;
+      fullPhoto.showModal();
+    });
+    fullPhoto.addEventListener('click', () => fullPhoto.close());
+  }
   const portrait = document.querySelector('.about-terminal');
   const paperFigures = document.querySelectorAll('.paper-study .study-print, .paper-study [data-research-figure]');
   const mq = matchMedia('(prefers-color-scheme: dark)');
@@ -128,9 +145,27 @@
       copyStatus.textContent = window.StudioLanguage.t(copyMessage);
     });
     const toc=document.querySelector('.reading-toc details');
-    if(toc){if(!toc.querySelector('.toc-scroll a'))toc.parentElement.hidden=true;else toc.open=innerWidth>=1100;}
+    if (toc && !toc.querySelector('.toc-scroll a')) toc.parentElement.hidden = true;
     const readingToc = document.querySelector('.reading-toc');
-    if (readingToc) {
+    if (readingToc && !readingToc.hidden) {
+      const desktop = matchMedia('(min-width: 1100px)');
+      const layout = readingToc.parentElement;
+      const trail = document.querySelector('.reading-breadcrumb');
+      const summary = toc.querySelector('summary');
+      function positionToc() {
+        toc.open = desktop.matches;
+        if (trail && !desktop.matches) trail.append(readingToc);
+        else layout.prepend(readingToc);
+        summary.textContent = window.StudioLanguage.t(desktop.matches ? '文章目录' : '目录');
+      }
+      desktop.addEventListener('change', positionToc);
+      positionToc();
+      readingToc.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toc.open) {
+          toc.open = false;
+          summary.focus();
+        }
+      });
       const links = [...readingToc.querySelectorAll('.toc-scroll a')];
       const targets = new Map();
       for (const link of links) {
