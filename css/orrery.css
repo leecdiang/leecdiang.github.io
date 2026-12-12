@@ -1,2535 +1,510 @@
-/* =========================================================
-   Beyond the Clock — Live Orrery
-   Apple-ish frosted glass, aligned with the site's ice theme
-   ========================================================= */
-
-.btc-orrery-card {
-  --orr-radius: 18px;
-  position: relative;
-  margin: 18px 0 0;
-  padding: 13px 14px 12px;
-  border-radius: var(--orr-radius);
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.16) 42%, rgba(255, 255, 255, 0.06) 100%);
-  box-shadow:
-    0 14px 34px -22px var(--shadow, rgba(25, 52, 72, 0.14)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.10);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-  cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.45s ease, border-color 0.45s ease;
-}
-
-.btc-orrery-card::before {
-  content: "";
-  position: absolute;
-  inset: -40% -30% auto;
-  height: 70%;
-  background: radial-gradient(60% 60% at 30% 20%, rgba(142, 176, 198, 0.28), transparent 70%);
-  opacity: 0.7;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.btc-orrery-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.18) 45%, transparent 60%);
-  transform: translateX(-120%);
-  transition: transform 0.9s ease;
-  pointer-events: none;
-}
-
-.btc-orrery-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow:
-    0 22px 48px -26px var(--shadow-strong, rgba(25, 52, 72, 0.22)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-}
-
-.btc-orrery-card:hover::after { transform: translateX(120%); }
-
-.btc-orrery-card:focus-visible {
-  outline: 2px solid var(--accent, #29648f);
-  outline-offset: 3px;
-}
-
-.btc-orrery-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.btc-orrery-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  font-weight: 600;
-  color: var(--text-muted, #54697a);
-  text-transform: uppercase;
-}
-
-.btc-orrery-kicker i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #6fbfa0;
-  box-shadow: 0 0 0 0 rgba(111, 191, 160, 0.55);
-  animation: btc-orrery-pulse 2.6s ease-out infinite;
-}
-
-@keyframes btc-orrery-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(111, 191, 160, 0.5); }
-  70%  { box-shadow: 0 0 0 6px rgba(111, 191, 160, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(111, 191, 160, 0); }
-}
-
-.btc-orrery-clock {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary, #4d6072);
-  font-variant-numeric: tabular-nums;
-}
-
-.btc-orrery-mini {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  max-height: 218px;
-  margin: 2px auto 4px;
-}
-
-.btc-orrery-mini::after {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(120, 183, 232, 0.10) 42deg, transparent 92deg);
-  animation: btc-orrery-sweep 24s linear infinite;
-  pointer-events: none;
-  mask: radial-gradient(circle, transparent 58%, #000 60%, #000 100%);
-  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%, #000 100%);
-}
-
-@keyframes btc-orrery-sweep {
-  to { transform: rotate(360deg); }
-}
-
-.btc-orrery-mini canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.btc-orrery-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 10px;
-  color: var(--text-secondary, #4d6072);
-  font-variant-numeric: tabular-nums;
-  margin: 2px 0 8px;
-}
-
-.btc-orrery-caption span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.btc-orrery-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-  font-size: 9.5px;
-  color: var(--text-muted, #54697a);
-  letter-spacing: 0.02em;
-}
-
-.btc-orrery-card-foot b {
-  font-weight: 600;
-  color: var(--accent, #29648f);
-  transition: transform 0.3s ease;
-}
-
-.btc-orrery-card:hover .btc-orrery-card-foot b { transform: translateX(2px); }
-
-/* ---------- locked scroll ---------- */
-html.btc-orrery-locked,
-html.btc-orrery-locked body { overflow: hidden !important; }
-
-/* ---------- modal ---------- */
-.btc-orrery-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  background: rgba(10, 22, 34, 0.14);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.32s ease, visibility 0.32s ease;
-}
-
-.btc-orrery-modal.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.btc-orrery-panel {
-  position: relative;
-  width: min(1180px, 96vw);
-  height: min(880px, 92vh);
-  display: flex;
-  flex-direction: column;
-  border-radius: 28px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.65));
-  background:
-    radial-gradient(70% 45% at 12% 0%, rgba(226, 181, 111, 0.14), transparent 72%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.43), rgba(240, 248, 252, 0.24) 45%, rgba(223, 237, 246, 0.18));
-  box-shadow:
-    0 40px 100px -40px rgba(10, 30, 46, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(42px) saturate(185%);
-  backdrop-filter: blur(42px) saturate(185%);
-  overflow: hidden;
-  transform: translateY(12px) scale(0.985);
-  transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-.btc-orrery-modal.is-open .btc-orrery-panel {
-  transform: translateY(0) scale(1);
-}
-
-.btc-orrery-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(70% 50% at 12% 0%, rgba(142, 176, 198, 0.22), transparent 60%),
-    radial-gradient(50% 40% at 92% 100%, rgba(120, 183, 232, 0.14), transparent 65%);
-}
-
-.btc-orrery-top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 22px 14px;
-  border-bottom: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-}
-
-.btc-orrery-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1;
-}
-
-.btc-orrery-sunmark {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #ffe3a3, #e8b44a 52%, #c58a2c 100%);
-  box-shadow: 0 0 0 4px rgba(232, 180, 74, 0.12), 0 6px 18px -6px rgba(232, 180, 74, 0.6);
-}
-
-.btc-orrery-heading h2 {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  color: var(--text-primary, #18212b);
-}
-
-.btc-orrery-heading h2 em {
-  font-style: normal;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  font-weight: 600;
-  color: var(--text-muted, #54697a);
-  margin-left: 8px;
-  vertical-align: 2px;
-}
-
-.btc-orrery-heading p {
-  margin: 3px 0 0;
-  font-size: 10.5px;
-  color: var(--text-muted, #54697a);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.btc-orrery-seg {
-  display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.34);
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.btc-orrery-seg button {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary, #4d6072);
-  font-size: 11px;
-  font-weight: 550;
-  letter-spacing: 0.02em;
-  padding: 6px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
-}
-
-.btc-orrery-seg button.is-active {
-  background: rgba(255, 255, 255, 0.86);
-  color: var(--accent, #29648f);
-  box-shadow: 0 2px 8px -2px rgba(25, 52, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-.btc-orrery-close {
-  appearance: none;
-  width: 32px;
-  height: 32px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-  background: rgba(255, 255, 255, 0.34);
-  color: var(--text-secondary, #4d6072);
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.btc-orrery-close:hover {
-  background: rgba(255, 255, 255, 0.7);
-  transform: rotate(90deg);
-}
-
-.btc-orrery-body {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 348px;
-}
-
-.btc-orrery-stage {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-}
-
-#btc-orrery-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.btc-orrery-layers {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  z-index: 2;
-  transition: opacity 0.3s ease;
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-layers {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.btc-orrery-layers label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.3));
-  background: rgba(255, 255, 255, 0.36);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  font-size: 9.5px;
-  color: var(--text-secondary, #4d6072);
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.btc-orrery-layers label:hover { background: rgba(255, 255, 255, 0.58); }
-
-.btc-orrery-layers input {
-  width: 10px;
-  height: 10px;
-  margin: 0;
-  accent-color: var(--accent, #29648f);
-}
-
-.btc-orrery-layers input:not(:checked) + span { opacity: 0.45; }
-
-.btc-orrery-timebar {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: min(560px, calc(100% - 32px));
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.3));
-  background: rgba(255, 255, 255, 0.40);
-  box-shadow: 0 10px 30px -18px var(--shadow, rgba(25, 52, 72, 0.14)), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-  z-index: 2;
-}
-
-.btc-orrery-timebar button {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex: 0 0 auto;
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-muted, #54697a);
-  background: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.btc-orrery-timebar button i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.5;
-}
-
-.btc-orrery-timebar button.is-live {
-  color: #3f8f72;
-  background: rgba(111, 191, 160, 0.16);
-}
-
-.btc-orrery-timebar button.is-live i { opacity: 1; }
-
-#btc-orrery-slider {
-  flex: 1;
-  min-width: 60px;
-  height: 3px;
-  appearance: none;
-  -webkit-appearance: none;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(41, 100, 143, 0.14), rgba(41, 100, 143, 0.42), rgba(41, 100, 143, 0.14));
-  outline: none;
-}
-
-#btc-orrery-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid rgba(41, 100, 143, 0.3);
-  box-shadow: 0 2px 8px -2px rgba(25, 52, 72, 0.35);
-  cursor: pointer;
-}
-
-#btc-orrery-slider::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border: 1px solid rgba(41, 100, 143, 0.3);
-  border-radius: 50%;
-  background: #fff;
-  cursor: pointer;
-}
-
-#btc-orrery-offset {
-  flex: 0 0 auto;
-  min-width: 56px;
-  text-align: right;
-  font-size: 9.5px;
-  color: var(--text-muted, #54697a);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-}
-
-.btc-orrery-info {
-  min-height: 0;
-  padding: 18px 20px 16px;
-  border-left: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 45%);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  overflow: hidden;
-}
-
-.btc-orrery-now {
-  flex: 0 0 auto;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-}
-
-.btc-orrery-date {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-primary, #18212b);
-  letter-spacing: 0.01em;
-  margin-bottom: 8px;
-}
-
-.btc-orrery-nowrow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 3px 0;
-  font-size: 10px;
-  color: var(--text-muted, #54697a);
-}
-
-.btc-orrery-nowrow b {
-  font-weight: 600;
-  color: var(--text-secondary, #4d6072);
-  font-variant-numeric: tabular-nums;
-}
-
-.btc-orrery-tablewrap {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  margin: 0 -6px;
-  padding: 0 6px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(65, 132, 180, 0.25) transparent;
-}
-
-.btc-orrery-tablewrap::-webkit-scrollbar { width: 4px; }
-.btc-orrery-tablewrap::-webkit-scrollbar-thumb {
-  background: rgba(65, 132, 180, 0.22);
-  border-radius: 999px;
-}
-
-.btc-orrery-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.btc-orrery-table th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 6px 4px;
-  text-align: left;
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-muted, #54697a);
-  background: rgba(240, 248, 252, 0.86);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-  white-space: nowrap;
-}
-
-.btc-orrery-table td {
-  padding: 7px 4px;
-  font-size: 10px;
-  color: var(--text-secondary, #4d6072);
-  border-bottom: 1px solid rgba(70, 102, 126, 0.06);
-  white-space: nowrap;
-}
-
-.btc-orrery-table tr:last-child td { border-bottom: 0; }
-
-.btc-orrery-table td:first-child {
-  position: relative;
-  padding-left: 12px;
-  color: var(--text-primary, #18212b);
-}
-
-.btc-orrery-table td:first-child b {
-  font-weight: 600;
-  font-size: 10.5px;
-  margin-right: 4px;
-}
-
-.btc-orrery-table td:first-child em {
-  font-style: normal;
-  font-size: 8px;
-  color: var(--text-muted, #54697a);
-  opacity: 0.72;
-}
-
-.btc-orrery-table td i {
-  font-style: normal;
-  font-size: 8px;
-  color: var(--text-muted, #54697a);
-  opacity: 0.7;
-}
-
-.btc-orrery-dot {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 50%;
-  background: var(--dot, #7fb7e0);
-  box-shadow: 0 0 6px var(--dot, #7fb7e0);
-}
-
-.btc-orrery-table td.is-retro { color: #c06f7c; font-weight: 600; }
-
-.btc-orrery-note {
-  flex: 0 0 auto;
-  margin: 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-  font-size: 8.5px;
-  line-height: 1.55;
-  color: var(--text-muted, #54697a);
-  opacity: 0.78;
-  letter-spacing: 0.01em;
-}
-
-/* ---------- dark ---------- */
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-card {
-    background: linear-gradient(155deg, rgba(180, 214, 236, 0.10) 0%, rgba(120, 160, 190, 0.05) 45%, rgba(20, 34, 47, 0.10) 100%);
-    border-color: rgba(225, 239, 248, 0.14);
-    box-shadow:
-      0 18px 40px -24px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(225, 239, 248, 0.12);
-  }
-  .btc-orrery-card::before { background: radial-gradient(60% 60% at 30% 20%, rgba(120, 183, 232, 0.16), transparent 70%); }
-  .btc-orrery-card::after { background: linear-gradient(120deg, transparent 30%, rgba(160, 200, 230, 0.08) 45%, transparent 60%); }
-
-  .btc-orrery-panel {
-    background: linear-gradient(160deg, rgba(34, 44, 53, 0.62), rgba(17, 26, 36, 0.54) 45%, rgba(10, 17, 25, 0.50));
-    border-color: rgba(225, 239, 248, 0.13);
-    box-shadow: 0 40px 110px -40px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(225, 239, 248, 0.1);
-  }
-  .btc-orrery-panel::before {
-    background:
-      radial-gradient(72% 48% at 12% 0%, rgba(216, 170, 100, 0.16), transparent 66%),
-      radial-gradient(50% 40% at 92% 100%, rgba(111, 191, 160, 0.06), transparent 65%);
-  }
-  .btc-orrery-seg,
-  .btc-orrery-layers label,
-  .btc-orrery-timebar,
-  .btc-orrery-close { background: rgba(225, 239, 248, 0.06); }
-  .btc-orrery-seg button.is-active { background: rgba(225, 239, 248, 0.14); }
-  .btc-orrery-table th { background: rgba(15, 29, 42, 0.82); }
-  .btc-orrery-info { background: linear-gradient(180deg, rgba(225, 239, 248, 0.03), transparent 45%); }
-}
-
-/* ---------- responsive ---------- */
-@media (max-width: 980px) {
-  .btc-orrery-modal { padding: 12px; }
-  .btc-orrery-panel { width: 100%; height: 94vh; border-radius: 22px; }
-  .btc-orrery-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .btc-orrery-stage { min-height: 46vh; }
-  .btc-orrery-info {
-    max-height: 38vh;
-    border-left: 0;
-    border-top: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-    padding: 14px 16px;
-    gap: 10px;
-  }
-  .btc-orrery-now { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding-bottom: 8px; }
-  .btc-orrery-date { grid-column: 1 / -1; margin-bottom: 4px; }
-  .btc-orrery-tablewrap { max-height: 22vh; }
-  .btc-orrery-note { display: none; }
-  .btc-orrery-layers { top: 10px; left: 12px; }
-  .btc-orrery-timebar { bottom: 10px; }
-}
-
-@media (max-width: 640px) {
-  .btc-orrery-panel { border-radius: 18px; height: 96vh; }
-  .btc-orrery-top { padding: 14px 14px 10px; gap: 10px; }
-  .btc-orrery-heading h2 { font-size: 14px; }
-  .btc-orrery-heading p { font-size: 9px; }
-  .btc-orrery-seg button { padding: 5px 9px; font-size: 10px; }
-  .btc-orrery-layers label { padding: 4px 7px; font-size: 8.5px; }
-  .btc-orrery-timebar { gap: 8px; padding: 6px 10px; }
-  .btc-orrery-stage { min-height: 42vh; }
-  .btc-orrery-info { max-height: 40vh; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btc-orrery-card,
-  .btc-orrery-card::after,
-  .btc-orrery-panel,
-  .btc-orrery-seg button,
-  .btc-orrery-close { transition: none !important; }
-  .btc-orrery-kicker i,
-  .btc-orrery-mini::after { animation: none !important; }
-}
-
-/* ---------- 3D orrery ---------- */
-.btc-orrery-mini {
-  border-radius: 14px;
-  background:
-    radial-gradient(ellipse at 50% 42%, #173049 0%, #0a1622 54%, #04080e 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(180, 220, 245, 0.08),
-    inset 0 14px 34px rgba(0, 0, 0, 0.42),
-    0 8px 24px -14px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-}
-
-.btc-orrery-mini::after {
-  content: none !important;
-  animation: none !important;
-}
-
-.btc-orrery-stage.is-orrery {
-  background:
-    radial-gradient(ellipse at 50% 42%, #173049 0%, #0b1724 48%, #050a11 100%);
-}
-
-.btc-orrery-stage.is-orrery::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(70% 42% at 50% 0%, rgba(120, 183, 232, 0.10), transparent 70%),
-    radial-gradient(50% 40% at 50% 100%, rgba(111, 191, 160, 0.05), transparent 70%);
-  z-index: 1;
-}
-
-.btc-orrery-hint {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  z-index: 3;
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(180, 220, 245, 0.14);
-  background: rgba(8, 18, 28, 0.38);
-  color: rgba(220, 238, 250, 0.62);
-  font-size: 9px;
-  letter-spacing: 0.04em;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  pointer-events: none;
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-hint {
-  display: inline-flex;
-}
-
-#btc-orrery-canvas {
-  touch-action: none;
-  cursor: grab;
-}
-
-#btc-orrery-canvas.is-dragging {
-  cursor: grabbing;
-}
-
-.btc-orrery-stage:not(.is-orrery) #btc-orrery-canvas {
-  cursor: default;
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-timebar {
-  background: rgba(8, 18, 28, 0.52);
-  border-color: rgba(180, 220, 245, 0.13);
-  box-shadow:
-    0 16px 46px -22px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-timebar button {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(210, 230, 245, 0.66);
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-timebar button.is-live {
-  color: #8fe0bd;
-  background: rgba(111, 191, 160, 0.13);
-}
-
-.btc-orrery-stage.is-orrery #btc-orrery-offset {
-  color: rgba(210, 230, 245, 0.58);
-}
-
-.btc-orrery-stage.is-orrery #btc-orrery-slider {
-  background: linear-gradient(90deg, rgba(120, 183, 232, 0.10), rgba(120, 183, 232, 0.46), rgba(120, 183, 232, 0.10));
-}
-
-.btc-orrery-stage.is-orrery #btc-orrery-slider::-webkit-slider-thumb {
-  background: #e8f3fb;
-  border-color: rgba(180, 220, 245, 0.5);
-}
-
-@media (max-width: 980px) {
-  .btc-orrery-hint { top: 10px; right: 12px; font-size: 8px; }
-}
-
-/* ---------- 3D full-bleed / chart table ---------- */
-.btc-orrery-body {
-  grid-template-columns: minmax(0, 1fr) 384px;
-}
-
-.btc-orrery-body.is-orrery {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.btc-orrery-body.is-orrery .btc-orrery-info {
-  display: none;
-}
-
-.btc-orrery-table {
-  table-layout: fixed;
-}
-
-.btc-orrery-table th:nth-child(1) { width: 72px; }
-.btc-orrery-table th:nth-child(2) { width: auto; }
-.btc-orrery-table th:nth-child(3) { width: 84px; }
-.btc-orrery-table th:nth-child(4) { width: 42px; text-align: right; }
-
-.btc-orrery-table td {
-  white-space: normal;
-  vertical-align: top;
-  padding: 7px 4px;
-}
-
-.btc-orrery-table td.body {
-  padding-left: 12px;
-}
-
-.btc-orrery-table td.body b {
-  display: block;
-  margin: 0;
-  font-size: 10.5px;
-  line-height: 1.3;
-}
-
-.btc-orrery-table td.body em {
-  display: block;
-  margin-top: 1px;
-  font-size: 7.5px;
-  line-height: 1.2;
-}
-
-.btc-orrery-table td.pos b,
-.btc-orrery-table td.dist b {
-  display: block;
-  font-size: 9.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text-secondary, #4d6072);
-}
-
-.btc-orrery-table td.pos i,
-.btc-orrery-table td.dist i {
-  display: block;
-  margin-top: 2px;
-  font-size: 8px;
-  line-height: 1.25;
-}
-
-.btc-orrery-table td.status {
-  text-align: right;
-  white-space: nowrap;
-  font-size: 9px;
-  line-height: 1.4;
-}
-
-.btc-orrery-table td:first-child b {
-  margin-right: 0;
-}
-
-@media (max-width: 980px) {
-  .btc-orrery-body.is-orrery {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr);
-  }
-}
-
-/* ---------- links page orrery row ---------- */
-.btc-orrery-entry {
-  cursor: pointer;
-  user-select: none;
-}
-
-.btc-link-icon--orrery {
-  padding: 3px;
-  background: radial-gradient(ellipse at 50% 42%, #173049 0%, #0a1622 58%, #04080e 100%);
-  box-shadow: inset 0 0 0 1px rgba(180, 220, 245, 0.10);
-}
-
-.btc-link-icon--orrery canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 7px;
-}
-
-.btc-orrery-clock {
-  flex: none;
-  font-size: 11px;
-  color: var(--text-muted, #54697a);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 640px) {
-  .btc-orrery-clock { display: none; }
-}
-
-/* ---------- final: 3-column table + light/dark 3D ---------- *//* ---------- final: 3-column table + light/dark 3D ---------- */
-.btc-orrery-body {
-  grid-template-columns: minmax(0, 1fr) 400px;
-}
-
-.btc-orrery-table th:nth-child(1) { width: 78px; }
-.btc-orrery-table th:nth-child(2) { width: auto; }
-.btc-orrery-table th:nth-child(3) { width: 98px; text-align: right; }
-
-.btc-orrery-table td {
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid rgba(70, 102, 126, 0.07);
-}
-
-.btc-orrery-table tbody tr:hover {
-  background: rgba(41, 100, 143, 0.045);
-}
-
-.btc-orrery-table td.meta {
-  text-align: right;
-}
-
-.btc-orrery-table td.meta b {
-  display: block;
-  font-size: 9.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text-secondary, #4d6072);
-}
-
-.btc-orrery-table td.meta i {
-  display: block;
-  margin-top: 2px;
-  font-size: 8px;
-  line-height: 1.25;
-}
-
-.btc-orrery-table td.meta .st-retro {
-  color: #c06f7c;
-  font-weight: 600;
-}
-
-/* chart view must not receive 3D drag events */
-.btc-orrery-stage:not(.is-orrery) #btc-orrery-canvas {
-  pointer-events: none;
-  cursor: default;
-}
-
-/* light mode: icy space */
-.btc-orrery-mini {
-  background: radial-gradient(ellipse at 50% 42%, #f8fdff 0%, #dcecf7 52%, #c3dcec 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(70, 120, 160, 0.12),
-    inset 0 14px 34px rgba(70, 120, 160, 0.10),
-    0 8px 24px -14px rgba(25, 52, 72, 0.22);
-}
-
-
-.btc-orrery-stage.is-orrery {
-  background: radial-gradient(ellipse at 50% 42%, #f6fcff 0%, #dcecf7 48%, #c5deee 100%);
-}
-
-.btc-orrery-stage.is-orrery::before {
-  background:
-    radial-gradient(70% 42% at 50% 0%, rgba(120, 183, 232, 0.10), transparent 70%),
-    radial-gradient(50% 40% at 50% 100%, rgba(111, 191, 160, 0.06), transparent 70%);
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-timebar {
-  background: rgba(255, 255, 255, 0.55);
-  border-color: rgba(70, 120, 160, 0.14);
-  box-shadow:
-    0 16px 46px -22px rgba(25, 52, 72, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-timebar button {
-  background: rgba(255, 255, 255, 0.45);
-  color: var(--text-secondary, #4d6072);
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-timebar button.is-live {
-  color: #3f8f72;
-  background: rgba(111, 191, 160, 0.14);
-}
-
-.btc-orrery-stage.is-orrery #btc-orrery-offset {
-  color: var(--text-muted, #54697a);
-}
-
-.btc-orrery-stage.is-orrery #btc-orrery-slider {
-  background: linear-gradient(90deg, rgba(41, 100, 143, 0.14), rgba(41, 100, 143, 0.42), rgba(41, 100, 143, 0.14));
-}
-
-.btc-orrery-stage.is-orrery #btc-orrery-slider::-webkit-slider-thumb {
-  background: #ffffff;
-  border-color: rgba(41, 100, 143, 0.3);
-}
-
-.btc-orrery-hint {
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--text-secondary, #4d6072);
-  border-color: rgba(70, 120, 160, 0.16);
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-mini {
-    background: radial-gradient(ellipse at 50% 42%, #173049 0%, #0a1622 54%, #04080e 100%);
-    box-shadow:
-      inset 0 0 0 1px rgba(180, 220, 245, 0.08),
-      inset 0 14px 34px rgba(0, 0, 0, 0.42),
-      0 8px 24px -14px rgba(0, 0, 0, 0.55);
-  }
-
-
-  .btc-orrery-stage.is-orrery {
-    background: radial-gradient(ellipse at 50% 42%, #173049 0%, #0b1724 48%, #050a11 100%);
-  }
-
-  .btc-orrery-stage.is-orrery::before {
-    background:
-      radial-gradient(70% 42% at 50% 0%, rgba(120, 183, 232, 0.10), transparent 70%),
-      radial-gradient(50% 40% at 50% 100%, rgba(111, 191, 160, 0.05), transparent 70%);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-timebar {
-    background: rgba(8, 18, 28, 0.52);
-    border-color: rgba(180, 220, 245, 0.13);
-    box-shadow:
-      0 16px 46px -22px rgba(0, 0, 0, 0.85),
-      inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-timebar button {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(210, 230, 245, 0.66);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-timebar button.is-live {
-    color: #8fe0bd;
-    background: rgba(111, 191, 160, 0.13);
-  }
-
-  .btc-orrery-stage.is-orrery #btc-orrery-offset {
-    color: rgba(210, 230, 245, 0.58);
-  }
-
-  .btc-orrery-stage.is-orrery #btc-orrery-slider {
-    background: linear-gradient(90deg, rgba(120, 183, 232, 0.10), rgba(120, 183, 232, 0.46), rgba(120, 183, 232, 0.10));
-  }
-
-  .btc-orrery-stage.is-orrery #btc-orrery-slider::-webkit-slider-thumb {
-    background: #e8f3fb;
-    border-color: rgba(180, 220, 245, 0.5);
-  }
-
-  .btc-orrery-hint {
-    background: rgba(8, 18, 28, 0.38);
-    color: rgba(220, 238, 250, 0.62);
-    border-color: rgba(180, 220, 245, 0.14);
-  }
-}
-
-/* light chart: brighter dial for readability */
-@media (prefers-color-scheme: light) {
-  .btc-orrery-stage:not(.is-orrery) {
-    background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 72%);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-stage:not(.is-orrery) {
-    background: none;
-  }
-}
-
-/* ---------- compact sidebar card ---------- */
-.btc-orrery-card {
-  padding: 11px 12px 10px;
-}
-
-.btc-orrery-card .btc-orrery-mini {
-  width: 148px;
-  height: 148px;
-  max-height: none;
-  aspect-ratio: auto;
-  margin: 2px auto 4px;
-}
-
-.btc-orrery-card .btc-orrery-caption {
-  font-size: 9.5px;
-  margin: 0 0 6px;
-}
-
-.btc-orrery-card .btc-orrery-card-foot {
-  padding-top: 6px;
-  font-size: 9px;
-}
-
-.btc-orrery-card .btc-orrery-kicker {
-  font-size: 8.5px;
-}
-
-/* ---------- planet ledger (replaces table) ---------- */
-.btc-orrery-ledgerhead,
-.btc-orrery-row {
-  display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 98px;
-  gap: 8px;
-  align-items: center;
-}
-
-.btc-orrery-ledgerhead {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 2px 4px 7px;
-  border-bottom: 1px solid var(--divider, rgba(70, 102, 126, 0.12));
-  background: rgba(240, 248, 252, 0.82);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-muted, #54697a);
-}
-
-.btc-orrery-ledgerhead span:last-child {
-  text-align: right;
-}
-
-.btc-orrery-ledger {
-  display: flex;
-  flex-direction: column;
-}
-
-.btc-orrery-row {
-  padding: 9px 4px;
-  border-bottom: 1px solid rgba(70, 102, 126, 0.07);
-  border-radius: 10px;
-  transition: background 0.2s ease;
-}
-
-.btc-orrery-row:hover {
-  background: rgba(41, 100, 143, 0.05);
-}
-
-.btc-orrery-row .who {
-  position: relative;
-  min-width: 0;
-  padding-left: 12px;
-  display: flex;
-  flex-direction: column;
-}
-
-.btc-orrery-row .who b {
-  font-size: 10.5px;
-  line-height: 1.3;
-  font-weight: 600;
-  color: var(--text-primary, #18212b);
-}
-
-.btc-orrery-row .who em {
-  display: block;
-  margin-top: 1px;
-  font-style: normal;
-  font-size: 7.5px;
-  line-height: 1.2;
-  color: var(--text-muted, #54697a);
-  opacity: 0.78;
-}
-
-.btc-orrery-row .where,
-.btc-orrery-row .meta {
-  min-width: 0;
-}
-
-.btc-orrery-row .where b,
-.btc-orrery-row .meta b {
-  display: block;
-  font-size: 9.5px;
-  line-height: 1.35;
-  font-weight: 600;
-  color: var(--text-secondary, #4d6072);
-}
-
-.btc-orrery-row .where span,
-.btc-orrery-row .meta span {
-  display: block;
-  margin-top: 2px;
-  font-size: 8px;
-  line-height: 1.25;
-  color: var(--text-muted, #54697a);
-}
-
-.btc-orrery-row .meta {
-  text-align: right;
-}
-
-.btc-orrery-row .meta i {
-  font-style: normal;
-}
-
-.btc-orrery-row .meta .st-retro {
-  color: #c06f7c;
-  font-weight: 600;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-ledgerhead {
-    background: rgba(15, 29, 42, 0.82);
-  }
-}
-
-/* ---------- true-scale toggle ---------- */
-.btc-orrery-scale {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  z-index: 3;
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(70, 120, 160, 0.16);
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--text-secondary, #4d6072);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.btc-orrery-stage.is-orrery .btc-orrery-scale {
-  display: inline-flex;
-}
-
-.btc-orrery-scale:hover {
-  background: rgba(255, 255, 255, 0.78);
-}
-
-.btc-orrery-scale.is-on {
-  color: #3f8f72;
-  background: rgba(111, 191, 160, 0.18);
-  border-color: rgba(111, 191, 160, 0.35);
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-scale {
-    background: rgba(8, 18, 28, 0.42);
-    border-color: rgba(180, 220, 245, 0.14);
-    color: rgba(210, 230, 245, 0.66);
-  }
-  .btc-orrery-scale:hover {
-    background: rgba(8, 18, 28, 0.62);
-  }
-  .btc-orrery-scale.is-on {
-    color: #8fe0bd;
-    background: rgba(111, 191, 160, 0.13);
-  }
-}
-
-@media (max-width: 980px) {
-  .btc-orrery-scale { top: 10px; left: 12px; font-size: 8px; }
-}
-
-/* final compact sidebar tuning */
-.btc-orrery-card {
-  padding: 10px 12px 9px;
-}
-.btc-orrery-card .btc-orrery-mini {
-  width: 140px;
-  height: 140px;
-}
-
-/* ---------- scale switch ---------- */
-.btc-orrery-scale {
-  gap: 6px;
-  padding: 4px 9px;
-  user-select: none;
-}
-
+/* Live orrery. The chart and the controls share one opaque drawing surface. */
+html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
+#btc-orrery-modal {
+  --sky:#f7f8f7;
+  --metal:#855d28;
+  --type:#203249;
+  --quiet:#526477;
+  --faint:rgba(41,63,87,.16);
+  --soft:rgba(32,50,73,.063);
+  --raised:#fff;
+  --tick:rgba(40,62,86,.42);
+  --gutter:clamp(20px,2.4vw,38px);
+  position:fixed;
+  inset:0;
+  z-index:12000;
+  padding:clamp(12px,3vmin,36px);
+  display:grid;
+  place-items:center;
+  visibility:hidden;
+  opacity:0;
+  background:rgba(11,20,33,.28);
+  -webkit-backdrop-filter:blur(21px);
+  backdrop-filter:blur(21px);
+  color:var(--type);
+  font:400 14px/1.45 var(--font-ui,-apple-system,BlinkMacSystemFont,sans-serif);
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+  isolation:isolate;
+}
+:root[data-color=dark] #btc-orrery-modal {
+  --sky:#0b1421;
+  --metal:#e4bf85;
+  --type:#e7eef6;
+  --quiet:#a3b5c8;
+  --faint:rgba(174,201,226,.17);
+  --soft:rgba(192,214,240,.085);
+  --raised:#314154;
+  --tick:rgba(184,205,226,.48);
+  background:rgba(4,9,16,.49);
+}
+#btc-orrery-modal.is-open { opacity:1;visibility:visible; }
+#btc-orrery-modal * { box-sizing:border-box; }
+#btc-orrery-modal [hidden] { display:none; }
+#btc-orrery-modal .btc-orrery-panel {
+  position:relative;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  width:min(100%,1390px);
+  height:min(92vh,960px);
+  height:min(92dvh,960px);
+  min-width:0;
+  background:var(--sky);
+  color:var(--type);
+  border:1px solid var(--faint);
+  border-radius:28px;
+  box-shadow:0 30px 100px rgba(0,8,19,.2);
+  overflow:hidden;
+}
+#btc-orrery-modal :is(button,select) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  appearance:none;
+  cursor:pointer;
+  min-width:38px;
+  min-height:38px;
+  padding:0;
+  border:0;
+  color:var(--type);
+  font:500 13px/1.25 var(--font-ui,system-ui,sans-serif);
+  font-variant-numeric:tabular-nums;
+  border-radius:50%;
+  background:none;
+  box-shadow:none;
+  transition:background .2s,color .2s,transform .18s;
+}
+#btc-orrery-modal button:active:not(:disabled) { transform:scale(.955); }
+#btc-orrery-modal button:disabled { opacity:.35;cursor:default; }
+#btc-orrery-modal :is(button,select,input,summary,[tabindex]):focus-visible {
+  outline:2px solid var(--metal);outline-offset:2px;
+}
+#btc-orrery-modal .btc-orrery-top {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:12px;
+  padding:22px var(--gutter) 14px;
+  align-items:center;
+  position:relative;
+  z-index:3;
+}
+.btc-orrery-heading,.btc-orrery-actions,.btc-orrery-menu-row,.btc-orrery-scale,
+.btc-orrery-toolbar,.orbit-camera,.orbit-picker,.btc-orrery-layers {
+  display:flex;align-items:center;
+}
+.btc-orrery-heading { gap:11px; }
+.btc-orrery-heading svg { color:var(--metal); }
+#btc-orrery-modal h2 {
+  font-size:19px;
+  font-weight:590;
+  color:var(--type);
+  line-height:1.25;
+  letter-spacing:.015em;
+  margin:0;
+  padding:0;
+}
+#btc-orrery-modal .btc-orrery-seg {
+  display:flex;
+  position:relative;
+  border:0;
+  border-radius:50px;
+  padding:4px;
+  background:var(--soft);
+  gap:0;
+  isolation:isolate;
+}
+#btc-orrery-modal .btc-orrery-seg::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:4px 50% 4px 4px;
+  background:var(--raised);
+  border-radius:40px;
+  box-shadow:0 1px 4px rgba(13,20,33,.1);
+  transition:transform .34s cubic-bezier(.16,.87,.29,1.05);
+}
+#btc-orrery-modal[data-view=chart] .btc-orrery-seg::before { transform:translateX(100%); }
+#btc-orrery-modal .btc-orrery-seg button {
+  min-height:34px;
+  width:88px;
+  font-size:14px;
+  border-radius:30px;
+  color:var(--quiet);
+}
+#btc-orrery-modal .btc-orrery-seg .is-active { color:var(--type);font-weight:600; }
+.btc-orrery-actions { gap:10px;justify-self:end; }
+#btc-orrery-modal :is(.btc-orrery-close,.btc-orrery-menu-btn) { background:var(--soft); }
+.btc-orrery-menu { position:relative; }
+#btc-orrery-modal .btc-orrery-menu-pop {
+  position:absolute;
+  z-index:5;
+  top:calc(100% + 12px);
+  right:-44px;
+  width:min(320px,88vw);
+  max-height:calc(100dvh - 132px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:var(--sky);
+  border:1px solid var(--faint);
+  border-radius:18px;
+  padding:18px 19px;
+  box-shadow:0 12px 40px rgba(2,11,25,.18);
+  font-size:13px;
+  color:var(--type);
+}
+.btc-orrery-menu-row { justify-content:space-between;gap:14px;margin-bottom:14px; }
+#btc-orrery-modal .btc-orrery-menu-pop p { line-height:1.7;margin:0;color:var(--quiet);font-size:13px; }
+#btc-orrery-modal details { margin:12px 0 0;border-top:1px solid var(--faint);padding-top:12px; }
+#btc-orrery-modal summary { cursor:pointer; }
+#btc-orrery-modal details[open] summary { margin-bottom:7px; }
+.btc-orrery-scale { gap:8px;cursor:pointer; }
 .btc-orrery-scale input {
-  position: absolute;
-  width: 0;
-  height: 0;
-  opacity: 0;
+  appearance:none;
+  margin:0;
+  width:36px;
+  height:22px;
+  padding:3px;
+  border:0;
+  background:var(--tick);
+  border-radius:20px;
+  cursor:pointer;
+}
+.btc-orrery-scale input:checked { background:var(--metal); }
+.btc-orrery-scale input::before {
+  display:block;
+  content:"";
+  width:16px;height:16px;
+  border-radius:50%;
+  background:white;
+  transition:transform .24s;
+}
+.btc-orrery-scale input:checked::before { transform:translateX(14px); }
+
+/* The drawing has its own row. No control covers the orbits or the scale. */
+.btc-orrery-body,.btc-orrery-stage {
+  display:grid;
+  min-height:0;
+  min-width:0;
+  grid-template-rows:minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
+}
+.btc-orrery-body { grid-template-columns:minmax(0,1fr) clamp(340px,30vw,415px); }
+.btc-orrery-body.is-orrery { grid-template-columns:minmax(0,1fr); }
+.btc-orrery-stage { grid-template-rows:minmax(0,1fr) auto; }
+#btc-orrery-modal[data-view=chart] .map-only,
+.btc-orrery-body.is-orrery :is(.btc-orrery-info,.btc-orrery-layers) { display:none; }
+.btc-orrery-viewport { min-width:0;min-height:0;overflow:hidden;position:relative; }
+#btc-orrery-canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  cursor:crosshair;
+}
+.btc-orrery-viewport.expanded { overflow:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+.expanded #btc-orrery-canvas { width:max(100%,clamp(740px,104dvh,1120px));height:max(100%,clamp(740px,104dvh,1120px)); }
+.is-orrery #btc-orrery-canvas { cursor:grab;touch-action:none; }
+.is-orrery #btc-orrery-canvas.is-dragging { cursor:grabbing; }
+.btc-orrery-toolbar,.btc-orrery-layers { padding:3px var(--gutter) 14px;gap:16px; }
+.orbit-picker { position:relative; }
+#btc-orrery-modal .orbit-picker select {
+  padding:0 34px 0 15px;
+  background:var(--soft);
+  border-radius:24px;
+  text-align:left;
+  min-width:99px;
+  width:auto;
+}
+.orbit-picker svg { position:absolute;right:11px;pointer-events:none; }
+.btc-orrery-focus { color:var(--quiet);font-size:13px; }
+.orbit-camera { margin-left:auto;gap:4px; }
+#btc-orrery-modal #btc-orrery-rotation {
+  color:var(--metal);margin-right:8px;
+  border:0;border-radius:50%;background:transparent;padding:0;min-width:38px;
+}
+#btc-orrery-modal #btc-orrery-rotation:disabled {display:none;}
+:root[data-input=pointer] #btc-orrery-modal .btc-orrery-close:focus {outline:0;}
+#btc-orrery-rotation[aria-pressed=true] svg+svg,
+#btc-orrery-rotation[aria-pressed=false] svg:first-child { display:none; }
+.btc-orrery-layers { justify-content:center;gap:clamp(10px,1.7vw,28px);padding-inline:8px; }
+#btc-orrery-modal .btc-orrery-layers label {
+  display:flex;align-items:center;gap:6px;
+  font-size:13px;
+  min-height:40px;
+  cursor:pointer;
+  color:var(--quiet);
+  white-space:nowrap;
+}
+#btc-orrery-modal .btc-orrery-layers input {
+  margin:0;
+  appearance:none;
+  width:16px;
+  height:16px;
+  border:1px solid var(--tick);
+  border-radius:50%;
+  cursor:pointer;
+  display:grid;place-items:center;
+}
+#btc-orrery-modal .btc-orrery-layers input:checked { border-color:var(--metal);background:var(--metal); }
+.btc-orrery-layers input:checked::before {
+  content:"";
+  width:8px;height:4px;
+  border:solid var(--sky);
+  border-width:0 0 1.7px 1.7px;
+  transform:translateY(-1px) rotate(-45deg);
+}
+#btc-orrery-modal .btc-orrery-layers input:checked+span { color:var(--type); }
+.btc-orrery-layers [aria-pressed=true] .zoom-plus { display:none; }
+.btc-orrery-info {
+  overflow:auto;
+  min-height:0;
+  margin:7px var(--gutter) 18px 0;
+  padding:0 5px 2px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--faint) transparent;
+  align-self:center;
+  max-height:calc(100% - 26px);
+}
+#btc-orrery-modal :is(.btc-orrery-row,.btc-orrery-ledgerhead) {
+  display:grid;
+  grid-template-columns: .9fr 1.2fr 1.17fr;
+  align-items:center;
+  text-align:left;
+  gap:5px;
+  width:100%;
+  padding:0 12px;
+}
+.btc-orrery-ledgerhead {
+  position:sticky;
+  z-index:1;
+  top:0;
+  color:var(--quiet);
+  font-size:12px;
+  font-weight:500;
+  height:38px;
+  background:var(--sky);
+  border-bottom:1px solid var(--faint);
+  margin-bottom:6px;
+}
+#btc-orrery-modal .btc-orrery-row {
+  scroll-margin-block:42px 8px;
+  border-radius:10px;
+  min-height:clamp(51px,6.4vh,66px);
+  padding-block:6px;
+  font-size:13px;
+  line-height:1.54;
+}
+#btc-orrery-modal .btc-orrery-row > span { display:grid; }
+#btc-orrery-modal :is(.btc-orrery-ledgerhead span:last-child,.meta) { text-align:right; }
+.btc-orrery-row b { font-weight:500; }
+.btc-orrery-row small { font-size:11.5px;color:var(--quiet);font-weight:400; }
+.btc-orrery-row .who { padding-left:19px;position:relative; }
+.btc-orrery-row .who i {
+  background:var(--dot);
+  box-shadow:inset 0 0 0 1px #18243520;
+  border-radius:50%;
+  position:absolute;
+  height:8px;width:8px;
+  top:6px;left:0;
+}
+.btc-orrery-row.retro .meta small { color:var(--metal); }
+
+#btc-orrery-modal .btc-orrery-row[aria-pressed=true] .who b { color:var(--metal); }
+#btc-orrery-modal .btc-orrery-row:active { transform:none; }
+#btc-orrery-modal:lang(en) .btc-orrery-row { line-height:1.36; }
+#btc-orrery-modal:lang(en) .btc-orrery-row small { font-size:11px; }
+#btc-orrery-modal:lang(en) .btc-orrery-row .who { padding-left:15px; }
+#btc-orrery-modal .btc-orrery-row[aria-pressed=true] {background:var(--soft);padding-block:9px;row-gap:6px;}
+.btc-orrery-row .orbit-detail {display:none;grid-column:1/-1;padding-left:19px;}
+.btc-orrery-row[aria-pressed=true] .orbit-detail {display:block;}
+
+/* The centre notch is today. Each fine division represents a day. */
+#btc-orrery-modal .btc-orrery-timebar {
+  display:grid;
+  grid-template-columns:42px auto minmax(0,1fr) 78px;
+  align-items:center;
+  margin:0 var(--gutter);
+  padding:18px 0 21px;
+  border-top:1px solid var(--faint);
+  color:var(--type);
+  column-gap:14px;
+}
+#btc-phase-disc { width:42px;height:42px;display:block; }
+.btc-orrery-date { line-height:1.7;font-weight:500;font-size:15px;white-space:nowrap; }
+#btc-orrery-clock-full { margin-left:5px; }
+#btc-orrery-sub { margin-top:2px;font-size:12px;color:var(--quiet); }
+.orbit-ruler { margin:0 clamp(12px,3.8vw,65px);height:46px;position:relative; }
+.orbit-ticks {
+  position:absolute;
+  inset:3px 7px auto;
+  height:20px;
+  background:linear-gradient(to right,var(--tick) 1px,transparent 1px) center left/8.3333333% 100% repeat-x;
+  border-right:1px solid var(--tick);
+}
+.orbit-ticks::after {
+  content:"";
+  position:absolute;
+  inset:4px 0;
+  background:linear-gradient(to right,var(--tick) 1px,transparent 1px) center left/1.66666667% 100% repeat-x;
 }
-
-.btc-orrery-scale-track {
-  position: relative;
-  display: inline-block;
-  width: 26px;
-  height: 14px;
-  border-radius: 999px;
-  background: rgba(70, 120, 160, 0.22);
-  transition: background 0.25s ease;
-}
-
-.btc-orrery-scale-track::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.btc-orrery-scale input:checked + .btc-orrery-scale-track {
-  background: rgba(111, 191, 160, 0.55);
-}
-
-.btc-orrery-scale input:checked + .btc-orrery-scale-track::after {
-  transform: translateX(12px);
-}
-
-.btc-orrery-scale-label {
-  font-size: 8.5px;
-  line-height: 1;
-  color: var(--text-muted, #54697a);
-  opacity: 0.45;
-  transition: opacity 0.2s ease, color 0.2s ease;
-}
-
-.btc-orrery-scale-label.is-on {
-  opacity: 1;
-  color: var(--text-secondary, #4d6072);
-  font-weight: 600;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-scale-track {
-    background: rgba(180, 220, 245, 0.18);
-  }
-  .btc-orrery-scale input:checked + .btc-orrery-scale-track {
-    background: rgba(111, 191, 160, 0.45);
-  }
-  .btc-orrery-scale-label {
-    color: rgba(210, 230, 245, 0.62);
-  }
-  .btc-orrery-scale-label.is-on {
-    color: rgba(230, 242, 250, 0.9);
-  }
-}
-
-/* ---------- content-sized sidebar bio ---------- */
-.site-description {
-  line-height: 1.5 !important;
-  font-size: 12px !important;
-  max-height: none;
-  overflow: visible;
-  flex-shrink: 0;
-}
-
-.site-description .desc-line2 {
-  margin-top: 5px !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.02em;
-}
-
-.site-description .desc-line3,
-.site-description .desc-line4 {
-  display: none !important;
-}
-
-.site-author {
-  margin-bottom: 6px !important;
-}
-
-/* compact caption / footer */
-.btc-orrery-card-foot {
-  justify-content: flex-end !important;
-}
-.btc-orrery-card .btc-orrery-caption {
-  font-size: 8.5px;
-  white-space: nowrap;
-  gap: 10px;
-}
-.btc-orrery-card .btc-orrery-caption span {
-  white-space: nowrap;
-}
-
-/* light 3D: luminous sci-fi */
-.btc-orrery-stage.is-orrery {
-  background:
-    radial-gradient(60% 55% at 50% 42%, rgba(232, 249, 255, 0.92) 0%, rgba(160, 220, 245, 0.75) 28%, rgba(60, 155, 200, 0.42) 62%, rgba(8, 55, 85, 0.32) 100%),
-    linear-gradient(165deg, #dff5ff, #a9d9ef 48%, #5d9fbe);
-}
-
-.btc-orrery-stage.is-orrery::before {
-  background:
-    radial-gradient(40% 60% at 18% 18%, rgba(110, 230, 255, 0.35), transparent 70%),
-    radial-gradient(45% 55% at 82% 82%, rgba(140, 150, 255, 0.22), transparent 70%);
-  mix-blend-mode: screen;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-stage.is-orrery {
-    background: radial-gradient(ellipse at 50% 42%, #173049 0%, #0b1724 48%, #050a11 100%);
-  }
-  .btc-orrery-stage.is-orrery::before {
-    background:
-      radial-gradient(70% 42% at 50% 0%, rgba(120, 183, 232, 0.10), transparent 70%),
-      radial-gradient(50% 40% at 50% 100%, rgba(111, 191, 160, 0.05), transparent 70%);
-    mix-blend-mode: normal;
-  }
-}
-
-/* dark glass legibility */
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-card {
-    background:
-      linear-gradient(155deg, rgba(190, 225, 250, 0.10) 0%, rgba(80, 120, 150, 0.10) 45%, rgba(20, 34, 47, 0.20) 100%);
-    border-color: rgba(190, 225, 250, 0.10);
-    box-shadow:
-      0 18px 40px -24px rgba(0, 0, 0, 0.70),
-      inset 0 1px 0 rgba(225, 239, 248, 0.05);
-  }
-
-}
-
-/* selected-object HUD */
-.btc-orrery-focus {
-  position: absolute;
-  left: 16px;
-  bottom: 64px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-width: 300px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(70, 120, 160, 0.16);
-  background: rgba(255, 255, 255, 0.62);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
-  box-shadow: 0 10px 30px -18px rgba(25, 52, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.btc-orrery-focus:not([hidden]) {
-  opacity: 1;
-  transform: none;
-}
-
-.btc-orrery-focus[hidden] {
-  display: none !important;
-}
-
-.btc-orrery-focus-kicker {
-  font-size: 7.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--text-muted, #54697a);
-}
-
-.btc-orrery-focus b {
-  font-size: 13px;
-  line-height: 1.3;
-  font-weight: 650;
-  color: var(--text-primary, #18212b);
-}
-
-.btc-orrery-focus span:last-child {
-  margin-top: 1px;
-  font-size: 8.5px;
-  line-height: 1.4;
-  color: var(--text-secondary, #4d6072);
-  font-variant-numeric: tabular-nums;
-}
-
-.btc-orrery-stage:not(.is-orrery) .btc-orrery-focus {
-  display: none !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-focus {
-    background: rgba(8, 18, 28, 0.62);
-    border-color: rgba(180, 220, 245, 0.14);
-    box-shadow: 0 14px 36px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(225, 239, 248, 0.08);
-  }
-  .btc-orrery-focus b { color: rgba(235, 245, 252, 0.92); }
-  .btc-orrery-focus span:last-child { color: rgba(190, 214, 230, 0.75); }
-}
-
-@media (max-width: 980px) {
-  .btc-orrery-focus {
-    left: 12px;
-    bottom: 58px;
-    max-width: 240px;
-  }
-}
-
-/* compact homepage orrery chip */
-.btc-orrery-card {
-  display: flex !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  align-items: center;
-  gap: 7px;
-  background: rgba(255, 255, 255, 0.32) !important;
-  border: 1px solid rgba(120, 160, 190, 0.30) !important;
-  box-shadow:
-    0 6px 18px -14px rgba(25, 52, 72, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-  padding: 6px 11px !important;
-  margin: 14px auto 0 !important;
-  border-radius: 999px !important;
-  overflow: visible !important;
-  font-size: 10px;
-  line-height: 1;
-}
-.btc-orrery-card::before,
-.btc-orrery-card::after { content: none !important; }
-.btc-orrery-card:hover {
-  transform: translateY(-1px);
-  border-color: rgba(120, 160, 190, 0.48) !important;
-  box-shadow:
-    0 10px 24px -16px rgba(25, 52, 72, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
-}
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-card {
-    background: rgba(225, 239, 248, 0.06) !important;
-    border-color: rgba(225, 239, 248, 0.16) !important;
-    box-shadow: inset 0 1px 0 rgba(225, 239, 248, 0.10) !important;
-  }
-  .btc-orrery-card:hover {
-    border-color: rgba(225, 239, 248, 0.30) !important;
-    box-shadow:
-      0 8px 22px -16px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(225, 239, 248, 0.16) !important;
-  }
-}
-.btc-orrery-card .btc-orrery-mini {
-  width: 148px;
-  height: 148px;
-  max-height: none;
-  aspect-ratio: auto;
-  margin: 0 auto;
-  border-radius: 16px;
-  position: relative;
-}
-.btc-orrery-card .btc-orrery-clock {
-  position: absolute;
-  top: 8px;
-  right: 9px;
-  z-index: 2;
-  font-size: 8.5px;
-  color: var(--text-muted, #54697a);
-}
-.btc-orrery-live {
-  position: absolute;
-  top: 8px;
-  left: 9px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 7.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--text-muted, #54697a);
-}
-.btc-orrery-live i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #6fbfa0;
-}
-.btc-orrery-card .btc-orrery-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 2px 0;
-  border-top: 0;
-  background: transparent;
-  font-size: 8.5px;
-}
-.btc-orrery-card .btc-orrery-caption {
-  display: flex;
-  gap: 6px;
-  margin: 0;
-  font-size: 8.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.btc-orrery-card .btc-orrery-caption span { white-space: nowrap; }
-.btc-orrery-card .btc-orrery-card-foot b { font-size: 8.5px; }
-
-@media (prefers-color-scheme: dark) {
-  .site-author-image {
-    border: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-}
-
-/* language switch */
-.btc-orrery-lang {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-  background: rgba(255, 255, 255, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.btc-orrery-lang button {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary, #4d6072);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 4px 7px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.btc-orrery-lang button.is-active {
-  background: rgba(255, 255, 255, 0.86);
-  color: var(--accent, #29648f);
-  box-shadow: 0 2px 8px -2px rgba(25, 52, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-lang {
-    background: rgba(225, 239, 248, 0.06);
-    border-color: rgba(225, 239, 248, 0.12);
-  }
-  .btc-orrery-lang button { color: rgba(210, 230, 245, 0.66); }
-  .btc-orrery-lang button.is-active {
-    background: rgba(225, 239, 248, 0.14);
-    color: #9acbf0;
-  }
-}
-
-@media (max-width: 640px) {
-  .btc-orrery-lang button { font-size: 8px; padding: 3px 5px; }
-}
-
-/* light theme: second-layer cards should sit behind, not be whiter than the outer glass */
-@media (prefers-color-scheme: light) {
-  .btc-card,
-  .btc-archive-card {
-    background: linear-gradient(
-      145deg,
-      rgba(244, 251, 255, 0.60),
-      rgba(226, 242, 251, 0.46)
-    ) !important;
-    border-color: rgba(80, 120, 150, 0.12) !important;
-    box-shadow:
-      0 1px 1px rgba(16, 35, 50, 0.02),
-      0 12px 30px -26px rgba(16, 35, 50, 0.16) !important;
-    -webkit-backdrop-filter: blur(6px) saturate(120%) !important;
-    backdrop-filter: blur(6px) saturate(120%) !important;
-  }
-
-  .btc-card:hover,
-  .btc-archive-card:hover {
-    background: linear-gradient(
-      145deg,
-      rgba(248, 253, 255, 0.74),
-      rgba(232, 246, 253, 0.58)
-    ) !important;
-    border-color: rgba(80, 120, 150, 0.18) !important;
-  }
-}
-
-/* make selected states unambiguous */
-#btc-orrery-lang button {
-  background: transparent !important;
-  color: var(--text-muted, #54697a) !important;
-  opacity: 1 !important;
-}
-
-#btc-orrery-lang button.is-active {
-  background: var(--accent, #29648f) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px -6px rgba(41, 100, 143, 0.55) !important;
-}
-
-.site-nav a.menu-item-active {
-  background: rgba(255, 255, 255, 0.94) !important;
-  color: var(--accent-strong, #2f6488) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(65, 132, 180, 0.28),
-    0 4px 14px -6px rgba(25, 52, 72, 0.25) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  #btc-orrery-lang button.is-active {
-    background: #7fb0d0 !important;
-    color: #0f1a24 !important;
-  }
-  .site-nav a.menu-item-active {
-    background: rgba(120, 183, 232, 0.22) !important;
-    color: #f2f6fa !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(160, 202, 234, 0.28),
-      0 6px 18px rgba(0, 0, 0, 0.18) !important;
-  }
-}
-
-/* soften the selected-state fills a little */
-.site-nav a.menu-item-active {
-  background: rgba(255, 255, 255, 0.70) !important;
-  color: var(--accent-strong, #2f6488) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(65, 132, 180, 0.22),
-    0 4px 14px -8px rgba(25, 52, 72, 0.18) !important;
-}
-
-#btc-orrery-lang button.is-active {
-  background: rgba(53, 106, 143, 0.38) !important;
-  color: var(--accent-strong, #2f6488) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(41, 100, 143, 0.22),
-    0 2px 8px -4px rgba(25, 52, 72, 0.18) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  .site-nav a.menu-item-active {
-    background: rgba(120, 183, 232, 0.16) !important;
-    color: #eef4f8 !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(160, 202, 234, 0.20),
-      0 4px 14px -8px rgba(0, 0, 0, 0.18) !important;
-  }
-  #btc-orrery-lang button.is-active {
-    background: rgba(127, 176, 208, 0.28) !important;
-    color: #eaf2f8 !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(160, 202, 234, 0.22),
-      0 2px 8px -4px rgba(0, 0, 0, 0.18) !important;
-  }
-}
-
-/* selected states: more solid as requested */
-.site-nav a.menu-item-active {
-  background: rgba(255, 255, 255, 0.86) !important;
-  color: var(--accent-strong, #2f6488) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(65, 132, 180, 0.24),
-    0 4px 14px -7px rgba(25, 52, 72, 0.22) !important;
-}
-
-#btc-orrery-lang button.is-active {
-  background: rgba(53, 106, 143, 0.62) !important;
-  color: #ffffff !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(41, 100, 143, 0.26),
-    0 3px 10px -5px rgba(25, 52, 72, 0.28) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  .site-nav a.menu-item-active {
-    background: rgba(120, 183, 232, 0.24) !important;
-    color: #f2f6fa !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(160, 202, 234, 0.24),
-      0 5px 16px -8px rgba(0, 0, 0, 0.22) !important;
-  }
-  #btc-orrery-lang button.is-active {
-    background: rgba(127, 176, 208, 0.45) !important;
-    color: #0f1a24 !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(160, 202, 234, 0.24),
-      0 3px 10px -5px rgba(0, 0, 0, 0.22) !important;
-  }
-}
-
-/* compact settings menu */
-.btc-orrery-menu {
-  position: relative;
-  flex: 0 0 auto;
-}
-
-.btc-orrery-menu-btn {
-  appearance: none;
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-  background: rgba(255, 255, 255, 0.34);
-  color: var(--text-secondary, #4d6072);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.btc-orrery-menu-btn:hover {
-  background: rgba(255, 255, 255, 0.62);
-}
-
-.btc-orrery-menu-pop {
-  position: absolute;
-  top: 40px;
-  right: 0;
-  z-index: 30;
-  min-width: 196px;
-  padding: 8px 11px;
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-  background: rgba(247, 252, 255, 0.88);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-  box-shadow:
-    0 18px 40px -22px rgba(25, 52, 72, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.btc-orrery-menu-pop[hidden] { display: none !important; }
-
-.btc-orrery-menu-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 7px 2px;
-}
-
-.btc-orrery-menu-row > span {
-  font-size: 9px;
-  color: var(--text-muted, #54697a);
-  white-space: nowrap;
-}
-
-.btc-orrery-menu-pop .btc-orrery-scale {
-  display: inline-flex !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-menu-btn {
-    background: rgba(225, 239, 248, 0.06);
-    border-color: rgba(225, 239, 248, 0.12);
-    color: rgba(210, 230, 245, 0.72);
-  }
-  .btc-orrery-menu-btn:hover { background: rgba(225, 239, 248, 0.14); }
-  .btc-orrery-menu-pop {
-    background: rgba(8, 18, 28, 0.90);
-    border-color: rgba(225, 239, 248, 0.12);
-    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(225, 239, 248, 0.08);
-  }
-}
-
-/* the scale switch moved into the menu: drop its old absolute stage positioning */
-.btc-orrery-menu-pop .btc-orrery-scale {
-  position: static !important;
-  top: auto !important;
-  left: auto !important;
-  z-index: auto !important;
-  display: inline-flex !important;
-  padding: 3px 0 3px 6px !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-.btc-orrery-menu-pop .btc-orrery-scale-label {
-  font-size: 8px;
-}
-
-.btc-orrery-menu-pop .btc-orrery-scale-track {
-  width: 24px;
-  height: 13px;
-}
-
-.btc-orrery-menu-pop .btc-orrery-scale-track::after {
-  width: 9px;
-  height: 9px;
-}
-
-.btc-orrery-menu-pop .btc-orrery-scale input:checked + .btc-orrery-scale-track::after {
-  transform: translateX(11px);
-}
-
-.btc-orrery-menu-row {
-  min-height: 22px;
-}
-
-/* light 3D is now a twilight scene, not a white room */
-@media (prefers-color-scheme: light) {
-  .btc-orrery-stage.is-orrery {
-    background:
-      radial-gradient(60% 55% at 50% 42%, rgba(150, 210, 235, 0.55) 0%, rgba(75, 145, 180, 0.55) 30%, rgba(20, 70, 100, 0.65) 68%, rgba(4, 22, 36, 0.88) 100%),
-      linear-gradient(165deg, #9bcde2, #467f9d 48%, #10344a);
-  }
-
-  .btc-orrery-stage.is-orrery::before {
-    background:
-      radial-gradient(40% 60% at 18% 18%, rgba(110, 230, 255, 0.18), transparent 70%),
-      radial-gradient(45% 55% at 82% 82%, rgba(140, 150, 255, 0.12), transparent 70%);
-    mix-blend-mode: screen;
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-timebar {
-    background: rgba(8, 18, 28, 0.55);
-    border-color: rgba(180, 220, 245, 0.13);
-    box-shadow: 0 16px 46px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-timebar button {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(210, 230, 245, 0.66);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-timebar button.is-live {
-    color: #8fe0bd;
-    background: rgba(111, 191, 160, 0.13);
-  }
-
-  .btc-orrery-stage.is-orrery #btc-orrery-offset { color: rgba(210, 230, 245, 0.58); }
-
-  .btc-orrery-stage.is-orrery #btc-orrery-slider {
-    background: linear-gradient(90deg, rgba(120, 183, 232, 0.10), rgba(120, 183, 232, 0.46), rgba(120, 183, 232, 0.10));
-  }
-
-  .btc-orrery-stage.is-orrery #btc-orrery-slider::-webkit-slider-thumb {
-    background: #e8f3fb;
-    border-color: rgba(180, 220, 245, 0.5);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-focus {
-    background: rgba(8, 18, 28, 0.62);
-    border-color: rgba(180, 220, 245, 0.14);
-    box-shadow: 0 14px 36px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(225, 239, 248, 0.08);
-  }
-
-  .btc-orrery-stage.is-orrery .btc-orrery-focus b { color: rgba(235, 245, 252, 0.92); }
-  .btc-orrery-stage.is-orrery .btc-orrery-focus span:last-child { color: rgba(190, 214, 230, 0.75); }
-}
-
-/* visual schemes */
-.btc-orrery-visual {
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.30);
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.30));
-}
-
-.btc-orrery-visual button {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted, #54697a);
-  font-size: 8px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 3px 5px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.btc-orrery-visual button.is-active {
-  background: rgba(255, 255, 255, 0.86);
-  color: var(--accent-strong, #2f6488);
-}
-
-/* framed viewport keeps the light shell but makes the dark stage intentional */
-.btc-orrery-modal.visual-frame .btc-orrery-stage {
-  margin: 14px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 18px 40px -26px rgba(0, 0, 0, 0.55);
-}
-
-/* dusk / deep shared surfaces */
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) {
-  --text-primary: #e8f1f7;
-  --text-secondary: #c2d3df;
-  --text-muted: #9db3c2;
-  --divider: rgba(220, 238, 248, 0.10);
-  --border-subtle: rgba(220, 238, 248, 0.12);
-  --border: rgba(220, 238, 248, 0.15);
-  --accent: #8ec9ee;
-  --accent-strong: #a8d7f2;
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-panel {
-  border-color: rgba(200, 230, 250, 0.16);
-  background: linear-gradient(160deg, rgba(38, 64, 84, 0.96), rgba(18, 38, 54, 0.97));
-  box-shadow:
-    0 40px 100px -40px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(225, 239, 248, 0.10);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-panel::before {
-  background:
-    radial-gradient(70% 50% at 12% 0%, rgba(120, 183, 232, 0.10), transparent 60%),
-    radial-gradient(50% 40% at 92% 100%, rgba(111, 191, 160, 0.05), transparent 65%);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-top {
-  border-bottom-color: rgba(220, 238, 248, 0.10);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-info {
-  background: linear-gradient(180deg, rgba(24, 46, 62, 0.94), rgba(16, 34, 48, 0.96));
-  border-left-color: rgba(220, 238, 248, 0.10);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-stage:not(.is-orrery) {
-  background: radial-gradient(ellipse at 50% 45%, #2d566f 0%, #1a3648 60%, #122736 100%);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-ledgerhead,
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-table th {
-  background: rgba(18, 38, 54, 0.92);
-  border-bottom-color: rgba(220, 238, 248, 0.10);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-table td {
-  border-bottom-color: rgba(220, 238, 248, 0.07);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-seg,
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-close,
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-menu-btn {
-  background: rgba(225, 239, 248, 0.07);
-  border-color: rgba(225, 239, 248, 0.12);
-  color: rgba(210, 230, 245, 0.72);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-seg button {
-  color: rgba(210, 230, 245, 0.62);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-seg button.is-active {
-  background: rgba(225, 239, 248, 0.16);
-  color: #b6ddf5;
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-menu-pop {
-  background: rgba(14, 30, 42, 0.96);
-  border-color: rgba(220, 238, 248, 0.12);
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(225, 239, 248, 0.08);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-visual {
-  background: rgba(225, 239, 248, 0.06);
-  border-color: rgba(225, 239, 248, 0.12);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-visual button {
-  color: rgba(210, 230, 245, 0.60);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-visual button.is-active {
-  background: rgba(225, 239, 248, 0.16);
-  color: #eaf4fb;
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) #btc-orrery-lang {
-  background: rgba(225, 239, 248, 0.06);
-  border-color: rgba(225, 239, 248, 0.12);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) #btc-orrery-lang button {
-  color: rgba(210, 230, 245, 0.62);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) #btc-orrery-lang button.is-active {
-  background: rgba(127, 176, 208, 0.40);
-  color: #f2f8fc;
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-scale-label {
-  color: rgba(210, 230, 245, 0.58);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-scale-label.is-on {
-  color: #e6f3fb;
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-scale-track {
-  background: rgba(180, 220, 245, 0.18);
-}
-
-.btc-orrery-modal:is(.visual-dusk, .visual-deep) .btc-orrery-note {
-  color: rgba(170, 195, 212, 0.75);
-}
-
-/* deep is a darker, closer-to-dark-mode variant */
-.btc-orrery-modal.visual-deep {
-  --text-primary: #f2f6fa;
-  --text-secondary: #c6d2db;
-  --text-muted: #95a5b3;
-}
-
-.btc-orrery-modal.visual-deep .btc-orrery-panel {
-  background: linear-gradient(160deg, #0e1c28, #07121b);
-}
-
-.btc-orrery-modal.visual-deep .btc-orrery-info {
-  background: #08141e;
-}
-
-.btc-orrery-modal.visual-deep .btc-orrery-stage:not(.is-orrery) {
-  background: #07121b;
-}
-
-.btc-orrery-modal.visual-deep .btc-orrery-stage.is-orrery {
-  background: radial-gradient(ellipse at 50% 42%, #0d1c2a 0%, #07121b 58%, #03080d 100%);
-}
-
-@media (max-width: 700px) {
-  .btc-orrery-modal.visual-frame .btc-orrery-stage { margin: 8px; border-radius: 14px; }
-}
-
-/* mobile: two-row header so tabs never get pushed off-screen */
-@media (max-width: 640px) {
-  .btc-orrery-top { flex-wrap: wrap; gap: 8px; }
-  .btc-orrery-heading { flex: 1 1 100%; min-width: 0; }
-  .btc-orrery-menu { order: 1; }
-  .btc-orrery-seg { order: 2; }
-  .btc-orrery-close { order: 3; margin-left: auto; }
-  .btc-orrery-body { grid-template-rows: minmax(0, 1fr) minmax(0, 0.9fr); }
-  .btc-orrery-stage { min-height: 0; }
-  .btc-orrery-info { max-height: none; }
-  .btc-orrery-tablewrap { max-height: 24vh; }
-}
-
-/* final mobile layout guard: desktop two-column rule must not leak into phones */
-@media (max-width: 980px) {
-  .btc-orrery-body {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 0.9fr);
-  }
-  .btc-orrery-body.is-orrery {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: minmax(0, 1fr);
-  }
-  .btc-orrery-stage {
-    min-height: 0 !important;
-  }
-  .btc-orrery-info {
-    max-height: none !important;
-  }
-}
-
-/* live snap: visible detent at 0 and a tactile pulse */
 #btc-orrery-slider {
-  background:
-    linear-gradient(90deg, transparent calc(50% - 1px), rgba(120, 183, 232, 0.62) calc(50% - 1px), rgba(120, 183, 232, 0.62) calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(90deg, rgba(41, 100, 143, 0.14), rgba(41, 100, 143, 0.42), rgba(41, 100, 143, 0.14)) !important;
+  appearance:none;
+  -webkit-appearance:none;
+  position:absolute;
+  inset:-8px 0 auto;
+  width:100%;
+  height:42px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  margin:0;
+  padding:0;
+  z-index:1;
+  cursor:ew-resize;
 }
-
-@keyframes btc-live-snap {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.025); }
-  100% { transform: scale(1); }
+#btc-orrery-modal #btc-orrery-slider:focus-visible {
+  outline:1.5px solid var(--metal);
+  outline-offset:-5px;
+  border-radius:12px;
 }
-
-#btc-orrery-live.is-snapping {
-  animation: btc-live-snap 180ms cubic-bezier(.23, 1, .32, 1);
+#btc-orrery-slider::-webkit-slider-thumb {
+  appearance:none;
+  width:14px;height:28px;
+  border:4px solid var(--sky);
+  border-width:0 5px;
+  border-radius:10px;
+  background:var(--metal);
 }
-
-/* ---------- compact homepage entry (2026-10-23) ---------- */
-.btc-orrery-card {
-  --orr-radius: 999px;
-  display: flex;
-  width: -moz-fit-content;
-  width: fit-content;
-  max-width: 100%;
-  align-items: center;
-  gap: 7px;
-  margin: 14px auto 0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(120, 160, 190, 0.30);
-  background: rgba(255, 255, 255, 0.32);
-  box-shadow:
-    0 6px 18px -14px rgba(25, 52, 72, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  font-size: 10px;
-  line-height: 1;
-  color: var(--text-muted, #54697a);
-  transform: none;
+#btc-orrery-slider::-moz-range-thumb {
+  box-sizing:border-box;
+  width:14px;height:28px;
+  border:solid var(--sky);
+  border-width:0 5px;
+  border-radius:10px;
+  background:var(--metal);
 }
-
-.btc-orrery-card::before,
-.btc-orrery-card::after { content: none; }
-
-.btc-orrery-card:hover {
-  transform: translateY(-1px);
-  border-color: rgba(120, 160, 190, 0.48);
-  box-shadow:
-    0 10px 24px -16px rgba(25, 52, 72, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+.orbit-scale {
+  position:absolute;
+  inset:auto 7px 0;
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--quiet);
+  white-space:nowrap;
 }
-
-.btc-orrery-chip-dot {
-  flex: 0 0 auto;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #5fb89a;
-  box-shadow: 0 0 0 0 rgba(95, 184, 154, 0.50);
-  animation: btc-orrery-pulse 2.6s ease-out infinite;
+.orbit-scale i { font-style:normal; }
+.orbit-scale span { width:42px;margin-inline:-21px;text-align:center; }
+.orbit-live { height:46px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px; }
+#btc-orrery-modal #btc-orrery-live {
+  border-radius:50px;
+  min-width:74px;
+  background:var(--soft);
+  gap:7px;
+  color:var(--type);
 }
-
-.btc-orrery-chip-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--text-secondary, #4d6072);
-  padding-right: 1px;
+#btc-orrery-modal #btc-orrery-live.is-live { color:var(--metal); }
+#btc-orrery-live i { width:6px;height:6px;border-radius:50%;border:1px solid currentColor; }
+#btc-orrery-live.is-live i { background:currentColor; }
+#btc-orrery-offset { font-size:11px;line-height:1.2;color:var(--quiet);white-space:nowrap; }
+@media (hover:hover) {
+  #btc-orrery-modal :is(button,select):not(.is-active):not(:disabled):hover { background:var(--soft);color:var(--metal); }
 }
-
-.btc-orrery-chip-label b {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #2f7d62;
+@media (max-width:1130px) {
+  #btc-orrery-modal:lang(en) .btc-orrery-row { font-size:12px; }
+  #btc-orrery-modal:lang(en) .btc-orrery-row .meta small { font-size:10.8px; }
 }
-
-.btc-orrery-chip-cta {
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--accent, #29648f);
+@media (max-width:1000px) {
+  #btc-orrery-modal { --gutter:20px;padding:12px; }
+  #btc-orrery-modal .btc-orrery-panel { height:calc(100dvh - 24px); }
+  .btc-orrery-body { grid-template-columns:minmax(0,1fr) 328px; }
+  #btc-orrery-modal .btc-orrery-layers { gap:12px; }
+  #btc-orrery-modal .btc-orrery-layers label { font-size:12px; }
+  #btc-orrery-modal :is(.btc-orrery-row,.btc-orrery-ledgerhead) { padding:0 6px;font-size:12px; }
+  .btc-orrery-row small { font-size:11px; }
 }
-
-@media (prefers-color-scheme: dark) {
-  .btc-orrery-card {
-    background: rgba(225, 239, 248, 0.06);
-    border-color: rgba(225, 239, 248, 0.16);
-    box-shadow: inset 0 1px 0 rgba(225, 239, 248, 0.10);
+@media (max-width:760px), (max-height:580px) {
+  #btc-orrery-modal { --gutter:18px;padding:0; }
+  #btc-orrery-modal .btc-orrery-panel {
+    width:100vw;
+    height:100dvh;
+    border:0;
+    border-radius:0;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  .btc-orrery-card:hover {
-    border-color: rgba(225, 239, 248, 0.30);
-    box-shadow:
-      0 8px 22px -16px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(225, 239, 248, 0.16);
+  #btc-orrery-modal .btc-orrery-top { padding-block:15px 12px;gap:4px; }
+  .btc-orrery-heading { gap:7px; }
+  .btc-orrery-heading svg { width:25px;height:25px; }
+  #btc-orrery-modal h2 { font-size:16px; }
+  #btc-orrery-modal .btc-orrery-seg button { width:63px;font-size:13px; }
+  .btc-orrery-actions { gap:6px; }
+  #btc-orrery-modal :is(.btc-orrery-close,.btc-orrery-menu-btn) { width:38px;height:38px; }
+  #btc-orrery-modal .btc-orrery-timebar { padding-block:13px 16px; }
+  .btc-orrery-toolbar,.btc-orrery-layers { padding-bottom:10px; }
+  .btc-orrery-info { margin-right:10px; }
+}
+@media (max-width:760px) and (min-height:521px), (max-width:620px) {
+  #btc-orrery-modal .btc-orrery-body:not(.is-orrery) {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:max-content max-content;
+    overflow:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
   }
-  .btc-orrery-chip-label { color: rgba(225, 239, 248, 0.72); }
-  .btc-orrery-chip-label b { color: #84e2bf; }
-  .btc-orrery-chip-cta { color: #8ec9ee; }
-}
-
-/* ---------- links page: independent link cards ---------- */
-.btc-link-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0 0 20px;
-}
-
-.btc-link-card {
-  --row: 0, 122, 255;
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 64px;
-  padding: 11px 16px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface-card);
-  -webkit-backdrop-filter: saturate(140%) blur(24px);
-  backdrop-filter: saturate(140%) blur(24px);
-  box-shadow:
-    0 8px 24px -18px var(--shadow),
-    inset 0 1px 0 var(--inner-highlight);
-  text-decoration: none;
-  color: inherit;
-  transition: background 0.16s ease, border-color 0.16s ease;
-}
-
-.btc-link-card:hover {
-  background: rgba(var(--row), 0.045);
-  border-color: rgba(var(--row), 0.26);
-}
-
-.btc-link-card:active {
-  background: rgba(var(--row), 0.08);
-}
-
-.btc-link-card:focus-visible {
-  outline: 2px solid rgb(var(--row));
-  outline-offset: 2px;
-}
-
-.btc-link-icon {
-  flex: 0 0 auto;
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: rgba(var(--row), 0.10);
-  color: rgb(var(--row));
-}
-
-.btc-link-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.btc-link-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.btc-link-kicker {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 1px;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: rgb(var(--row));
-}
-
-.btc-link-kicker i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgb(var(--row));
-  box-shadow: 0 0 0 0 rgba(var(--row), 0.40);
-  animation: btc-link-pulse 2.6s ease-out infinite;
-}
-
-@keyframes btc-link-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--row), 0.40); }
-  70%  { box-shadow: 0 0 0 6px rgba(var(--row), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--row), 0); }
-}
-
-.btc-link-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-  color: var(--text-primary);
-}
-
-.btc-link-name em {
-  font-style: normal;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-  margin-left: 6px;
-}
-
-.btc-link-desc {
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-
-.btc-link-arrow {
-  flex: none;
-  font-size: 13px;
-  line-height: 1;
-  color: var(--text-muted);
-  transition: transform 0.16s ease, color 0.16s ease;
-}
-
-.btc-link-card:hover .btc-link-arrow {
-  color: rgb(var(--row));
-  transform: translate(2px, -2px);
-}
-
-.btc-link-card--iucn { --row: 211, 47, 47; }
-.btc-link-card--mirrorfrog { --row: 30, 132, 90; }
-.btc-link-card--orrery { --row: 0, 122, 255; }
-
-@media (prefers-color-scheme: dark) {
-  .btc-link-card--iucn { --row: 255, 105, 97; }
-  .btc-link-card--mirrorfrog { --row: 76, 217, 100; }
-  .btc-link-card--orrery { --row: 100, 210, 255; }
-}
-
-@media (max-width: 640px) {
-  .btc-link-card {
-    gap: 12px;
-    min-height: 60px;
-    padding: 10px 14px;
+  .btc-orrery-stage:not(.is-orrery) { height:min(100vw + 55px,66dvh);min-height:330px; }
+  .btc-orrery-info { align-self:start;margin:0 var(--gutter) 12px;max-height:none;overflow:visible; }
+  #btc-orrery-modal .btc-orrery-timebar {
+    grid-template-columns:35px 1fr auto;
+    gap:8px 10px;
+    padding-block:12px 14px;
   }
-  .btc-link-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-  }
-  .btc-link-name { font-size: 13px; }
-  .btc-link-desc { font-size: 11px; }
+  #btc-phase-disc { width:35px;height:35px; }
+  .btc-orrery-date { font-size:14px; }
+  .btc-orrery-sub { margin:0; }
+  .orbit-ruler { grid-column:1/-1;grid-row:2;margin:0 14px; }
+  .orbit-live { grid-column:3;grid-row:1; }
+  .btc-orrery-toolbar { display:grid;grid-template-columns:1fr auto;gap:5px; }
+  .btc-orrery-focus { grid-column:1/-1;grid-row:2;font-size:12px; }
+  .orbit-picker { justify-self:start; }
+  .orbit-camera { gap:0; }
+  #btc-orrery-modal .orbit-camera button { width:41px;height:42px; }
+  #btc-orrery-modal .btc-orrery-layers { flex-wrap:wrap;gap:0 13px; }
+  #btc-orrery-modal .btc-orrery-layers label { min-height:42px;gap:5px; }
 }
-
-
-@media (prefers-reduced-motion: reduce) {
-  .btc-orrery-chip-dot,
-  .btc-link-kicker i { animation: none !important; }
+@media (max-width:374px) {
+  #btc-orrery-modal { --gutter:11px; }
+  #btc-orrery-modal h2 { font-size:14px; }
+  .btc-orrery-heading svg { display:none; }
+  #btc-orrery-modal .btc-orrery-seg button { width:52px; }
+  .btc-orrery-actions { gap:1px; }
+  #btc-orrery-modal .btc-orrery-layers { gap:0 7px;padding-inline:1px; }
+  #btc-orrery-modal .btc-orrery-layers label { font-size:11px;gap:3px; }
+  .btc-orrery-date { font-size:12px; }
+  #btc-orrery-sub { font-size:11px; }
 }
-
-
-/* Fit the full bio without the old clipping or an oversized button gap. */
-.sidebar-panel.site-overview-wrap { gap: 6px; }
-.site-overview-wrap > .btc-orrery-card { margin-top: 8px !important; }
-
-/* Orrery controls stay in normal flow, outside the plotted coordinates. */
-.btc-orrery-modal .btc-orrery-stage { display:flex; flex-direction:column; gap:8px; padding:12px; box-sizing:border-box; }
-.btc-orrery-modal #btc-orrery-canvas { position:relative; inset:auto; flex:1 1 0; width:100%; height:0; min-height:0; order:3; }
-.btc-orrery-modal .btc-orrery-timebar { position:relative; inset:auto; transform:none; width:100%; max-width:none; box-sizing:border-box; margin:0; order:4; flex:none; min-height:42px; }
-.btc-orrery-modal .btc-orrery-layers { position:relative; inset:auto; order:1; flex:none; flex-wrap:wrap; }
-.btc-orrery-modal .btc-orrery-focus { top:16px; bottom:auto; left:20px; max-width:calc(100% - 40px); pointer-events:none; }
-.btc-orrery-modal button:focus-visible, .btc-orrery-modal input:focus-visible, .btc-orrery-modal select:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.btc-orrery-modal .btc-orrery-info { font-size:12px; }
-.btc-orrery-modal .btc-orrery-note { font-size:10px; line-height:1.6; }
-@media (max-width:640px) {
- .btc-orrery-modal { padding:8px; }
- .btc-orrery-modal .btc-orrery-panel { width:100%; height:auto; max-height:94vh; max-height:94svh; }
- .btc-orrery-modal .btc-orrery-top { flex:none; padding:12px; }
- .btc-orrery-modal .btc-orrery-body, .btc-orrery-modal .btc-orrery-body.is-orrery { display:flex; flex-direction:column; overflow-y:auto; min-height:0; }
- .btc-orrery-modal .btc-orrery-stage { flex:none; padding:10px; margin:6px; }
- .btc-orrery-modal #btc-orrery-canvas { flex:none; height:clamp(260px, 43svh, 370px); }
- .btc-orrery-modal .btc-orrery-stage:not(.is-orrery) #btc-orrery-canvas { height:330px; }
- .btc-orrery-modal .btc-orrery-layers label { min-height:32px; display:inline-flex; align-items:center; font-size:11px; }
- .btc-orrery-modal .btc-orrery-close, .btc-orrery-modal .btc-orrery-menu-btn { width:40px; height:40px; }
- .btc-orrery-modal .btc-orrery-seg button { min-height:38px; font-size:12px; }
- .btc-orrery-modal .btc-orrery-info { flex:none; padding:14px; }
- .btc-orrery-modal .btc-orrery-tablewrap { max-height:none; overflow:visible; }
- .btc-orrery-modal .btc-orrery-focus { top:16px; }
+@media (max-height:580px) {
+  #btc-orrery-modal .btc-orrery-top { padding-block:6px; }
+  #btc-orrery-modal .btc-orrery-timebar { padding-block:6px; }
+  #btc-orrery-modal .btc-orrery-menu-pop { max-height:calc(100dvh - 76px); }
+  .btc-orrery-toolbar,.btc-orrery-layers { padding-block:0 3px; }
+  .btc-orrery-info { max-height:100%;margin-block:0; }
+  .orbit-ruler { margin-inline:15px; }
+  .btc-orrery-date { font-size:13px; }
 }
-.btc-orrery-modal .btc-orrery-stage.is-orrery .btc-orrery-layers { display:none !important; }
-@media (max-height:500px) and (max-width:980px) {
- .btc-orrery-modal .btc-orrery-panel { height:94vh; }
- .btc-orrery-modal .btc-orrery-body, .btc-orrery-modal .btc-orrery-body.is-orrery { display:flex; flex-direction:column; overflow-y:auto; }
- .btc-orrery-modal .btc-orrery-stage { flex:none; }
- .btc-orrery-modal #btc-orrery-canvas { flex:none; height:300px; }
- .btc-orrery-modal .btc-orrery-info { flex:none; }
+@media (max-height:520px) and (min-width:621px) {
+  .btc-orrery-body { grid-template-columns:minmax(0,1fr) 304px; }
+  #btc-orrery-modal .btc-orrery-layers { padding-inline:0;gap:0 10px; }
+  #btc-orrery-modal .btc-orrery-layers label { font-size:11.5px;gap:3px; }
+  .btc-orrery-info { margin:0 12px 0 0; }
+  .btc-orrery-focus { font-size:11px; }
 }
-
-/* Light chart: a stable reading surface instead of stacked translucency. */
-@media (prefers-color-scheme: light) {
- .btc-orrery-modal .btc-orrery-panel:has(.btc-orrery-stage:not(.is-orrery)) { background:#edf5fa; }
- .btc-orrery-modal.visual-frame .btc-orrery-stage:not(.is-orrery) { background:#f7fbfe; border:1px solid #b8cddb; box-shadow:0 8px 24px -20px rgba(25,52,72,.25); }
- .btc-orrery-modal .btc-orrery-info { background:#edf5fa; color:#223b4d; }
- .btc-orrery-modal .btc-orrery-row .who b { font-size:12px; color:#1b3345; }
- .btc-orrery-modal .btc-orrery-row .where b, .btc-orrery-modal .btc-orrery-row .meta b { font-size:11px; color:#29485e; }
- .btc-orrery-modal .btc-orrery-row .who em, .btc-orrery-modal .btc-orrery-row .where span, .btc-orrery-modal .btc-orrery-row .meta span { font-size:10px; color:#40576a; opacity:1; line-height:1.4; }
- .btc-orrery-modal .btc-orrery-ledgerhead { font-size:10px; color:#40576a; background:#e5eff6; }
- .btc-orrery-modal .btc-orrery-row .meta .st-retro { color:#973849; }
- .btc-orrery-modal .btc-orrery-stage:not(.is-orrery) .btc-orrery-timebar { background:#e5eff6 !important; border-color:#a7bfce; color:#29485e; }
- .btc-orrery-modal .btc-orrery-stage:not(.is-orrery) .btc-orrery-timebar button { color:#245b4b !important; }
+@media (max-width:620px) and (max-height:580px) {
+  .btc-orrery-info { max-height:none; }
+  .btc-orrery-stage:not(.is-orrery) { height:355px; }
 }
-
-/* Multi-layer charts keep distinct rings and a readable scale inside the viewport. */
-.btc-orrery-viewport { position:relative; flex:1 1 0; order:3; min-width:0; min-height:0; width:100%; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; }
-.btc-orrery-modal .btc-orrery-viewport #btc-orrery-canvas { display:block; position:relative; inset:auto; max-width:none; flex:none; }
-.btc-orrery-viewport:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
-@media (max-width:640px) {
- .btc-orrery-viewport { flex:none; height:clamp(260px,43svh,370px); }
- .btc-orrery-stage:not(.is-orrery) .btc-orrery-viewport { height:380px; }
+@media (prefers-reduced-motion:reduce) {
+  #btc-orrery-modal *,#btc-orrery-modal *::before { transition:none;animation:none; }
 }
-@media (max-height:500px) and (max-width:980px) { .btc-orrery-viewport { flex:none; height:300px; } }
-
-.btc-orrery-stage:not(.is-orrery) #btc-orrery-canvas { touch-action:pan-x pan-y; cursor:default; }
+.btc-orrery-card,.btc-orrery-entry { display:inline-flex;gap:10px;align-items:center;cursor:pointer; }
+#btc-orrery-mini { width:52px;height:52px;display:block; }

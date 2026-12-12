@@ -80,7 +80,6 @@
     { name: '轸', width: 17,    group: '朱雀' }
   ];
 
-  var GROUP_COLOR = { 青龙: '#6fbfa0', 玄武: '#6f8fbf', 白虎: '#c9a96a', 朱雀: '#d97b6c' };
   /* 浅色盘面用深色传统色；深色盘面用高亮传统色，保证 4.5:1 以上的文字对比 */
   var GROUP_COLOR_LIGHT = { 青龙: '#1d6b53', 玄武: '#31567d', 白虎: '#7a5a1c', 朱雀: '#9c392d' };
   var GROUP_COLOR_DARK = { 青龙: '#84e2bf', 玄武: '#9cc4ee', 白虎: '#edc77c', 朱雀: '#f39b87' };
@@ -93,7 +92,6 @@
     ['冬至', 270], ['小寒', 285], ['大寒', 300], ['立春', 315], ['雨水', 330], ['惊蛰', 345]
   ];
 
-  var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 
   /* ---------------- 天文计算 ---------------- */
 
@@ -296,40 +294,44 @@
 
   /* ---------------- 状态 ---------------- */
 
+  const pauseSeconds = 4;
   var state = {
     view: 'orrery',
-    layers: { cn: false, west: false, sci: true },
-    rotating: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    offset: 0,
-    live: true,
-    trueScale: false,
-    lang: 'zh',
-    visual: 'frame',
-    open: false
+    layers: { cn: window.innerWidth >= 1080 && window.innerHeight >= 760, west: false, sci: true },
+    rotating: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    offset: 0, live: true, trueScale: false, enlarged: false, lang: 'zh', open: false
   };
 
   var I18N = {
     zh: {
-      orreryTab: '3D', chartTab: '天象盘', language: '语言', motion: '运动', openLabel: '打开全屏 3D 天象仪', views: '视图', trueScaleLabel: '真实轨道比例', viewportLabel: '星盘绘图区，可滚动浏览', orbitScale: '轨道比例', visual: '视觉', frame: '画框', dusk: '半深', deep: '深色', layersCn: '中国传统', layersWest: '西方占星', layersSci: '现代科学',
-      compressed: '压缩', trueScale: '真实', live: '实时', now: '此刻',
-      title: '天象仪', settings: '设置', close: '关闭', zoomIn: '放大', zoomOut: '缩小', reset: '复位', pause: '暂停旋转', resume: '自动旋转', timeOffset: '时间偏移（天）', selectBody: '选择天体', hint: '拖动旋转 · 双指或滚轮缩放 · 点选天体', term: '节气', phase: '月相', age: '月龄',
-      body: '天体', position: '黄道位置', distanceStatus: '距离 · 状态',
-      note: 'JPL 近似根数（1800–2050）· 开普勒方程 · 光行时/章动/光行差 · 月球主要周期项。二十八宿为文化映射；轨道默认压缩，可切换真实比例。',
-      open3d: '打开 3D ↗', liveSky: 'LIVE · 天象', openEntry: '打开全屏 3D ↗',
-      entryTitle: '实时天象仪', entryDesc: '太阳系 3D · 二十八宿 · 七政 · 黄道相位',
-      sun: '太阳', moon: '月亮', earth: '地球', geocentric: '地心', here: '博主在这里',
-      direct: '顺', retro: '逆行', station: '留', ageUnit: '天', sec: '秒', min: '分', hour: '时'
+      title: '天象仪', orreryTab: '星图', chartTab: '星盘', views: '视图', settings: '设置', close: '关闭',
+      viewportLabel: '太阳系轨道，拖动旋转，双指或滚轮缩放，点选天体', chartLabel: '地心黄道星盘，点选天体查看位置',
+      system: '太阳系', orbitScale: '轨道比例', compressed: '压缩', trueScale: '真实', trueScaleLabel: '真实轨道比例',
+      pause: '暂停旋转 ' + pauseSeconds + ' 秒', resume: '立即恢复旋转', zoomIn: '放大', zoomOut: '缩小', reset: '复位', enlarge: '放大星盘', fit: '适合窗口',
+      selectBody: '选择天体', layersCn: '二十八宿', layersWest: '黄道十二宫', layersSci: '现代星座',
+      timeOffset: '时间偏移（天）', live: '实时', now: '今天', age: '月龄', ageUnit: '天',
+      body: '天体', position: '黄道位置', distanceStatus: '距地球', direct: '顺行', retro: '逆行', station: '留',
+      sun: '太阳', moon: '月亮', earth: '地球', geocentric: '地心', here: '观测位置', sec: '秒', min: '分', hour: '时',
+      diameter: '视直径', illum: '亮面占比', mag: '视星等', light: '光行时', solar: '距太阳',
+      source: '星表与算法', hint: '拖动改变视角，滚轮或双指缩放。点选天体靠近，双击复位。',
+      chartHint: '点选天体，双击放大。角度表示从地球看到的黄经，半径仅用于错开天体。三个图层可叠加对照。',
+      note: '轨道采用 JPL 近似根数（1800–2050），月球采用主要周期项。天体大小及地月间距为示意。恒星取自 HYG 星表，星座边界采用 IAU 分区。二十八宿为传统文化映射。',
+      entryTitle: '实时天象仪', entryDesc: '太阳系与黄道星盘'
     },
     en: {
-      orreryTab: '3D', chartTab: 'Chart', language: 'Language', motion: 'Motion', openLabel: 'Open full-screen 3D orrery', views: 'View', trueScaleLabel: 'True orbital scale', viewportLabel: 'Solar system chart viewport', orbitScale: 'Orbit scale', visual: 'Look', frame: 'Framed', dusk: 'Dusk', deep: 'Deep', layersCn: 'Chinese', layersWest: 'Western', layersSci: 'Modern',
-      compressed: 'Compressed', trueScale: 'True', live: 'Live', now: 'Now',
-      title: 'Orrery', settings: 'Settings', close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Reset', pause: 'Pause rotation', resume: 'Auto rotate', timeOffset: 'Time offset (days)', selectBody: 'Select body', hint: 'Drag to rotate · Pinch or scroll to zoom · Select a body', term: 'Solar term', phase: 'Moon phase', age: 'Moon age',
-      body: 'Body', position: 'Ecliptic', distanceStatus: 'Distance · Status',
-      note: 'JPL approximate elements (1800–2050) · Kepler solver · light-time, nutation, aberration · lunar periodic terms. 28 mansions are a cultural mapping; orbits compressed by default.',
-      open3d: 'Open 3D ↗', liveSky: 'LIVE · SKY', openEntry: 'Open full 3D ↗',
-      entryTitle: 'Live Orrery', entryDesc: 'Solar system 3D · 28 mansions · Seven governors · Zodiac',
-      sun: 'Sun', moon: 'Moon', earth: 'Earth', geocentric: 'Geocentric', here: "I'M HERE",
-      direct: 'Direct', retro: 'Retrograde', station: 'Station', ageUnit: 'd', sec: 's', min: 'min', hour: 'h'
+      title: 'Orrery', orreryTab: 'Orbits', chartTab: 'Chart', views: 'View', settings: 'Settings', close: 'Close',
+      viewportLabel: 'Solar system. Drag to rotate, pinch or scroll to zoom and select a body to focus.', chartLabel: 'Geocentric ecliptic chart. Select a body to see its position.',
+      system: 'Solar system', orbitScale: 'Orbit scale', compressed: 'Compact', trueScale: 'True', trueScaleLabel: 'True orbital scale',
+      pause: 'Pause rotation for ' + pauseSeconds + ' seconds', resume: 'Resume rotation now', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Reset', enlarge: 'Enlarge chart', fit: 'Fit to view',
+      selectBody: 'Choose a body', layersCn: 'Mansions', layersWest: 'Zodiac', layersSci: 'Constellations',
+      timeOffset: 'Time offset in days', live: 'Live', now: 'Today', age: 'Moon age', ageUnit: 'd',
+      body: 'Body', position: 'Ecliptic', distanceStatus: 'From Earth', direct: 'Direct', retro: 'Retrograde', station: 'Stationary',
+      sun: 'Sun', moon: 'Moon', earth: 'Earth', geocentric: 'Earth', here: 'Observer', sec: 's', min: 'min', hour: 'h',
+      diameter: 'Apparent size', illum: 'Illuminated', mag: 'Magnitude', light: 'Light time', solar: 'From Sun',
+      source: 'Data and methods', hint: 'Drag to orbit. Pinch or scroll to zoom. Choose a body to move closer. Double click to reset.',
+      chartHint: 'Select a body or double click to zoom. Angles show geocentric longitude. The radius separates markers. Combine layers to compare them.',
+      note: 'JPL approximate elements (1800–2050) and principal lunar terms. Body sizes and the Moon’s orbit are illustrative. HYG stars and IAU boundaries. The 28 mansions follow a traditional mapping.',
+      entryTitle: 'Live orrery', entryDesc: 'Solar system and ecliptic chart'
     }
   };
 
@@ -346,7 +348,6 @@
   var els = {};
   var returnFocus = null;
   var inertBackground = [];
-  var lastMini = 0;
 
   function currentDate() {
     return new Date(Date.now() + state.offset * 86400000);
@@ -441,39 +442,9 @@
     return v || fallback;
   }
 
-  function palette() {
-    return {
-      ink: cssVar('--text-primary', '#18212b'),
-      muted: cssVar('--text-muted', '#54697a'),
-      accent: cssVar('--accent', '#29648f'),
-      line: cssVar('--divider', 'rgba(70,102,126,0.12)')
-    };
-  }
-
   function isDark3D() {
     if (document.documentElement.dataset.color) return document.documentElement.dataset.color === 'dark';
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  }
-
-  function theme3D() {
-    var dark = isDark3D();
-    return {
-      dark: dark,
-      bg0: dark ? 'rgba(24,50,74,0.62)' : 'rgba(80,135,165,0.90)',
-      bg1: dark ? 'rgba(9,21,34,0.42)' : 'rgba(30,75,105,0.60)',
-      bg2: dark ? 'rgba(3,8,14,0)' : 'rgba(5,28,45,0.45)',
-      star: dark ? '#dceaf5' : '#ffffff',
-      starAlpha: dark ? 1 : 1,
-      grid: dark ? 'rgba(142,196,232,0.075)' : 'rgba(130,215,255,0.18)',
-      gridLine: dark ? 'rgba(142,196,232,0.045)' : 'rgba(130,215,255,0.11)',
-      label: dark ? 'rgba(224,240,250,0.84)' : 'rgba(230,245,252,0.90)',
-      labelShadow: dark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.72)',
-      sunLabel: dark ? 'rgba(255,228,170,0.9)' : 'rgba(255,228,170,0.92)',
-      vignette: dark ? 'rgba(0,0,0,0.34)' : 'rgba(2,18,32,0.42)',
-      belt: dark ? 'rgba(214,198,170,0.9)' : 'rgba(180,200,215,0.55)',
-      glow: dark ? 0.16 : 0.22,
-      rim: dark ? 'rgba(255,255,255,0.20)' : 'rgba(255,255,255,0.24)'
-    };
   }
 
   function hexA(hex, a) {
@@ -498,172 +469,10 @@
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   }
 
-  function arcPath(ctx, cx, cy, r, lon0, lon1, anti) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, Math.PI - lon0 * DEG, Math.PI - lon1 * DEG, !anti);
-  }
-
   var labelFamily = cssVar('--font-ui', 'system-ui, sans-serif');
 
   function setFont(ctx, size, weight) {
     ctx.font = (weight ? weight + ' ' : '') + size + 'px ' + labelFamily;
-  }
-
-  function setSymbolFont(ctx, size) {
-    ctx.font = size + 'px "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Times New Roman", serif';
-  }
-
-  function glowDot(ctx, x, y, r, color, glow) {
-    if (glow) {
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r * 4.5);
-      g.addColorStop(0, hexA(color, 0.55));
-      g.addColorStop(1, hexA(color, 0));
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 4.5, 0, TAU);
-      ctx.fill();
-    }
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, TAU);
-    ctx.fill();
-  }
-
-
-  /* ---------------- 真实星空层 ---------------- */
-
-  var SKY_CACHE = {};
-
-  function skyRadius(R, lat) {
-    return R * (0.862 + (lat || 0) * 0.0022);
-  }
-
-  function starColorGroups(dark) {
-    return dark ? [
-      { color: '#cfe0ff', alpha: 0.88, max: 0.30 },
-      { color: '#eef5fb', alpha: 0.80, max: 0.90 },
-      { color: '#ffd8ae', alpha: 0.82, max: 2.01 }
-    ] : [
-      { color: '#2f5872', alpha: 0.40, max: 0.30 },
-      { color: '#22455d', alpha: 0.38, max: 0.90 },
-      { color: '#5d4a3a', alpha: 0.36, max: 2.01 }
-    ];
-  }
-
-  function buildSkyPaths(R, dark) {
-    var key = Math.round(R) + '|' + (dark ? 'd' : 'l');
-    if (SKY_CACHE[key]) return SKY_CACHE[key];
-    var data = window.BTC_SKY;
-    if (!data || !data.stars || typeof Path2D === 'undefined') return null;
-
-    var groups = starColorGroups(dark).map(function (g) {
-      return { path: new Path2D(), color: g.color, alpha: g.alpha, max: g.max };
-    });
-    var magLimit = R < 240 ? 4.9 : 5.6;
-    for (var i = 0; i < data.stars.length; i++) {
-      var st = data.stars[i];
-      var lon = st[0], lat = st[1], mag = st[2], bv = st[3];
-      if (mag > magLimit) continue;
-      var x = Math.cos(Math.PI - lon * DEG) * skyRadius(R, lat);
-      var y = Math.sin(Math.PI - lon * DEG) * skyRadius(R, lat);
-      var rr = Math.max(0.35, 0.35 + (5.6 - mag) * 0.17);
-      var gi = 0;
-      if (bv > 0.90) gi = 2; else if (bv >= 0.30) gi = 1;
-      groups[gi].path.moveTo(x + rr, y);
-      groups[gi].path.arc(x, y, rr, 0, TAU);
-    }
-
-    var lines = new Path2D();
-    var borders = new Path2D();
-    function addSegs(path, segs) {
-      for (var s = 0; s < segs.length; s++) {
-        var seg = segs[s];
-        for (var j = 0; j < seg.length; j += 2) {
-          var x = Math.cos(Math.PI - seg[j] * DEG) * skyRadius(R, seg[j + 1]);
-          var y = Math.sin(Math.PI - seg[j] * DEG) * skyRadius(R, seg[j + 1]);
-          if (j === 0) path.moveTo(x, y); else path.lineTo(x, y);
-        }
-      }
-    }
-    var z;
-    for (z in data.borders) if (data.borders.hasOwnProperty(z)) addSegs(borders, data.borders[z]);
-    for (z in data.lines) if (data.lines.hasOwnProperty(z)) addSegs(lines, data.lines[z]);
-
-    var names = [];
-    for (z in data.names) if (data.names.hasOwnProperty(z)) {
-      var nm = data.names[z];
-      names.push({ lon: nm[0], lat: nm[1], cn: nm[2], west: nm[3] });
-    }
-
-    var cache = { groups: groups, lines: lines, borders: borders, names: names };
-    SKY_CACHE[key] = cache;
-    return cache;
-  }
-
-
-  /* ---------------- 银道面 / 科学读数 ---------------- */
-
-  var GAL_POLE_LON = 180.023, GAL_POLE_LAT = 29.811;
-  var GAL_CENTER_LON = 266.84, GAL_CENTER_LAT = -5.54;
-
-  function galacticLatAt(lon) {
-    var bp = GAL_POLE_LAT * DEG;
-    return Math.atan2(-Math.cos(bp) * Math.cos((lon - GAL_POLE_LON) * DEG), Math.sin(bp)) / DEG;
-  }
-
-  function drawGalacticBand(ctx, cx, cy, R, lightChart, prec) {
-    var aPts = [], bPts = [];
-    for (var l = 0; l <= 360; l += 2) {
-      var b = galacticLatAt(l);
-      aPts.push(polar(cx, cy, skyRadius(R, b + 7), l + prec));
-      bPts.push(polar(cx, cy, skyRadius(R, b - 7), l + prec));
-    }
-
-    ctx.beginPath();
-    for (var i = 0; i < aPts.length; i++) {
-      if (i === 0) ctx.moveTo(aPts[i][0], aPts[i][1]); else ctx.lineTo(aPts[i][0], aPts[i][1]);
-    }
-    for (var j = bPts.length - 1; j >= 0; j--) ctx.lineTo(bPts[j][0], bPts[j][1]);
-    ctx.closePath();
-    ctx.fillStyle = lightChart ? 'rgba(60,100,135,0.030)' : 'rgba(185,215,250,0.040)';
-    ctx.fill();
-
-    function stroke(width, alpha, dash) {
-      ctx.beginPath();
-      for (var k = 0; k < aPts.length; k++) {
-        var p = aPts[k], q = bPts[k];
-        var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
-        if (k === 0) ctx.moveTo(mx, my); else ctx.lineTo(mx, my);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = lightChart ? 'rgba(45,80,110,' + (alpha * 0.95) + ')' : 'rgba(195,220,255,' + alpha + ')';
-      ctx.lineWidth = width;
-      ctx.setLineDash(dash || []);
-      ctx.stroke();
-    }
-    stroke(7, lightChart ? 0.035 : 0.060);
-    stroke(0.9, lightChart ? 0.22 : 0.26, [2, 4]);
-    ctx.setLineDash([]);
-
-    var gp = polar(cx, cy, skyRadius(R, GAL_CENTER_LAT), GAL_CENTER_LON + prec);
-    ctx.fillStyle = lightChart ? 'rgba(45,80,110,0.55)' : 'rgba(210,232,255,0.65)';
-    ctx.beginPath();
-    ctx.moveTo(gp[0], gp[1] - 4.2);
-    ctx.lineTo(gp[0] + 1.1, gp[1] - 1.1);
-    ctx.lineTo(gp[0] + 4.2, gp[1]);
-    ctx.lineTo(gp[0] + 1.1, gp[1] + 1.1);
-    ctx.lineTo(gp[0], gp[1] + 4.2);
-    ctx.lineTo(gp[0] - 1.1, gp[1] + 1.1);
-    ctx.lineTo(gp[0] - 4.2, gp[1]);
-    ctx.lineTo(gp[0] - 1.1, gp[1] - 1.1);
-    ctx.closePath();
-    ctx.fill();
-
-    var lp = polar(cx, cy, skyRadius(R, GAL_CENTER_LAT) + R * 0.030, GAL_CENTER_LON + prec);
-    setFont(ctx, Math.max(6, R * 0.017), '600');
-    ctx.textAlign = 'center';
-    ctx.fillStyle = lightChart ? 'rgba(45,80,110,0.9)' : 'rgba(205,228,250,0.55)';
-    ctx.fillText(state.lang === 'en' ? 'Galactic center' : '银心', lp[0], lp[1]);
   }
 
   function fmtAngDia(arcsec) {
@@ -671,448 +480,200 @@
     return arcsec >= 60 ? (arcsec / 60).toFixed(1) + '′' : arcsec.toFixed(1) + '″';
   }
 
-  function drawScienceReadout(ctx, snap, w, h, R, lightChart) {
-    if (R < 230) return;
-    var venus = null, jupiter = null;
-    for (var i = 0; i < snap.planets.length; i++) {
-      if (snap.planets[i].key === 'venus') venus = snap.planets[i];
-      if (snap.planets[i].key === 'jupiter') jupiter = snap.planets[i];
-    }
-    var moonPct = Math.round(snap.phase.illum * 100);
-    var vPct = venus ? Math.round(venus.illum * 100) : null;
-    var lines;
-    if (state.lang === 'en') {
-      lines = [
-        'Ang. dia.  Sun ' + fmtAngDia(snap.sun.angDia) + '   Moon ' + fmtAngDia(snap.moon.angDia),
-        'Illum.  Moon ' + moonPct + '%   Venus ' + vPct + '%',
-        'Mag.  Venus ' + (venus && venus.mag != null ? venus.mag.toFixed(1) : '—') +
-          '   Jupiter ' + (jupiter && jupiter.mag != null ? jupiter.mag.toFixed(1) : '—')
-      ];
-    } else {
-      lines = [
-        '视直径  太阳 ' + fmtAngDia(snap.sun.angDia) + '  月亮 ' + fmtAngDia(snap.moon.angDia),
-        '照亮  月亮 ' + moonPct + '%  金星 ' + vPct + '%',
-        '视星等  金星 ' + (venus && venus.mag != null ? venus.mag.toFixed(1) : '—') +
-          '  木星 ' + (jupiter && jupiter.mag != null ? jupiter.mag.toFixed(1) : '—')
-      ];
-    }
-    setFont(ctx, Math.max(lightChart ? 9 : 6, R * 0.017), '400');
-    ctx.textAlign = 'right';
-    ctx.fillStyle = lightChart ? '#40576a' : 'rgba(198,224,240,0.55)';
-    for (var k = 0; k < lines.length; k++) {
-      ctx.fillText(lines[k], w - 10, h - 11 - (lines.length - 1 - k) * 12);
-    }
-    ctx.textAlign = 'center';
-  }
-
-  function drawRealSky(ctx, cx, cy, R, pal, lightChart, prec, h, separated) {
-    var cache = buildSkyPaths(R, !lightChart);
-    if (!cache) return;
-
-    drawGalacticBand(ctx, cx, cy, R, lightChart, prec);
-
+  // The 13 astronomical constellations, 12 equal signs and 28 mansions
+  // use separate bands. All angles share the same longitude scale.
+  function ringLabel(ctx,cx,cy,label,r,lon,color) {
+    const [x,y]=polar(cx,cy,r,lon);
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(-prec * DEG);
-
-    ctx.strokeStyle = lightChart ? hexA(hexToHex(pal.ink), 0.24) : 'rgba(196,222,240,0.10)';
-    ctx.lineWidth = 0.55;
-    ctx.stroke(cache.borders);
-
-    ctx.strokeStyle = lightChart ? hexA(hexToHex(pal.ink), 0.40) : 'rgba(206,230,246,0.20)';
-    ctx.lineWidth = 0.55;
-    ctx.stroke(cache.lines);
-
-    for (var g = 0; g < cache.groups.length; g++) {
-      var grp = cache.groups[g];
-      ctx.globalAlpha = grp.alpha;
-      ctx.fillStyle = grp.color;
-      ctx.fill(grp.path);
-    }
-    ctx.globalAlpha = 1;
+    ctx.translate(x,y);
+    ctx.rotate((norm360(180-lon)%180-90)*DEG);
+    ctx.fillStyle=color;
+    ctx.fillText(label,0,0);
     ctx.restore();
-
-    setFont(ctx, Math.max(lightChart || separated ? 9 : 6, R * 0.017), '500');
-    ctx.textAlign = 'center';
-    var names = cache.names.slice().sort(function (a, b) { return norm360(a.lon + prec) - norm360(b.lon + prec); });
-    for (var i = 0; i < names.length; i++) {
-      var nm = names[i];
-      var anchor = polar(cx, cy, skyRadius(R, nm.lat) + R * 0.022, nm.lon + prec);
-      var np = anchor;
-      if (separated) {
-        // Evenly spaced label slots, with leaders back to the actual sky location.
-        np = polar(cx, cy, R * 0.99, i * 360 / names.length);
-        ctx.beginPath(); ctx.moveTo(anchor[0], anchor[1]); ctx.lineTo(np[0], np[1]);
-        ctx.strokeStyle = lightChart ? 'rgba(64,87,106,.45)' : 'rgba(190,220,240,.45)'; ctx.lineWidth = .6; ctx.stroke();
-      }
-      ctx.fillStyle = lightChart ? '#40576a' : 'rgba(206,228,244,0.34)';
-      var name = state.lang === 'en' ? nm.west : nm.cn;
-      if (separated) { var textWidth = ctx.measureText(name).width; ctx.fillStyle = lightChart ? '#f4f9fc' : '#152b3b'; ctx.fillRect(np[0] - textWidth / 2 - 2, np[1] - 6, textWidth + 4, 12); ctx.fillStyle = lightChart ? '#40576a' : '#c6deed'; }
-      ctx.fillText(name, np[0], np[1]);
-    }
-
-    /* 图注 */
-    setFont(ctx, Math.max(lightChart ? 8 : 6, R * 0.016), '400');
-    ctx.textAlign = 'left';
-    ctx.fillStyle = lightChart ? '#40576a' : 'rgba(198,224,240,0.52)';
-    if (state.lang === 'en') {
-      ctx.fillText('Stars J2000 · precession +' + prec.toFixed(2) + '° · IAU constellation borders', 10, h - 22);
-      ctx.fillText('Ecliptic latitude compressed · 0° = vernal equinox · dashed = galactic plane', 10, h - 11);
-    } else {
-      ctx.fillText('恒星 J2000 · 岁差 +' + prec.toFixed(2) + '° · 星座为 IAU 实际边界', 10, h - 22);
-      ctx.fillText('黄纬径向压缩 · 0° 即春分点 · 虚线为银道面', 10, h - 11);
-    }
-    ctx.textAlign = 'center';
   }
 
-  /* ---------------- 黄道盘 ---------------- */
-
-  function drawChart(canvas, snap, detail) {
-    var rect = canvas.getBoundingClientRect();
-    var w = rect.width, h = rect.height;
-    if (!w || !h) return;
-
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
-    if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
-
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    var cx = w / 2, cy = h / 2;
-    var R = Math.min(w, h) / 2 - (detail ? 16 : 6);
-    var darkChart = isDark3D();
-    var pal = palette();
-    if (darkChart && !isDark3D()) {
-      pal = { ink: '#e7f1f8', muted: '#a9c0d0', accent: '#8ec9ee', line: 'rgba(220,238,248,0.12)' };
-    }
-    var lightChart = !darkChart;
-    function A(v) { return Math.min(1, v * (lightChart ? 2.1 : 1)); }
-    var layers = state.layers;
-    var separated = Object.values(layers).filter(Boolean).length > 1;
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    /* 中心光晕 */
-    var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-    halo.addColorStop(0, hexA(hexToHex(pal.accent), 0.10));
-    halo.addColorStop(0.55, hexA(hexToHex(pal.accent), A(0.035)));
-    halo.addColorStop(1, hexA(hexToHex(pal.accent), 0));
-    ctx.fillStyle = halo;
+  function constellationBand(ctx, cx, cy, outer, inner, prec, theme) {
+    const sky = window.BTC_SKY;
+    if (!sky) return;
+    const thick = outer-inner;
+    const large = thick >= 48;
+    const names = thick >= 34;
+    const inset = names ? (large ? 21 : 16) : 1;
+    const ring = outer - inset - (thick-inset)/2;
+    const pos = (lon, lat) => polar(cx,cy,ring+lat*(thick-inset)/76,lon+prec);
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, TAU);
-    ctx.fill();
-
-    if (lightChart) {
-      var disk = ctx.createRadialGradient(cx, cy, R * 0.10, cx, cy, R * 0.98);
-      disk.addColorStop(0, '#ffffff');
-      disk.addColorStop(0.72, '#f4f9fc');
-      disk.addColorStop(1, '#e8f2f8');
-      ctx.fillStyle = disk;
+    ctx.arc(cx,cy,outer,0,TAU);
+    ctx.arc(cx,cy,inner,0,TAU,true);
+    ctx.clip('evenodd');
+    function paths(data, stroke, width) {
       ctx.beginPath();
-      ctx.arc(cx, cy, R * 0.98, 0, TAU);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(24,33,43,0.28)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * 0.98, 0, TAU);
-      ctx.stroke();
-    }
-
-    /* 真实星空：J2000 星表 + IAU 星座边界（现代科学层） */
-    var prec = 0.01397 * ((snap.date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86400000 / 365.25);
-    if (detail && layers.sci) {
-      drawRealSky(ctx, cx, cy, separated ? R * 0.66 : R, pal, lightChart, prec, h, separated);
-    }
-
-    /* ---- 二十四节气环 ---- */
-    if (layers.cn) {
-      ctx.strokeStyle = hexA(hexToHex(pal.ink), A(0.10));
-      ctx.lineWidth = 0.7;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * 0.965, 0, TAU);
-      ctx.stroke();
-
-      for (var t = 0; t < 24; t++) {
-        var tl = t * 15;
-        var major = (t % 6 === 0);
-        var p1 = polar(cx, cy, R * 0.965, tl);
-        var p2 = polar(cx, cy, R * (major ? 0.935 : 0.950), tl);
-        ctx.strokeStyle = hexA(hexToHex(pal.ink), major ? A(0.30) : A(0.14));
-        ctx.lineWidth = major ? 1 : 0.6;
-        ctx.beginPath();
-        ctx.moveTo(p1[0], p1[1]);
-        ctx.lineTo(p2[0], p2[1]);
-        ctx.stroke();
-
-        if (detail) {
-          var pl = polar(cx, cy, R * 0.985, tl + 7.5);
-          setFont(ctx, Math.max(lightChart ? 9 : 7, R * 0.026), '600');
-          ctx.fillStyle = hexA(hexToHex(pal.ink), A(0.92));
-          ctx.fillText(TERM_LABEL({ term: TERMS[t] }), pl[0], pl[1]);
-        }
-      }
-    }
-
-    /* ---- 黄道十二宫 ---- */
-    if (layers.west) {
-      var zOut = R * 0.925, zIn = R * 0.805;
-      for (var zi = 0; zi < 12; zi++) {
-        var l0 = zi * 30, l1 = l0 + 30;
-        arcPath(ctx, cx, cy, zOut, l0, l1, false);
-        ctx.strokeStyle = hexA(hexToHex(pal.ink), A(0.16));
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-
-        if (zi % 2 === 0) {
-          ctx.beginPath();
-          ctx.arc(cx, cy, zIn, Math.PI - l0 * DEG, Math.PI - l1 * DEG, true);
-          ctx.arc(cx, cy, zOut, Math.PI - l1 * DEG, Math.PI - l0 * DEG, false);
-          ctx.closePath();
-          ctx.fillStyle = hexA(hexToHex(pal.accent), A(0.035));
-          ctx.fill();
-        }
-
-        var b1 = polar(cx, cy, zIn, l0);
-        var b2 = polar(cx, cy, zOut, l0);
-        ctx.strokeStyle = hexA(hexToHex(pal.ink), A(0.14));
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(b1[0], b1[1]);
-        ctx.lineTo(b2[0], b2[1]);
-        ctx.stroke();
-
-        var gc = polar(cx, cy, detail ? R * 0.878 : R * 0.86, l0 + 15);
-        setSymbolFont(ctx, detail ? Math.max(11, R * 0.048) : Math.max(9, R * 0.06));
-        ctx.fillStyle = hexA(hexToHex(pal.ink), A(0.78));
-        ctx.fillText(ZODIAC[zi].glyph, gc[0], gc[1]);
-
-        if (detail) {
-          var nc = polar(cx, cy, R * 0.823, l0 + 15);
-          setFont(ctx, Math.max(lightChart ? 9 : 7, R * 0.024), '600');
-          ctx.fillStyle = hexA(hexToHex(pal.ink), A(0.82));
-          ctx.fillText(zodiacName(zi), nc[0], nc[1]);
-        }
-      }
-      if (detail && layers.sci) {
-        for (var dg = 0; dg < 360; dg += 5) {
-          var isTen = dg % 10 === 0;
-          var q1 = polar(cx, cy, zOut, dg);
-          var q2 = polar(cx, cy, zOut - R * (isTen ? 0.018 : 0.009), dg);
-          ctx.strokeStyle = hexA(hexToHex(pal.ink), isTen ? A(0.22) : A(0.10));
-          ctx.lineWidth = 0.5;
-          ctx.beginPath();
-          ctx.moveTo(q1[0], q1[1]);
-          ctx.lineTo(q2[0], q2[1]);
-          ctx.stroke();
-        }
-        for (var dl = 0; dl < 4; dl++) {
-          var dv = dl * 90;
-          var dp = polar(cx, cy, R * 0.945, dv);
-          setFont(ctx, Math.max(6, R * 0.018), '500');
-          ctx.fillStyle = hexA(hexToHex(pal.muted), A(0.85));
-          ctx.fillText(dv + '°', dp[0], dp[1]);
-        }
-      }
-    }
-
-    /* ---- 二十八宿 ---- */
-    if (layers.cn) {
-      var xOut = R * 0.790, xIn = R * 0.700;
-      var scale = 360 / 365.25;
-      var years = (julian(snap.date) - 2451545.0) / 365.25;
-      var origin = 204.10 + 0.01397 * years;
-      var acc = 0;
-
-      for (var xi = 0; xi < XIU.length; xi++) {
-        var width = XIU[xi].width * scale;
-        var s0 = origin + acc, s1 = origin + acc + width;
-        var col = (lightChart ? GROUP_COLOR_LIGHT : GROUP_COLOR_DARK)[XIU[xi].group] || GROUP_COLOR[XIU[xi].group];
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, xIn, Math.PI - s0 * DEG, Math.PI - s1 * DEG, true);
-        ctx.arc(cx, cy, xOut, Math.PI - s1 * DEG, Math.PI - s0 * DEG, false);
-        ctx.closePath();
-        ctx.fillStyle = hexA(col, A(0.075));
-        ctx.fill();
-
-        if (detail) {
-          var xc = polar(cx, cy, (xIn + xOut) / 2, s0 + width / 2);
-          setFont(ctx, Math.max(8, R * 0.028), '700');
-          ctx.fillStyle = hexA(col, 1);
-          ctx.fillText(XIU[xi].name, xc[0], xc[1]);
-        }
-
-        var xp1 = polar(cx, cy, xIn, s0);
-        var xp2 = polar(cx, cy, xOut, s0);
-        ctx.strokeStyle = hexA(col, A(0.45));
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(xp1[0], xp1[1]);
-        ctx.lineTo(xp2[0], xp2[1]);
-        ctx.stroke();
-
-        acc += width;
-      }
-    }
-
-    /* ---- 相位线 ---- */
-    var laneMap = { mercury: 2, venus: 0, mars: 1, jupiter: 2, saturn: 0, uranus: 1, neptune: 2 };
-    var ringLevels = separated ? [0.30, 0.37, 0.23] : [0.500, 0.560, 0.440];
-    if (layers.west) {
-      var bodies = [
-        { lon: snap.sunLon, name: '日', lane: 0 },
-        { lon: snap.moonLon, name: '月', lane: 1 }
-      ].concat(snap.planets.slice(0, 5).map(function (p) {
-        return { lon: p.lon, name: p.cn, lane: laneMap[p.key] || 0 };
-      }));
-
-      var aspectList = aspectsOf(bodies);
-      for (var ai = 0; ai < aspectList.length; ai++) {
-        var asp = aspectList[ai];
-        if (asp.def.angle === 0) continue;
-        var a1 = polar(cx, cy, R * ringLevels[asp.a.lane], asp.a.lon);
-        var a2 = polar(cx, cy, R * ringLevels[asp.b.lane], asp.b.lon);
-        ctx.strokeStyle = hexA(asp.def.color, A(0.24));
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.moveTo(a1[0], a1[1]);
-        ctx.lineTo(a2[0], a2[1]);
-        ctx.stroke();
-      }
-    }
-
-    /* ---- 行星落点 ---- */
-    var markers = [
-      { lon: snap.sunLon, lat: 0, color: '#e8b44a', size: detail ? 5 : 3.6, glyph: '☉', label: L('sun'), lane: 0 },
-      { lon: snap.moonLon, lat: snap.moon.lat, color: '#c9d3dd', size: detail ? 4.4 : 3.2, glyph: '☽', label: L('moon'), lane: 1 }
-    ].concat(snap.planets.map(function (p) {
-      return { lon: p.lon, lat: p.lat, color: p.color, size: detail ? 3.4 : 2.4, glyph: p.glyph, label: state.lang === 'en' ? p.west : p.cn, lane: laneMap[p.key] || 0 };
-    }));
-
-    var sorted = markers.slice().sort(function (a, b) { return a.lon - b.lon; });
-    var labelLevels = separated ? [0.42, 0.47, 0.37] : [0.610, 0.645, 0.575];
-    var n = sorted.length;
-    var chartLabelBoxes = [];
-    var separatedLabels = [];
-    if (separated) {
-      // Keep annotation columns inside the star ring, independently of celestial positions.
-      [-1, 1].forEach(function (side) {
-        var column = sorted.map(function (marker, index) {
-          var point = polar(cx, cy, R * labelLevels[marker.lane], marker.lon);
-          return { index: index, x: point[0], y: point[1] };
-        }).filter(function (point) { return (point.x < cx ? -1 : 1) === side; })
-          .sort(function (a, b) { return a.y - b.y; });
-        var top = cy - R * 0.39, bottom = cy + R * 0.39;
-        for (var j = 0; j < column.length; j++) {
-          column[j].y = Math.max(top, column[j].y, j ? column[j - 1].y + 22 : top);
-        }
-        for (var j = column.length - 1; j >= 0; j--) {
-          column[j].y = Math.min(bottom, column[j].y, j < column.length - 1 ? column[j + 1].y - 22 : bottom);
-          separatedLabels[column[j].index] = [cx + side * R * 0.40, column[j].y];
-        }
-      });
-    }
-
-    for (var mi = 0; mi < n; mi++) {
-      var m = sorted[mi];
-      var lv = m.lane;
-      var mr = R * ringLevels[lv];
-      var latShift = (layers.sci && detail) ? (m.lat || 0) * R * 0.0045 : 0;
-      var mp = polar(cx, cy, mr + latShift, m.lon);
-      if (latShift) {
-        var basePt = polar(cx, cy, mr, m.lon);
-        ctx.strokeStyle = hexA(hexToHex(m.color), A(0.5));
-        ctx.lineWidth = 0.6;
-        ctx.beginPath();
-        ctx.moveTo(basePt[0], basePt[1]);
-        ctx.lineTo(mp[0], mp[1]);
-        ctx.stroke();
-      }
-      glowDot(ctx, mp[0], mp[1], m.size, m.color, detail);
-      if (lightChart) { ctx.beginPath(); ctx.arc(mp[0], mp[1], m.size + 0.5, 0, TAU); ctx.strokeStyle = '#40576a'; ctx.lineWidth = 1; ctx.stroke(); }
-
-      if (detail) {
-        var lp = separated ? separatedLabels[mi] : polar(cx, cy, R * labelLevels[lv], m.lon);
-        setFont(ctx, Math.max(lightChart || separated ? 10 : 7, R * 0.023), '600');
-        var tw = ctx.measureText(m.label).width;
-        var labelHeight = lightChart || separated ? 18 : 14;
-        if (lightChart && !separated) {
-          lp[0] = clampNum(lp[0], tw / 2 + 6, w - tw / 2 - 6);
-          var baseY = lp[1];
-          for (var attempt = 0; attempt < 16; attempt++) {
-            var offset = attempt === 0 ? 0 : Math.ceil(attempt / 2) * 20 * (attempt % 2 ? 1 : -1);
-            lp[1] = clampNum(baseY + offset, labelHeight, h - 40);
-            var candidate = { x: lp[0] - tw / 2 - 4, y: lp[1] - labelHeight / 2, w: tw + 8, h: labelHeight };
-            if (!chartLabelBoxes.some(function (r) { return candidate.x < r.x + r.w + 2 && candidate.x + candidate.w + 2 > r.x && candidate.y < r.y + r.h + 2 && candidate.y + candidate.h + 2 > r.y; })) break;
+      for (const segments of Object.values(data)) {
+        for (const segment of segments) {
+          for (let j=0;j<segment.length;j+=2) {
+            const pt = pos(segment[j],segment[j+1]);
+            if (j) ctx.lineTo(...pt); else ctx.moveTo(...pt);
           }
-          chartLabelBoxes.push(candidate);
         }
-        ctx.strokeStyle = lightChart ? '#526e82' : hexA(hexToHex(m.color), A(0.35));
-        ctx.lineWidth = lightChart ? 0.9 : 0.6;
-        ctx.beginPath(); ctx.moveTo(mp[0], mp[1]); ctx.lineTo(lp[0], lp[1]); ctx.stroke();
-        ctx.fillStyle = lightChart ? '#ffffff' : 'rgba(5,15,25,0.55)';
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(lp[0] - tw / 2 - 4, lp[1] - labelHeight / 2, tw + 8, labelHeight, 5);
-        else ctx.rect(lp[0] - tw / 2 - 4, lp[1] - labelHeight / 2, tw + 8, labelHeight);
-        ctx.fill();
-        if (lightChart) { ctx.strokeStyle = '#a2b8c8'; ctx.lineWidth = 0.8; ctx.stroke(); }
-        ctx.fillStyle = hexA(hexToHex(pal.ink), A(0.86));
-        ctx.textAlign = 'center';
-        ctx.fillText(m.label, lp[0], lp[1]);
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    ctx.setLineDash([1.5,3.5]);
+    paths(sky.borders,hexA(theme.fine,0.36),0.7);
+    ctx.setLineDash([]);
+    paths(sky.lines,hexA(theme.fine,0.56),0.85);
+    for (const [lon,lat,mag,bv] of sky.stars) {
+      if (mag > (large ? 5.65 : thick<25 ? 3.9 : 4.65)) continue;
+      const [x,y] = pos(lon,lat);
+      ctx.globalAlpha = Math.min(0.95,0.24 + (5.8-mag)*0.16);
+      disc(ctx,x,y,Math.max(0.33,(5.85-mag)*0.32),bv>0.9 ? theme.gold : theme.ink);
+    }
+    ctx.restore();
+    if (!names) return;
+    setFont(ctx,large?11.5:10,'500');
+    ctx.fillStyle = theme.ink;
+    for (const [key,[lon,,cn,en]] of Object.entries(sky.names)) {
+      // Ophiuchus and Scorpius share nearly the same catalogue centre.
+      const shift = key==='Oph' ? 7 : key==='Sco' ? -8 : 0;
+      const angle = lon+prec+shift;
+      const title = state.lang==='en' ? (outer<295 ? key : en) : cn;
+      ringLabel(ctx,cx,cy,title,outer-(large?12:9),angle,theme.ink);
+    }
+  }
+
+  function drawChart(canvas, snap) {
+    const theme = theme3D();
+    const frame = prepareCanvas(canvas,theme);
+    if (!frame) return;
+    const {ctx,w,h} = frame;
+    const cx=w/2, cy=h/2;
+    const R = Math.max(48,Math.min(cx,cy)-10);
+    const small = R<236;
+    const layers = state.layers;
+    const years = (julian(snap.date)-2451545)/365.25;
+    const prec = 0.01397 * years;
+    const fine = hexA(theme.fine,0.42), brass = hexA(theme.gold,0.72);
+    const circle = (r,color,width=0.75) => disc(ctx,cx,cy,r,null,color,width);
+    const ray = (start,end,lon,color,width) => line(ctx,polar(cx,cy,start,lon),polar(cx,cy,end,lon),color,width);
+    const write = (text,r,lon,ink) => ringLabel(ctx,cx,cy,text,r,lon,ink);
+    const tiny = R < 144;
+    disc(ctx,cx,cy,R,hexA(theme.paper,0.26),brass,1);
+    circle(R-3.5,hexA(theme.gold,0.4),0.65);
+    setFont(ctx,small?9:11,'500');
+    for (let d=0;d<360;d+=tiny?5:1) {
+      const major = d%30===0;
+      const mid = d%5===0;
+      const length = (major ? 11 : mid ? 7 : 3)*(small ? 0.72 : 1);
+      ray(R-4,R-4-length,d,mid ? brass : fine,mid ? 0.96 : 0.65);
+      if (!tiny && major && (!small || d%90===0)) write(d+'°',R-(small?18:24),d,theme.gold);
+      if (d%90===0) {
+        const [x,y] = polar(cx,cy,R,d);
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(Math.PI/4);
+        ctx.fillStyle=theme.gold; ctx.fillRect(-2.1,-2.1,4.2,4.2);
+        ctx.restore();
       }
     }
-
-    /* ---- 中心 ---- */
-    ctx.fillStyle = hexA(hexToHex(pal.ink), 0.85);
-    ctx.beginPath();
-    ctx.arc(cx, cy, detail ? 3.2 : 2, 0, TAU);
-    ctx.fill();
-
-    ctx.globalAlpha = 0.35;
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 0.6;
-    ctx.beginPath();
-    ctx.arc(cx, cy, detail ? 9 : 6, 0, TAU);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    if (detail) {
-      setFont(ctx, Math.max(7.5, R * 0.024), '500');
-      ctx.fillStyle = hexA(hexToHex(pal.muted), A(0.8));
-      ctx.fillText(L('geocentric'), cx, cy + 22);
-      if (layers.sci) drawScienceReadout(ctx, snap, w, h, R, lightChart);
+    let rim=R-(tiny?13:small?26:37);
+    circle(rim,fine);
+    if (layers.cn) {
+      const band = tiny ? 13 : small ? 16 : 22;
+      setFont(ctx,small?9:11,'500');
+      if (!tiny) for (const [term,lon] of TERMS) {
+        ray(rim-band,rim,lon,fine,0.72);
+        write(term,rim-band/2,lon+7.5,snap.term[0]===term?theme.gold:theme.ink);
+      }
+      if (!tiny) rim-=band;
+      circle(rim,fine);
+      ctx.font = '600 '+(small ? 10 : 13)+'px "Songti SC","STSong",serif';
+      let angle = 204.10 + prec;
+      for (const mansion of XIU) {
+        const span=mansion.width*360/365.25;
+        const color = (theme.dark?GROUP_COLOR_DARK:GROUP_COLOR_LIGHT)[mansion.group];
+        ray(rim-3.5,rim,angle,color,0.7);
+        if (!tiny || R>100) write(mansion.name,rim-band/2,angle+span/2,color);
+        angle+=span;
+      }
+      rim-=band;
+      circle(rim,fine);
     }
+    if (layers.west) {
+      const band = tiny ? 14 : small ? 19 : 27;
+      for (let i=0;i<12;i++) {
+        ray(rim-band,rim,30*i,fine,0.8);
+        const wide = rim>207 && state.lang!=='en';
+        const short = rim<190 || (state.lang==="en" && rim<220);
+        ctx.font = (small ? 13 : 16)+'px "Apple Symbols","Segoe UI Symbol",serif';
+        if (short || wide) write(ZODIAC[i].glyph,rim-band/2,30*i+(wide?20:15),theme.gold);
+        if (!short) {
+          setFont(ctx,11.5,'500');
+          write(zodiacName(i),rim-band/2,30*i+(wide?12:15),theme.ink);
+        }
+      }
+      rim-=band;
+      circle(rim,fine);
+    }
+    if (layers.sci) {
+      const width = Math.min(81,rim*(tiny?0.19:0.26));
+      constellationBand(ctx,cx,cy,rim,rim-width,prec,theme);
+      rim-=width;
+      circle(rim,brass);
+    }
+    const data = skyBodies(snap);
+    const lanes = [0.72,0.72,0.55,0.58,0.76,0.54,0.78,0.74,0.57];
+    circle(rim*0.72,hexA(theme.fine,0.19));
+    circle(rim*0.55,hexA(theme.fine,0.17));
+    for (let d=0;d<360;d+=30) ray(10,rim,d,hexA(theme.fine,d%90?0.1:0.23),0.65);
+    const marks = data.map((b,i)=>{
+      const [x,y] = polar(cx,cy,rim*lanes[i],b.lon);
+      return {...b,q:{x,y},r:(i===0?7:i===1?6:4.8)*(tiny ? 0.56 : small ? 0.76 : 1),label:localized(b)};
+    });
+    if (layers.west) {
+      for (const {a,b,def} of aspectsOf(marks.slice(0,7))) {
+        const active = selectedKey===a.key || selectedKey===b.key;
+        line(ctx,[a.q.x,a.q.y],[b.q.x,b.q.y],hexA(def.color,active?0.96:0.52),active?1.65:0.95);
+      }
+    }
+    for (const b of marks) {
+      const {x,y} = b.q;
+      const active = b.key===selectedKey;
+      const color = theme.dark ? b.color : shadeHex(b.color,-0.32);
+      ray(active?0:Math.hypot(x-cx,y-cy),rim,b.lon,active?theme.gold:fine,active?1.4:0.8);
+      if (active) ray(rim,R,b.lon,brass,1);
+      disc(ctx,...polar(cx,cy,rim,b.lon),active ? 3 : 1.7,color);
+      if (b.key==='moon') drawMoon(ctx,x,y,b.r,snap.phase,theme);
+      else {
+        disc(ctx,x,y,b.r*2.25,colorA(color,0.10));
+        disc(ctx,x,y,b.r,color,hexA(theme.paper,0.85),1);
+      }
+    }
+    disc(ctx,cx,cy,small ? 7 : 9,theme.paper,theme.gold);
+    disc(ctx,cx,cy,small ? 2.6 : 3.6,theme.gold);
+    const earth = {key:'earth',label:L('geocentric'),q:{x:cx,y:cy},r:small ? 7 : 9};
+    orreryHits = marks.concat(earth);
+    drawLabels(ctx,orreryHits,theme,w,h,rim-1);
   }
 
-  function hexToHex(color) {
-    if (color && color.charAt(0) === '#') return color;
-    /* 将 rgb()/color-mix 回退为中性色 */
-    return '#5b7488';
-  }
-
-/* ---------------- 3D 太阳系 ---------------- */
-
-  var Z_AMP = 3.2;
-  var orreryCam = { az: -0.72, el: 0.56, dist: 2.58, target: [0, 0, 0] };
+  const defaultCamera = { az: -1.53, el: 0.48, dist: 2.58 };
+  const orreryCam = { ...defaultCamera, target: [0, 0, 0] };
   var miniCam = { az: -0.86, el: 0.50, dist: 2.95 };
   var orrerySnap = null;
   var orreryHits = [];
   var selectedKey = null;
-  var camReturning = false;
+  var cameraMove = null;
   var miniSnap = null;
   var raf3d = null;
   var rafMini = null;
   var last3dFrame = 0;
   var lastMiniFrame = 0;
-  var lastCamInput = 0;
+  var rotationTimer = null;
   var dragging3d = false;
-  var camIntroStart = 0;
   var ORBIT_CACHE = {};
   var BELT_CACHE = null;
-  var STAR_CACHE = null;
+  var SKY3D_STARS;
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function clampNum(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -1121,8 +682,8 @@
   function vecDot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
   function vecNorm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
   function orbitRadius3(a, trueScale) {
-    if (trueScale) return 0.03 + 0.97 * (a / 30.07);
-    return 0.14 + 0.86 * Math.pow(a / 30.07, 0.42);
+    if (trueScale) return a / EL.neptune[0];
+    return 0.155 + 0.845 * Math.log(a / EL.mercury[0]) / Math.log(EL.neptune[0] / EL.mercury[0]);
   }
 
   function shadeHex(hex, amt) {
@@ -1139,34 +700,38 @@
   }
 
   function cameraBasis(cam, w, h) {
-    var ce = Math.cos(cam.el), se = Math.sin(cam.el);
-    var target = cam.target || [0, 0, 0];
-    var eye = [target[0] + Math.cos(cam.az) * ce * cam.dist, target[1] + se * cam.dist, target[2] + Math.sin(cam.az) * ce * cam.dist];
-    var fwd = vecNorm([target[0] - eye[0], target[1] - eye[1], target[2] - eye[2]]);
+    // Give a portrait view more elevation to separate the near and far orbits.
+    var portrait = clampNum((1.55 - w / h) / 0.85, 0, 1);
+    var el = Math.min(1.45, cam.el + portrait * 0.14);
+    var ce = Math.cos(el), se = Math.sin(el);
+    var eye = [Math.cos(cam.az) * ce, se, Math.sin(cam.az) * ce];
+    var fwd = eye.map(x => -x);
     var right = vecNorm(vecCross(fwd, [0, 1, 0]));
     var up = vecCross(right, fwd);
+    var roll = 0.22 + portrait * 0.99;
+    var tilt = right.map((x, i) => x * Math.cos(roll) - up[i] * Math.sin(roll));
+    var distance = cam.dist + 2.4;
     return {
-      eye: eye, fwd: fwd, right: right, up: up,
-      focal: 2.35, scale: Math.min(w, h) * 0.5,
-      cx: w / 2, cy: h * 0.52, dist: cam.dist
+      eye: eye.map((x, i) => x * distance + (cam.target?.[i] || 0)),
+      fwd: fwd, right: tilt, up: vecCross(tilt, fwd),
+      focal: distance * defaultCamera.dist / cam.dist,
+      scale: Math.min(w * (0.433 + portrait * 0.17), h * (0.76 - portrait * 0.34)),
+      cx: w / 2, cy: h * (0.461 + portrait * 0.025)
     };
   }
 
   function project3(p, c) {
-    var dx = p[0] - c.eye[0], dy = p[1] - c.eye[1], dz = p[2] - c.eye[2];
-    var z = dx * c.fwd[0] + dy * c.fwd[1] + dz * c.fwd[2];
+    var d = vecSub(p, c.eye);
+    var z = vecDot(d, c.fwd);
     if (z <= 0.15) return null;
-    var x = dx * c.right[0] + dy * c.right[1] + dz * c.right[2];
-    var y = dx * c.up[0] + dy * c.up[1] + dz * c.up[2];
     var s = c.focal / z;
-    return { x: c.cx + x * c.scale * s, y: c.cy - y * c.scale * s, z: z, s: s };
+    return {x: c.cx + vecDot(d,c.right) * c.scale * s, y: c.cy - vecDot(d,c.up) * c.scale * s, z: z, s: s};
   }
 
   function worldOf(helio, a, trueScale) {
-    var rr = Math.hypot(helio.x, helio.y);
-    var target = orbitRadius3(a, trueScale);
-    var k = rr > 1e-9 ? target / rr : 0;
-    return [helio.x * k, helio.z * k * Z_AMP, helio.y * k];
+    // Scale positions and their ellipses by the same factor, preserving eccentricity.
+    var k = orbitRadius3(a, trueScale) / a;
+    return [helio.x * k, helio.z * k, helio.y * k];
   }
 
   function orbitPoints3(el, date, a, segments, trueScale) {
@@ -1194,34 +759,17 @@
       var x = (cw * cO - sw * sO * ci) * xv + (-sw * cO - cw * sO * ci) * yv;
       var y = (cw * sO + sw * cO * ci) * xv + (-sw * sO + cw * cO * ci) * yv;
       var z = (sw * si) * xv + (cw * si) * yv;
-      pts.push([x * k, z * k * Z_AMP, y * k]);
+      pts.push([x * k, z * k, y * k]);
     }
     return pts;
   }
 
   function getOrbitPoints(body, date, detail, trueScale) {
-    var key = body.key + '|' + Math.floor(date.getTime() / 3600000) + '|' + (detail ? 128 : 72) + '|' + (trueScale ? 'true' : 'false');
+    var key = body.key + '|' + date.getUTCFullYear() + '|' + (detail ? 240 : 80) + '|' + (trueScale ? 'true' : 'false');
     if (ORBIT_CACHE[key]) return ORBIT_CACHE[key];
-    var pts = orbitPoints3(body.el, date, body.a, detail ? 128 : 72, trueScale);
+    var pts = orbitPoints3(body.el, date, body.a, detail ? 240 : 80, trueScale);
     ORBIT_CACHE[key] = pts;
     return pts;
-  }
-
-  function starField() {
-    if (STAR_CACHE) return STAR_CACHE;
-    var seed = 1337, out = [];
-    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    for (var i = 0; i < 280; i++) {
-      var u = rnd() * 2 - 1, th = rnd() * TAU, r = 8.5;
-      var sq = Math.sqrt(1 - u * u);
-      out.push({
-        p: [Math.cos(th) * sq * r, u * r, Math.sin(th) * sq * r],
-        s: 0.45 + rnd() * 1.1,
-        a: 0.30 + rnd() * 0.62
-      });
-    }
-    STAR_CACHE = out;
-    return out;
   }
 
   function beltField() {
@@ -1239,56 +787,6 @@
     return out;
   }
 
-  function drawEclipticGrid(ctx, c, detail, theme) {
-    if (!detail) return;
-    ctx.strokeStyle = theme.grid;
-    ctx.lineWidth = 0.6;
-    var rings = [0.24, 0.45, 0.66, 0.86, 1.02];
-    for (var r = 0; r < rings.length; r++) {
-      ctx.beginPath();
-      var started = false;
-      for (var i = 0; i <= 96; i++) {
-        var a = (i / 96) * TAU;
-        var q = project3([Math.cos(a) * rings[r], 0, Math.sin(a) * rings[r]], c);
-        if (!q) { started = false; continue; }
-        if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
-      }
-      ctx.stroke();
-    }
-    ctx.strokeStyle = theme.gridLine;
-    for (var k = 0; k < 24; k++) {
-      var ang = (k / 24) * TAU;
-      var p1 = project3([Math.cos(ang) * 0.20, 0, Math.sin(ang) * 0.20], c);
-      var p2 = project3([Math.cos(ang) * 1.02, 0, Math.sin(ang) * 1.02], c);
-      if (!p1 || !p2) continue;
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-    }
-  }
-
-  function drawOrbit3(ctx, c, pts, color, detail, theme) {
-    var started = false, i, q;
-    ctx.beginPath();
-    for (i = 0; i < pts.length; i++) {
-      q = project3(pts[i], c);
-      if (!q) { started = false; continue; }
-      if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
-    }
-    // Orbit samples already close the loop; do not bridge clipped segments.
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    var oc = theme.dark ? color : shadeHex(color, 0.12);
-    var glowC = theme.dark ? oc : '#6fe4ff';
-    ctx.strokeStyle = colorA(glowC, detail ? 0.20 : 0.24);
-    ctx.lineWidth = detail ? 2.8 : 2.3;
-    ctx.stroke();
-    ctx.strokeStyle = colorA(oc, detail ? 0.42 : 0.50);
-    ctx.lineWidth = detail ? 1.0 : 0.85;
-    ctx.stroke();
-  }
-
   function drawBelt3(ctx, c, theme, trueScale) {
     var belt = beltField();
     for (var i = 0; i < belt.length; i++) {
@@ -1296,7 +794,7 @@
       var R = orbitRadius3(b.a, trueScale);
       var q = project3([Math.cos(b.th) * R, Math.sin(b.inc) * R * 0.10, Math.sin(b.th) * R], c);
       if (!q) continue;
-      ctx.globalAlpha = 0.28 + (i % 5) * 0.06;
+      ctx.globalAlpha = 0.17 + (i % 5) * 0.065;
       ctx.fillStyle = theme.belt;
       ctx.beginPath();
       ctx.arc(q.x, q.y, 0.55, 0, TAU);
@@ -1305,73 +803,142 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawTrail3(ctx, c, body, snap, detail, trueScale) {
-    var pts = getOrbitPoints(body, snap.date, detail, trueScale);
-    var pos = worldOf(body.helio, body.a, trueScale);
-    var best = 0, bestD = 1e9;
-    for (var i = 0; i < pts.length; i++) {
-      var dx = pts[i][0] - pos[0], dz = pts[i][2] - pos[2];
-      var d = dx * dx + dz * dz;
-      if (d < bestD) { bestD = d; best = i; }
-    }
-    var start = Math.max(0, best - 42);
-    for (var j = start; j < best; j++) {
-      var q1 = project3(pts[j], c), q2 = project3(pts[j + 1], c);
-      if (!q1 || !q2) continue;
-      var a = (j - start) / Math.max(1, best - start);
-      ctx.strokeStyle = hexA(body.color, 0.008 + a * 0.30);
-      ctx.lineWidth = 0.5 + a * 2.2;
-      ctx.beginPath();
-      ctx.moveTo(q1.x, q1.y);
-      ctx.lineTo(q2.x, q2.y);
-      ctx.stroke();
-    }
+  function theme3D() {
+    var dark = isDark3D();
+    return {
+      dark, paper: dark ? '#0b1421' : '#f7f8f7', ink: dark ? '#e7eef6' : '#203249',
+      fine: dark ? '#adc3dc' : '#365374', gold: dark ? '#e4bf85' : '#855d28',
+      belt: dark ? '#d4b88c' : '#927446', glow: dark ? 0.11 : 0.04,
+      rim: dark ? '#ffffff96' : '#ffffffbe'
+    };
   }
 
-  function drawSun3(ctx, x, y, r, detail, haloScale, flareAlpha) {
-    var halo = r * (haloScale || (detail ? 10 : 7));
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    var g = ctx.createRadialGradient(x, y, 0, x, y, halo);
-    g.addColorStop(0, 'rgba(255, 248, 220, 0.95)');
-    g.addColorStop(0.07, 'rgba(255, 219, 140, 0.62)');
-    g.addColorStop(0.26, 'rgba(255, 174, 82, 0.20)');
-    g.addColorStop(0.62, 'rgba(255, 140, 55, 0.06)');
-    g.addColorStop(1, 'rgba(255, 120, 30, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, halo, 0, TAU);
-    ctx.fill();
-
-    var flare = ctx.createLinearGradient(x - halo, y, x + halo, y);
-    flare.addColorStop(0, 'rgba(255, 210, 140, 0)');
-    flare.addColorStop(0.5, 'rgba(255, 233, 186, ' + (flareAlpha || 0.18) + ')');
-    flare.addColorStop(1, 'rgba(255, 210, 140, 0)');
-    ctx.fillStyle = flare;
-    ctx.fillRect(x - halo, y - 1.2, halo * 2, 2.4);
-    ctx.restore();
-
-    var core = ctx.createRadialGradient(x - r * 0.22, y - r * 0.22, 0, x, y, r);
-    core.addColorStop(0, '#fffdf5');
-    core.addColorStop(0.42, '#ffe6ae');
-    core.addColorStop(1, '#f2a63e');
-    ctx.fillStyle = core;
+  function disc(ctx, x, y, r, fill, stroke, width) {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, TAU);
-    ctx.fill();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width || 1; ctx.stroke(); }
+  }
 
-    if (detail) {
-      ctx.strokeStyle = 'rgba(255, 232, 180, 0.35)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 1.55, 0, TAU);
-      ctx.stroke();
+  function line(ctx, a, b, ink, width) {
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.lineWidth = width || 1;
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+  }
+
+  function prepareCanvas(canvas, theme) {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+    if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // A single cached wash fades to the same paper as the edge of the instrument.
+    var key = [w, h, dpr, theme.dark].join('/');
+    if (canvas._orreryBackdrop?.key !== key) {
+      var backdrop = document.createElement('canvas');
+      backdrop.width = canvas.width; backdrop.height = canvas.height;
+      var bg = backdrop.getContext('2d');
+      bg.setTransform(w * dpr, 0, 0, h * dpr, 0, 0);
+      var g = bg.createRadialGradient(0.49, 0.47, 0, 0.49, 0.47, 0.51);
+      g.addColorStop(0, theme.dark ? '#182d45' : '#e4ebf0');
+      g.addColorStop(1, theme.paper);
+      bg.fillStyle = g;
+      bg.fillRect(0, 0, 1, 1);
+      canvas._orreryBackdrop = {key, canvas:backdrop};
     }
+    ctx.drawImage(canvas._orreryBackdrop.canvas, 0, 0, w, h);
+    return {ctx, w, h};
+  }
+
+  function drawRealSky3D(ctx, c, w, h, theme) {
+    var focal = Math.min(w, h) * 0.85;
+    for (const star of realSky3DStars()) {
+      var d = vecDot(star.p, c.fwd);
+      if (d <= 0) continue;
+      var x = w / 2 + vecDot(star.p, c.right) * focal / d;
+      var y = h / 2 - vecDot(star.p, c.up) * focal / d;
+      if (x < 0 || x > w || y < 0 || y > h) continue;
+      var brightness = (6.6 - star.mag) / 6;
+      var fade = clampNum(Math.min(x,w-x,y,h-y) / 45, 0, 1);
+      ctx.globalAlpha = fade * (theme.dark ? 0.15 + 0.74 * brightness : 0.09 + 0.46 * brightness);
+      var color = star.bv > 0.9 ? theme.gold : theme.dark ? (star.bv < 0.3 ? theme.fine : theme.ink) : theme.fine;
+      disc(ctx, x, y, 0.4 + brightness * 0.97, color);
+      if (star.mag < 2) {
+        line(ctx,[x-3,y],[x+3,y],color,0.65);
+        line(ctx,[x,y-3],[x,y+3],color,0.65);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawOrbit3(ctx, c, pts, body, theme, selected) {
+    ctx.beginPath();
+    for (const p of pts) {
+      var q = project3(p,c);
+      if (q) ctx.lineTo(q.x,q.y);
+    }
+    ctx.lineWidth = selected ? 1.4 : 0.9;
+    ctx.strokeStyle = selected ? theme.gold : hexA(theme.fine, theme.dark ? 0.41 : 0.36);
+    ctx.stroke();
+    // Pull the eye along a short section of the orbit immediately behind the planet.
+    var pos = project3(worldOf(body.helio,body.a,state.trueScale), c);
+    if (!pos) return;
+    var size = c.scale * orbitRadius3(body.a,state.trueScale) * pos.s;
+    var light = ctx.createRadialGradient(pos.x,pos.y,0,pos.x,pos.y,size * 0.82);
+    var tint = theme.dark ? body.color : shadeHex(body.color, -0.34);
+    light.addColorStop(0, colorA(tint, 0.92));
+    light.addColorStop(1, colorA(tint, 0));
+    ctx.lineWidth = 1.45;
+    ctx.strokeStyle = light;
+    ctx.stroke();
+  }
+
+  function drawSun3(ctx, x, y, r, theme) {
+    var halo = ctx.createRadialGradient(x,y,0,x,y,r * 8.5);
+    halo.addColorStop(0, '#ffcd82bd');
+    halo.addColorStop(0.13, '#f0ac5866');
+    halo.addColorStop(0.4, '#de8a411a');
+    halo.addColorStop(1, '#cd883900');
+    disc(ctx,x,y,r*8.5,halo);
+    var solid = ctx.createRadialGradient(x-r*0.15,y-r*0.22,r*0.1,x,y,r);
+    solid.addColorStop(0, '#fffeec');
+    solid.addColorStop(0.78, '#ffe1a0');
+    solid.addColorStop(1, '#ffb85d');
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = '#ffbb54';
+    disc(ctx,x,y,r,solid,theme.dark ? '#fff6d6' : '#cb772e',0.8);
+    ctx.shadowBlur = 0;
+  }
+
+  function drawMoon(ctx, x, y, r, phase, theme) {
+    var light = theme.dark ? '#fff1d0' : '#fffdf2';
+    ctx.save();
+    ctx.translate(x,y);
+    disc(ctx,0,0,r,theme.dark ? '#304154' : '#63768b');
+    if (phase.elong > 180) ctx.scale(-1,1);
+    var edge = 1 - phase.illum * 2;
+    ctx.beginPath();
+    ctx.arc(0,0,r,-Math.PI/2,Math.PI/2);
+    // The projected terminator is half an ellipse, with zero width at quarter phase.
+    ctx.ellipse(0,0,Math.abs(edge)*r,r,0,Math.PI/2,-Math.PI/2,edge>=0);
+    ctx.closePath();
+    ctx.fillStyle = light;
+    ctx.fill();
+    disc(ctx,0,0,r,null,hexA(theme.gold,0.65),0.85);
+    ctx.restore();
   }
 
   function drawPlanet3(ctx, q, body, sunQ, detail, cam, theme) {
-    var boost = (selectedKey === body.key) ? 1.65 : (cam.dist < 1.8 ? 1.18 : 1);
-    var r = Math.max(detail ? 2.4 : 1.2, body.size * q.s * (detail ? 2.6 : 2.05)) * boost;
+    var boost = detail && ctx.canvas.clientWidth < 600 ? 0.78 : 1;
+    var r = Math.max(detail ? 2.4 : 1.2, body.size * q.s * (detail ? 3.2 : 1.8)) * boost;
     var lit = sunQ ? [sunQ.x - q.x, sunQ.y - q.y] : [-1, -1];
     var ll = Math.hypot(lit[0], lit[1]) || 1;
     lit = [lit[0] / ll, lit[1] / ll];
@@ -1449,7 +1016,7 @@
       }
 
       var sh = ctx.createLinearGradient(q.x - lit[0] * r, q.y - lit[1] * r, q.x + lit[0] * r, q.y + lit[1] * r);
-      sh.addColorStop(0, 'rgba(0, 0, 0, 0.45)');
+      sh.addColorStop(0, 'rgba(0, 0, 0, 0.34)');
       sh.addColorStop(0.5, 'rgba(0, 0, 0, 0.08)');
       sh.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = sh;
@@ -1480,7 +1047,7 @@
     }
 
     if (body.key === 'saturn') {
-      var ang = (cam.az * 0.65) - 0.35;
+      var ang = -0.42 + Math.cos(cam.az) * 0.18;
       ctx.save();
       ctx.translate(q.x, q.y);
       ctx.rotate(ang);
@@ -1497,351 +1064,8 @@
       ctx.restore();
     }
 
-    if (selectedKey === body.key) {
-      ctx.beginPath();
-      ctx.arc(q.x, q.y, r + 7, 0, TAU);
-      ctx.strokeStyle = 'rgba(110,228,255,0.55)';
-      ctx.lineWidth = 0.9;
-      ctx.stroke();
-    }
-
     return r;
   }
-
-  function drawLabel3(ctx, q, text, detail, theme, w, h) {
-    setFont(ctx, detail ? 11 : 7.2, '600');
-    var lx = q.x + 9, ly = q.y - 8, align = 'left';
-    if (lx + 46 > w) { lx = q.x - 9; align = 'right'; }
-    if (ly < 12) ly = q.y + 12;
-    if (ly > h - 8) ly = q.y - 12;
-    var width = ctx.measureText(text).width;
-    lx = clampNum(lx, align === 'right' ? width + 4 : 4, align === 'right' ? w - 4 : w - width - 4);
-    var box = { x: align === 'right' ? lx - width : lx, y: ly - 7, w: width, h: 14 };
-    var boxes = ctx._orreryLabelBoxes || [];
-    if (boxes.some(function (r) { return box.x < r.x + r.w + 4 && box.x + box.w + 4 > r.x && box.y < r.y + r.h + 4 && box.y + box.h + 4 > r.y; })) return;
-    boxes.push(box);
-    ctx.textAlign = align;
-    ctx.textBaseline = 'middle';
-    ctx.shadowColor = theme.labelShadow;
-    ctx.shadowBlur = 4;
-    ctx.fillStyle = theme.label;
-    ctx.fillText(text, lx, ly);
-    ctx.shadowBlur = 0;
-  }
-
-  function updateCameraFocus() {
-    if (!orreryCam.target) orreryCam.target = [0, 0, 0];
-    if (camReturning) {
-      var rk = 0.06;
-      orreryCam.target[0] += (0 - orreryCam.target[0]) * rk;
-      orreryCam.target[1] += (0 - orreryCam.target[1]) * rk;
-      orreryCam.target[2] += (0 - orreryCam.target[2]) * rk;
-      orreryCam.dist += (2.58 - orreryCam.dist) * rk;
-      if (Math.abs(orreryCam.dist - 2.58) < 0.015 && Math.abs(orreryCam.target[0]) < 0.01 && Math.abs(orreryCam.target[1]) < 0.01 && Math.abs(orreryCam.target[2]) < 0.01) {
-        orreryCam.target = [0, 0, 0];
-        orreryCam.dist = 2.58;
-        camReturning = false;
-      }
-      return;
-    }
-    if (!selectedKey || !orrerySnap) return;
-    var goal = [0, 0, 0], goalDist = 1.5;
-    if (selectedKey === 'moon') {
-      var earthW = worldOf(orrerySnap.earth, EL.earth[0], state.trueScale);
-      var mr = state.trueScale ? 0.010 : 0.030;
-      goal = [earthW[0] + Math.cos(orrerySnap.moonLon * DEG) * mr, earthW[1], earthW[2] + Math.sin(orrerySnap.moonLon * DEG) * mr];
-      goalDist = 0.55;
-    } else if (selectedKey !== 'sun') {
-      var body = null;
-      if (selectedKey === 'earth') body = { helio: orrerySnap.earth, a: EL.earth[0] };
-      else {
-        for (var i = 0; i < orrerySnap.planets.length; i++) {
-          if (orrerySnap.planets[i].key === selectedKey) { body = orrerySnap.planets[i]; break; }
-        }
-      }
-      if (body) { goal = worldOf(body.helio, body.a, state.trueScale); goalDist = 1.15; }
-    }
-    var k = 0.075;
-    orreryCam.target[0] += (goal[0] - orreryCam.target[0]) * k;
-    orreryCam.target[1] += (goal[1] - orreryCam.target[1]) * k;
-    orreryCam.target[2] += (goal[2] - orreryCam.target[2]) * k;
-    orreryCam.dist += (goalDist - orreryCam.dist) * k;
-  }
-
-  function drawAuRings(ctx, c, theme) {
-    var aus = [1, 5, 10, 20, 30];
-    for (var ai = 0; ai < aus.length; ai++) {
-      var R = orbitRadius3(aus[ai], true);
-      ctx.beginPath();
-      var started = false;
-      for (var i = 0; i <= 96; i++) {
-        var a = (i / 96) * TAU;
-        var q = project3([Math.cos(a) * R, 0, Math.sin(a) * R], c);
-        if (!q) { started = false; continue; }
-        if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
-      }
-      ctx.closePath();
-      ctx.globalAlpha = 0.45;
-      ctx.strokeStyle = theme.grid;
-      ctx.lineWidth = 0.6;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      var lp = project3([Math.cos(0.65) * R, 0, Math.sin(0.65) * R], c);
-      if (lp) {
-        setFont(ctx, 7, '500');
-        ctx.fillStyle = theme.label;
-        ctx.globalAlpha = 0.55;
-        ctx.textAlign = 'left';
-        ctx.fillText(aus[ai] + ' AU', lp.x + 4, lp.y - 4);
-        ctx.globalAlpha = 1;
-      }
-    }
-  }
-
-  function drawMeteors(ctx, w, h, theme) {
-    var t = Date.now() / 1000;
-    var cycle = 10.5;
-    for (var i = 0; i < 3; i++) {
-      var phase = (t + i * 3.5) % cycle;
-      if (phase < 1.25) {
-        var p = phase / 1.25;
-        var x0 = w * (0.82 - i * 0.12), y0 = h * (0.06 + i * 0.06);
-        var x1 = w * (0.26 - i * 0.04), y1 = h * (0.38 + i * 0.10);
-        var hx = x0 + (x1 - x0) * p;
-        var hy = y0 + (y1 - y0) * p;
-        var tailP = Math.max(0, p - 0.38);
-        var tx = x0 + (x1 - x0) * tailP;
-        var ty = y0 + (y1 - y0) * tailP;
-        var g = ctx.createLinearGradient(tx, ty, hx, hy);
-        g.addColorStop(0, theme.dark ? 'rgba(180,240,255,0)' : 'rgba(70,160,200,0)');
-        g.addColorStop(0.75, theme.dark ? 'rgba(180,240,255,0.35)' : 'rgba(70,160,200,0.24)');
-        g.addColorStop(1, theme.dark ? 'rgba(225,250,255,0.80)' : 'rgba(95,180,220,0.55)');
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 1.2;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(tx, ty);
-        ctx.lineTo(hx, hy);
-        ctx.stroke();
-        ctx.fillStyle = theme.dark ? 'rgba(235,252,255,0.85)' : 'rgba(90,175,215,0.65)';
-        ctx.beginPath();
-        ctx.arc(hx, hy, 1.3, 0, TAU);
-        ctx.fill();
-      }
-    }
-  }
-
-  function drawHereCallout(ctx, q, r, theme, w, h) {
-    var text = L('here');
-    setFont(ctx, 8.5, '600');
-    var tw = ctx.measureText(text).width;
-    var padX = 8, lh = 20, lw = tw + padX * 2;
-    var lx = q.x + 20, ly = q.y - 42;
-    if (lx + lw > w - 8) lx = q.x - 20 - lw;
-    if (lx < 8) lx = 8;
-    if (ly < 8) ly = q.y + 22;
-    if (ly + lh > h - 8) ly = q.y - 42;
-    var ax = q.x < lx ? lx : (q.x > lx + lw ? lx + lw : Math.max(lx, Math.min(lx + lw, q.x)));
-    var ay = q.y < ly ? ly : (q.y > ly + lh ? ly + lh : ly + lh / 2);
-    var accent = 'rgba(120,220,255,0.60)';
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.moveTo(ax, ay);
-    ctx.lineTo(q.x, q.y);
-    ctx.stroke();
-    var ang = Math.atan2(q.y - ay, q.x - ax), ah = 5;
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.moveTo(q.x, q.y);
-    ctx.lineTo(q.x - Math.cos(ang - 0.5) * ah, q.y - Math.sin(ang - 0.5) * ah);
-    ctx.lineTo(q.x - Math.cos(ang + 0.5) * ah, q.y - Math.sin(ang + 0.5) * ah);
-    ctx.closePath();
-    ctx.fill();
-    var pulse = 0.5 + 0.5 * Math.sin(Date.now() / 700);
-    ctx.globalAlpha = 0.20 + 0.20 * pulse;
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    ctx.arc(q.x, q.y, r + 7 + pulse * 3, 0, TAU);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(8,18,28,0.76)';
-    ctx.strokeStyle = 'rgba(180,220,245,0.18)';
-    ctx.lineWidth = 0.7;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(lx, ly, lw, lh, 8); else ctx.rect(lx, ly, lw, lh);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = theme.label;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, lx + lw / 2, ly + lh / 2);
-  }
-
-  var MILKY_STARS = null;
-
-  function milkyStars() {
-    if (MILKY_STARS) return MILKY_STARS;
-    var seed = 20261019, out = [];
-    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    var clusters = [-0.64, -0.20, 0.26, 0.70];
-    for (var c = 0; c < clusters.length; c++) {
-      var n = 70 + Math.floor(rnd() * 35);
-      for (var i = 0; i < n; i++) {
-        out.push({
-          s: clusters[c] + (rnd() - 0.5) * 0.30,
-          t: (rnd() + rnd() + rnd() - 1.5) / 1.5,
-          size: 0.35 + Math.pow(rnd(), 3) * 1.15,
-          a: 0.12 + rnd() * 0.55,
-          warm: rnd()
-        });
-      }
-    }
-    for (var b = 0; b < 110; b++) {
-      out.push({
-        s: rnd() * 2 - 1,
-        t: (rnd() + rnd() + rnd() - 1.5) / 1.5 * 1.25,
-        size: 0.28 + rnd() * 0.55,
-        a: 0.08 + rnd() * 0.22,
-        warm: rnd()
-      });
-    }
-    for (var k = 0; k < 16; k++) {
-      out.push({
-        s: rnd() * 2 - 1,
-        t: (rnd() + rnd() + rnd() - 1.5) / 1.5 * 0.5,
-        size: 1.35 + rnd() * 0.85,
-        a: 0.55 + rnd() * 0.30,
-        warm: rnd()
-      });
-    }
-    for (var z = 0; z < out.length; z++) {
-      out[z].phase = rnd() * TAU;
-      out[z].speed = 0.6 + rnd() * 1.5;
-    }
-    MILKY_STARS = out;
-    return out;
-  }
-
-  var MILKY_FIELD = null;
-
-  function milkyField() {
-    if (MILKY_FIELD) return MILKY_FIELD;
-    var seed = 7719, out = [];
-    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    for (var i = 0; i < 150; i++) {
-      out.push({
-        x: rnd(),
-        y: rnd(),
-        size: 0.30 + rnd() * 0.70,
-        a: 0.05 + rnd() * 0.20,
-        phase: rnd() * TAU,
-        speed: 0.6 + rnd() * 1.4,
-        warm: rnd()
-      });
-    }
-    MILKY_FIELD = out;
-    return out;
-  }
-
-  function drawMilkyWay(ctx, w, h, theme, detail) {
-    var stars = milkyStars();
-    var field = milkyField();
-    var now = Date.now() / 1000;
-    var count = detail ? stars.length : Math.min(stars.length, 180);
-    var step = stars.length / count;
-    var ang = -0.52;
-    var span = Math.max(w, h) * 0.82;
-    var width = Math.min(w, h) * 0.24;
-    for (var fi = 0; fi < field.length; fi++) {
-      var fs = field[fi];
-      var ftw = 0.70 + 0.30 * Math.sin(now * fs.speed + fs.phase);
-      var fa = fs.a * ftw * (detail ? 1 : 0.7);
-      var fsize = fs.size * (detail ? 1 : 0.75);
-      if (theme.dark) {
-        ctx.fillStyle = fs.warm > 0.84 ? 'rgba(255,235,210,' + fa + ')' : 'rgba(220,240,255,' + fa + ')';
-      } else {
-        ctx.globalAlpha = fa * 0.9;
-        ctx.fillStyle = 'rgba(50,105,145,1)';
-        ctx.beginPath();
-        ctx.arc(fs.x * w, fs.y * h, fsize + 1.0, 0, TAU);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = 'rgba(255,255,255,' + (fa * 0.9) + ')';
-      }
-      ctx.beginPath();
-      ctx.arc(fs.x * w, fs.y * h, fsize, 0, TAU);
-      ctx.fill();
-    }
-
-    ctx.save();
-    ctx.translate(w * 0.5, h * 0.5);
-    ctx.rotate(ang);
-
-    var haze = ctx.createLinearGradient(0, -width * 2.1, 0, width * 2.1);
-    haze.addColorStop(0, 'rgba(0,0,0,0)');
-    haze.addColorStop(0.46, theme.dark ? 'rgba(190,220,255,0.035)' : 'rgba(120,180,215,0.055)');
-    haze.addColorStop(0.5, theme.dark ? 'rgba(220,240,255,0.060)' : 'rgba(150,205,235,0.080)');
-    haze.addColorStop(0.54, theme.dark ? 'rgba(190,220,255,0.035)' : 'rgba(120,180,215,0.055)');
-    haze.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = haze;
-    ctx.fillRect(-span, -width * 2.1, span * 2, width * 4.2);
-
-    var core = ctx.createRadialGradient(0, 0, 0, 0, 0, width * 1.9);
-    core.addColorStop(0, theme.dark ? 'rgba(215,235,255,0.045)' : 'rgba(120,180,215,0.050)');
-    core.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath();
-    ctx.arc(0, 0, width * 1.9, 0, TAU);
-    ctx.fill();
-
-    for (var i = 0; i < count; i++) {
-      var st = stars[Math.floor(i * step)];
-      var x = st.s * span;
-      var y = st.t * width;
-      var tw = 0.70 + 0.30 * Math.sin(now * st.speed + st.phase);
-      var size = st.size * (detail ? (theme.dark ? 1 : 1.12) : 0.75);
-      var a = st.a * (detail ? 1 : 0.8) * tw;
-      if (theme.dark) {
-        ctx.fillStyle = st.warm > 0.82
-          ? 'rgba(255,232,205,' + a + ')'
-          : 'rgba(225,242,255,' + a + ')';
-      } else {
-        ctx.globalAlpha = a * 0.10;
-        ctx.fillStyle = 'rgba(90,150,190,1)';
-        ctx.beginPath();
-        ctx.arc(x, y, size + 1.4, 0, TAU);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = st.warm > 0.82
-          ? 'rgba(255,252,245,' + (a * 0.95) + ')'
-          : 'rgba(245,253,255,' + (a * 0.92) + ')';
-      }
-      ctx.beginPath();
-      ctx.arc(x, y, size, 0, TAU);
-      ctx.fill();
-      if (detail && st.size > 1.5) {
-        ctx.globalAlpha = 0.16;
-        ctx.strokeStyle = theme.dark ? 'rgba(230,245,255,0.8)' : 'rgba(110,170,210,0.65)';
-        ctx.lineWidth = 0.55;
-        ctx.beginPath();
-        ctx.moveTo(x - 2.6, y);
-        ctx.lineTo(x + 2.6, y);
-        ctx.moveTo(x, y - 2.6);
-        ctx.lineTo(x, y + 2.6);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-    }
-    ctx.restore();
-    ctx.globalAlpha = 1;
-  }
-
-
-  /* ---------------- 3D 真实星空 / 银河 ---------------- */
-
-  var SKY3D_STARS = null;
 
   function realSky3DStars() {
     if (SKY3D_STARS) return SKY3D_STARS;
@@ -1853,446 +1077,299 @@
       var lon = st[0] * DEG, lat = st[1] * DEG, cb = Math.cos(lat);
       out.push({
         p: [cb * Math.cos(lon) * R, Math.sin(lat) * R, cb * Math.sin(lon) * R],
-        mag: st[2], bv: st[3], phase: (i * 2.399963) % TAU
+        mag: st[2], bv: st[3]
       });
     }
     SKY3D_STARS = out;
     return out;
   }
 
-  function drawGalacticBand3D(ctx, c, w, h, theme, detail) {
-    var R = 39.2;
-    var pts = [];
-    for (var l = 0; l <= 360; l += 3) {
-      var b = galacticLatAt(l);
-      var bb = b * DEG, lon = l * DEG, cb = Math.cos(bb);
-      pts.push(project3([cb * Math.cos(lon) * R, Math.sin(bb) * R, cb * Math.sin(lon) * R], c));
-    }
-    function stroke(width, alpha) {
-      ctx.beginPath();
-      var started = false;
-      for (var i = 0; i < pts.length; i++) {
-        var q = pts[i];
-        if (!q) { started = false; continue; }
-        if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
-      }
-      ctx.strokeStyle = theme.dark
-        ? 'rgba(190,215,255,' + alpha + ')'
-        : 'rgba(215,235,255,' + (alpha * 0.9) + ')';
-      ctx.lineWidth = width;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.stroke();
-    }
-    stroke(26, detail ? 0.020 : 0.014);
-    stroke(11, detail ? 0.035 : 0.024);
-    stroke(2.2, detail ? 0.075 : 0.050);
-
-    var gcB = GAL_CENTER_LAT * DEG, gcL = GAL_CENTER_LON * DEG, gcBc = Math.cos(gcB);
-    var gc = project3([gcBc * Math.cos(gcL) * R, Math.sin(gcB) * R, gcBc * Math.sin(gcL) * R], c);
-    if (gc && gc.x > 0 && gc.x < w && gc.y > 0 && gc.y < h) {
-      ctx.fillStyle = theme.dark ? 'rgba(220,238,255,0.75)' : 'rgba(235,245,255,0.80)';
-      ctx.beginPath();
-      ctx.moveTo(gc.x, gc.y - 4);
-      ctx.lineTo(gc.x + 1, gc.y - 1);
-      ctx.lineTo(gc.x + 4, gc.y);
-      ctx.lineTo(gc.x + 1, gc.y + 1);
-      ctx.lineTo(gc.x, gc.y + 4);
-      ctx.lineTo(gc.x - 1, gc.y + 1);
-      ctx.lineTo(gc.x - 4, gc.y);
-      ctx.lineTo(gc.x - 1, gc.y - 1);
-      ctx.closePath();
-      ctx.fill();
-      if (detail) {
-        setFont(ctx, 7, '600');
-        ctx.textAlign = 'left';
-        ctx.fillStyle = theme.dark ? 'rgba(210,232,250,0.50)' : 'rgba(235,245,255,0.55)';
-        ctx.fillText(state.lang === 'en' ? 'Galactic center' : '银心', gc.x + 7, gc.y + 3);
-        ctx.textAlign = 'center';
-      }
-    }
+  function localized(body) {
+    return state.lang === 'en' ? body.west : body.cn;
   }
 
-  function drawRealSky3D(ctx, c, w, h, theme, detail) {
-    var data = window.BTC_SKY && window.BTC_SKY.stars3d;
-    if (!data || !data.length) return false;
-    drawGalacticBand3D(ctx, c, w, h, theme, detail);
-
-    var stars = realSky3DStars();
-    var maxMag = detail ? 6.0 : 4.6;
-    var now = Date.now() / 1000;
-    for (var i = 0; i < stars.length; i++) {
-      var st = stars[i];
-      if (st.mag > maxMag) continue;
-      var q = project3(st.p, c);
-      if (!q || q.x < -3 || q.x > w + 3 || q.y < -3 || q.y > h + 3) continue;
-      var tw = 0.82 + 0.18 * Math.sin(now * 1.1 + st.phase);
-      var size = 0.42 + (6.0 - st.mag) * 0.20;
-      var alpha = Math.min(1, (0.24 + (6.0 - st.mag) * 0.105) * tw * (detail ? 1 : 0.72));
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = st.bv > 0.9
-        ? (theme.dark ? 'rgba(255,226,198,1)' : 'rgba(255,236,214,1)')
-        : (st.bv < 0.3 ? 'rgba(206,226,255,1)' : 'rgba(240,247,255,1)');
-      ctx.beginPath();
-      ctx.arc(q.x, q.y, size, 0, TAU);
-      ctx.fill();
-      if (detail && st.mag < 1.6) {
-        ctx.globalAlpha = alpha * 0.45;
-        ctx.strokeStyle = 'rgba(235,246,255,0.9)';
-        ctx.lineWidth = 0.5;
-        ctx.beginPath();
-        ctx.moveTo(q.x - 2.8, q.y); ctx.lineTo(q.x + 2.8, q.y);
-        ctx.moveTo(q.x, q.y - 2.8); ctx.lineTo(q.x, q.y + 2.8);
-        ctx.stroke();
-      }
-    }
-    ctx.globalAlpha = 1;
-    return true;
+  function moonWorld(snap) {
+    const earth = worldOf(snap.earth, EL.earth[0], state.trueScale);
+    const r = state.trueScale ? 0.009 : 0.059;
+    return [earth[0] + Math.cos(snap.moonLon*DEG)*r, earth[1], earth[2] + Math.sin(snap.moonLon*DEG)*r];
   }
 
-  function paintBackdrop(ctx, w, h, dpr, theme) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var bg = ctx.createRadialGradient(w * 0.5, h * 0.44, 0, w * 0.5, h * 0.44, Math.max(w, h) * 0.78);
-    bg.addColorStop(0, theme.bg0);
-    bg.addColorStop(0.46, theme.bg1);
-    bg.addColorStop(1, theme.bg2);
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
+  function bodyWorld(key, snap) {
+    if (!key || key === 'sun') return [0,0,0];
+    if (key === 'moon') return moonWorld(snap);
+    const h = key === 'earth' ? snap.earth : snap.planets.find(p => p.key === key).helio;
+    return worldOf(h, EL[key][0], state.trueScale);
+  }
 
-    if (!theme.dark) {
-      var nebA = ctx.createRadialGradient(w * 0.22, h * 0.24, 0, w * 0.22, h * 0.24, Math.max(w, h) * 0.60);
-      nebA.addColorStop(0, 'rgba(120,235,255,0.22)');
-      nebA.addColorStop(0.5, 'rgba(90,190,255,0.08)');
-      nebA.addColorStop(1, 'rgba(90,190,255,0)');
-      ctx.fillStyle = nebA;
-      ctx.fillRect(0, 0, w, h);
-      var nebB = ctx.createRadialGradient(w * 0.82, h * 0.78, 0, w * 0.82, h * 0.78, Math.max(w, h) * 0.55);
-      nebB.addColorStop(0, 'rgba(150,150,255,0.14)');
-      nebB.addColorStop(1, 'rgba(150,150,255,0)');
-      ctx.fillStyle = nebB;
-      ctx.fillRect(0, 0, w, h);
+  function drawLabels(ctx, hits, theme, w, h, chart) {
+    const compact = w < 530 || h < 350;
+    const size = compact ? 11 : 13;
+    const boxes = hits.map(({q,r}) => ({x:q.x-r-3,y:q.y-r-3,w:r*2+6,h:r*2+6}));
+    const order = hits.slice().sort((a,b) =>
+      (b.key === selectedKey) - (a.key === selectedKey) || (b.key === 'earth') - (a.key === 'earth') || b.r-a.r);
+    for (const hit of order) {
+      const {q, r, key} = hit;
+      const active = selectedKey === key;
+      if (q.x < 0 || q.x > w || q.y < 0 || q.y > h) continue;
+      if (chart && chart<70 && !active) continue;
+      if (!chart && !active && (key === 'moon' || (state.trueScale && orreryCam.dist >= 2 && ['mercury','venus','mars'].includes(key)))) continue;
+      if (active) {
+        disc(ctx,q.x,q.y,r+5,null,theme.gold,1.15);
+        disc(ctx,q.x,q.y,r+8,null,hexA(theme.gold,0.35),0.6);
+      }
+      const text = hit.label;
+      setFont(ctx,size,active ? '650' : '500');
+      const tw = ctx.measureText(text).width, th = size + 3;
+      // Try neighbouring positions before using a leader. Reserve every body first.
+      const sign = q.x < w/2 ? -1 : 1;
+      const v = q.y < h/2 ? -1 : 1;
+      const spots = [[0,v],[0,-v],[sign,0],[-sign,0],[sign,v],[-sign,v],[sign,-v],[-sign,-v]];
+      let found = false;
+      for (const extra of (active ? [0,12,28,48] : [0,12,24])) {
+        for (const [sx,sy] of spots) {
+          const gap = r + (active ? 12 : 6) + extra;
+          const x = q.x + sx * ((sy ? gap*0.81 : gap) + tw/2);
+          const y = q.y + sy * ((sx ? gap*0.81 : gap) + th/2);
+          const box = {x:x-tw/2,y:y-th/2,w:tw,h:th};
+          if (box.x < 4 || box.y < 4 || box.x+tw>w-4 || box.y+th>h-4) continue;
+          if (chart && Math.hypot(Math.abs(x-w/2)+tw/2,Math.abs(y-h/2)+th/2)>chart) continue;
+          if (boxes.some(b=>box.x < b.x+b.w+2 && box.x+tw+2>b.x && box.y < b.y+b.h+1 && box.y+th+1>b.y)) continue;
+          if (extra) {
+            const dx = x - sx*tw/2 - q.x, dy = y - sy*th/2 - q.y;
+            const t = (r+2) / Math.hypot(dx,dy);
+            line(ctx,[q.x+dx*t,q.y+dy*t],[q.x+dx,q.y+dy],hexA(theme.fine,0.68),0.75);
+          }
+          boxes.push(box);
+          hit.box = box;
+          ctx.lineWidth = 3;
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = hexA(theme.paper,0.82);
+          ctx.strokeText(text,x,y);
+          ctx.fillStyle = active || key === 'sun' ? theme.gold : theme.ink;
+          ctx.fillText(text,x,y);
+          found = true;
+          break;
+        }
+        if (found) break;
+      }
     }
-
-    if (theme.dark) {
-      var darkNebA = ctx.createRadialGradient(w * 0.24, h * 0.22, 0, w * 0.24, h * 0.22, Math.max(w, h) * 0.62);
-      darkNebA.addColorStop(0, 'rgba(40,110,160,0.12)');
-      darkNebA.addColorStop(1, 'rgba(40,110,160,0)');
-      ctx.fillStyle = darkNebA;
-      ctx.fillRect(0, 0, w, h);
-      var darkNebB = ctx.createRadialGradient(w * 0.80, h * 0.78, 0, w * 0.80, h * 0.78, Math.max(w, h) * 0.55);
-      darkNebB.addColorStop(0, 'rgba(90,60,140,0.08)');
-      darkNebB.addColorStop(1, 'rgba(90,60,140,0)');
-      ctx.fillStyle = darkNebB;
-      ctx.fillRect(0, 0, w, h);
-    }
-
   }
 
   function drawOrrery3D(canvas, snap, detail, cam) {
-    var rect = canvas.getBoundingClientRect();
-    var w = rect.width, h = rect.height;
-    if (!w || !h) return;
-
-    var dpr = Math.min(window.devicePixelRatio || 1, detail ? 1.8 : 2);
-    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
-    if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
-
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx._orreryLabelBoxes = [];
-
-    var c = cameraBasis(cam, w, h);
-    var theme = theme3D();
-    var ts = !!state.trueScale;
-    var closeUp = cam.dist < 2.0;
-    // Fade continuously as the camera approaches, retaining orbital context.
-    var orbitFade = clampNum((cam.dist - 1.15) / (2.58 - 1.15), 0, 1);
-    var orbitOpacity = detail ? 0.42 + 0.58 * orbitFade * orbitFade * (3 - 2 * orbitFade) : 1;
-
-    var backdropKey = [w, h, dpr, theme.bg0, theme.bg1, theme.bg2].join('|');
-    if (!canvas._orreryBackdrop || canvas._orreryBackdrop.key !== backdropKey) {
-      var backdrop = document.createElement('canvas'); backdrop.width = canvas.width; backdrop.height = canvas.height;
-      paintBackdrop(backdrop.getContext('2d'), w, h, dpr, theme);
-      canvas._orreryBackdrop = { key: backdropKey, canvas: backdrop };
+    const theme = theme3D();
+    const frame = prepareCanvas(canvas, theme);
+    if (!frame) return;
+    const {ctx,w,h} = frame;
+    const c = cameraBasis(cam,w,h);
+    const ts = state.trueScale;
+    drawRealSky3D(ctx,c,w,h,theme);
+    const bodies = ORRERY_BODIES.map(b=>({...b,a:b.el[0],helio:b.key==='earth'?snap.earth:snap.planets.find(p=>p.key===b.key).helio}));
+    for (const b of bodies) {
+      ctx.globalAlpha = selectedKey && selectedKey !== b.key ? 0.47 : 1;
+      drawOrbit3(ctx,c,getOrbitPoints(b,snap.date,detail,ts),b,theme,b.key===selectedKey);
     }
-    ctx.drawImage(canvas._orreryBackdrop.canvas, 0, 0, w, h);
-
-    if (!drawRealSky3D(ctx, c, w, h, theme, detail)) drawMilkyWay(ctx, w, h, theme, detail);
-    if (detail && !REDUCED_MOTION && state.rotating) drawMeteors(ctx, w, h, theme);
-
-    drawEclipticGrid(ctx, c, detail, theme);
-    if (ts && detail && !closeUp) drawAuRings(ctx, c, theme);
-
-    var bodies = [];
-    for (var bi = 0; bi < ORRERY_BODIES.length; bi++) {
-      var body = ORRERY_BODIES[bi];
-      var src = body.key === 'earth' ? { helio: snap.earth, a: EL.earth[0] } : null;
-      if (!src) {
-        for (var pi = 0; pi < snap.planets.length; pi++) {
-          if (snap.planets[pi].key === body.key) {
-            src = { helio: snap.planets[pi].helio, a: snap.planets[pi].a };
-            break;
-          }
-        }
+    ctx.globalAlpha = 1;
+    if (detail && !selectedKey) drawBelt3(ctx,c,theme,ts);
+    if (detail && ts && h>185) {
+      // Project a scale bar at the depth of the camera target, away from the orbits.
+      const perAU = c.scale * defaultCamera.dist / cam.dist / EL.neptune[0];
+      const au = [10,5,2,1,0.5,0.2].find(n => n*perAU < Math.min(130,w*0.26));
+      if (au) {
+        const x=w-28, y=h-19, length=au*perAU;
+        const ink=hexA(theme.fine,0.72);
+        line(ctx,[x-length,y],[x,y],ink,1);
+        for (const f of [0,0.5,1]) line(ctx,[x-length*f,y-3],[x-length*f,y+3],ink,1);
+        setFont(ctx,11,'500');
+        ctx.fillStyle=theme.fine;
+        ctx.fillText(au+' AU',x-length/2,y-13);
       }
-      if (!src) continue;
-      bodies.push({
-        key: body.key, cn: body.cn, west: body.west, color: body.color, size: body.size,
-        el: body.el, a: src.a, helio: src.helio
-      });
     }
-
-    ctx.save();
-    ctx.globalAlpha *= orbitOpacity;
-    for (var oi = 0; oi < bodies.length; oi++) {
-      var ob = bodies[oi];
-      var pts = getOrbitPoints(ob, snap.date, detail, ts);
-      drawOrbit3(ctx, c, pts, ob.color, detail, theme);
-    }
-    ctx.restore();
-
-    if (detail && state.layers.sci && !closeUp) drawBelt3(ctx, c, theme, ts);
-    if (detail && !closeUp) {
-      for (var ti = 0; ti < bodies.length; ti++) drawTrail3(ctx, c, bodies[ti], snap, detail, ts);
-    }
-
-    var sunQ = project3([0, 0, 0], c);
-    var items = [{ type: 'sun', q: sunQ }];
-    for (var bj = 0; bj < bodies.length; bj++) {
-      var bb = bodies[bj];
-      var wq = project3(worldOf(bb.helio, bb.a, ts), c);
-      if (wq) items.push({ type: 'planet', body: bb, q: wq });
-    }
-    items.sort(function (a, b) { return b.q.z - a.q.z; });
-
-    var hits = [];
-    for (var ii = 0; ii < items.length; ii++) {
-      var it = items[ii];
-      if (it.type === 'sun') {
-        if (!it.q) continue;
-        var sunScale = ts ? 0.28 : (theme.dark ? 1 : 0.58);
-        var sunMin = ts ? 2.2 : (theme.dark ? 6.2 : 4.6);
-        var sunR = Math.max(detail ? sunMin : 3.4, (detail ? 8.2 : 4.8) * it.q.s * 2.2 * sunScale);
-        drawSun3(ctx, it.q.x, it.q.y, sunR, detail, ts ? 4 : (theme.dark ? 0 : 6), theme.dark ? 0.18 : 0.04);
-        hits.push({ key: 'sun', cn: '太阳', q: it.q, r: sunR });
-        if (selectedKey === 'sun') {
-          ctx.beginPath();
-          ctx.arc(it.q.x, it.q.y, sunR + 10, 0, TAU);
-          ctx.strokeStyle = 'rgba(110,228,255,0.55)';
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
-        }
-        if (detail) {
-          setFont(ctx, 9, '600');
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.shadowColor = theme.labelShadow;
-          ctx.shadowBlur = 4;
-          ctx.fillStyle = theme.sunLabel;
-          ctx.fillText(L('sun'), it.q.x, it.q.y + sunR + 12);
-          ctx.shadowBlur = 0;
-        }
-        if (!theme.dark && detail) {
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          for (var ray = 0; ray < 14; ray++) {
-            var ra = (ray / 14) * TAU + cam.az * 0.2;
-            var rl = sunR * (2.2 + (ray % 4) * 0.45);
-            ctx.strokeStyle = 'rgba(180,245,255,0.025)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(it.q.x + Math.cos(ra) * sunR * 1.15, it.q.y + Math.sin(ra) * sunR * 1.15);
-            ctx.lineTo(it.q.x + Math.cos(ra) * rl, it.q.y + Math.sin(ra) * rl);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
+    const sun = project3([0,0,0],c);
+    const items = bodies.map(b=>({key:b.key,body:b,q:project3(worldOf(b.helio,b.a,ts),c),label:localized(b)}));
+    items.push({key:'sun',q:sun,label:L('sun')},{key:'moon',q:project3(moonWorld(snap),c),label:L('moon')});
+    const hits = items.filter(it=>it.q).sort((a,b)=>
+      (a.key===selectedKey)-(b.key===selectedKey) || b.q.z-a.q.z);
+    for (const hit of hits) {
+      const {q,key} = hit;
+      // Keep the inner planets small on the full-scale overview, then show detail on approach.
+      if (ts && detail) {
+        const inner = key==='sun' || key==='moon' || hit.body.a<2;
+        q.s = Math.min(q.s * (inner ? 0.34 : 1),inner ? 1.52 : 2.25);
+      }
+      if (key === 'sun') {
+        hit.r = (detail ? (w<560 ? 10.5 : 16) : 4) * q.s;
+        drawSun3(ctx,q.x,q.y,hit.r,theme);
+      } else if (key === 'moon') {
+        hit.r = (selectedKey === 'moon' ? 5 : 2.25)*q.s;
+        drawMoon(ctx,q.x,q.y,hit.r,snap.phase,theme);
       } else {
-        var pr = drawPlanet3(ctx, it.q, it.body, sunQ, detail, cam, theme);
-        hits.push({ key: it.body.key, cn: it.body.cn, q: it.q, r: pr });
-        if (detail && it.body.key === 'earth') {
-          ctx.beginPath();
-          ctx.arc(it.q.x, it.q.y, pr + 5, 0, TAU);
-          ctx.strokeStyle = 'rgba(110,228,255,0.35)';
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-        if (detail && state.layers.sci && (w >= 600 || selectedKey === it.body.key || ['jupiter','saturn','uranus','neptune'].includes(it.body.key)) && (!closeUp || selectedKey === it.body.key)) drawLabel3(ctx, it.q, state.lang === 'en' ? it.body.west : it.body.cn, detail, theme, w, h);
+        hit.r = drawPlanet3(ctx,q,hit.body,sun,detail,cam,theme);
+        if (key === 'earth' && !selectedKey && !ts) disc(ctx,q.x,q.y,hit.r+3.5,null,hexA(theme.fine,0.7),0.8);
       }
     }
-
-    var earthWorld = worldOf(snap.earth, EL.earth[0], ts);
-    var moonOrbit = ts ? 0.010 : 0.030;
-    var moonAng = snap.moonLon * DEG;
-    var moonPos = [earthWorld[0] + Math.cos(moonAng) * moonOrbit, earthWorld[1], earthWorld[2] + Math.sin(moonAng) * moonOrbit];
-    ctx.save();
-    ctx.beginPath();
-    var moonStarted = false;
-    for (var mi2 = 0; mi2 <= 48; mi2++) {
-      var ma = (mi2 / 48) * TAU;
-      var mq0 = project3([earthWorld[0] + Math.cos(ma) * moonOrbit, earthWorld[1], earthWorld[2] + Math.sin(ma) * moonOrbit], c);
-      if (!mq0) { moonStarted = false; continue; }
-      if (!moonStarted) { ctx.moveTo(mq0.x, mq0.y); moonStarted = true; } else ctx.lineTo(mq0.x, mq0.y);
+    if (detail) {
+      drawLabels(ctx,hits,theme,w,h,0);
+      orreryHits = hits;
     }
-    ctx.strokeStyle = theme.grid;
-    ctx.globalAlpha *= 0.6 * orbitOpacity;
-    ctx.lineWidth = 0.5;
-    ctx.stroke();
-    ctx.restore();
-    var mq = project3(moonPos, c);
-    if (mq) {
-      glowDot(ctx, mq.x, mq.y, detail ? (selectedKey === 'moon' ? 4.6 : 2.4) : 1.4, '#c9d3dd', detail);
-      hits.push({ key: 'moon', cn: '月亮', q: mq, r: detail ? 3 : 1.6 });
-      if (selectedKey === 'moon') {
-        ctx.beginPath();
-        ctx.arc(mq.x, mq.y, detail ? 7 : 4, 0, TAU);
-        ctx.strokeStyle = 'rgba(110,228,255,0.55)';
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
-      }
-      if (detail && (cam.dist < 2.2 || selectedKey === 'moon')) drawLabel3(ctx, mq, L('moon'), detail, theme, w, h);
-    }
-
-    var earthHit = null;
-    for (var hi2 = 0; hi2 < hits.length; hi2++) {
-      if (hits[hi2].key === 'earth') { earthHit = hits[hi2]; break; }
-    }
-    if (detail && (w >= 600 || selectedKey === 'earth') && earthHit && (!closeUp || selectedKey === 'earth') && earthHit.q.x > 10 && earthHit.q.x < w - 10 && earthHit.q.y > 10 && earthHit.q.y < h - 10) {
-      drawHereCallout(ctx, earthHit.q, earthHit.r, theme, w, h);
-    }
-
-    orreryHits = hits;
-
-    var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.22, w / 2, h / 2, Math.max(w, h) * 0.74);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, theme.vignette);
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, w, h);
   }
 
-  function resetCameraView() {
-    selectedKey = null;
-    updateFocusHud(null);
-    camReturning = !REDUCED_MOTION && state.rotating;
-    if (!camReturning) { orreryCam.target = [0, 0, 0]; orreryCam.dist = 2.58; }
-    lastCamInput = Date.now();
-    camIntroStart = 0;
+  function redraw() {
+    if (!state.open || !orrerySnap) return;
+    if (state.view === 'chart') drawChart(els.canvas,orrerySnap);
+    else drawOrrery3D(els.canvas,orrerySnap,true,orreryCam);
   }
 
-  function attach3DControls(canvas) {
-    var pointers = {};
-    var downPoint = null;
-    var pinching = false;
-    function pinchDistance() { var pts = Object.values(pointers); return pts.length < 2 ? 0 : Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); }
-    function redraw() {
-      if (state.view !== 'orrery' || !orrerySnap) return;
-      drawOrrery3D(canvas, orrerySnap, true, orreryCam);
+  function resumeRotation() {
+    clearTimeout(rotationTimer);
+    rotationTimer = null;
+    if (!state.rotating) {
+      state.rotating = !REDUCED_MOTION;
+      refreshControls();
     }
-    canvas.addEventListener('pointerdown', function (e) {
-      if (state.view !== 'orrery') return;
-      canvas.setPointerCapture(e.pointerId);
-      camReturning = false;
-      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-      downPoint = { x: e.clientX, y: e.clientY };
-      if (Object.keys(pointers).length > 1) { pinching = true; downPoint = null; }
-      if (Object.keys(pointers).length === 1) {
-        dragging3d = true;
-        canvas.classList.add('is-dragging');
-      }
-      lastCamInput = Date.now();
-      camIntroStart = 0;
-    });
-    canvas.addEventListener('pointermove', function (e) {
-      if (!pointers[e.pointerId]) return;
-      var beforeDistance = pinchDistance();
-      var prev = pointers[e.pointerId];
-      var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
-      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-      if (beforeDistance > 0) { orreryCam.dist = clampNum(orreryCam.dist * beforeDistance / Math.max(1, pinchDistance()), 0.65, 6.5); lastCamInput = Date.now(); redraw(); }
-      if (Object.keys(pointers).length === 1 && !pinching) {
-        orreryCam.az -= dx * 0.005;
-        orreryCam.el = clampNum(orreryCam.el + dy * 0.003, -0.06, 1.22);
-        lastCamInput = Date.now();
-        redraw();
-      }
-    });
-    function end(e) {
-      delete pointers[e.pointerId];
-      if (!Object.keys(pointers).length) {
-        pinching = false; downPoint = null;
-        dragging3d = false;
-        canvas.classList.remove('is-dragging');
-      }
-    }
-    canvas.addEventListener('pointerup', function (e) {
-      if (downPoint && !pinching) {
-        var moved = Math.hypot(e.clientX - downPoint.x, e.clientY - downPoint.y);
-        if (moved < 6) {
-          var rect = canvas.getBoundingClientRect();
-          var px = e.clientX - rect.left, py = e.clientY - rect.top;
-          var best = null, bestD = 1e9;
-          for (var hi = 0; hi < orreryHits.length; hi++) {
-            var h = orreryHits[hi];
-            var d = Math.hypot(h.q.x - px, h.q.y - py);
-            if (d < Math.max(18, h.r + 10) && d < bestD) { bestD = d; best = h; }
-          }
-          if (best && best.key === selectedKey) {
-            resetCameraView();
-          } else if (best) {
-            selectedKey = best.key;
-            camReturning = false;
-            camIntroStart = 0;
-            updateFocusHud(selectedKey);
-          } else {
-            resetCameraView();
-          }
-          redraw();
-        }
-      }
-      downPoint = null;
-      end(e);
-    });
-    canvas.addEventListener('pointercancel', end);
-    canvas.addEventListener('wheel', function (e) {
-      if (state.view !== 'orrery') return;
-      e.preventDefault();
-      camReturning = false;
-      orreryCam.dist = clampNum(orreryCam.dist * (1 + e.deltaY * 0.0012), 2.0, 6.5);
-      lastCamInput = Date.now();
-      camIntroStart = 0;
-      redraw();
-    }, { passive: false });
-    canvas.addEventListener('dblclick', function () {
-      resetCameraView();
-      redraw();
-    });
+    start3dLoop();
+  }
+
+  // Wait for the last interaction without polling every frame. The pause button
+  // gives a longer still view and can also resume it immediately.
+  function deferRotation() {
+    if (REDUCED_MOTION || !state.open || state.view !== 'orrery') return;
+    clearTimeout(rotationTimer);
+    rotationTimer = setTimeout(resumeRotation, state.rotating ? 1200 : pauseSeconds * 1000);
+  }
+
+  function stop3dLoop() {
+    els.cancelGesture?.();
+    clearTimeout(rotationTimer);
+    rotationTimer = null;
+    state.rotating = !REDUCED_MOTION;
+    cancelAnimationFrame(raf3d);
+    raf3d = null;
   }
 
   function start3dLoop() {
-    if (raf3d || REDUCED_MOTION || !state.rotating || document.hidden) return;
+    if (raf3d || !state.open || state.view !== 'orrery' || document.hidden) return;
+    if (REDUCED_MOTION || (!cameraMove && (dragging3d || rotationTimer))) return;
     function tick(t) {
-      if (!state.open || state.view !== 'orrery' || !state.rotating || REDUCED_MOTION || document.hidden) { raf3d = null; return; }
-      if (t - last3dFrame > 32) {
+      raf3d = null;
+      const rotate = !dragging3d && !rotationTimer;
+      if (t - last3dFrame >= 31 && (cameraMove || rotate)) {
+        const dt = Math.min(65,t-last3dFrame);
         last3dFrame = t;
-        if (camIntroStart) {
-          var ik = clampNum((t - camIntroStart) / 1400, 0, 1);
-          var ie = 1 - Math.pow(1 - ik, 3);
-          orreryCam.dist = 4.7 + (2.58 - 4.7) * ie;
-          if (ik >= 1) camIntroStart = 0;
+        if (cameraMove) {
+          const f = Math.min(1, (t-cameraMove.start)/490);
+          const k = 1-Math.pow(1-f,4);
+          orreryCam.target = cameraMove.target.map((x,i)=>x+(cameraMove.to[i]-x)*k);
+          orreryCam.dist = cameraMove.dist + (cameraMove.zoom-cameraMove.dist)*k;
+          if (f === 1) cameraMove = null;
+        } else {
+          orreryCam.az += dt * 0.000036;
         }
-        if (!dragging3d && Date.now() - lastCamInput > 650) orreryCam.az += 0.0016;
-        updateCameraFocus();
-        var cv = document.getElementById('btc-orrery-canvas');
-        if (cv && orrerySnap) drawOrrery3D(cv, orrerySnap, true, orreryCam);
+        redraw();
       }
-      raf3d = requestAnimationFrame(tick);
+      start3dLoop();
     }
     raf3d = requestAnimationFrame(tick);
   }
 
-  function stop3dLoop() {
-    if (raf3d) { cancelAnimationFrame(raf3d); raf3d = null; }
+  function focusDistance(key) {
+    if (!key) return defaultCamera.dist;
+    if (state.trueScale && (key==='sun' || key==='moon' || EL[key][0]<2)) return 0.22;
+    return key==='moon' ? 0.78 : 1.37;
+  }
+
+  function selectBody(key, reset = false) {
+    selectedKey = key || null;
+    const zoom = focusDistance(key);
+    const to = bodyWorld(key,orrerySnap);
+    deferRotation();
+    if (reset) { orreryCam.az = defaultCamera.az; orreryCam.el = defaultCamera.el; }
+    if (REDUCED_MOTION || state.view === 'chart' || window.StudioMotion?.instant()) {
+      cameraMove = null;
+      orreryCam.target = to;
+      orreryCam.dist = zoom;
+    } else {
+      cameraMove = {target:orreryCam.target,dist:orreryCam.dist,to,zoom,start:performance.now()};
+      start3dLoop();
+    }
+    updateSelection();
+    redraw();
+  }
+
+  function zoomBy(factor) {
+    cameraMove = null;
+    deferRotation();
+    orreryCam.dist = clampNum(orreryCam.dist*factor,state.trueScale ? 0.12 : 0.65,6.5);
+    redraw();
+  }
+
+  function attach3DControls(canvas) {
+    const pointers = new Map();
+    let start;
+    function distance() {
+      const [a,b] = pointers.values();
+      return b ? Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY) : 0;
+    }
+    canvas.addEventListener('pointerdown',e=>{
+      if (e.button !== 0) return;
+      pointers.set(e.pointerId,e);
+      start = pointers.size===1 ? e : null;
+      if (state.view !== 'orrery') return;
+      canvas.setPointerCapture(e.pointerId);
+      dragging3d = true;
+      canvas.classList.add('is-dragging');
+    });
+    canvas.addEventListener('pointermove',e=>{
+      const last = pointers.get(e.pointerId);
+      if (!last || state.view !== 'orrery') return;
+      const pinch = distance();
+      pointers.set(e.pointerId,e);
+      if (pinch) zoomBy(pinch/Math.max(1,distance()));
+      else if (pointers.size===1) {
+        cameraMove = null;
+        orreryCam.az -= (e.clientX-last.clientX)*0.005;
+        orreryCam.el = clampNum(orreryCam.el+(e.clientY-last.clientY)*0.003,-0.24,1.37);
+        redraw();
+      }
+    });
+    function cancelGesture() {
+      pointers.clear();
+      start = null;
+      if (!dragging3d) return;
+      dragging3d = false;
+      canvas.classList.remove('is-dragging');
+      deferRotation();
+    }
+    function end(e) {
+      if (pointers.delete(e.pointerId) && !pointers.size) cancelGesture();
+    }
+    window.addEventListener('blur',cancelGesture);
+    canvas.addEventListener('pointerup',e=>{
+      if (start && Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<6) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX-rect.left, y = e.clientY-rect.top;
+        let best = null, nearest = Infinity;
+        for (const {q,r,key,box} of orreryHits) {
+          const label = box && x>=box.x && x<=box.x+box.w && y>=box.y && y<=box.y+box.h;
+          const d = label ? 0 : Math.hypot(q.x-x,q.y-y);
+          if (d < Math.max(17,r+9) && d < nearest) { nearest = d; best = key; }
+        }
+        selectBody(best === selectedKey ? null : best);
+      }
+      end(e);
+    });
+    canvas.addEventListener('pointercancel',end);
+    canvas.addEventListener('lostpointercapture',end);
+    canvas.addEventListener('pointerleave',e=>{ if (!canvas.hasPointerCapture(e.pointerId)) end(e); });
+    canvas.addEventListener('wheel',e=>{
+      if (state.view !== 'orrery') return;
+      e.preventDefault();
+      zoomBy(Math.exp(e.deltaY*(e.deltaMode ? 0.037 : 0.0015)));
+    },{passive:false});
+    canvas.addEventListener('dblclick',()=>{
+      if (state.view === 'orrery') selectBody(null,true);
+      else toggleChartZoom();
+    });
+    return cancelGesture;
   }
 
   function startMiniLoop() {
@@ -2316,13 +1393,6 @@
   }
 
   /* ---------------- 文案 ---------------- */
-
-  function dateText(date) {
-    if (state.lang === 'en') {
-      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) + ' · ' + date.toLocaleDateString('en-US', { weekday: 'long' });
-    }
-    return date.getFullYear() + ' 年 ' + (date.getMonth() + 1) + ' 月 ' + date.getDate() + ' 日 · 星期' + WEEK[date.getDay()];
-  }
 
   function statusLabel(s) {
     if (s === '逆行') return L('retro');
@@ -2351,27 +1421,36 @@
     return state.lang === 'en' ? ['Spring equinox','Clear and bright','Grain rain','Start of summer','Grain buds','Grain in ear','Summer solstice','Minor heat','Major heat','Start of autumn','End of heat','White dew','Autumn equinox','Cold dew','Frost descent','Start of winter','Minor snow','Major snow','Winter solstice','Minor cold','Major cold','Start of spring','Rain water','Awakening of insects'][snap.term[1] / 15] : snap.term[0];
   }
 
-  function applyLang() {
-    var d = I18N[state.lang] || I18N.zh;
-    document.querySelectorAll('#btc-orrery-modal [data-i18n], #btc-orrery-links-entry [data-i18n]').forEach(function (el) {
-      var k = el.getAttribute('data-i18n');
-      if (d[k] !== undefined) el.textContent = d[k];
-    });
-    document.querySelectorAll('#btc-orrery-modal [data-i18n-label]').forEach(function (el) {
-      el.setAttribute('aria-label', L(el.dataset.i18nLabel));
-    });
-    ['btc-orrery-card', 'btc-orrery-links-entry'].forEach(function (id) { var entry = document.getElementById(id); if (entry) entry.setAttribute('aria-label', L('openLabel')); });
-    var modal = document.getElementById('btc-orrery-modal');
-    if (modal) modal.setAttribute('aria-label', L('title'));
-    var rotation = document.getElementById('btc-orrery-rotation');
-    if (rotation) { rotation.textContent = L(state.rotating ? 'pause' : 'resume'); rotation.disabled = REDUCED_MOTION; }
+  function setText(id,value) {
+    const el = document.getElementById(id);
+    if (el && el.textContent !== value) el.textContent = value;
   }
 
-  function applyVisual() {
-    var modal = document.getElementById('btc-orrery-modal');
-    if (modal) {
-      modal.classList.remove('visual-dusk', 'visual-deep');
-      modal.classList.add('visual-frame');
+  function skyBodies(snap) {
+    return [
+      {...snap.sun,key:'sun',cn:'太阳',west:'Sun',color:'#efba68'},
+      {...snap.moon,key:'moon',cn:'月亮',west:'Moon',color:'#bdcde0'},
+      ...snap.planets
+    ];
+  }
+
+  function applyLang() {
+    if (!els.modal) return;
+    const en = state.lang === 'en';
+    els.modal.lang = en ? 'en' : 'zh-CN';
+    els.modal.setAttribute('aria-label',L('title'));
+    for (const el of els.modal.querySelectorAll('[data-i18n]')) el.textContent=L(el.dataset.i18n);
+    for (const el of els.modal.querySelectorAll('[data-i18n-label]')) {
+      const label = L(el.dataset.i18nLabel);
+      el.setAttribute('aria-label',label);
+      el.title = label;
+    }
+    els.select.replaceChildren(new Option(L('system'),''),new Option(L('sun'),'sun'),
+      ...ORRERY_BODIES.map(b=>new Option(localized(b),b.key)),new Option(L('moon'),'moon'));
+    for (const el of els.modal.querySelectorAll('[data-layer]')) {
+      el.parentElement.title = (en ?
+        {cn:'28 lunar mansions and solar terms',west:'Western zodiac and aspects',sci:'IAU constellations and stars'} :
+        {cn:'中国传统二十八宿与二十四节气',west:'西方黄道十二宫与相位',sci:'现代星座、恒星与边界'})[el.dataset.layer];
     }
   }
 
@@ -2381,106 +1460,122 @@
     renderAll();
   }
 
-  function setText(id, value) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = value;
+  function refreshControls() {
+    const map = state.view==='orrery';
+    const rot = document.getElementById('btc-orrery-rotation');
+    rot.disabled = REDUCED_MOTION;
+    rot.setAttribute('aria-pressed',String(state.rotating));
+    rot.setAttribute('aria-label',rot.title = L(state.rotating?'pause':'resume'));
+    els.enlarge.setAttribute('aria-pressed',String(state.enlarged));
+    els.enlarge.setAttribute('aria-label',els.enlarge.title=L(state.enlarged?'fit':'enlarge'));
+    setText('btc-orrery-hint',L(map?'hint':'chartHint'));
+    els.canvas.setAttribute('aria-label',L(map?'viewportLabel':'chartLabel'));
+    els.viewport.setAttribute('aria-label',L(map?'viewportLabel':'chartLabel'));
+    els.viewport.tabIndex = !map && state.enlarged ? 0 : -1;
+    els.viewport.classList.toggle('expanded',!map && state.enlarged);
+    els.modal.dataset.view=state.view;
   }
 
-  function updateFocusHud(key) {
-    var el = document.getElementById('btc-orrery-focus');
-    if (!el) return;
-    if (!key || !orrerySnap) { el.hidden = true; return; }
-    var snap = orrerySnap, row = null;
-    if (key === 'sun') row = { cn: '太阳', west: 'Sun', lon: snap.sunLon, dist: snap.sun.dist, status: '—' };
-    else if (key === 'moon') row = { cn: '月亮', west: 'Moon', lon: snap.moonLon, dist: snap.moon.dist, status: '—' };
-    else if (key === 'earth') row = { cn: '地球', west: 'Earth', lon: null, dist: null, status: '—' };
-    else {
-      var p = snap.planets.find(function (x) { return x.key === key; });
-      if (p) row = { cn: p.cn, west: p.west, lon: p.lon, dist: p.dist, status: p.status };
+  function renderClock(snap) {
+    const en = state.lang==='en', date=snap.date;
+    const day = date.toLocaleDateString(en ? 'en-US':'zh-CN',{year:'numeric',month:en?'short':'long',day:'numeric'});
+    const offset = (state.offset>0?'+':'')+Number(state.offset.toFixed(2))+' '+L('ageUnit');
+    setText('btc-orrery-date',day);
+    setText('btc-orrery-clock-full',clockText(date));
+    const phase = snap.phase.name+' '+Math.round(snap.phase.illum*100)+'%';
+    setText('btc-orrery-sub',TERM_LABEL(snap)+' · '+phase);
+    els.now.title=date.toLocaleDateString(en?'en-US':'zh-CN',{weekday:'long'})+' · '+L('age')+' '+snap.phase.age.toFixed(1)+' '+L('ageUnit');
+    els.offset.hidden=state.live;
+    setText('btc-orrery-offset',offset);
+    els.live.classList.toggle('is-live',state.live);
+    els.live.setAttribute('aria-pressed',String(state.live));
+    els.slider.setAttribute('aria-valuetext',day+' '+clockText(date)+' '+(state.live?L('live'):offset));
+    const ctx = els.moon.getContext('2d');
+    ctx.clearRect(0,0,88,88);
+    drawMoon(ctx,44,44,39,snap.phase,theme3D());
+  }
+
+  function mansionText(body) {
+    const m = mansionAt(body.lon,orrerySnap.date);
+    return m.name+'宿 · '+m.group;
+  }
+
+  function updateSelection() {
+    const map = state.view==='orrery';
+    els.select.value=selectedKey || '';
+    els.focus.hidden = !map || !selectedKey;
+    if (!map) {
+      for (const row of els.rows.children) {
+        const active = row.dataset.body===selectedKey;
+        const reveal = active && row.getAttribute('aria-pressed')!=='true';
+        row.setAttribute('aria-pressed',String(active));
+        // Only scroll the separate desktop ledger. On mobile keep the chart in place.
+        if (reveal) {
+          const pane = els.rows.parentElement;
+          if (pane.scrollHeight>pane.clientHeight) row.scrollIntoView({block:'nearest'});
+        }
+      }
+      return;
     }
-    if (!row) { el.hidden = true; return; }
-    el.hidden = false;
-    setText('btc-orrery-focus-name', state.lang === 'en' ? row.west : row.cn);
-    var meta;
-    if (row.lon != null && row.dist != null) {
-      meta = signInfo(row.lon).text + ' · ' + mansionAt(row.lon, snap.date).name + '宿 · ' + formatDist(row.dist) + ' AU · ' + lightTime(row.dist) + (row.status !== '—' ? ' · ' + statusLabel(row.status) : '');
+    if (!selectedKey) return;
+    if (selectedKey==='earth') {
+      setText('btc-orrery-focus-meta',L('here')+' · '+L('solar')+' '+formatDist(orrerySnap.sun.dist)+' AU');
     } else {
-      meta = state.lang === 'en' ? "Heliocentric · 1.000 AU · I'M HERE" : '日心轨道 · 1.000 AU · 博主在这里';
+      const b=skyBodies(orrerySnap).find(item=>item.key===selectedKey);
+      const meta=[signInfo(b.lon).text,formatDist(b.dist)+' AU',L('light')+' '+lightTime(b.dist)];
+      if (b.status) meta.push(statusLabel(b.status));
+      setText('btc-orrery-focus-meta',meta.join(' · '));
     }
-    setText('btc-orrery-focus-meta', meta);
+  }
+
+  function renderLedger(snap) {
+    const rows = skyBodies(snap);
+    if (!els.rows.children.length) {
+      for (const b of rows) {
+        const row=document.createElement('button');
+        row.className='btc-orrery-row';
+        row.type='button';
+        row.dataset.body=b.key;
+        row.style.setProperty('--dot',b.color);
+        row.innerHTML=`<span class="who"><i></i><b></b><small></small></span><span class="where"><b></b><small></small></span><span class="meta"><b></b><small></small></span><small class="orbit-detail"></small>`;
+        row.addEventListener('click',()=>selectBody(selectedKey===b.key?null:b.key));
+        els.rows.append(row);
+      }
+    }
+    rows.forEach((b,i)=>{
+      const row=els.rows.children[i];
+      const secondary=state.lang==='en'?b.cn:b.west;
+      const status=b.status?' · '+statusLabel(b.status):'';
+      const sign=signInfo(b.lon);
+      const position=state.lang==='en' && els.rows.clientWidth<355
+        ? ZODIAC[sign.i].en.slice(0,3)+' '+sign.d+'°'+pad2(sign.m)+'′' : sign.text;
+      const data = [localized(b),secondary,position,mansionText(b),formatDist(b.dist)+' AU',lightTime(b.dist)+status];
+      row.querySelectorAll('span > b,span > small').forEach((node,j)=>{if (node.textContent!==data[j]) node.textContent=data[j];});
+      row.classList.toggle('retro', b.status==='逆行');
+      const specs=[b.lon.toFixed(2)+'°', L('diameter')+' '+fmtAngDia(b.angDia)];
+      if (b.mag!=null) specs.push(L('mag')+' '+b.mag.toFixed(1));
+      if (b.illum!=null || b.key==='moon') specs.push(L('illum')+' '+Math.round((b.illum??snap.phase.illum)*100)+'%');
+      if (b.key==='moon') specs.push(L('age')+' '+snap.phase.age.toFixed(1)+' '+L('ageUnit'));
+      row.querySelector('.orbit-detail').textContent=specs.join(' · ');
+    });
   }
 
   function renderPanel(snap) {
-    setText('btc-orrery-date', dateText(snap.date));
-    setText('btc-orrery-sub', clockText(snap.date) + ' · ' + TERM_LABEL(snap) + ' · ' + snap.phase.name);
-    setText('btc-orrery-term', TERM_LABEL(snap));
-    var illumPct = Math.round(snap.phase.illum * 100);
-    setText('btc-orrery-phase', state.lang === 'en' ? snap.phase.name + ' · ' + illumPct + '% illuminated' : snap.phase.name + ' · 照亮 ' + illumPct + '%');
-    setText('btc-orrery-age', snap.phase.age.toFixed(1) + ' ' + L('ageUnit'));
-    setText('btc-orrery-offset', state.live ? L('now') : (state.offset > 0 ? '+' : '') + state.offset.toFixed(2) + (state.lang === 'en' ? ' d' : ' 天'));
-
-    var tbody = document.getElementById('btc-orrery-tbody');
-    if (tbody) {
-      var rows = [{
-        cn: '太阳', west: 'Sun', glyph: '☉', color: '#e8b44a', lon: snap.sunLon,
-        dist: snap.sun.dist, status: '—', mansion: mansionAt(snap.sunLon, snap.date)
-      }, {
-        cn: '月亮', west: 'Moon', glyph: '☽', color: '#c9d3dd', lon: snap.moonLon,
-        dist: snap.moon.dist, status: '—', mansion: mansionAt(snap.moonLon, snap.date)
-      }].concat(snap.planets.map(function (p) {
-        return {
-          cn: p.cn, west: p.west, glyph: p.glyph, color: p.color, lon: p.lon,
-          dist: p.dist, status: p.status, mansion: mansionAt(p.lon, snap.date)
-        };
-      }));
-
-      var html = '';
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i];
-        var si = signInfo(r.lon);
-        var statusText = r.status === '逆行' ? '℞ ' + L('retro') : statusLabel(r.status);
-        var primary = state.lang === 'en' ? r.west : r.cn;
-        var secondary = state.lang === 'en' ? r.cn : r.west;
-        html += '<div class="btc-orrery-row">'
-          + '<div class="who"><span class="btc-orrery-dot" style="--dot:' + r.color + '"></span><b>' + primary + '</b><em>' + secondary + '</em></div>'
-          + '<div class="where"><b>' + si.text + '</b><span>' + r.mansion.name + '宿 · ' + r.mansion.group + '</span></div>'
-          + '<div class="meta"><b>' + formatDist(r.dist) + ' AU</b><span>' + lightTime(r.dist) + ' · <i class="' + (r.status === '逆行' ? 'st-retro' : '') + '">' + statusText + '</i></span></div>'
-          + '</div>';
-      }
-      tbody.innerHTML = html;
-    }
-
-    var canvas = document.getElementById('btc-orrery-canvas');
-    if (canvas) {
-      var viewport = canvas.parentElement;
-      var wide = state.view === 'chart' && Object.values(state.layers).filter(Boolean).length > 1;
-      var scrollable = wide && viewport.clientWidth < 520;
-      var plotWidth = Math.max(scrollable ? 600 : 0, viewport.clientWidth);
-      var plotHeight = Math.max(scrollable ? 600 : 0, viewport.clientHeight);
-      canvas.style.width = plotWidth + 'px'; canvas.style.height = plotHeight + 'px';
-      viewport.tabIndex = wide && (plotWidth > viewport.clientWidth || plotHeight > viewport.clientHeight) ? 0 : -1;
-      if (scrollable && !viewport.dataset.expanded) {
-        viewport.scrollLeft = (plotWidth - viewport.clientWidth) / 2;
-        viewport.scrollTop = (plotHeight - viewport.clientHeight) / 2;
-      }
-      if (!scrollable) { viewport.scrollLeft = 0; viewport.scrollTop = 0; }
-      viewport.dataset.expanded = scrollable ? 'true' : '';
-      if (state.view === 'chart') drawChart(canvas, snap, true);
-      else { orrerySnap = snap; drawOrrery3D(canvas, snap, true, orreryCam); }
-      if (state.view === 'orrery') updateFocusHud(selectedKey);
-    }
+    orrerySnap = snap;
+    if (cameraMove) cameraMove.to=bodyWorld(selectedKey,snap);
+    else orreryCam.target=bodyWorld(selectedKey,snap);
+    refreshControls();
+    renderClock(snap);
+    if (state.view==='chart') renderLedger(snap);
+    updateSelection();
+    redraw();
   }
 
   function renderAll() {
-    applyLang();
-    applyVisual();
-    var snap = snapshot();
+    const snap=snapshot();
     if (document.getElementById('btc-orrery-mini')) renderSidebar(snap);
     if (state.open) renderPanel(snap);
-    lastMini = Date.now();
   }
-
-  /* ---------------- UI ---------------- */
 
   function isLinksPage() { return /\/links\/?$/.test(location.pathname); }
 
@@ -2497,56 +1592,86 @@
     + '<span class="btc-orrery-chip-dot"></span>'
     + '<span class="btc-orrery-chip-label">ORRERY</span>';
 
-  var MODAL_HTML = ''
-    + '<div class="btc-orrery-panel" role="document">'
-    + '  <header class="btc-orrery-top">'
-    + '    <div class="btc-orrery-heading">'
-    + '      <span class="btc-orrery-sunmark"></span>'
-    + '      <div><h2 data-i18n="title">天象仪</h2><p id="btc-orrery-sub">实时 3D 轨道 · 二十八宿 · 七政</p></div>'
-    + '    </div>'
-    + '    <div class="btc-orrery-menu" id="btc-orrery-menu">'
-    + '      <button type="button" class="btc-orrery-menu-btn" data-i18n-label="settings" aria-label="设置" aria-expanded="false" aria-controls="btc-orrery-menu-pop">⋯</button>'
-    + '      <div class="btc-orrery-menu-pop" id="btc-orrery-menu-pop" hidden>'
-    + '        <div class="btc-orrery-menu-row"><span data-i18n="orbitScale">轨道比例</span><label class="btc-orrery-scale" title="轨道比例"><span class="btc-orrery-scale-label is-on" data-scale-label="compressed" data-i18n="compressed">压缩</span><input type="checkbox" id="btc-orrery-scale-input" data-i18n-label="trueScaleLabel" aria-label="真实轨道比例"><i class="btc-orrery-scale-track"></i><span class="btc-orrery-scale-label" data-scale-label="true" data-i18n="trueScale">真实</span></label></div>'
-    + '        <div class="btc-orrery-menu-row"><span data-i18n="motion">运动</span><button type="button" id="btc-orrery-rotation">暂停旋转</button></div>'
-    + '      </div>'
-    + '    </div>'
-    + '    <div class="btc-orrery-seg" role="group" data-i18n-label="views" aria-label="视图">'
-    + '      <button type="button" data-view="orrery" aria-pressed="true" class="is-active" data-i18n="orreryTab">3D</button>'
-    + '      <button type="button" data-view="chart" aria-pressed="false" data-i18n="chartTab">天象盘</button>'
-    + '    </div>'
-    + '    <button type="button" class="btc-orrery-close" data-i18n-label="close" aria-label="关闭">×</button>'
-    + '  </header>'
-    + '  <div class="btc-orrery-body is-orrery">'
-    + '    <section class="btc-orrery-stage is-orrery">'
-    + '      <div class="btc-orrery-viewport" role="region" data-i18n-label="viewportLabel" aria-label="星盘绘图区，可滚动浏览"><canvas id="btc-orrery-canvas" role="img" aria-label="Solar system and ecliptic chart"></canvas></div>'
-    + '      <div class="btc-orrery-focus" id="btc-orrery-focus" hidden><span class="btc-orrery-focus-kicker">SELECTED</span><b id="btc-orrery-focus-name">—</b><span id="btc-orrery-focus-meta">—</span></div>'
-    + '      <div class="btc-orrery-layers">'
-    + '        <label><input type="checkbox" data-layer="cn"><span data-i18n="layersCn">中国传统</span></label>'
-    + '        <label><input type="checkbox" data-layer="west"><span data-i18n="layersWest">西方占星</span></label>'
-    + '        <label><input type="checkbox" data-layer="sci" checked><span data-i18n="layersSci">现代科学</span></label>'
-    + '      </div>'
-    + '      <div class="btc-orrery-timebar">'
-    + '        <button type="button" id="btc-orrery-live" class="is-live"><i></i><span data-i18n="live">实时</span></button>'
-    + '        <input id="btc-orrery-slider" type="range" min="-30" max="30" step="0.25" value="0" aria-label="时间偏移（天）" data-i18n-label="timeOffset">'
-    + '        <output id="btc-orrery-offset">此刻</output>'
-    + '      </div>'
-    + '    </section>'
-    + '    <aside class="btc-orrery-info">'
-    + '      <div class="btc-orrery-now">'
-    + '        <div class="btc-orrery-date" id="btc-orrery-date">—</div>'
-    + '        <div class="btc-orrery-nowrow"><span data-i18n="term">节气</span><b id="btc-orrery-term">—</b></div>'
-    + '        <div class="btc-orrery-nowrow"><span data-i18n="phase">月相</span><b id="btc-orrery-phase">—</b></div>'
-    + '        <div class="btc-orrery-nowrow"><span data-i18n="age">月龄</span><b id="btc-orrery-age">—</b></div>'
-    + '      </div>'
-    + '      <div class="btc-orrery-tablewrap">'
-    + '        <div class="btc-orrery-ledgerhead"><span data-i18n="body">天体</span><span data-i18n="position">黄道位置</span><span data-i18n="distanceStatus">距离 · 状态</span></div>'
-    + '        <div class="btc-orrery-ledger" id="btc-orrery-tbody"></div>'
-    + '      </div>'
-    + '      <p class="btc-orrery-note" data-i18n="note">JPL 近似根数（1800–2050）· 低精度月球 · 几何黄经（未做光行时/章动）。二十八宿为文化映射；轨道默认压缩，可切换真实比例。</p>'
-    + '    </aside>'
-    + '  </div>'
-    + '</div>';
+  function icon(paths, size=18) {
+    return `<svg viewBox="0 0 24 24" fill="none" width="${size}" height="${size}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
+
+  const MODAL_HTML = `
+  <div class="btc-orrery-panel" role="document" data-site-dynamic>
+    <header class="btc-orrery-top">
+      <div class="btc-orrery-heading">
+        <svg width="31" height="31" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <circle cx="18" cy="18" r="12"/><ellipse cx="18" cy="18" rx="17.5" ry="6.2" transform="rotate(-35 18 18)"/>
+          <circle cx="18" cy="18" r="2.6" fill="currentColor" stroke="none"/><circle cx="27.2" cy="10.3" r="2.6" fill="currentColor" stroke="var(--sky)"/>
+        </svg>
+        <h2 data-i18n="title"></h2>
+      </div>
+      <div class="btc-orrery-seg" role="group" data-i18n-label="views">
+        <button type="button" data-view="orrery" aria-pressed="true" class="is-active" data-i18n="orreryTab"></button>
+        <button type="button" data-view="chart" aria-pressed="false" data-i18n="chartTab"></button>
+      </div>
+      <div class="btc-orrery-actions">
+        <div class="btc-orrery-menu" id="btc-orrery-menu">
+          <button type="button" class="btc-orrery-menu-btn" data-i18n-label="settings" aria-expanded="false" aria-controls="btc-orrery-menu-pop">${icon('<path d="M3 7h8m5 0h5M3 17h4m5 0h9"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>')}</button>
+          <div class="btc-orrery-menu-pop" id="btc-orrery-menu-pop" hidden>
+            <div class="btc-orrery-menu-row map-only"><span data-i18n="orbitScale"></span>
+              <label class="btc-orrery-scale"><span data-i18n="compressed"></span><input id="btc-orrery-scale-input" type="checkbox" role="switch" data-i18n-label="trueScaleLabel"><span data-i18n="trueScale"></span></label>
+            </div>
+            <p id="btc-orrery-hint"></p>
+            <details><summary data-i18n="source"></summary><p data-i18n="note"></p></details>
+          </div>
+        </div>
+        <button type="button" class="btc-orrery-close" data-i18n-label="close">${icon('<path d="m6 6 12 12M6 18 18 6"/>',20)}</button>
+      </div>
+    </header>
+    <div class="btc-orrery-body is-orrery">
+      <section class="btc-orrery-stage is-orrery">
+        <div class="btc-orrery-viewport" role="region"><canvas id="btc-orrery-canvas" role="img"></canvas></div>
+        <div class="btc-orrery-toolbar map-only">
+          <label class="orbit-picker">
+            <select id="btc-orrery-select" data-i18n-label="selectBody"></select>
+            ${icon('<path d="m6 9 6 6 6-6"/>',15)}
+          </label>
+          <div class="btc-orrery-focus" id="btc-orrery-focus" hidden><span id="btc-orrery-focus-meta"></span></div>
+          <div class="orbit-camera">
+            <button type="button" id="btc-orrery-rotation">
+              ${icon('<path d="M8 6v12m8-12v12" stroke-width="3"/>')}
+              ${icon('<path d="m7 5 11 7-11 7z" fill="currentColor"/>')}
+            </button>
+            <button type="button" data-action="minus" data-i18n-label="zoomOut">${icon('<path d="M5 12h14"/>')}</button>
+            <button type="button" data-action="reset" data-i18n-label="reset">${icon('<path d="M4 10a8 8 0 1 1 1 6M4 5v5h5"/>')}</button>
+            <button type="button" data-action="plus" data-i18n-label="zoomIn">${icon('<path d="M5 12h14M12 5v14"/>')}</button>
+          </div>
+        </div>
+        <div class="btc-orrery-layers">
+          <label><input type="checkbox" data-layer="sci"><span data-i18n="layersSci"></span></label>
+          <label><input type="checkbox" data-layer="cn"><span data-i18n="layersCn"></span></label>
+          <label><input type="checkbox" data-layer="west"><span data-i18n="layersWest"></span></label>
+          <button type="button" data-action="enlarge" aria-pressed="false">${icon('<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/>')}</button>
+        </div>
+      </section>
+      <aside class="btc-orrery-info">
+        <div class="btc-orrery-ledgerhead"><span data-i18n="body"></span><span data-i18n="position"></span><span data-i18n="distanceStatus"></span></div>
+        <div class="btc-orrery-ledger" id="btc-orrery-tbody"></div>
+      </aside>
+    </div>
+    <footer class="btc-orrery-timebar">
+      <canvas id="btc-phase-disc" width="88" height="88" aria-hidden="true"></canvas>
+      <div class="btc-orrery-now">
+        <div class="btc-orrery-date"><span id="btc-orrery-date"></span> <span id="btc-orrery-clock-full"></span></div>
+        <div class="btc-orrery-sub" id="btc-orrery-sub"></div>
+      </div>
+      <div class="orbit-ruler">
+        <div class="orbit-ticks" aria-hidden="true"></div>
+        <input id="btc-orrery-slider" type="range" min="-30" max="30" step="0.25" value="0" data-i18n-label="timeOffset">
+        <div class="orbit-scale" aria-hidden="true"><span>−30 <i data-i18n="ageUnit"></i></span><span>−15</span><span data-i18n="now"></span><span>+15</span><span>+30 <i data-i18n="ageUnit"></i></span></div>
+      </div>
+      <div class="orbit-live">
+        <button type="button" id="btc-orrery-live" class="is-live"><i></i><span data-i18n="live"></span></button>
+        <output id="btc-orrery-offset" for="btc-orrery-slider" hidden></output>
+      </div>
+    </footer>
+  </div>`;
 
   function mountCard() {
     if (document.getElementById('btc-orrery-card')) return true;
@@ -2603,113 +1728,107 @@
     return true;
   }
 
+  function toggleMenu(open) {
+    if (window.StudioMotion) window.StudioMotion.setPopover(els.pop,els.menuBtn,open);
+    else {
+      els.pop.hidden = !open;
+      els.menuBtn.setAttribute('aria-expanded',String(open));
+    }
+  }
+
+  function toggleChartZoom() {
+    state.enlarged = !state.enlarged;
+    refreshControls();
+    const vp=els.viewport;
+    vp.scrollLeft=(vp.scrollWidth-vp.clientWidth)/2;
+    vp.scrollTop=(vp.scrollHeight-vp.clientHeight)/2;
+    redraw();
+  }
+
   function ensureModal() {
     if (els.modal) return;
-    var modal = document.createElement('div');
-    modal.className = 'btc-orrery-modal';
-    modal.id = 'btc-orrery-modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', '实时天象仪');
-    modal.innerHTML = MODAL_HTML;
+    const modal=document.createElement('div');
+    modal.className='btc-orrery-modal';
+    modal.id='btc-orrery-modal';
+    modal.setAttribute('role','dialog');
+    modal.setAttribute('aria-modal','true');
+    modal.innerHTML=MODAL_HTML;
     document.body.appendChild(modal);
-    els.modal = modal;
-
-    var canvas = modal.querySelector('#btc-orrery-canvas');
-    els.canvas = canvas;
-    attach3DControls(canvas);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
+    const get=selector=>modal.querySelector(selector);
+    els = {
+      modal, canvas:get('#btc-orrery-canvas'),viewport:get('.btc-orrery-viewport'),rows:get('#btc-orrery-tbody'),
+      select:get('#btc-orrery-select'),focus:get('#btc-orrery-focus'),moon:get('#btc-phase-disc'),
+      menuBtn:get('.btc-orrery-menu-btn'),pop:get('.btc-orrery-menu-pop'),enlarge:get('[data-action=enlarge]'),
+      live:get('#btc-orrery-live'),slider:get('#btc-orrery-slider'),offset:get('#btc-orrery-offset'),now:get('.btc-orrery-now')
+    };
+    applyLang();
+    els.cancelGesture = attach3DControls(els.canvas);
+    els.menuBtn.addEventListener('click',()=>toggleMenu(els.menuBtn.getAttribute('aria-expanded')!=='true'));
+    modal.addEventListener('click',e=>{
+      if (e.target===modal) closeModal();
+      else if (!e.target.closest('.btc-orrery-menu')) toggleMenu(false);
     });
-    modal.querySelector('.btc-orrery-close').addEventListener('click', closeModal);
-
-    var menu = modal.querySelector('#btc-orrery-menu');
-    var menuBtn = menu && menu.querySelector('.btc-orrery-menu-btn');
-    var menuPop = menu && menu.querySelector('.btc-orrery-menu-pop');
-    if (menuBtn && menuPop) {
-      menuBtn.addEventListener('click', function (e) { e.stopPropagation(); var open = menuBtn.getAttribute('aria-expanded') !== 'true'; if (window.StudioMotion) window.StudioMotion.setPopover(menuPop, menuBtn, open); else { menuPop.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); } });
-      modal.addEventListener('click', function (e) { if (!menu.contains(e.target)) { if (window.StudioMotion) window.StudioMotion.setPopover(menuPop, menuBtn, false); else { menuPop.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); } } });
-    }
-
-    modal.querySelector('#btc-orrery-rotation').addEventListener('click', function () {
-      state.rotating = !state.rotating;
-      if (state.rotating) { if (state.open && state.view === 'orrery') start3dLoop(); }
-      else { stop3dLoop(); stopMiniLoop(); }
+    get('.btc-orrery-close').addEventListener('click',closeModal);
+    get('#btc-orrery-scale-input').addEventListener('change',e=>{
+      state.trueScale=e.target.checked;
+      cameraMove=null;
+      orreryCam.dist=focusDistance(selectedKey);
       renderAll();
     });
-
-
-    var scaleInput = modal.querySelector('#btc-orrery-scale-input');
-    if (scaleInput) {
-      scaleInput.addEventListener('change', function () {
-        state.trueScale = scaleInput.checked;
-        modal.querySelectorAll('.btc-orrery-scale-label').forEach(function (label) {
-          var isTrue = label.getAttribute('data-scale-label') === 'true';
-          label.classList.toggle('is-on', isTrue === state.trueScale);
-        });
-        renderAll();
-      });
-    }
-
-    modal.querySelectorAll('.btc-orrery-seg button').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.view = btn.getAttribute('data-view');
-        modal.querySelectorAll('.btc-orrery-seg button').forEach(function (b) { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
-        modal.querySelector('.btc-orrery-stage').classList.toggle('is-orrery', state.view === 'orrery');
-        modal.querySelector('.btc-orrery-body').classList.toggle('is-orrery', state.view === 'orrery');
-        renderAll();
-        requestAnimationFrame(function () { if (state.open) renderAll(); });
-        if (state.view === 'orrery') start3dLoop(); else stop3dLoop();
-      });
+    get('#btc-orrery-rotation').addEventListener('click',()=>{
+      if (!state.rotating) return resumeRotation();
+      state.rotating = false;
+      deferRotation();
+      refreshControls();
     });
-
-    modal.querySelectorAll('input[data-layer]').forEach(function (input) {
-      input.addEventListener('change', function () {
-        state.layers[input.getAttribute('data-layer')] = input.checked;
+    els.select.addEventListener('change',e=>selectBody(e.target.value));
+    get('[data-action=reset]').addEventListener('click',()=>selectBody(null,true));
+    get('[data-action=plus]').addEventListener('click',()=>zoomBy(0.8));
+    get('[data-action=minus]').addEventListener('click',()=>zoomBy(1.25));
+    els.enlarge.addEventListener('click',toggleChartZoom);
+    const views=modal.querySelectorAll('[data-view]');
+    for (const tab of views) {
+      tab.addEventListener('click',()=>{
+        if (tab.dataset.view===state.view) return;
+        state.view=tab.dataset.view;
+        const map=state.view==='orrery';
+        for (const button of views) {
+          button.classList.toggle('is-active',tab===button);
+          button.setAttribute('aria-pressed',String(tab===button));
+        }
+        if (cameraMove) orreryCam.dist=cameraMove.zoom;
+        cameraMove=null;
+        state.enlarged=false;
+        get('.btc-orrery-body').classList.toggle('is-orrery',map);
+        get('.btc-orrery-stage').classList.toggle('is-orrery',map);
+        get('.btc-orrery-body').scrollTop=0;
         renderAll();
+        if (map) start3dLoop(); else stop3dLoop();
+        if (!REDUCED_MOTION && !window.StudioMotion?.instant()) {
+          els.canvas.animate([{opacity:0.28,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],
+            {duration:280,easing:'cubic-bezier(.18,.75,.25,1)'});
+        }
       });
-    });
-
-    var slider = modal.querySelector('#btc-orrery-slider');
-    var liveBtn = modal.querySelector('#btc-orrery-live');
-
-    function pulseLive() {
-      if (!liveBtn || REDUCED_MOTION || (window.StudioMotion && window.StudioMotion.instant())) return;
-      liveBtn.classList.remove('is-snapping');
-      void liveBtn.offsetWidth;
-      liveBtn.classList.add('is-snapping');
-      setTimeout(function () { liveBtn.classList.remove('is-snapping'); }, 180);
     }
-
-    function setLive(play) {
-      state.offset = 0;
-      state.live = true;
-      slider.value = '0';
-      if (liveBtn) liveBtn.classList.add('is-live');
-      if (play) pulseLive();
-      renderAll();
+    for (const input of modal.querySelectorAll('[data-layer]')) {
+      input.checked=state.layers[input.dataset.layer];
+      input.addEventListener('change',()=>{
+        state.layers[input.dataset.layer]=input.checked;
+        redraw();
+      });
     }
-
-    slider.addEventListener('input', function () {
-      var v = parseFloat(slider.value);
-      if (v === 0) { setLive(false); return; }
-      state.offset = v;
-      state.live = false;
-      if (liveBtn) liveBtn.classList.remove('is-live');
+    els.slider.addEventListener('input',()=>{
+      state.offset=els.slider.valueAsNumber;
+      state.live=state.offset===0;
+      deferRotation();
       renderAll();
     });
-
-    slider.addEventListener('change', function () {
-      if (parseFloat(slider.value) === 0) setLive(false);
+    els.live.addEventListener('click',()=>{
+      els.slider.value=0;
+      els.slider.dispatchEvent(new Event('input'));
     });
-
-    liveBtn.addEventListener('click', function () { setLive(true); });
-
     if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () {
-        if (state.open) renderAll();
-      });
-      ro.observe(modal.querySelector('.btc-orrery-stage'));
+      new ResizeObserver(redraw).observe(els.canvas);
     }
   }
 
@@ -2717,46 +1836,44 @@
     if (state.open) return;
     ensureModal();
     returnFocus = document.activeElement;
-    inertBackground = Array.prototype.filter.call(document.body.children, function (el) { return el !== els.modal && !el.inert; });
-    inertBackground.forEach(function (el) { el.inert = true; });
-    state.open = true;
-    if (state.view === 'orrery') { orreryCam.dist = 2.58; camIntroStart = 0; }
+    inertBackground = Array.from(document.body.children).filter(el=>el!==els.modal && !el.inert);
+    inertBackground.forEach(el=>{ el.inert=true; });
+    state.open=true;
     stopMiniLoop();
     els.modal.classList.add('is-open');
     document.documentElement.classList.add('btc-orrery-locked');
     renderAll();
-    setTimeout(function () {
-      renderAll();
-    }, 60);
-    if (state.view === 'orrery') start3dLoop();
-    els.modal.querySelector('.btc-orrery-close').focus({ preventScroll: true });
+    start3dLoop();
+    els.modal.querySelector('.btc-orrery-close').focus({preventScroll:true});
   }
 
   function closeModal() {
-    if (!els.modal) return;
+    if (!state.open) return;
     state.open = false;
-    var menuPop = els.modal.querySelector('.btc-orrery-menu-pop');
-    var menuBtn = els.modal.querySelector('.btc-orrery-menu-btn');
-    if (window.StudioMotion) window.StudioMotion.setPopover(menuPop, menuBtn, false);
-    else { menuPop.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+    toggleMenu(false);
     stop3dLoop();
     els.modal.classList.remove('is-open');
     document.documentElement.classList.remove('btc-orrery-locked');
     inertBackground.forEach(function (el) { el.inert = false; });
     inertBackground = [];
     if (returnFocus && returnFocus.isConnected && returnFocus !== document.body) returnFocus.focus({ preventScroll: true });
-    else { var entry = document.getElementById('btc-orrery-card') || document.getElementById('btc-orrery-links-entry'); if (entry) entry.focus({ preventScroll: true }); }
+    else {
+      const entry = document.querySelector('[data-orrery-open],#btc-orrery-card,#btc-orrery-links-entry');
+      entry?.focus({preventScroll:true});
+    }
   }
 
   document.addEventListener('keydown', function (e) {
     if (!state.open) return;
     if (e.key === 'Escape') {
-      var pop = els.modal.querySelector('.btc-orrery-menu-pop');
-      if (els.modal.querySelector('.btc-orrery-menu-btn').getAttribute('aria-expanded') === 'true') { var button = els.modal.querySelector('.btc-orrery-menu-btn'); if (window.StudioMotion) window.StudioMotion.setPopover(pop, button, false); else { pop.hidden = true; button.setAttribute('aria-expanded', 'false'); } button.focus(); }
+      if (els.menuBtn.getAttribute('aria-expanded') === 'true') {
+        toggleMenu(false);
+        els.menuBtn.focus();
+      }
       else closeModal();
     }
     if (e.key === 'Tab') {
-      var controls = Array.prototype.filter.call(els.modal.querySelectorAll('button,input,select,[tabindex="0"]'), function (el) { return !el.disabled && !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; });
+      var controls = Array.prototype.filter.call(els.modal.querySelectorAll('button,input,select,summary,[tabindex="0"]'), function (el) { return !el.disabled && !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; });
       var first = controls[0], last = controls[controls.length - 1];
       if (e.shiftKey && (document.activeElement === first || !els.modal.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && (document.activeElement === last || !els.modal.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
@@ -2786,7 +1903,7 @@
       if (document.hidden || (!state.open && !document.getElementById('btc-orrery-card'))) return;
       var snap = snapshot();
       if (document.getElementById('btc-orrery-card')) renderSidebar(snap);
-      if (state.open && Date.now() - lastMini > 30000) renderPanel(snap);
+      if (state.open) renderPanel(snap);
     }, 30000);
 
     if (!projectButton && location.hash === '#orrery') {
@@ -2794,12 +1911,18 @@
     }
 
     var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    motionQuery.addEventListener('change', function () { REDUCED_MOTION = motionQuery.matches; if (REDUCED_MOTION) { state.rotating = false; stop3dLoop(); stopMiniLoop(); } renderAll(); });
+    motionQuery.addEventListener('change', function () {
+      REDUCED_MOTION = motionQuery.matches;
+      state.rotating = !REDUCED_MOTION;
+      if (REDUCED_MOTION) { cameraMove = null; stop3dLoop(); stopMiniLoop(); }
+      else start3dLoop();
+      renderAll();
+    });
     document.addEventListener('visibilitychange', function () { if (document.hidden) { stop3dLoop(); stopMiniLoop(); } else if (state.open) { renderAll(); start3dLoop(); } });
     window.addEventListener('resize', function () {
       if (document.getElementById('btc-orrery-card')) {
         var mini = document.getElementById('btc-orrery-mini');
-        if (mini) drawChart(mini, snapshot(), false);
+        if (mini) renderSidebar(snapshot());
       }
       if (state.open) renderAll();
     });
