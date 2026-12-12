@@ -2,12 +2,9 @@
 (() => {
   'use strict';
 
-  const dataURL = document.currentScript?.dataset.researchSource;
-  const root = document.documentElement;
-  const lifetime = new AbortController();
-  const {signal} = lifetime;
   const WIDTH = 560;
   const HEIGHT = 290;
+  const openingTime = {refbound: .12, asv: .38};
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (a, b, t) => a + (b - a) * t;
   const ramp = (a, b, time) => {
@@ -229,6 +226,26 @@
     for (const pair of pairs) mark(ctx, [46, ZERO - pair.left * 103], 1.18, palette.trace, .24);
   }
 
+  function paintStudy(ctx, palette, key, time, data) {
+    if (key === 'refbound') {
+      drawLoom(ctx, palette, time, false);
+      drawFinish(ctx, palette, time, data, false);
+    } else {
+      asv(ctx, palette, time, data, false);
+    }
+  }
+
+  // Hexo paints the first frame with exactly the browser's sample and playhead.
+  if (typeof document === 'undefined') {
+    module.exports = {WIDTH, HEIGHT, openingTime, sampledPairs, paintStudy};
+    return;
+  }
+
+  const dataURL = document.currentScript?.dataset.researchSource;
+  const root = document.documentElement;
+  const lifetime = new AbortController();
+  const {signal} = lifetime;
+
   function currentPhase(key, time, still) {
     if (key === 'refbound') return still || time >= finishStart ? 'finish' : time >= 1.88 ? 'regroup' : 'constraint';
     return still || time >= 2.77 ? 'instability' : time >= 1.98 ? 'transition' : 'stability';
@@ -249,7 +266,7 @@
       this.ctx = this.canvas.getContext('2d', {alpha: true});
       this.captions = [...element.querySelectorAll('[data-art-phase]')];
       this.data = this.key === 'asv' ? sampledPairs(data.asv) : data.refbound;
-      this.time = this.key === 'asv' ? .38 : .12;
+      this.time = openingTime[this.key];
       if (this.key === 'refbound') {
         this.button.querySelector('[data-art-ratio]').textContent = (100 * this.data.candidateTimeRatio).toFixed(2);
       }
@@ -291,9 +308,11 @@
         this.fallback(error);
         return;
       }
-      // The published figure stays in place until we can present a painted frame.
+      // Replace the matching vector only after the first successful draw.
       const fallback = this.element.querySelector('.research-fallback');
+      delete this.element.dataset.artFailed;
       this.button.hidden = false;
+      this.button.disabled = false;
       if (document.activeElement === fallback) this.button.focus({preventScroll: true});
       fallback.hidden = true;
       this.element.querySelector('.research-title-still').setAttribute('aria-hidden', 'true');
@@ -304,6 +323,7 @@
     fallback(error) {
       this.ready = false;
       this.phase = '';
+      this.element.dataset.artFailed = '';
       this.button.hidden = true;
       const fallback = this.element.querySelector('.research-fallback');
       fallback.hidden = false;
@@ -331,7 +351,6 @@
       const name = this.button.dataset.studyName;
       const play = this.paused;
       this.button.dataset.playback = play ? 'paused' : 'playing';
-      this.button.disabled = false;
       const action = english ? (play ? 'Play ' : 'Pause ') : (play ? '播放 ' : '暂停 ');
       this.button.setAttribute('aria-label', action + name);
     }
@@ -348,17 +367,14 @@
       // an opaque field so the CSS veil and the existing site halo can show through.
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
       ctx.lineCap = 'round';
+      paintStudy(ctx, palette, this.key, time, this.data);
       if (this.key === 'refbound') {
-        drawLoom(ctx, palette, time, still);
-        drawFinish(ctx, palette, time, this.data, still);
         const elapsed = time - finishStart;
         const clock = elapsed >= 8.02 - finishStart && !still ? 'reset'
           : still || elapsed >= simpleClock ? 'done'
           : elapsed >= simpleClock * this.data.candidateTimeRatio ? 'local'
           : elapsed >= -.06 ? 'running' : 'waiting';
         if (this.button.dataset.clock !== clock) this.button.dataset.clock = clock;
-      } else {
-        asv(ctx, palette, time, this.data, still);
       }
       const phase = currentPhase(this.key, time, still);
       if (phase !== this.phase) {
@@ -482,6 +498,7 @@
         sizes?.observe(plate.window);
       } catch (error) {
         // One study cannot prevent the other one from mounting.
+        element.dataset.artFailed = '';
         console.warn('[research-art] A study keeps its publication figure.', error);
       }
     }
@@ -527,6 +544,9 @@
       installPlates();
       warm?.disconnect();
     } catch (error) {
+      if (!signal.aborted && attempts >= 3) {
+        for (const element of exhibition.querySelectorAll('[data-research-art]')) element.dataset.artFailed = '';
+      }
       if (!signal.aborted) console.warn('[research-art] Publication figures remain available; data load can retry.', error);
     } finally {
       clearTimeout(timeout);
@@ -618,4 +638,5 @@
     suspended = false;
     resume();
   }, {signal});
+  root.dataset.research = 'active';
 })();
