@@ -3,6 +3,7 @@
   const stage = viewer.querySelector('.viewer-stage');
   const image = stage.querySelector('img');
   const prints = [...viewer.parentElement.querySelectorAll('a.photo-print, a.photo-original')];
+  viewer.style.setProperty('--frames', prints.length);
   const form = viewer.querySelector('form');
   const previous = viewer.querySelector('.viewer-previous');
   const next = viewer.querySelector('.viewer-next');
@@ -23,8 +24,9 @@
   function describe(i) {
     const thumb = prints[i].querySelector('img');
     const caption = prints[i].closest('.photo-work')?.querySelector('figcaption');
-    const title = caption?.querySelector('h2')?.textContent || thumb.alt;
+    const title = caption ? caption.querySelector('h2:not(.untitled)')?.textContent || '' : thumb.alt;
     image.alt = thumb.alt || title;
+    viewer.style.setProperty('--frame', i);
     viewer.querySelector('.viewer-count').textContent = (i + 1) + ' / ' + prints.length;
     const label = viewer.querySelector('p');
     label.replaceChildren(title);

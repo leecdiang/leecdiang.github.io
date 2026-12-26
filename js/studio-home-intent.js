@@ -54,6 +54,7 @@
   }
   function reset() {
     stop(); gesture = null; wheelContinuation = null; state = 'idle'; offset = 0;
+    root.removeAttribute('data-about-ready');
     main.style.removeProperty('transform');
   }
   function currentOffset() {
@@ -130,6 +131,7 @@
   }
   function arm() {
     state = 'armed';
+    if (link) root.setAttribute('data-about-ready', '');
     if (gesture.armedAt !== undefined) return;
     gesture.armedAt = clock();
     if (link) window.StudioNavigation?.warmAbout();
@@ -180,7 +182,10 @@
     gesture.sum = dy; gesture.high = Math.max(gesture.high, dy);
     paint(event, 72);
     if (dy >= Math.max(94,Math.min(145,innerHeight * .145))) arm();
-    else state = 'pulling';
+    else {
+      state = 'pulling';
+      root.removeAttribute('data-about-ready');
+    }
   }
   function end(event) {
     if (gesture?.kind !== 'touch') return;

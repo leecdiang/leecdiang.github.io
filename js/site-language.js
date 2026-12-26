@@ -1,6 +1,7 @@
 /* UI translations only. Article content, titles, excerpts and TOC headings are excluded. */
 (() => {
   const pairs = [
+    ['时钟眼图','Clock eye diagram'],['切换眼图（仅显示跳变）与方波','Switch between the eye diagram (transitions only) and square waves'],
     ['查看完整童年照','View full childhood photograph'],['童年照','Childhood photograph'],['关闭照片','Close photo'],
     ['上一张','Previous photograph'],['下一张','Next photograph'],['查看大图','View photograph'],
     ['取消','Cancel'],['目录','Contents'],

@@ -1,5 +1,120 @@
 (() => {
   const picker = document.getElementById('color-mode');
+  const clock = document.querySelector('#landing .wave-clock');
+  if (clock) {
+    const button = clock.querySelector('.traces');
+    const readout = clock.querySelector('time');
+    const digits = readout.querySelectorAll('b');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const samplesPerChip = 40;
+    // All three lanes use the same unit-gain Gaussian filter (σ = 0.07 chip).
+    const sigma = .07 * samplesPerChip;
+    const weights = Array.from({length:2 * samplesPerChip}, (_, k) =>
+      Math.exp(-.5 * ((k + .5 - samplesPerChip) / sigma) ** 2));
+    const weightSum = weights.reduce((a, b) => a + b);
+    const taps = weights.map(w => w / weightSum);
+    const parts = date => [date.getHours(), date.getMinutes(), date.getSeconds()];
+
+    // Parallel time bytes at 8 bit/s. BCD, MSB first, Manchester 0 → 01 and 1 → 10.
+    function encode(value) {
+      const bcd = (Math.floor(value / 10) << 4) | (value % 10);
+      let chips = '';
+      for (let mask = 128; mask; mask >>= 1) chips += (bcd & mask) ? '10' : '01';
+      return chips;
+    }
+
+    function plotEye(channel, chips) {
+      if (channel.chips === chips) return;
+      channel.chips = chips;
+      const {amplitude, sweeps, pulse} = channel;
+      const levels = Array.from(chips, bit => bit === '1' ? 1 : -1);
+      // Center the FIR on each sample to remove its delay. Keep half a chip
+      // on either side of the current second, using real adjacent time bytes.
+      const n = samplesPerChip;
+      const start = (sweeps.length - .5) * n - taps.length / 2;
+      const samples = Array.from({length:(sweeps.length + 1) * n + 1}, (_, j) => {
+        let y = 0;
+        for (let k = 0; k < taps.length; k++) {
+          y += taps[k] * levels[Math.floor((start + j + k) / n)];
+        }
+        return (24 - amplitude * y).toFixed(2);
+      });
+
+      // Gate each half of the two-chip sweep separately. Even 0x55 (0110
+      // repeated) has both edge directions, but no isolated 010 or 101.
+      const context = chips.slice(sweeps.length - 1, 2 * sweeps.length + 1);
+      let rise, fall;
+      sweeps.forEach((path, i) => {
+        const center = context[i + 1];
+        const left = context[i] !== center;
+        const right = context[i + 2] !== center;
+        const points = samples.slice(i * n, (i + 2) * n + 1)
+          .map((y, x) => (80 * x / n) + ' ' + y);
+        const visible = points.slice(left ? 0 : n, right ? points.length : n + 1);
+        path.setAttribute('d', 'M' + visible.join(' '));
+        // The phase marker follows the two visible halves of the upper contour.
+        if (center === '1') {
+          if (left) rise = points.slice(0, n + 1);
+          if (right) fall = points.slice(n + 1);
+        }
+      });
+      pulse.setAttribute('d', 'M' + rise.concat(fall).join(' '));
+    }
+
+    const channels = Array.from(button.querySelectorAll('.channel'), (group, i) => {
+      // Show two hours, four minutes and eight seconds, with now at the right edge.
+      const period = [3600000, 60000, 1000][i];
+      const cycles = [2, 4, 8][i];
+      const half = 80 / cycles;
+      const square = group.querySelector('.square');
+      square.setAttribute('d', `M0 ${16 * i + 13}` + `v-10h${half}v10h${half}`.repeat(cycles + 1));
+      const amplitude = [13, 17, 21][i];
+      const sweeps = group.querySelectorAll('.sweep');
+      const pulse = group.querySelector('.pulse');
+      return {period, square, width:2 * half, amplitude, sweeps, pulse};
+    });
+    let timer;
+    function tick() {
+      clearTimeout(timer);
+      if (document.hidden) return;
+      const now = new Date();
+      const fields = parts(now);
+      const values = fields.map(n => String(n).padStart(2, '0'));
+      readout.dateTime = values.join(':');
+      digits.forEach((field, i) => { if (field.textContent !== values[i]) field.textContent = values[i]; });
+      if (button.getAttribute('aria-pressed') === 'true') {
+        const before = parts(new Date(now.getTime() - 1000));
+        const after = parts(new Date(now.getTime() + 1000));
+        channels.forEach((channel, i) => {
+          plotEye(channel, encode(before[i]) + encode(fields[i]) + encode(after[i]));
+        });
+      }
+      const elapsed = (now.getMinutes() * 60 + now.getSeconds()) * 1000 + now.getMilliseconds();
+      for (const {period, motion} of channels) {
+        motion.playbackRate = reduce.matches ? 0 : 1;
+        motion.currentTime = reduce.matches ? 0 : elapsed % period;
+      }
+      timer = setTimeout(tick, 1000 - now.getMilliseconds());
+    }
+    function draw(folded) {
+      button.setAttribute('aria-pressed', String(folded));
+      for (const channel of channels) {
+        channel.motion?.cancel();
+        const options = {duration:channel.period, iterations:Infinity};
+        // The moving highlights track wall-clock phase independently of the data rate.
+        channel.motion = folded
+          ? channel.pulse.animate({strokeDashoffset:['-25', '-125']}, options)
+          : channel.square.animate({transform:['translateX(0)', `translateX(-${channel.width}px)`]}, options);
+      }
+      tick();
+    }
+    draw(true);
+    button.addEventListener('click', () => draw(button.getAttribute('aria-pressed') !== 'true'));
+    window.addEventListener('pageshow', tick);
+    document.addEventListener('visibilitychange', tick);
+    reduce.addEventListener('change', tick);
+  }
   const fullPhoto = document.querySelector('.full-photo');
   if (fullPhoto) {
     const expand = document.querySelector('.enlarge');
