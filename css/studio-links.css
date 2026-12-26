@@ -26,10 +26,9 @@
 .links-page .monet-lines .is-located path { stroke-width: 1.8px; }
 .links-page .monet-room.is-painting-only :is(.monet-lines, .monet-index) { display: none; }
 
-.links-page .monet-tools { position: relative; align-items: flex-start; gap: 4px; margin: 0 auto; color: var(--muted); }
-.links-page .monet-tools .monet-tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--utility-target); min-height: var(--utility-target); margin: 0; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: inherit; font: 400 var(--type-control)/1.4 var(--font-ui); text-decoration: none; cursor: pointer; }
+.links-page .monet-tools { position: relative; align-items: flex-start; margin: 0 auto; color: var(--muted); }
+.links-page .monet-tools .monet-tool { position: relative; display: flex; align-items: center; justify-content: center; width: 52px; min-height: var(--utility-target); margin: 0; padding: 0; border: 0; border-radius: 34px; background: transparent; box-shadow: none; color: inherit; text-decoration: none; cursor: pointer; }
 .links-page .monet-tool .studio-glyph { width: var(--utility-icon); height: var(--utility-icon); }
-.links-page .monet-tool:not([data-orrery-open]) .monet-tool-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .links-page .monet-view input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 .links-page .monet-view:has(input:checked) { color: var(--heading); background: var(--state-selected); }
 .links-page .monet-view:has(input:focus-visible), .links-page .monet-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -52,10 +51,8 @@
   .links-page .monet-scene, .links-page .monet-room:has(.monet-view input:checked) .monet-scene { padding-block: 72px; }
 }
 @media (max-width: 560px) {
-  .links-page .monet-tools { gap: 4px; }
-  .links-page .monet-tools .monet-tool { flex-direction: column; gap: 4px; padding: 4px 8px; min-width: 60px; font-size: var(--type-meta); }
-  .links-page .monet-tool:not([data-orrery-open]) .monet-tool-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
   .links-page .monet-plaque .monet-description { height: 3.5em; font-size: 12px; }
+  .links-page .monet-tools .monet-tool { width: 60px; min-height: 52px; }
   .links-page .monet-credit { top: 58px; }
 }
 @media (forced-colors: active) {
@@ -73,14 +70,10 @@
   box-shadow:var(--rim);
   background:var(--glass);
 }
-.links-page .monet-plaque .monet-tool {border-radius:34px;min-width:52px}
 .links-page .monet-view:has(input:checked) {background:var(--picked)}
 .links-page .monet-plaque .monet-description {min-height:2.35em}
 .links-page .monet-room .monet-pin.is-located::after {box-shadow:0 0 0 4px #ffffff47}
 .links-page .monet-plaque .monet-credit {z-index:3}
-@media(max-width:560px) {
-  .links-page .monet-plaque .monet-tool {min-width:60px;min-height:52px;gap:4px;font-size:12px}
-}
 @media(prefers-reduced-motion:no-preference) {
   .links-page .monet-pin::after {transition:opacity .18s,box-shadow .2s}
   .links-page .monet-credit {animation:studio-content-enter .2s ease-out}
