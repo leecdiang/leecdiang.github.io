@@ -202,7 +202,7 @@ def tp_chart():
         return x_left + (log2(size) - 15) / 10 * (x_right - x_left)
 
     body = [
-        label(22, 31, "TP collective size per forward call", size=23, weight=650),
+        label(22, 31, "TP input per rank for one AllReduce", size=23, weight=650),
         label(22, 56, "32 layers  /  hidden size 4,096  /  BF16 activations", size=16, css="v-sub"),
     ]
     for size, text in (
@@ -223,7 +223,7 @@ def tp_chart():
             line(x_left, y0, x(size), y0, stroke=color, width=3),
             dot(x(size), y0, radius=7, color=color),
             label(x(size) + 12, y0 - 12, value, size=17, weight=650),
-            label(x(size) - 12, y0 + 19, "64 AllReduce calls", anchor="end", size=15, css="v-sub"),
+            label(x(size) - 12, y0 + 19, "64 calls per forward", anchor="end", size=15, css="v-sub"),
         ))
     body.extend((
         line(x_left, y_bottom, x_right, y_bottom, stroke="var(--muted)"),

@@ -38,7 +38,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -154,7 +154,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>结合道路加速测试、发动机参数与振动研究，分析总排量、缸数、转速和齿比怎样共同影响动力表现，并区分机械激励与骑手接触点的振动。</p>
+          <p>两缸的 MT-07、三缸的 Trident 660 和四缸的 CB650R，排量都在 650 cc 上下。我把它们的加速成绩和发动机参数摆在了一起。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/01/motorcycle-cylinders-displacement-vibration/">
@@ -229,7 +229,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>梳理数字芯片研发中的 AI Agent 与 MCP 适配，比较 Cadence、Synopsys、Siemens、AMD Ross 和 OpenROAD 的公开能力，并区分工具调用、流程编排与工程验收。</p>
+          <p>Cadence、Synopsys 和 Siemens 把哪些工作交给了 Agent？再翻翻 AMD Ross 和 OpenROAD-MCP 的接口，看看自己接一组 RTL 回归要用到什么。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/">
@@ -304,7 +304,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>A matched audit of how evaluation channels assign value to the same frozen agent step, separating channel sensitivity from causal effects of changing the step.</p>
+          <p>A step can earn opposite rewards depending on what the evaluator sees. We measured how often that happened in 100 PubMed tasks and compared it with ordinary scoring noise.</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/10/14/agent-step-value/">
@@ -379,7 +379,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>EdgeControl 从原型到 v1.7.3 的开发记录：私有触控接口解析、边缘手势状态机、触觉反馈、误触防御与分发维护，并说明验证机结果的适用范围。</p>
+          <p>我在 MacBook Air 上做了个菜单栏小工具。两条边可以各管一件事，从机身滑进去，沿着边调音量或亮度。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/08/30/edgecontrol-trackpad-edge-gestures/">
@@ -454,7 +454,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>Silemetry 从 7 月 28 日首次提交到 8 月 3 日 v0.2.1 的开发记录，重点讨论四语言架构、Apple Silicon 遥测、负载控制、并发缺陷、数据完整性与发布验证。</p>
+          <p>我想知道无风扇的 M4 MacBook Air 在连续负载下能撑多久，动手写了个工具，把温度、功耗、频率和每个核心的利用率画在同一条时间轴上。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/08/03/silemetry-from-zero-to-one/">
@@ -529,7 +529,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>多维并行改变消息尺寸、同步频率与依赖关系。本文联系 MFU、集合通信、网络拓扑和尾延迟，分析理论算力为何未必转化为有效训练吞吐。</p>
+          <p>32 台服务器共用 16 条上行链路，每台发 1 MiB 可能多花 21 µs。训练会慢多少，取决于这段通信能和多少反向计算重叠。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/06/28/ai-compute-interconnect-part1-communication-wall/">
@@ -604,7 +604,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>区分 Fabric 容损、端到端可靠性与排序语义，分析 PFC、ECN、DCQCN 的职责，并比较 IRN、TTPoE 与 Ultra Ethernet 对恢复和拥塞控制的不同安排。</p>
+          <p>一条消息拆成四个包，丢了第 2 个。只补一个包，还是把后面两个也重发？答案和接收网卡怎样处理乱序包有关。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/06/28/ai-compute-interconnect-part2-reliability-rethink/">
@@ -679,7 +679,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>沿 RNIC 数据路径分析 PCIe、DMA、Transport 状态、NoC 与 SRAM 的吞吐约束，进一步讨论 112G/224G SerDes、FEC、软件栈和光互联的工程取舍。</p>
+          <p>一条 512 位宽、跑在 1 GHz 的总线，带得动 400G 网卡吗？从主机内存到网口，沿途要过 PCIe、DMA 和片上互联，传数据的同时还得查队列状态。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/06/28/ai-compute-interconnect-part3-smart-nic-chip/">
@@ -754,7 +754,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>OpenClaw 搜索治理演进为 reliable-web-search 的实现记录，涵盖失败分类、参数治理、取消、熔断、多 Provider 与凭据路由，以及 CLI、MCP 的执行契约验证。</p>
+          <p>我给 OpenClaw 的搜索工具加了一层检查，先弄清楚请求在哪儿失败，再决定要不要重试、换凭据，或干脆换个搜索服务。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/06/19/openclaw-reliable-search/">
@@ -810,7 +810,7 @@
       <header class="post-header">
         
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/06/11/not-an-agent-but-a-workflow/" class="post-title-link" itemprop="url">我搭的不是 Agent,而是一套工作方式</a>
+          <a href="/2026/06/11/not-an-agent-but-a-workflow/" class="post-title-link" itemprop="url">我搭的不是 Agent，而是一套工作方式</a>
         </h2>
 
         
@@ -829,7 +829,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>记录 Main Agent 与 Code Lab 的职责划分，以及证据、审批、校验器和 Obsidian 视图的协作方式；通过实际失败案例分析长期任务中的状态与执行约束。</p>
+          <p>准备留学申请时，我用 OpenClaw 查院校要求、整理截止日期，再把待办同步到 Obsidian 和 Mac 备忘录。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/06/11/not-an-agent-but-a-workflow/">

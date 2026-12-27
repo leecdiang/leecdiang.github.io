@@ -38,7 +38,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -120,19 +120,19 @@
     <a class="register-row cat-list-item" href="/2026/12/27/fpga-multi-agent-workflow/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">我的 FPGA 开发工作流</span>
     <time datetime="2026-12-27T12:35:00+08:00" aria-label="2026年12月27日">2026.12.27</time>
-    <span class="cat-list-desc" lang="zh-CN">做 FPGA 网卡时，我常开着三个 Agent 会话。这里写写它们怎么分工，哪些事值得单独写成一个 Skill。</span>
+    <span class="cat-list-desc" lang="zh-CN">做 FPGA 网卡时，我常开着三个 Agent 会话。测试端最早能帮上忙的时候，连 RTL 接口都还没定下来。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/11/27/code-training-and-reasoning/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">读代码能让大模型更会做推理题吗？</span>
     <time datetime="2026-11-27T20:20:00+08:00" aria-label="2026年11月27日">2026.11.27</time>
-    <span class="cat-list-desc" lang="zh-CN">翻译模型早就会逐词生成。为什么今天同一套权重还能写代码、答应用题？从一笔跳过的订单讲起，拆开预训练的续写目标、Transformer 的训练并行和推理时的逐步作答。</span>
+    <span class="cat-list-desc" lang="zh-CN">把一半文本换成代码，和保留全部文本再添等量的代码，都能让代码占训练语料的一半。这两种练法，考出来的成绩会一样吗？</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/11/25/rdma-four-operations/" itemprop="url">
-    <span class="archive-copy" lang="zh-CN" itemprop="name">通信原语背后的 RDMA ——理解四种 RDMA 操作</span>
+    <span class="archive-copy" lang="zh-CN" itemprop="name">通信原语背后的 RDMA——理解四种 RDMA 操作</span>
     <time datetime="2026-11-25T18:00:00+08:00" aria-label="2026年11月25日">2026.11.25</time>
     <span class="cat-list-desc" lang="zh-CN">跟踪一条 4 KiB 消息的队列项、PCIe 事务和网络包，对照 SEND、WRITE、READ 和 Atomic，再从 RecoNIC 和 NCCL 源码看接收地址与完成通知怎样传递。</span>
   </a>
@@ -148,42 +148,42 @@
     <a class="register-row cat-list-item" href="/2026/11/08/llm-inference-from-token-to-cluster/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">大模型推理的执行机制与性能约束</span>
     <time datetime="2026-11-08T13:00:00+08:00" aria-label="2026年11月08日">2026.11.08</time>
-    <span class="cat-list-desc" lang="zh-CN">从一次请求的 prefill 和 decode 出发，解释稠密与 MoE 模型、KV Cache、量化、并发、推理框架、投机解码，以及从 Mac 到多机 GPU 集群的性能差异。</span>
+    <span class="cat-list-desc" lang="zh-CN">一条请求要等多久，八条一起跑能快多少，32k 上下文又要搬多少数据？用同一组假设算一遍解码、KV Cache 和跨机传输的开销。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/11/06/architecture-performance-equations/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">性能模型的形式与硬件落点：Roofline、Amdahl、CPI 与存储层次</span>
     <time datetime="2026-11-06T17:30:00+08:00" aria-label="2026年11月06日">2026.11.06</time>
-    <span class="cat-list-desc" lang="zh-CN">分析 Roofline、Amdahl、CPU 时间方程、AMAT 与 Little 定律的参数口径和适用假设，并将性能约束对应到 CPU、GPU、存储层次及并发资源。</span>
+    <span class="cat-list-desc" lang="zh-CN">算力翻倍，程序能快多少？内存带宽没用满，加深队列有用吗？可以在文中的五个交互图里改参数试试。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/11/05/flow-control-from-pfc-to-backpressure/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">PFC、Credit 与 ready/valid：流控机制比较</span>
     <time datetime="2026-11-05T17:30:00+08:00" aria-label="2026年11月05日">2026.11.05</time>
-    <span class="cat-list-desc" lang="zh-CN">有限缓冲与反馈延迟决定流控的作用边界。本文比较 PAUSE、PFC、ECN/DCQCN、credit、ready/valid、TCP 接收窗口与流量整形的控制对象和生效范围。</span>
+    <span class="cat-list-desc" lang="zh-CN">同样是发不出去，有时是上游收到了暂停帧，有时是额度没回来，有时只是下一级这一拍接不住。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/11/03/gemm-languages-to-architecture/" itemprop="url">
-    <span class="archive-copy" lang="zh-CN" itemprop="name">同样的矩阵乘法，为什么能差几个数量级？</span>
+    <span class="archive-copy" lang="zh-CN" itemprop="name">同样的矩阵乘法，交换两层循环会怎样？</span>
     <time datetime="2026-11-03T17:22:56+08:00" aria-label="2026年11月03日">2026.11.03</time>
-    <span class="cat-list-desc" lang="zh-CN">矩阵乘法的性能差异来自语言执行开销、循环顺序、缓存复用与硬件映射。结合分块、Roofline 和 FMA，分析同一计算如何受到不同资源约束。</span>
+    <span class="cat-list-desc" lang="zh-CN">同一个 C 文件里，Clang 把两个 j 循环向量化了，跳过了 k 循环。换成 NumPy 的一行 A @ B，乘加又交给了谁？</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">数字芯片开发中的 AI Agent 与 MCP 适配</span>
     <time datetime="2026-10-18T21:00:00+08:00" aria-label="2026年10月18日">2026.10.18</time>
-    <span class="cat-list-desc" lang="zh-CN">梳理数字芯片研发中的 AI Agent 与 MCP 适配，比较 Cadence、Synopsys、Siemens、AMD Ross 和 OpenROAD 的公开能力，并区分工具调用、流程编排与工程验收。</span>
+    <span class="cat-list-desc" lang="zh-CN">Cadence、Synopsys 和 Siemens 把哪些工作交给了 Agent？再翻翻 AMD Ross 和 OpenROAD-MCP 的接口，看看自己接一组 RTL 回归要用到什么。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/10/14/agent-step-value/" itemprop="url">
     <span class="archive-copy" lang="en" itemprop="name">Agent Step Value: When the evaluator changes the value of a step</span>
     <time datetime="2026-10-14T15:26:00+08:00" aria-label="2026年10月14日">2026.10.14</time>
-    <span class="cat-list-desc" lang="en">A matched audit of how evaluation channels assign value to the same frozen agent step, separating channel sensitivity from causal effects of changing the step.</span>
+    <span class="cat-list-desc" lang="en">A step can earn opposite rewards depending on what the evaluator sees. We measured how often that happened in 100 PubMed tasks and compared it with ordinary scoring noise.</span>
   </a>
   
 

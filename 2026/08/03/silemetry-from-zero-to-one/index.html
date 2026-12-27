@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -48,16 +48,16 @@
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
   <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
-    <meta name="description" content="Silemetry 从 7 月 28 日首次提交到 8 月 3 日 v0.2.1 的开发记录，重点讨论四语言架构、Apple Silicon 遥测、负载控制、并发缺陷、数据完整性与发布验证。">
+    <meta name="description" content="我想知道无风扇的 M4 MacBook Air 在连续负载下能撑多久，动手写了个工具，把温度、功耗、频率和每个核心的利用率画在同一条时间轴上。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Silemetry：Apple Silicon 持续负载测量工具的开发记录">
 <meta property="og:url" content="https://leecdiang.com/2026/08/03/silemetry-from-zero-to-one/">
 <meta property="og:site_name" content="Beyond the Clock">
-<meta property="og:description" content="Silemetry 从 7 月 28 日首次提交到 8 月 3 日 v0.2.1 的开发记录，重点讨论四语言架构、Apple Silicon 遥测、负载控制、并发缺陷、数据完整性与发布验证。">
+<meta property="og:description" content="我想知道无风扇的 M4 MacBook Air 在连续负载下能撑多久，动手写了个工具，把温度、功耗、频率和每个核心的利用率画在同一条时间轴上。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://leecdiang.com/images/social/41ed7dd78ad0.png">
 <meta property="article:published_time" content="2026-08-03T06:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T10:03:53.028Z">
+<meta property="article:modified_time" content="2026-12-27T11:59:52.000Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="Apple Silicon">
 <meta property="article:tag" content="Metal">
@@ -87,7 +87,7 @@
 
   
   
-  
+  <script defer="" src="/js/visual-diagrams.js"></script>
   <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
   
   
@@ -122,7 +122,7 @@
   <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
     
 
-  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E9%A1%B9%E7%9B%AE%E5%8A%A8%E6%9C%BA%E4%B8%8E%E7%9B%AE%E6%A0%87"><span class="toc-text">1. 项目动机与目标</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-MacBook-Air-%E7%9A%84%E6%8C%81%E7%BB%AD%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98"><span class="toc-text">1.1 MacBook Air 的持续性能问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%8D%95%E6%AC%A1%E8%B7%91%E5%88%86%E4%B8%8E%E8%BF%87%E7%A8%8B%E6%B5%8B%E9%87%8F%E7%9A%84%E5%B7%AE%E5%BC%82"><span class="toc-text">1.2 单次跑分与过程测量的差异</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E6%B5%8B%E9%87%8F%E5%AF%B9%E8%B1%A1%EF%BC%9A%E6%8C%81%E7%BB%AD%E8%B4%9F%E8%BD%BD%E4%B8%8B%E7%9A%84%E7%B3%BB%E7%BB%9F%E8%A1%8C%E4%B8%BA"><span class="toc-text">1.3 测量对象：持续负载下的系统行为</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-%E9%A1%B9%E7%9B%AE%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%8E%9F%E7%94%9F%E3%80%81%E8%BD%BB%E9%87%8F%E3%80%81%E4%B8%8D%E5%85%B3%E9%97%AD-SIP%E3%80%81%E4%B8%8D%E5%AE%89%E8%A3%85%E5%86%85%E6%A0%B8%E6%89%A9%E5%B1%95"><span class="toc-text">1.4 项目边界：原生、轻量、不关闭 SIP、不安装内核扩展</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-5-%E9%A1%B9%E7%9B%AE%E5%91%BD%E5%90%8D%E4%B8%8E%E5%8A%9F%E8%83%BD%E8%8C%83%E5%9B%B4"><span class="toc-text">1.5 项目命名与功能范围</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Swift%E3%80%81Rust%E3%80%81C-%E4%B8%8E-Metal-%E6%B7%B7%E5%90%88%E6%9E%B6%E6%9E%84"><span class="toc-text">2. Swift、Rust、C 与 Metal 混合架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">2.1 整体架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-SwiftUI-%E5%BA%94%E7%94%A8%E5%B1%82"><span class="toc-text">2.2 SwiftUI 应用层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-TestCoordinator%EF%BC%9A%E6%B5%8B%E8%AF%95%E8%B0%83%E5%BA%A6%E4%B8%8E%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="toc-text">2.3 TestCoordinator：测试调度与状态机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-Rust-%E9%81%A5%E6%B5%8B%E6%A0%B8%E5%BF%83"><span class="toc-text">2.4 Rust 遥测核心</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-C%EF%BC%9ACPU-%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E4%B8%8E%E6%AF%8F%E6%A0%B8%E5%BF%83%E5%88%A9%E7%94%A8%E7%8E%87"><span class="toc-text">2.5 C：CPU 工作负载与每核心利用率</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-Metal%EF%BC%9AGPU-%E8%AE%A1%E7%AE%97%E8%B4%9F%E8%BD%BD"><span class="toc-text">2.6 Metal：GPU 计算负载</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-SwiftData-%E4%B8%8E-JSONL%EF%BC%9A%E4%B8%A4%E5%B1%82%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8"><span class="toc-text">2.7 SwiftData 与 JSONL：两层数据存储</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Apple-Silicon-%E7%9A%84%E9%81%A5%E6%B5%8B%E5%AE%9E%E7%8E%B0"><span class="toc-text">3. Apple Silicon 的遥测实现</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E8%BF%9B%E7%A8%8B%E5%86%85%E9%81%A5%E6%B5%8B%E4%B8%8E-powermetrics-%E7%9A%84%E5%8F%96%E8%88%8D"><span class="toc-text">3.1 进程内遥测与 powermetrics 的取舍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-macmon-%E7%9A%84%E5%B5%8C%E5%85%A5%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%B0%81%E8%A3%85"><span class="toc-text">3.2 macmon 的嵌入与接口封装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-Swift-%E4%B8%8E-Rust-%E7%9A%84-FFI-%E6%8E%A5%E5%8F%A3"><span class="toc-text">3.3 Swift 与 Rust 的 FFI 接口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E6%B8%A9%E5%BA%A6%E3%80%81%E5%8A%9F%E8%80%97%E3%80%81%E9%A2%91%E7%8E%87%E5%92%8C%E5%88%A9%E7%94%A8%E7%8E%87%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8F%A3%E5%BE%84"><span class="toc-text">3.4 温度、功耗、频率和利用率的数据口径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-Average-%E4%B8%8E-Hottest-Sensor"><span class="toc-text">3.5 Average 与 Hottest Sensor</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-%E6%AF%8F%E9%A1%B9%E6%8C%87%E6%A0%87%E7%8B%AC%E7%AB%8B%E7%9A%84-availability-%E4%B8%8E-validity-mask"><span class="toc-text">3.6 每项指标独立的 availability 与 validity mask</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-%E4%B8%8D%E5%90%8C-Apple-Silicon-%E8%AE%BE%E5%A4%87%E7%9A%84%E5%85%BC%E5%AE%B9%E6%80%A7"><span class="toc-text">3.7 不同 Apple Silicon 设备的兼容性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-CPU-%E4%B8%8E-GPU-%E8%B4%9F%E8%BD%BD%E6%8E%A7%E5%88%B6"><span class="toc-text">4. CPU 与 GPU 负载控制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-CPU-%E5%8E%8B%E5%8A%9B%E7%BA%BF%E7%A8%8B"><span class="toc-text">4.1 CPU 压力线程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-Performance-Core-%E4%B8%8E-Efficiency-Core"><span class="toc-text">4.2 Performance Core 与 Efficiency Core</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-P-E-%E6%8B%93%E6%89%91%E7%9A%84%E5%8A%A8%E6%80%81%E8%AF%86%E5%88%AB"><span class="toc-text">4.3 P/E 拓扑的动态识别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-QoS-%E4%B8%8E%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6"><span class="toc-text">4.4 QoS 与线程调度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-Metal-Compute-GPU-Workload"><span class="toc-text">4.5 Metal Compute GPU Workload</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-Moderate-%E4%B8%8E-Maximum-GPU-%E6%A8%A1%E5%BC%8F"><span class="toc-text">4.6 Moderate 与 Maximum GPU 模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-CPU-Only%E3%80%81GPU-Only-%E4%B8%8E-Combined-Test"><span class="toc-text">4.7 CPU Only、GPU Only 与 Combined Test</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-Monitor-Only%EF%BC%9A%E7%9B%91%E6%8E%A7%E5%A4%96%E9%83%A8%E7%A8%8B%E5%BA%8F%E8%B4%9F%E8%BD%BD"><span class="toc-text">4.8 Monitor Only：监控外部程序负载</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E6%B5%8B%E8%AF%95%E9%98%B6%E6%AE%B5%E4%B8%8E%E7%BB%88%E6%AD%A2%E6%B5%81%E7%A8%8B"><span class="toc-text">5. 测试阶段与终止流程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-Baseline%E3%80%81Loading%E3%80%81Transition-%E4%B8%8E-Cooldown"><span class="toc-text">5.1 Baseline、Loading、Transition 与 Cooldown</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%AD%A3%E5%B8%B8%E5%AE%8C%E6%88%90%E3%80%81Stop-and-Save-%E4%B8%8E-Discard"><span class="toc-text">5.2 正常完成、Stop and Save 与 Discard</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E6%B5%8B%E8%AF%95%E6%94%B6%E5%B0%BE%E7%9A%84%E5%8D%95%E4%B8%80%E6%89%80%E6%9C%89%E6%9D%83"><span class="toc-text">5.3 测试收尾的单一所有权</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E6%B5%8B%E8%AF%95%E5%BC%80%E5%A7%8B%E6%97%B6%E9%97%B4%E3%80%81%E6%80%BB%E6%97%B6%E9%95%BF%E5%92%8C%E6%A0%B7%E6%9C%AC%E8%B7%A8%E5%BA%A6"><span class="toc-text">5.4 测试开始时间、总时长和样本跨度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E7%94%B5%E6%BA%90%E3%80%81%E4%BD%8E%E7%94%B5%E9%87%8F%E6%A8%A1%E5%BC%8F%E5%92%8C%E7%8E%AF%E5%A2%83%E5%8F%98%E5%8C%96"><span class="toc-text">5.5 电源、低电量模式和环境变化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-%E5%A4%B1%E8%B4%A5%E5%90%8E%E7%9A%84%E9%83%A8%E5%88%86%E7%BB%93%E6%9E%9C%E4%BF%9D%E5%AD%98"><span class="toc-text">5.6 失败后的部分结果保存</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%A1%E7%90%86"><span class="toc-text">6. 数据模型与完整性管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-TelemetrySample-%E4%B8%8E-RunRecord"><span class="toc-text">6.1 TelemetrySample 与 RunRecord</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E7%BC%BA%E5%A4%B1%E5%80%BC%E7%9A%84%E5%AD%98%E5%82%A8%E4%B8%8E%E7%BB%9F%E8%AE%A1%E8%AF%AD%E4%B9%89"><span class="toc-text">6.2 缺失值的存储与统计语义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-%E6%B5%81%E5%BC%8F-RunAccumulator"><span class="toc-text">6.3 流式 RunAccumulator</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-7200-%E6%9D%A1%E7%8E%AF%E5%BD%A2%E7%BC%93%E5%86%B2%E4%B8%8E%E5%85%A8%E7%A8%8B%E7%BB%9F%E8%AE%A1"><span class="toc-text">6.4 7200 条环形缓冲与全程统计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-JSONL-%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E4%B8%8E-SwiftData-%E6%91%98%E8%A6%81"><span class="toc-text">6.5 JSONL 原始数据与 SwiftData 摘要</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-Complete%E3%80%81Partial-%E4%B8%8E-Unavailable"><span class="toc-text">6.6 Complete、Partial 与 Unavailable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-%E6%96%87%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7"><span class="toc-text">6.7 文件和数据库的一致性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-History-%E4%B8%8E-Compare"><span class="toc-text">6.8 History 与 Compare</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-%E6%B5%8B%E8%AF%95%E5%8F%AF%E6%AF%94%E6%80%A7%E7%9A%84%E5%88%A4%E5%AE%9A%E6%9D%A1%E4%BB%B6"><span class="toc-text">6.9 测试可比性的判定条件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E5%85%B3%E9%94%AE%E7%BC%BA%E9%99%B7%E5%8F%8A%E5%85%B6%E4%BF%AE%E5%A4%8D%E6%9C%BA%E5%88%B6"><span class="toc-text">7. 关键缺陷及其修复机制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-Metal-%E8%BE%93%E5%87%BA%E7%BC%93%E5%86%B2%E5%8C%BA%E8%B6%8A%E7%95%8C"><span class="toc-text">7.1 Metal 输出缓冲区越界</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-GPU-Stop-Start-%E7%AB%9E%E4%BA%89"><span class="toc-text">7.2 GPU Stop / Start 竞争</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-Stop%E3%80%81Cancel-%E5%92%8C-Discard-%E7%9A%84%E5%8F%8C%E7%BB%88%E6%80%81"><span class="toc-text">7.3 Stop、Cancel 和 Discard 的双终态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-%E9%81%A5%E6%B5%8B%E8%AF%BB%E5%8F%96%E6%9C%9F%E9%97%B4%E9%94%80%E6%AF%81-FFI-Handle"><span class="toc-text">7.4 遥测读取期间销毁 FFI Handle</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-%E7%AC%AC%E4%B8%80%E6%9D%A1-Rust-%E6%A0%B7%E6%9C%AC%E8%A2%AB%E8%B7%B3%E8%BF%87"><span class="toc-text">7.5 第一条 Rust 样本被跳过</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-Sendable%E3%80%81%E8%A3%B8%E6%8C%87%E9%92%88%E4%B8%8E-unchecked-Sendable"><span class="toc-text">7.6 Sendable、裸指针与 @unchecked Sendable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-7-SwiftData-%E4%BF%9D%E5%AD%98%E5%A4%B1%E8%B4%A5%E5%90%8E%E7%9A%84%E5%B9%BD%E7%81%B5%E8%AE%B0%E5%BD%95"><span class="toc-text">7.7 SwiftData 保存失败后的幽灵记录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-8-JSONL-%E5%86%99%E7%9B%98%E5%A4%B1%E8%B4%A5%E5%AF%BC%E8%87%B4%E6%91%98%E8%A6%81%E4%B8%8E%E6%9B%B2%E7%BA%BF%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="toc-text">7.8 JSONL 写盘失败导致摘要与曲线不一致</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E6%9E%84%E5%BB%BA%E3%80%81%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%8F%91%E5%B8%83%E9%AA%8C%E8%AF%81"><span class="toc-text">8. 构建、测试与发布验证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-SwiftUI-%E9%A1%B5%E9%9D%A2%E4%B8%8E%E5%AE%9E%E6%97%B6%E5%9B%BE%E8%A1%A8"><span class="toc-text">8.1 SwiftUI 页面与实时图表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E5%8A%A8%E6%80%81%E8%AE%BE%E5%A4%87%E8%AF%86%E5%88%AB%E4%B8%8E%E5%8E%86%E5%8F%B2%E5%BF%AB%E7%85%A7"><span class="toc-text">8.2 动态设备识别与历史快照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E5%B0%8F%E7%AA%97%E5%8F%A3%E5%92%8C%E7%8A%B6%E6%80%81%E5%B1%95%E7%A4%BA"><span class="toc-text">8.3 小窗口和状态展示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-Swift%E3%80%81Rust%E3%80%81C%E3%80%81Metal-%E6%B7%B7%E5%90%88%E6%9E%84%E5%BB%BA"><span class="toc-text">8.4 Swift、Rust、C、Metal 混合构建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-5-%E6%9C%AC%E5%9C%B0%E4%B8%8E-CI-%E7%9A%84%E5%B7%A5%E5%85%B7%E9%93%BE%E5%B7%AE%E5%BC%82"><span class="toc-text">8.5 本地与 CI 的工具链差异</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-6-Swift-5-%E4%B8%8E-Swift-6-%E4%B8%A5%E6%A0%BC%E5%B9%B6%E5%8F%91%E6%A3%80%E6%9F%A5"><span class="toc-text">8.6 Swift 5 与 Swift 6 严格并发检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-7-70-%E9%A1%B9%E6%B5%8B%E8%AF%95%E4%B8%8E-GitHub-Actions"><span class="toc-text">8.7 70 项测试与 GitHub Actions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-8-DMG%E3%80%81ZIP%E3%80%81SHA256-%E4%B8%8E-Release"><span class="toc-text">8.8 DMG、ZIP、SHA256 与 Release</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%BE%B9%E7%95%8C"><span class="toc-text">9. 数据可信度与工程边界</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%BF%A1%E5%BA%A6%E5%AE%A1%E6%9F%A5"><span class="toc-text">9.1 数据可信度审查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-%E5%BC%82%E5%B8%B8%E8%B7%AF%E5%BE%84%E7%9A%84%E7%8A%B6%E6%80%81%E7%BB%84%E5%90%88"><span class="toc-text">9.2 异常路径的状态组合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-%E6%B5%8B%E9%87%8F%E7%BB%93%E6%9E%9C%E7%9A%84%E8%A7%A3%E9%87%8A%E6%9D%A1%E4%BB%B6"><span class="toc-text">9.3 测量结果的解释条件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-4-%E8%B7%A8%E8%AF%AD%E8%A8%80%E6%8E%A5%E5%8F%A3%E7%9A%84%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-text">9.4 跨语言接口的协议与生命周期</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-5-AI-Agent-%E5%9C%A8%E9%A1%B9%E7%9B%AE%E4%B8%AD%E7%9A%84%E4%BD%9C%E7%94%A8%E4%B8%8E%E5%B1%80%E9%99%90"><span class="toc-text">9.5 AI Agent 在项目中的作用与局限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-6-%E5%BD%93%E5%89%8D%E5%B1%80%E9%99%90%E4%B8%8E%E5%90%8E%E7%BB%AD%E8%AE%A1%E5%88%92"><span class="toc-text">9.6 当前局限与后续计划</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-7-%E9%A1%B9%E7%9B%AE%E5%9C%B0%E5%9D%80%E5%92%8C%E4%B8%8B%E8%BD%BD%E6%96%B9%E5%BC%8F"><span class="toc-text">9.7 项目地址和下载方式</span></a></li></ol></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B6%88%E5%A4%B1%E7%9A%84%E6%9C%80%E9%AB%98%E6%B8%A9"><span class="toc-text">消失的最高温</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%88%91%E6%83%B3%E7%9C%8B%E9%99%8D%E9%A2%91%E9%82%A3%E4%B8%80%E5%88%BB%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-text">1. 我想看降频那一刻发生了什么</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E5%8E%9F%E7%94%9F%E3%80%81%E8%BD%BB%E9%87%8F%EF%BC%8C%E4%B8%8D%E5%85%B3-SIP%EF%BC%8C%E4%B8%8D%E8%A3%85%E5%86%85%E6%A0%B8%E6%89%A9%E5%B1%95"><span class="toc-text">1.1 原生、轻量，不关 SIP，不装内核扩展</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AB-Silemetry"><span class="toc-text">1.2 为什么叫 Silemetry</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Swift%E3%80%81Rust%E3%80%81C-%E4%B8%8E-Metal-%E6%B7%B7%E5%90%88%E6%9E%B6%E6%9E%84"><span class="toc-text">2. Swift、Rust、C 与 Metal 混合架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">2.1 整体架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-SwiftUI-%E5%BA%94%E7%94%A8%E5%B1%82"><span class="toc-text">2.2 SwiftUI 应用层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-TestCoordinator%EF%BC%9A%E6%B5%8B%E8%AF%95%E8%B0%83%E5%BA%A6%E4%B8%8E%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="toc-text">2.3 TestCoordinator：测试调度与状态机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-Rust-%E9%81%A5%E6%B5%8B%E6%A0%B8%E5%BF%83"><span class="toc-text">2.4 Rust 遥测核心</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-C%EF%BC%9ACPU-%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E4%B8%8E%E6%AF%8F%E6%A0%B8%E5%BF%83%E5%88%A9%E7%94%A8%E7%8E%87"><span class="toc-text">2.5 C：CPU 工作负载与每核心利用率</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-Metal%EF%BC%9AGPU-%E8%AE%A1%E7%AE%97%E8%B4%9F%E8%BD%BD"><span class="toc-text">2.6 Metal：GPU 计算负载</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-SwiftData-%E4%B8%8E-JSONL%EF%BC%9A%E4%B8%A4%E5%B1%82%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8"><span class="toc-text">2.7 SwiftData 与 JSONL：两层数据存储</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Apple-Silicon-%E7%9A%84%E9%81%A5%E6%B5%8B%E5%AE%9E%E7%8E%B0"><span class="toc-text">3. Apple Silicon 的遥测实现</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E8%BF%9B%E7%A8%8B%E5%86%85%E9%81%A5%E6%B5%8B%E4%B8%8E-powermetrics-%E7%9A%84%E5%8F%96%E8%88%8D"><span class="toc-text">3.1 进程内遥测与 powermetrics 的取舍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-macmon-%E7%9A%84%E5%B5%8C%E5%85%A5%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%B0%81%E8%A3%85"><span class="toc-text">3.2 macmon 的嵌入与接口封装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-Swift-%E4%B8%8E-Rust-%E7%9A%84-FFI-%E6%8E%A5%E5%8F%A3"><span class="toc-text">3.3 Swift 与 Rust 的 FFI 接口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E6%B8%A9%E5%BA%A6%E3%80%81%E5%8A%9F%E8%80%97%E3%80%81%E9%A2%91%E7%8E%87%E5%92%8C%E5%88%A9%E7%94%A8%E7%8E%87%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8F%A3%E5%BE%84"><span class="toc-text">3.4 温度、功耗、频率和利用率的数据口径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-Average-%E4%B8%8E-Hottest-Sensor"><span class="toc-text">3.5 Average 与 Hottest Sensor</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-%E6%AF%8F%E9%A1%B9%E6%8C%87%E6%A0%87%E7%8B%AC%E7%AB%8B%E7%9A%84-availability-%E4%B8%8E-validity-mask"><span class="toc-text">3.6 每项指标独立的 availability 与 validity mask</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-%E4%B8%8D%E5%90%8C-Apple-Silicon-%E8%AE%BE%E5%A4%87%E7%9A%84%E5%85%BC%E5%AE%B9%E6%80%A7"><span class="toc-text">3.7 不同 Apple Silicon 设备的兼容性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-CPU-%E4%B8%8E-GPU-%E8%B4%9F%E8%BD%BD%E6%8E%A7%E5%88%B6"><span class="toc-text">4. CPU 与 GPU 负载控制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-CPU-%E5%8E%8B%E5%8A%9B%E7%BA%BF%E7%A8%8B"><span class="toc-text">4.1 CPU 压力线程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-Performance-Core-%E4%B8%8E-Efficiency-Core"><span class="toc-text">4.2 Performance Core 与 Efficiency Core</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-P-E-%E6%8B%93%E6%89%91%E7%9A%84%E5%8A%A8%E6%80%81%E8%AF%86%E5%88%AB"><span class="toc-text">4.3 P/E 拓扑的动态识别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-QoS-%E4%B8%8E%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6"><span class="toc-text">4.4 QoS 与线程调度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-Metal-Compute-GPU-Workload"><span class="toc-text">4.5 Metal Compute GPU Workload</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-Moderate-%E4%B8%8E-Maximum-GPU-%E6%A8%A1%E5%BC%8F"><span class="toc-text">4.6 Moderate 与 Maximum GPU 模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-CPU-Only%E3%80%81GPU-Only-%E4%B8%8E-Combined-Test"><span class="toc-text">4.7 CPU Only、GPU Only 与 Combined Test</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-Monitor-Only%EF%BC%9A%E7%9B%91%E6%8E%A7%E5%A4%96%E9%83%A8%E7%A8%8B%E5%BA%8F%E8%B4%9F%E8%BD%BD"><span class="toc-text">4.8 Monitor Only：监控外部程序负载</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E6%B5%8B%E8%AF%95%E9%98%B6%E6%AE%B5%E4%B8%8E%E7%BB%88%E6%AD%A2%E6%B5%81%E7%A8%8B"><span class="toc-text">5. 测试阶段与终止流程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-Baseline%E3%80%81Loading%E3%80%81Transition-%E4%B8%8E-Cooldown"><span class="toc-text">5.1 Baseline、Loading、Transition 与 Cooldown</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%AD%A3%E5%B8%B8%E5%AE%8C%E6%88%90%E3%80%81Stop-and-Save-%E4%B8%8E-Discard"><span class="toc-text">5.2 正常完成、Stop and Save 与 Discard</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E6%B5%8B%E8%AF%95%E6%94%B6%E5%B0%BE%E7%9A%84%E5%8D%95%E4%B8%80%E6%89%80%E6%9C%89%E6%9D%83"><span class="toc-text">5.3 测试收尾的单一所有权</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E6%B5%8B%E8%AF%95%E5%BC%80%E5%A7%8B%E6%97%B6%E9%97%B4%E3%80%81%E6%80%BB%E6%97%B6%E9%95%BF%E5%92%8C%E6%A0%B7%E6%9C%AC%E8%B7%A8%E5%BA%A6"><span class="toc-text">5.4 测试开始时间、总时长和样本跨度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E7%94%B5%E6%BA%90%E3%80%81%E4%BD%8E%E7%94%B5%E9%87%8F%E6%A8%A1%E5%BC%8F%E5%92%8C%E7%8E%AF%E5%A2%83%E5%8F%98%E5%8C%96"><span class="toc-text">5.5 电源、低电量模式和环境变化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-%E5%A4%B1%E8%B4%A5%E5%90%8E%E7%9A%84%E9%83%A8%E5%88%86%E7%BB%93%E6%9E%9C%E4%BF%9D%E5%AD%98"><span class="toc-text">5.6 失败后的部分结果保存</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%A1%E7%90%86"><span class="toc-text">6. 数据模型与完整性管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-TelemetrySample-%E4%B8%8E-RunRecord"><span class="toc-text">6.1 TelemetrySample 与 RunRecord</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E7%BC%BA%E5%A4%B1%E5%80%BC%E7%9A%84%E5%AD%98%E5%82%A8%E4%B8%8E%E7%BB%9F%E8%AE%A1%E8%AF%AD%E4%B9%89"><span class="toc-text">6.2 缺失值的存储与统计语义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-%E6%B5%81%E5%BC%8F-RunAccumulator"><span class="toc-text">6.3 流式 RunAccumulator</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-%E6%9B%B2%E7%BA%BF%E8%83%BD%E5%BE%80%E5%9B%9E%E7%9C%8B%E5%A4%9A%E4%B9%85"><span class="toc-text">6.4 曲线能往回看多久</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-JSONL-%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E4%B8%8E-SwiftData-%E6%91%98%E8%A6%81"><span class="toc-text">6.5 JSONL 原始数据与 SwiftData 摘要</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-Complete%E3%80%81Partial-%E4%B8%8E-Unavailable"><span class="toc-text">6.6 Complete、Partial 与 Unavailable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-%E6%96%87%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7"><span class="toc-text">6.7 文件和数据库的一致性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-History-%E4%B8%8E-Compare"><span class="toc-text">6.8 History 与 Compare</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-%E6%B5%8B%E8%AF%95%E5%8F%AF%E6%AF%94%E6%80%A7%E7%9A%84%E5%88%A4%E5%AE%9A%E6%9D%A1%E4%BB%B6"><span class="toc-text">6.9 测试可比性的判定条件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E5%BF%AB%E9%80%9F%E5%81%9C%E6%AD%A2%E3%80%81%E9%87%8D%E6%96%B0%E5%90%AF%E5%8A%A8%E5%92%8C%E5%86%99%E7%9B%98%E5%A4%B1%E8%B4%A5"><span class="toc-text">7. 快速停止、重新启动和写盘失败</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-Metal-%E8%BE%93%E5%87%BA%E7%BC%93%E5%86%B2%E5%8C%BA%E8%B6%8A%E7%95%8C"><span class="toc-text">7.1 Metal 输出缓冲区越界</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-GPU-Stop-Start-%E7%AB%9E%E4%BA%89"><span class="toc-text">7.2 GPU Stop / Start 竞争</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-Stop-%E4%B9%8B%E5%90%8E%E5%8F%88%E5%8F%98%E6%88%90-Complete"><span class="toc-text">7.3 Stop 之后又变成 Complete</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-%E7%AD%89%E5%BE%85%E9%81%A5%E6%B5%8B%E6%A0%B7%E6%9C%AC%E6%97%B6%EF%BC%8C%E8%B0%81%E9%87%8A%E6%94%BE%E4%BA%86%E5%8F%A5%E6%9F%84"><span class="toc-text">7.4 等待遥测样本时，谁释放了句柄</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-%E7%AC%AC%E4%B8%80%E6%9D%A1-Rust-%E6%A0%B7%E6%9C%AC%E8%A2%AB%E8%B7%B3%E8%BF%87"><span class="toc-text">7.5 第一条 Rust 样本被跳过</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-Sendable%E3%80%81%E8%A3%B8%E6%8C%87%E9%92%88%E4%B8%8E-unchecked-Sendable"><span class="toc-text">7.6 Sendable、裸指针与 @unchecked Sendable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-7-SwiftData-%E4%BF%9D%E5%AD%98%E5%A4%B1%E8%B4%A5%E5%90%8E%E7%9A%84%E5%B9%BD%E7%81%B5%E8%AE%B0%E5%BD%95"><span class="toc-text">7.7 SwiftData 保存失败后的幽灵记录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-8-JSONL-%E5%86%99%E7%9B%98%E5%A4%B1%E8%B4%A5%E5%AF%BC%E8%87%B4%E6%91%98%E8%A6%81%E4%B8%8E%E6%9B%B2%E7%BA%BF%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="toc-text">7.8 JSONL 写盘失败导致摘要与曲线不一致</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E6%9E%84%E5%BB%BA%E3%80%81%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%8F%91%E5%B8%83%E9%AA%8C%E8%AF%81"><span class="toc-text">8. 构建、测试与发布验证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-SwiftUI-%E9%A1%B5%E9%9D%A2%E4%B8%8E%E5%AE%9E%E6%97%B6%E5%9B%BE%E8%A1%A8"><span class="toc-text">8.1 SwiftUI 页面与实时图表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E5%8A%A8%E6%80%81%E8%AE%BE%E5%A4%87%E8%AF%86%E5%88%AB%E4%B8%8E%E5%8E%86%E5%8F%B2%E5%BF%AB%E7%85%A7"><span class="toc-text">8.2 动态设备识别与历史快照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E5%B0%8F%E7%AA%97%E5%8F%A3%E5%92%8C%E7%8A%B6%E6%80%81%E5%B1%95%E7%A4%BA"><span class="toc-text">8.3 小窗口和状态展示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-Swift%E3%80%81Rust%E3%80%81C%E3%80%81Metal-%E6%B7%B7%E5%90%88%E6%9E%84%E5%BB%BA"><span class="toc-text">8.4 Swift、Rust、C、Metal 混合构建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-5-%E6%9C%AC%E5%9C%B0%E4%B8%8E-CI-%E7%9A%84%E5%B7%A5%E5%85%B7%E9%93%BE%E5%B7%AE%E5%BC%82"><span class="toc-text">8.5 本地与 CI 的工具链差异</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-6-Swift-5-%E4%B8%8E-Swift-6-%E4%B8%A5%E6%A0%BC%E5%B9%B6%E5%8F%91%E6%A3%80%E6%9F%A5"><span class="toc-text">8.6 Swift 5 与 Swift 6 严格并发检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-7-70-%E9%A1%B9%E6%B5%8B%E8%AF%95%E4%B8%8E-GitHub-Actions"><span class="toc-text">8.7 70 项测试与 GitHub Actions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-8-DMG%E3%80%81ZIP%E3%80%81SHA256-%E4%B8%8E-Release"><span class="toc-text">8.8 DMG、ZIP、SHA256 与 Release</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E5%92%8C%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6"><span class="toc-text">9. 代码审查和实机验收</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#v0-2-1-%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%E5%B1%80%E9%99%90"><span class="toc-text">v0.2.1 还有哪些局限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E5%9C%B0%E5%9D%80%E5%92%8C%E4%B8%8B%E8%BD%BD%E6%96%B9%E5%BC%8F"><span class="toc-text">项目地址和下载方式</span></a></li></ol></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
   
 
 
@@ -131,7 +131,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/41ed7dd78ad0.png"><meta itemprop="dateModified" content="2026-12-10T10:03:53.028Z"><meta itemprop="datePublished" content="2026-08-03T06:30:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/41ed7dd78ad0.png"><meta itemprop="dateModified" content="2026-12-27T11:59:52.000Z"><meta itemprop="datePublished" content="2026-08-03T06:30:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/08/03/silemetry-from-zero-to-one/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -162,7 +162,7 @@
   
 </div>
 
-            <div class="post-description">Silemetry 从 7 月 28 日首次提交到 8 月 3 日 v0.2.1 的开发记录，重点讨论四语言架构、Apple Silicon 遥测、负载控制、并发缺陷、数据完整性与发布验证。</div>
+            <div class="post-description">我想知道无风扇的 M4 MacBook Air 在连续负载下能撑多久，动手写了个工具，把温度、功耗、频率和每个核心的利用率画在同一条时间轴上。</div>
           
         </div>
         
@@ -176,19 +176,22 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p><strong>Silemetry — See what your silicon can sustain.</strong></p>
-</blockquote>
-<p>Silemetry 是一款面向 Apple Silicon 的持续负载测量工具，将温度、功耗、频率、每核心利用率与电源状态记录在同一时间轴上。应用提供 CPU、GPU 及混合负载，并保留从空闲基线、负载升温到停止后冷却的完整采样过程。</p>
-<p>从 7 月 28 日第一次提交到 8 月 3 日完成 v0.2.1，项目经历了一周开发。最初的目标是观察 MacBook Air 在持续负载下的降频行为；随着测量需求展开，实现逐步涉及 SwiftUI 界面、Rust 遥测、C 与 Metal 负载、SwiftData 与 JSONL 存储，以及 CI 和 DMG 分发。</p>
-<p>本文记录这些实现选择及其约束，重点讨论数据口径、并发资源的生命周期、文件与数据库的一致性，以及跨语言接口中实际发生的错误。</p>
-<p>项目仓库：<a href="https://github.com/leecdiang/Silemetry-mac" target="_blank" class="glass-pill"><i class="fab fa-github"></i> leecdiang/Silemetry-mac</a></p>
-<p><img alt="" src="silemetry-overview.png" decoding="async" loading="lazy" width="1948" height="1416"></p>
-<h2 id="1-项目动机与目标">1. 项目动机与目标</h2>
-<h3 id="1-1-MacBook-Air-的持续性能问题">1.1 MacBook Air 的持续性能问题</h3>
-<p>我的主力机是 M4 MacBook Air。无风扇设计带来了安静、轻薄和较长续航，也使持续负载下的散热主要依赖均热结构、外壳与自然对流。</p>
-<p>浏览网页、处理文档通常不容易暴露这一约束，长时间编译、视频导出、本地推理和科学计算则会持续积累热量。系统通过频率、电压及调度调整控制温度和功耗，任务的执行速度也可能随之变化：初始表现、持续运行后的波动，以及停止负载后的恢复过程，需要分别观察。</p>
-<p>因此，我关心的是性能变化与运行条件在时间上的对应关系：</p>
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>从 7 月 28 日第一次提交，到 8 月 3 日发布 v0.2.1，我花了一周给自己的 MacBook Air 做了个持续负载测量工具。下面的实现和验收记录以这一版为准。<br>
+<a href="https://github.com/leecdiang/Silemetry-mac/tree/v0.2.1" target="_blank" rel="noopener" class="glass-pill"><i class="fab fa-github" aria-hidden="true"></i> Silemetry v0.2.1</a></p>
+</div>
+<span id="more"></span>
+<h2 id="消失的最高温">消失的最高温</h2>
+<p>有一版 Silemetry，测试跑久了再点 Stop and Save，开头测到的最高温就可能从摘要里消失。打开 <code>samples.jsonl</code>，那条高温记录还在。</p>
+<p>问题出在我拿来算峰值的数组上。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TestCoordinator.swift#L158-L161">实时曲线</a>用的是 <code>samples</code>，里面最多留 7200 条。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">samples.append(sample)</span><br><span class="line"><span class="keyword">if</span> samples.count <span class="operator">&gt;</span> maxSamples { samples.removeFirst() }</span><br></pre></td></tr></tbody></table></figure>
+<p>按半秒一条算，一个小时就装满了。第 7201 条进来的时候，第一条就没了。拿测试结束时的数组求最大值，算出来的是最后一小时的最高温。</p>
+<p>后来每读到一条，就让 <code>RunAccumulator</code> 记上一笔。现在就算点 Stop，摘要也是从头算的。仓库里有条<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBenchTests/ThermalBenchTestSuite.swift#L617-L651">回归测试</a>，造了 8000 条样本，只有 <code>i == 100</code> 时给 99 °C，其余都在 40 到 49 °C 之间。取最后 7200 条只能算出 49 °C，全程统计要拿到 99 °C 才对。</p>
+<p>就算一条没少，峰值也可能算低。假设这次两个 CPU 温度传感器分别报 70 °C 和 90 °C，我早期用来算峰值的 Average 只有 80 °C。要找最热的那个点，得读 Hottest，再对每次采样的 Hottest 取最大值。</p>
+<p><img alt="Silemetry 在冷却阶段显示的 CPU 平均温度、最高温度、功耗、频率和各核心利用率" src="silemetry-overview.png" decoding="async" loading="lazy" width="1948" height="1416"></p>
+<p>写盘失败时，情况可能恰好反过来。内存里的统计还在更新，摘要看起来没问题，从文件里读回来的曲线却短了一截。所以 Compare 打开记录时还得再查一次磁盘。</p>
+<h2 id="1-我想看降频那一刻发生了什么">1. 我想看降频那一刻发生了什么</h2>
+<p>我的主力机是 M4 MacBook Air，轻，续航也长。它没有风扇，平时用着安静，持续跑满的时候也只能靠机身被动散热。</p>
+<p>浏览网页、处理文档时感觉不太出来，长时间编译、导出视频或者在本地跑模型，开始几分钟和跑了半个小时，速度就可能不一样。我关心的是这几件事。</p>
 <ul>
 <li>第几分钟开始降频？</li>
 <li>降频前后的频率和功耗分别是多少？</li>
@@ -196,24 +199,12 @@
 <li>机身冷却后，性能恢复需要多久？</li>
 <li>两次测试之间的差异究竟来自散热条件，还是来自供电、低电量模式和后台进程？</li>
 </ul>
-<p>最终分数无法还原这些过程，主观感受到的变慢也不足以区分热限制与其他干扰。</p>
-<h3 id="1-2-单次跑分与过程测量的差异">1.2 单次跑分与过程测量的差异</h3>
-<p>Geekbench 更偏重短时峰值，Cinebench 循环可以呈现部分持续性能衰减。但若要解释衰减发生时的运行状态，仍需同步记录温度、功耗与频率，并将它们对齐到同一条时间轴。</p>
-<p>需要保留的测量过程如下：</p>
+<p>Geekbench 的短时成绩回答不了这几个问题。循环跑 Cinebench 能看出成绩有没有往下掉，我还想把那一刻的温度、功耗和频率对上。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">空闲状态 → 开始负载 → 温度爬升 → 功耗稳定 → 频率变化 → 停止负载 → 冷却恢复</span><br></pre></td></tr></tbody></table></figure>
-<p>例如，若第 6 分钟出现频率下降，就应能定位同一时刻的温度、CPU/GPU 功耗和 Thermal State，而不只看到一条下降曲线。更换环境或散热条件后，两轮测试也应能在相同数据口径下对照。</p>
-<p>这一需求决定了开发顺序：先建立连续测量与记录能力，再设计可控的压力负载。</p>
-<h3 id="1-3-测量对象：持续负载下的系统行为">1.3 测量对象：持续负载下的系统行为</h3>
-<p>持续性能取决于芯片、封装、机身散热、调度、供电与工作负载之间的共同作用。单一硬件参数无法描述这组约束随时间变化的结果。</p>
-<p>要使测试过程能够复核，工具需要同时满足连续采样、负载可重复和记录完整三个条件。</p>
-<ol>
-<li><strong>连续采样</strong>：温度、功耗、频率和利用率需要按时间记录；</li>
-<li><strong>稳定负载</strong>：必须有可控、可重复的 CPU/GPU 工作负载；</li>
-<li><strong>完整保存</strong>：测试结束后能够回看、导出和比较，而不是只显示一个瞬时数字。</li>
-</ol>
-<p>保存完整过程后，才有依据比较系统版本、室温、供电条件或优化前后的差异，并检查这些差异是否伴随其他条件变化。</p>
-<h3 id="1-4-项目边界：原生、轻量、不关闭-SIP、不安装内核扩展">1.4 项目边界：原生、轻量、不关闭 SIP、不安装内核扩展</h3>
-<p>立项时定下的范围如下。</p>
+<p>假设第 6 分钟频率掉下去了，我想在同一时间点看到 CPU 和 GPU 各用了多少瓦、温度多高、系统报告的 Thermal State 是什么。更换环境或散热条件后，两轮测试也得能放在一起对照。</p>
+<p>所以我先做连续采样，把数据存下来，再设计能重复跑的压力负载。</p>
+<h3 id="1-1-原生、轻量，不关-SIP，不装内核扩展">1.1 原生、轻量，不关 SIP，不装内核扩展</h3>
+<p>立项时我给自己定了几个要求。</p>
 <ul>
 <li><strong>原生应用</strong>：使用 SwiftUI 和 macOS 原生框架，不使用 Electron 套壳；</li>
 <li><strong>开箱即用</strong>：拖入 Applications 即可，不依赖 Homebrew、Python 或外部服务；</li>
@@ -221,22 +212,21 @@
 <li><strong>不关闭 SIP</strong>：不修改系统安全策略；</li>
 <li><strong>不安装内核扩展</strong>：所有采样和负载都在用户态完成。</li>
 </ul>
-<p>这些边界直接约束了技术选择。核心目标只能通过 QoS 表达调度倾向，不能依赖受限的硬绑定；遥测需要嵌入应用进程，也不能以反复启动需要 root 权限的 <code>powermetrics</code> 为基础。</p>
-<p>底层采用 IOReport 相关能力。它可在用户态使用，但并非 Apple 向普通第三方长期承诺稳定的公开高层 API。因此，无需 root 仅说明权限条件得到满足，不能据此推定不同系统版本之间的兼容性。</p>
-<h3 id="1-5-项目命名与功能范围">1.5 项目命名与功能范围</h3>
+<p>这样一来，靠反复启动 <code>powermetrics</code> 采样就不合适了。我选了进程内的 IOReport 方案，在用户态就能读到需要的指标。代价是这部分接口没有公开的长期兼容承诺，换系统版本还得再试。</p>
+<h3 id="1-2-为什么叫-Silemetry">1.2 为什么叫 Silemetry</h3>
 <p>项目最初名为 ThermalBench。设备识别、遥测、外部负载监控和历史比较陆续加入后，应用的范围已超出单纯的热测试。</p>
 <p>于是我把公开名称改成了 Silemetry：<code>Silicon + Telemetry</code>。</p>
-<p>Silemetry 更贴近观察芯片持续行为的定位。工程目录和部分类型仍保留 <code>ThermalBench</code> 名称；这些内部标识不影响使用，因此没有为统一名称进行大范围重构。</p>
+<p>工程目录和部分类型仍保留 <code>ThermalBench</code> 名称。这些内部标识不影响使用，我就没为改名做大范围重构。</p>
 <h2 id="2-Swift、Rust、C-与-Metal-混合架构">2. Swift、Rust、C 与 Metal 混合架构</h2>
 <h3 id="2-1-整体架构">2.1 整体架构</h3>
-<p>应用按界面与调度、遥测、CPU 负载和 GPU 负载划分职责，分别由 Swift、Rust、C 和 Metal 实现：</p>
-<div style="margin:1.8rem 0;padding:1rem 1.1rem;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:14px">
-<svg viewBox="0 0 900 640" role="img" aria-label="Silemetry 四语言架构分层"><text x="30" y="40" font-size="11" fill="#7b8b99" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">SILEMETRY · LAYERED ARCHITECTURE</text><text x="30" y="64" font-size="11" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">不是堆技术栈，而是把 UI、状态机、采样、负载和存储的责任边界划清</text><polygon points="475.26,725 665.78,615 94.22000000000003,505 284.74,395" fill="#7aa6c6" stroke="rgba(255,255,255,.35)"></polygon><polygon points="665.78,615 475.26,725 475.26,747 665.78,637" fill="#2b5578"></polygon><polygon points="475.26,725 284.74,395 284.74,417 475.26,747" fill="#3f6f96"></polygon><polygon points="94.22000000000003,505 284.74,395 284.74,417 94.22000000000003,527" fill="#3f6f96" opacity=".55"></polygon><rect x="650" y="552" width="10" height="10" rx="2" fill="#3f6f96"></rect><text x="668" y="561" font-size="12" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">SwiftUI Views</text><text x="668" y="576" font-size="9.5" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">页面 · 路由 · 状态绑定</text><polygon points="483.92,670 691.76,550 68.24000000000001,430 276.08,310" fill="#bcd6e4" stroke="rgba(255,255,255,.35)"></polygon><polygon points="691.76,550 483.92,670 483.92,692 691.76,572" fill="#6e8fa3"></polygon><polygon points="483.92,670 276.08,310 276.08,332 483.92,692" fill="#8fb0c4"></polygon><polygon points="68.24000000000001,430 276.08,310 276.08,332 68.24000000000001,452" fill="#8fb0c4" opacity=".55"></polygon><rect x="650" y="482" width="10" height="10" rx="2" fill="#8fb0c4"></rect><text x="668" y="491" font-size="12" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">TestCoordinator</text><text x="668" y="506" font-size="9.5" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">@MainActor 状态机</text><polygon points="492.58,615 717.74,485 42.25999999999999,355 267.42,225" fill="#78b7ae" stroke="rgba(255,255,255,.35)"></polygon><polygon points="717.74,485 492.58,615 492.58,637 717.74,507" fill="#1f5f5b"></polygon><polygon points="492.58,615 267.42,225 267.42,247 492.58,637" fill="#2f7f7a"></polygon><polygon points="42.25999999999999,355 267.42,225 267.42,247 42.25999999999999,377" fill="#2f7f7a" opacity=".55"></polygon><rect x="650" y="412" width="10" height="10" rx="2" fill="#2f7f7a"></rect><text x="668" y="421" font-size="12" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Services / Workloads</text><text x="668" y="436" font-size="9.5" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Telemetry · CPU · GPU 管理</text><polygon points="501.24,560 743.72,420 16.28000000000003,280 258.76,140" fill="#d2ad72" stroke="rgba(255,255,255,.35)"></polygon><polygon points="743.72,420 501.24,560 501.24,582 743.72,442" fill="#77551f"></polygon><polygon points="501.24,560 258.76,140 258.76,162 501.24,582" fill="#9a7434"></polygon><polygon points="16.28000000000003,280 258.76,140 258.76,162 16.28000000000003,302" fill="#9a7434" opacity=".55"></polygon><rect x="650" y="342" width="10" height="10" rx="2" fill="#9a7434"></rect><text x="668" y="351" font-size="12" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rust / C / Metal</text><text x="668" y="366" font-size="9.5" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">采样 · 线程 · 计算</text><polygon points="509.9,505 769.7,355 -9.699999999999989,205 250.1,55" fill="#8fa7b6" stroke="rgba(255,255,255,.35)"></polygon><polygon points="769.7,355 509.9,505 509.9,527 769.7,377" fill="#455c6c"></polygon><polygon points="509.9,505 250.1,55 250.1,77 509.9,527" fill="#5c7383"></polygon><polygon points="-9.699999999999989,205 250.1,55 250.1,77 -9.699999999999989,227" fill="#5c7383" opacity=".55"></polygon><rect x="650" y="272" width="10" height="10" rx="2" fill="#5c7383"></rect><text x="668" y="281" font-size="12" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">JSONL / SwiftData</text><text x="668" y="296" font-size="9.5" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">原始样本 · 摘要索引</text><text x="30" y="616" font-size="10" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">跨语言边界统一走 C ABI；Rust 静态链接进 App，不启动外部进程。</text></svg>
-<p style="font-size:.78rem;line-height:1.7;color:var(--text-muted);text-align:center;margin:.55rem 0 0">图 1：Silemetry 的分层架构。UI、状态机、服务、采样与存储各自有明确边界。</p>
+<p>Swift 负责界面和调度，Rust 采样，C 和 Metal 分别给 CPU 和 GPU 加负载。一条温度记录到了 <code>TestCoordinator</code>，要分头更新曲线、摘要和文件。</p>
+<div class="v-figure v-chart-scroll">
+<div class="v-chart-viewport" tabindex="0" role="region" aria-label="Silemetry 的采样、调度与存储">
+<svg viewBox="0 0 850 346" role="img" aria-label="Swift 通过 C ABI 从静态链接的 Rust 遥测库取得样本，分别更新实时曲线、摘要和归档"><defs><marker id="silemetry-flow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--muted)"></path></marker></defs><g fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"><rect x="10" y="50" width="224" height="80" rx="10"></rect><rect x="313" y="50" width="224" height="80" rx="10"></rect><rect x="616" y="50" width="224" height="80" rx="10"></rect><rect x="10" y="228" width="248" height="104" rx="10"></rect><rect x="301" y="228" width="248" height="104" rx="10"></rect><rect x="592" y="228" width="248" height="104" rx="10"></rect></g><g fill="none" stroke="var(--muted)" stroke-width="1.75" marker-end="url(#silemetry-flow)"><path d="M234 90H310"></path><path d="M537 90H613"></path><path d="M425 130V225"></path><path d="M425 178H134V225"></path><path d="M425 178H716V225"></path></g><g text-anchor="middle" font-size="16" fill="var(--muted)"><text x="273" y="75">C ABI</text><text x="576" y="75">启停</text><text x="122" y="106">Rust 静态库 · macmon</text><text x="425" y="106">Swift · @MainActor</text><text x="728" y="106">C 线程 · Metal 内核</text><text x="510" y="165">每读到一条样本</text><text x="134" y="286">最近 7200 条</text><text x="134" y="311">SwiftUI 实时曲线</text><text x="425" y="286">全程统计</text><text x="425" y="311">SwiftData 保存摘要</text><text x="716" y="286">分批追加写入</text><text x="716" y="311">samples.jsonl</text></g><g fill="var(--ink)" font-size="18" font-weight="600" text-anchor="middle"><text x="122" y="82">TelemetryCore</text><text x="425" y="82">TestCoordinator</text><text x="728" y="82">CPU / GPU 负载</text><text x="134" y="261" fill="var(--chart-blue)">samples</text><text x="425" y="261" fill="var(--chart-teal)">RunAccumulator</text><text x="716" y="261" fill="var(--chart-amber)">SampleArchive</text></g><text x="10" y="27" fill="var(--ink)" font-size="18" font-weight="600">Silemetry · 进程内采样与负载控制</text></svg>
 </div>
-<div class="note info"><p>UI、状态机、采样、负载和存储具有各自的生命周期。跨语言交互统一通过 C ABI 完成，Swift 不直接依赖 Rust 的内部类型，以限制实现细节在层间传播。</p>
+<p class="v-caption">图 1｜Rust 遥测库静态链接进 App，Swift 通过 C ABI 调用。三条数据路径里，只有实时曲线受 7200 条的限制。</p>
 </div>
-<p><img alt="" src="silemetry-swiftui.png" decoding="async" loading="lazy" width="1800" height="1304"></p>
+<p><img alt="Silemetry 首页的设备信息、测试预设和最近几次记录" src="silemetry-swiftui.png" decoding="async" loading="lazy" width="1800" height="1304"></p>
 <h3 id="2-2-SwiftUI-应用层">2.2 SwiftUI 应用层</h3>
 <p>SwiftUI 负责应用外观、页面路由和状态展示。界面主要由几类页面组成：</p>
 <ul>
@@ -248,14 +238,14 @@
 <li>Diagnostics：检查设备和遥测后端状态。</li>
 </ul>
 <p>全局导航和上下文由 <code>AppModel</code> 管理，测试运行状态由 <code>TestCoordinator</code> 统一发布。SwiftUI View 不直接控制 CPU/GPU worker，也不直接触碰 FFI handle，只根据状态更新界面并提交用户意图。</p>
-<p>若 View 直接持有 worker 或 FFI handle，页面切换、窗口销毁与用户取消都会介入底层资源管理。将资源留在服务层，可以使其生命周期由明确的运行流程控制。</p>
+<p>页面切换、窗口销毁与用户取消都可能发生在采样途中。资源留在服务层，切换页面就不必跟着停掉测试。</p>
 <h3 id="2-3-TestCoordinator：测试调度与状态机">2.3 TestCoordinator：测试调度与状态机</h3>
 <p><code>TestCoordinator</code> 是整个应用的核心。它运行在 <code>@MainActor</code> 上，负责测试配置、阶段切换、采样循环、负载启停和最终记录生成。</p>
-<p>状态被显式建模为一个枚举：</p>
+<p>这是它的状态定义，省略了其余成员。</p>
 <figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@MainActor</span></span><br><span class="line"><span class="meta">@Observable</span></span><br><span class="line"><span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">TestCoordinator</span> {</span><br><span class="line">    <span class="keyword">enum</span> <span class="title class_">State</span>: <span class="title class_ inherited__">Equatable</span> {</span><br><span class="line">        <span class="keyword">case</span> idle</span><br><span class="line">        <span class="keyword">case</span> running(<span class="type">TestPhase</span>, elapsed: <span class="type">TimeInterval</span>, remaining: <span class="type">TimeInterval</span>)</span><br><span class="line">        <span class="keyword">case</span> complete(<span class="type">RunRecord</span>)</span><br><span class="line">        <span class="keyword">case</span> cancelled(<span class="type">RunRecord</span>)   <span class="comment">// 中断，但保存数据</span></span><br><span class="line">        <span class="keyword">case</span> discarded              <span class="comment">// 丢弃，不保存</span></span><br><span class="line">        <span class="keyword">case</span> failed(<span class="type">String</span>)</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> state: <span class="type">State</span> <span class="operator">=</span> .idle</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>显式状态用于约束界面与底层任务的组合。例如，取消后 GPU 是否仍在执行、记录保存后界面是否仍处于运行态，都需要由统一的状态发布和收尾流程保证一致。</p>
+<p>比如 <code>.cancelled</code> 带一份 <code>RunRecord</code>，<code>.discarded</code> 则什么也不带。前者停下来还要存，后者连样本文件也得删掉。</p>
 <h3 id="2-4-Rust-遥测核心">2.4 Rust 遥测核心</h3>
-<p><code>TelemetryCore</code> 是一个嵌入应用的 Rust crate，内部 vendor 了 macmon 0.8.0。它负责：</p>
+<p><code>TelemetryCore</code> 是一个嵌入应用的 Rust crate，里面用到了 macmon 0.8.0。它负责：</p>
 <ol>
 <li>启动后台采样线程；</li>
 <li>按指定间隔读取底层指标；</li>
@@ -263,12 +253,10 @@
 <li>给每条样本分配递增序列号；</li>
 <li>通过 FFI 向 Swift 提供等待、读取、停止和销毁接口。</li>
 </ol>
-<p>macmon 提供 IOReport 通道枚举与聚合能力，嵌入的 Rust 模块在此基础上管理采样线程、队列和错误处理，再向应用暴露受控接口。</p>
-<p>应用运行时不会启动外部 Rust 进程。Rust 被编译成静态库，直接链接进 macOS App。</p>
+<p>Rust 负责维护采样队列，Swift 遇到错误还可以通过 FFI 读取详细信息。</p>
 <h3 id="2-5-C：CPU-工作负载与每核心利用率">2.5 C：CPU 工作负载与每核心利用率</h3>
 <p>CPU 负载由 C 实现。每个 worker 使用 pthread 启动，在循环中执行 NEON FMA 运算，持续消耗执行单元，同时通过校验和防止编译器把计算优化掉。</p>
 <p>每核心利用率也放在 C 层，通过 <code>host_processor_info</code> 读取每个逻辑核心的 tick 变化，再计算相邻采样之间的 busy ratio。</p>
-<p>C 层的执行路径较短，运行时开销较低，也能通过 C ABI 与 Swift、Rust 交互，适合承载这里的计算循环与系统计数读取。</p>
 <h3 id="2-6-Metal：GPU-计算负载">2.6 Metal：GPU 计算负载</h3>
 <p>GPU 负载由 Metal compute shader 生成。shader 主要执行 FMA、三角函数和寄存器内迭代，目标是让负载偏向计算而不是大规模内存搬运。</p>
 <p>Swift 侧的 <code>GPUWorkloadManager</code> 负责创建 command queue、pipeline、buffer 和持续提交循环。Metal shader 在构建阶段编译为 <code>default.metallib</code>，随应用一起打包。</p>
@@ -282,59 +270,41 @@
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Application Support/Silemetry/</span><br><span class="line">└── Runs/</span><br><span class="line">    └── &lt;run-uuid&gt;/</span><br><span class="line">        └── samples.jsonl</span><br></pre></td></tr></tbody></table></figure>
 <p>长时间测试可能积累几千至几万条样本。若逐条映射为数据库实体，写入、查询和迁移都会承担额外成本；JSONL 则支持流式追加，个别行损坏后仍可尝试读取其余记录。</p>
 <p>History 的访问模式不同：它需要排序、检索、重命名和快速展示摘要。因此，每次测试的元数据和统计摘要由 SwiftData 管理。</p>
-<p>两层存储分别服务于原始过程复核与历史记录检索，文件保存逐条样本，数据库保存索引和摘要。</p>
 <h2 id="3-Apple-Silicon-的遥测实现">3. Apple Silicon 的遥测实现</h2>
 <h3 id="3-1-进程内遥测与-powermetrics-的取舍">3.1 进程内遥测与 <code>powermetrics</code> 的取舍</h3>
-<p><code>powermetrics</code> 是 macOS 自带的性能采样工具，输出内容很丰富，但直接把它作为应用后端有几个问题：</p>
-<ul>
-<li>某些采样能力需要更高权限；</li>
-<li>外部进程的启动、停止和 stdout 解析较重；</li>
-<li>采样节奏和错误恢复不容易精确控制；</li>
-<li>用户会看到权限和命令行层面的复杂度。</li>
-</ul>
-<p>Silemetry 的目标是单 App、无 sudo，因此采用进程内遥测核心。Swift 只面对结构化样本，不需要解析文本输出，也不用维护一个外部子进程。</p>
+<p>在终端里自己跑 <code>powermetrics</code>，看看输出就行。把它接进 App，除了部分指标要提权，还得管子进程什么时候启停、怎么从 stdout 里切出一条完整样本、读到一半进程退出了怎么办。我想在 Swift 里直接等下一条样本，拿到一组数值或者一个错误码。</p>
 <h3 id="3-2-macmon-的嵌入与接口封装">3.2 macmon 的嵌入与接口封装</h3>
-<p>macmon 解决了底层通道枚举和大量指标聚合问题。Silemetry 没有直接调用它的命令行界面，而是把相关代码 vendor 到自己的 Rust crate 中，再包一层稳定的采样接口。</p>
-<p>选择 vendor 有两个原因：</p>
-<ol>
-<li><strong>可复现构建</strong>：CI 不依赖运行时网络拉取；</li>
-<li><strong>接口可控</strong>：应用只暴露自己需要的字段和错误码，不让 Swift 依赖上游内部实现。</li>
-</ol>
-<p>TelemetryCore 对上层只提供一组 C 函数，内部如何采样、缓存和聚合都可以独立演进。</p>
+<p>macmon 解决了底层通道枚举和大量指标聚合问题。我把 0.8.0 版的相关源码放在自己的 Rust crate 里，CI 构建时不用再单独下载它。</p>
+<p>TelemetryCore 对上层只提供一组 C 函数，Swift 看到的只有需要的字段和错误码。以后上游改了内部类型，也可以把改动留在 Rust 这一边。</p>
 <h3 id="3-3-Swift-与-Rust-的-FFI-接口">3.3 Swift 与 Rust 的 FFI 接口</h3>
-<p>Rust 侧通过 <code>extern "C"</code> 导出函数，Swift 通过 Bridging Header 调用：</p>
-<figure class="highlight rust"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#[no_mangle]</span></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">extern</span> <span class="string">"C"</span> <span class="keyword">fn</span> <span class="title function_">tb_telemetry_create</span>() <span class="punctuation">-&gt;</span> *<span class="keyword">mut</span> TelemetrySampler {</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="meta">#[no_mangle]</span></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">extern</span> <span class="string">"C"</span> <span class="keyword">fn</span> <span class="title function_">tb_telemetry_wait_next</span>(</span><br><span class="line">    handle: *<span class="keyword">mut</span> TelemetrySampler,</span><br><span class="line">    after_sequence_id: <span class="type">u64</span>,</span><br><span class="line">    timeout_ms: <span class="type">u32</span>,</span><br><span class="line">    out: *<span class="keyword">mut</span> TBTelemetrySample,</span><br><span class="line">) <span class="punctuation">-&gt;</span> TBErrorCode {</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="meta">#[no_mangle]</span></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">extern</span> <span class="string">"C"</span> <span class="keyword">fn</span> <span class="title function_">tb_telemetry_destroy</span>(handle: *<span class="keyword">mut</span> TelemetrySampler) {</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p><code>wait_next</code> 是关键接口。Swift 传入最后一次消费的序列号，Rust 只在出现更新样本时返回。这样既避免了高频空轮询，也能检测重复或跳过的序列。</p>
-<p>所有跨语言结构都使用固定宽度的 C 类型，布尔值和 Optional 语义则通过 mask 表达，避免把 Rust 的复杂枚举直接暴露给 Swift。</p>
+<p>Rust 通过 <code>extern "C"</code> 导出函数，Swift 通过 Bridging Header 调用。下面摘出三个函数签名。</p>
+<figure class="highlight rust"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#[no_mangle]</span></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">extern</span> <span class="string">"C"</span> <span class="keyword">fn</span> <span class="title function_">tb_telemetry_create</span>() <span class="punctuation">-&gt;</span> *<span class="keyword">mut</span> TelemetrySampler {</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="meta">#[no_mangle]</span></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">extern</span> <span class="string">"C"</span> <span class="keyword">fn</span> <span class="title function_">tb_telemetry_wait_next</span>(</span><br><span class="line">    handle: *<span class="keyword">mut</span> TelemetrySampler,</span><br><span class="line">    after_sequence_id: <span class="type">u64</span>,</span><br><span class="line">    timeout_ms: <span class="type">u32</span>,</span><br><span class="line">    out_sample: *<span class="keyword">mut</span> TBTelemetrySample,</span><br><span class="line">) <span class="punctuation">-&gt;</span> TBErrorCode {</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="meta">#[no_mangle]</span></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">extern</span> <span class="string">"C"</span> <span class="keyword">fn</span> <span class="title function_">tb_telemetry_destroy</span>(handle: *<span class="keyword">mut</span> TelemetrySampler) {</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>Swift 把上一次读到的序列号交给 <code>wait_next</code>。有更新的样本就返回最新一条，否则等到有新数据、超时或采样停止。Swift 不用反复空查。假如两次读取之间 Rust 已经采了好几条，序列号会跳过去，中间几条不会逐条补发。</p>
+<p>跨语言结构体里的数值字段用固定宽度类型，哪些指标可用由位掩码标记。</p>
 <h3 id="3-4-温度、功耗、频率和利用率的数据口径">3.4 温度、功耗、频率和利用率的数据口径</h3>
 <p>Silemetry 记录的主要指标包括：</p>
 <ul>
 <li><strong>CPU / GPU 平均温度</strong>：多个有效传感器的聚合值；</li>
 <li><strong>CPU / GPU Hottest 温度</strong>：本次采样中最高的有效传感器值；</li>
-<li><strong>CPU / GPU 功耗</strong>：基于底层能量计数差分得到的瞬时功率；</li>
+<li><strong>CPU / GPU 功耗</strong>：用能量计数的差分除以采样时间，得到该区间的平均功率；</li>
 <li><strong>P/E Cluster 频率</strong>：当前采样周期内的簇频率；</li>
-<li><strong>CPU / GPU 利用率</strong>：0 到 1 的归一化利用率；</li>
+<li><strong>CPU 利用率</strong>：0 到 1 的归一化利用率；</li>
 <li><strong>每核心利用率</strong>：每个逻辑核心的 busy ratio；</li>
 <li><strong>电源状态</strong>：AC、Battery 或 Unknown；</li>
-<li><strong>Low Power Mode</strong>：测试期间是否启用及是否发生变化。</li>
+<li><strong>Low Power Mode</strong>：每次采样时是否启用，摘要里另比较首尾两次。</li>
 </ul>
-<p>平均温度用于描述总体趋势，Hottest 用于计算峰值；测试总时长与有效样本跨度也分别保存。它们对应不同统计对象，不能因为单位相同就在分析中互相替代。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/TelemetryCore/src/sampler.rs#L96-L125">Rust 传回的结构体</a>里也有 GPU 利用率，但 v0.2.1 的 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TelemetryService.swift#L234-L240">Swift 采样代码</a>只接了 CPU 利用率。这版导出的 JSONL 可以查 GPU 温度和功耗，查不到 GPU 利用率。</p>
 <h3 id="3-5-Average-与-Hottest-Sensor">3.5 Average 与 Hottest Sensor</h3>
-<p>Average 聚合多个有效传感器，适合观察较平滑的温度趋势；全程峰值则应对每次采样的 Hottest 再取最大值，避免在聚合阶段丢失局部高温。</p>
-<p>早期摘要误用 Average 计算峰值，因而系统性低估最高温度。此类错误不会触发崩溃，输出也可能处于合理数值范围，必须依靠字段语义和专门测试识别。</p>
-<p>最终实现把两种口径完全分开：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">趋势曲线 / 平均状态 → Average</span><br><span class="line">峰值统计 / 热风险提示 → Hottest</span><br></pre></td></tr></tbody></table></figure>
-<p>测试套件增加了专门用例，确保 <code>RunAnalyzer</code> 的 peak 一定来自 hottest 字段，防止后续重构再次退化。</p>
+<p>开头那个例子里，80 °C 和 90 °C 在 Swift 里各有一个字段。<code>cpuTemp</code> 画平均温度趋势，<code>cpuTempHottest</code> 用来找峰值。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBenchTests/ThermalBenchTestSuite.swift#L142-L162">给 RunAnalyzer 的测试</a>故意让两条曲线错开 5 °C。10 条合成样本，Average 从 45 升到 54 °C，Hottest 从 50 升到 59 °C。CPU 峰值必须是 59 °C。写错字段也能画出一条很像样的升温曲线，光看图很难发现。</p>
 <h3 id="3-6-每项指标独立的-availability-与-validity-mask">3.6 每项指标独立的 availability 与 validity mask</h3>
 <p>早期 TelemetryCore 有一个过于粗糙的“样本有效”标志。问题是，不同指标的可用性并不一致：某台机器可能有 CPU 温度但没有 GPU 温度，或者功耗有效但频率暂时不可用。</p>
 <p>v0.2.1 改成逐字段 mask：</p>
 <figure class="highlight rust"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> <span class="variable">sane_temp</span> = |v: <span class="type">f32</span>| v.<span class="title function_ invoke__">is_finite</span>() &amp;&amp; v &gt; -<span class="number">50.0</span> &amp;&amp; v &lt; <span class="number">150.0</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> t.cpu_sensor_count &gt; <span class="number">0</span> &amp;&amp; <span class="title function_ invoke__">sane_temp</span>(t.cpu_temp_avg) {</span><br><span class="line">    mask |= TB_AVAIL_CPU_TEMP;</span><br><span class="line">}</span><br><span class="line"><span class="keyword">if</span> t.cpu_sensor_count &gt; <span class="number">0</span> &amp;&amp; <span class="title function_ invoke__">sane_temp</span>(t.cpu_temp_max) {</span><br><span class="line">    mask |= TB_AVAIL_CPU_TEMP_HOTTEST;</span><br><span class="line">}</span><br><span class="line"><span class="keyword">if</span> metrics.cpu_power.<span class="title function_ invoke__">is_finite</span>() &amp;&amp; metrics.cpu_power &gt;= <span class="number">0.0</span> {</span><br><span class="line">    mask |= TB_AVAIL_CPU_POWER;</span><br><span class="line">}</span><br><span class="line"><span class="keyword">if</span> metrics.pcpu_freq_mhz &gt; <span class="number">0</span> {</span><br><span class="line">    mask |= TB_AVAIL_P_FREQ;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>Swift 根据 bit 决定字段是 <code>Double</code> 还是 <code>nil</code>。这条规则贯穿整条链路：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">底层不可用 → Optional 为 nil → 摘要不参与统计 → UI 显示 Not available</span><br></pre></td></tr></tbody></table></figure>
-<p>缺失值在这条链路中始终保持缺失语义，不以 0 代填，避免影响后续统计和结果解释。</p>
+<p>v0.2.1 用同一份逐项判断的结果填写 <code>available_mask</code> 和 <code>valid_mask</code>。Swift 读 <code>available_mask</code> 对应的位，决定温度字段填读数还是留作 <code>nil</code>。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">底层不可用 → Optional 为 nil → 这项指标跳过该样本 → UI 显示 Not available</span><br></pre></td></tr></tbody></table></figure>
 <h3 id="3-7-不同-Apple-Silicon-设备的兼容性">3.7 不同 Apple Silicon 设备的兼容性</h3>
-<p>Silemetry 不把设备写死成 M4，也不假设所有芯片都有固定的 P/E 核数量。</p>
-<p>设备信息在运行时读取：</p>
+<p>设备信息在运行时读取。</p>
 <ul>
 <li><code>hw.model</code>：机型标识；</li>
 <li><code>machdep.cpu.brand_string</code>：芯片名称；</li>
@@ -348,10 +318,10 @@
 <p>每次测试开始时，设备信息会被快照到 RunRecord。这样即使把数据库迁移到另一台 Mac，历史记录仍然描述测试发生时的设备，而不是当前设备。</p>
 <h2 id="4-CPU-与-GPU-负载控制">4. CPU 与 GPU 负载控制</h2>
 <h3 id="4-1-CPU-压力线程">4.1 CPU 压力线程</h3>
-<p>CPU worker 的核心是持续 NEON FMA 运算：</p>
+<p>CPU worker 的主要循环如下，省略了初始化和校验和的具体计算。</p>
 <figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">while</span> (!atomic_load(&amp;g_stop_flag)) {</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> iter = <span class="number">0</span>; iter &lt; <span class="number">1000</span>; iter++) {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">16</span>; i++) {</span><br><span class="line">            c[i] = vfmaq_f32(</span><br><span class="line">                vfmaq_f32(vfmaq_f32(c[i], a[i], b[i]), b[i], c[i]),</span><br><span class="line">                a[i], vfmaq_f32(a[i], b[i], c[i])</span><br><span class="line">            );</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> ((iter &amp; <span class="number">0xFF</span>) == <span class="number">0</span>) {</span><br><span class="line">            <span class="comment">// 累积校验和，避免计算被优化掉</span></span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>工作线程只负责制造稳定计算压力，不进行文件 I/O，也不频繁分配内存。校验和既防止优化，也能作为“负载确实执行过”的附加证据。</p>
-<p>线程数量可以由用户指定，0 表示使用当前目标范围内的全部可用核心。</p>
+<p>工作线程不做文件 I/O，也不频繁分配内存。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/WorkloadCore/cpu_workload.c#L68-L87">循环结束时</a>，每个线程把自己的校验和异或进全局的 <code>g_checksum</code>。</p>
+<p>线程数可以手动填。填 0 时，<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/WorkloadCore/cpu_workload.c#L92-L106">C 代码</a>按系统报告的在线逻辑 CPU 总数创建线程。选 P 核或 E 核改的是线程调度偏好。</p>
 <h3 id="4-2-Performance-Core-与-Efficiency-Core">4.2 Performance Core 与 Efficiency Core</h3>
 <p>Apple Silicon 是异构核心架构。P 核追求性能，E 核追求能效，两者在频率、功耗和热行为上差异明显。</p>
 <p>同样的线程数，放在 P 核和 E 核上，产生的功耗与温升可能完全不同。因此自定义测试允许用户选择：</p>
@@ -360,31 +330,28 @@
 <li>Performance Cores；</li>
 <li>Efficiency Cores。</li>
 </ul>
-<p>这里的选择通过调度偏好实现，不构成绝对绑核保证。</p>
 <h3 id="4-3-P-E-拓扑的动态识别">4.3 P/E 拓扑的动态识别</h3>
-<p>不同 M 系列芯片的核心组合不同，硬编码 <code>6E + 4P</code> 只能在某一台机器上工作。即使当前测试机是 M4，也不能让数据模型假设未来设备沿用相同布局。</p>
-<p>核心拓扑由 <code>sysctl</code> 动态读取，UI 标签也从设备快照生成。如果系统无法提供可靠拓扑，核心只保留逻辑编号和 Unknown 类型。</p>
-<p>设备记录应区分可靠读取的信息与尚未取得的信息，因此未知拓扑保留为未知。</p>
+<p>我这台 M4 是 4P + 6E。换一台机器，UI 读 <code>sysctl</code> 返回的拓扑和设备快照。读不到就只列逻辑编号，把核心类型标成 Unknown。</p>
 <h3 id="4-4-QoS-与线程调度">4.4 QoS 与线程调度</h3>
-<p>macOS 用户态没有一个面向普通应用、可以保证线程永远固定在某个 P/E 核上的稳定接口。Silemetry 使用 QoS 影响调度倾向：</p>
+<p>工作线程启动时，根据选项设置服务质量等级（QoS）。</p>
 <figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">case</span> CPU_CORE_TYPE_PERFORMANCE:</span><br><span class="line">    pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">break</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> CPU_CORE_TYPE_EFFICIENCY:</span><br><span class="line">    pthread_set_qos_class_self_np(QOS_CLASS_BACKGROUND, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">break</span>;</span><br></pre></td></tr></tbody></table></figure>
-<div class="note warning"><p>QoS 是调度提示，不是硬绑定。系统仍然可以根据热状态、前台任务和整体负载迁移线程。因此结果页描述的是 P/E preference，而不是绝对核心隔离。</p>
+<div class="note warning"><p>QoS 只影响调度倾向。系统仍然可以根据热状态、前台任务和整体负载迁移线程，所以结果页写的是 P/E preference。</p>
 </div>
 <p>同时记录每核心利用率，便于事后检查实际调度分布是否大体符合所选偏好。</p>
 <h3 id="4-5-Metal-Compute-GPU-Workload">4.5 Metal Compute GPU Workload</h3>
 <p>GPU workload 使用 compute shader，线程主要在寄存器中进行 FMA 和 <code>sin/cos</code> 计算：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">kernel void thermal_gpu_load(</span><br><span class="line">    device float4 *output [[buffer(0)]],</span><br><span class="line">    device const float4 *input [[buffer(1)]],</span><br><span class="line">    uint id [[thread_position_in_grid]])</span><br><span class="line">{</span><br><span class="line">    float4 a = input[id % 16];</span><br><span class="line">    float4 b = float4(id * 0.618f, id * 1.618f, id * 2.718f, id * 3.141f);</span><br><span class="line">    float4 c = float4(0.0f);</span><br><span class="line"></span><br><span class="line">    for (uint i = 0; i &lt; KERNEL_INTENSITY; i++) {</span><br><span class="line">        c = fma(fma(fma(c, a, b), b, c), a, fma(a, b, c));</span><br><span class="line">        c = fma(sin(c), cos(c), c);</span><br><span class="line">        a = fma(a, float4(1.0001f), float4(0.0001f));</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    output[id] = c;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">kernel void thermal_gpu_load(</span><br><span class="line">    device float4 *output [[buffer(0)]],</span><br><span class="line">    device const float4 *input [[buffer(1)]],</span><br><span class="line">    uint id [[thread_position_in_grid]])</span><br><span class="line">{</span><br><span class="line">    float4 a = input[id % 16];</span><br><span class="line">    float4 b = float4(id * 0.618f, id * 1.618f, id * 2.718f, id * 3.141f);</span><br><span class="line">    float4 c = float4(0.0f);</span><br><span class="line"></span><br><span class="line">    for (uint i = 0; i &lt; KERNEL_INTENSITY; i++) {</span><br><span class="line">        c = fma(fma(fma(c, a, b), b, c), a, fma(a, b, c));</span><br><span class="line">        c = fma(sin(c), cos(c), c);</span><br><span class="line">        a = fma(a, float4(1.0001f), float4(0.0001f));</span><br><span class="line">        b += float4(c.x * 0.001f, c.y * 0.002f, c.z * 0.003f, c.w * 0.004f);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    output[id] = c;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>每轮提交后等待 command buffer 完成，再开始下一轮计算。这既限制了 GPU 命令的排队规模，也使停止流程能够等待当前任务完成后再释放资源。</p>
 <h3 id="4-6-Moderate-与-Maximum-GPU-模式">4.6 Moderate 与 Maximum GPU 模式</h3>
-<p>GPU 强度分两档：</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/WorkloadCore/metal/thermal_gpu.metal">两个 Metal 内核</a>和<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/GPUWorkloadManager.swift">提交循环</a>都不一样。</p>
 <ul>
-<li><strong>Moderate</strong>：较轻的 kernel，并在提交之间保留间隔；</li>
-<li><strong>Maximum</strong>：更高迭代次数，连续提交，尽量保持 GPU 饱和。</li>
+<li><strong>Moderate</strong> 用轻量内核，每个线程迭代 256 次，提交之间休眠 20 ms。</li>
+<li><strong>Maximum</strong> 用上面那段内核，<code>KERNEL_INTENSITY</code> 是 1024，上一轮结束就接着提交。</li>
 </ul>
-<p>两档配置调整的是 duty cycle，不能解释为精确的 30% 或 100% 功率上限。实际占用仍受芯片、系统状态和后台图形任务影响，因此界面将其表述为负载强度。</p>
+<p>界面里的约 30% 和约 100% 指预期利用率。它们控制不了功率上限，后台也在用 GPU 时尤其如此。</p>
 <h3 id="4-7-CPU-Only、GPU-Only-与-Combined-Test">4.7 CPU Only、GPU Only 与 Combined Test</h3>
-<p>工作负载类型由配置决定：</p>
-<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> config.workloadType.usesCPU {</span><br><span class="line">    cpu_workload_start(<span class="operator">&amp;</span>cpuConfig)</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> config.workloadType.usesGPU {</span><br><span class="line">    gpuWorkload.start(intensity: config.gpuIntensity)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>按配置分别启动两种负载。下面只保留启动调用，省略配置构造和日志。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> config.workloadType.usesCPU {</span><br><span class="line">    cpu_workload_start(<span class="operator">&amp;</span>cfg)</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> config.workloadType.usesGPU {</span><br><span class="line">    gpuWorkload<span class="operator">?</span>.start(intensity: config.gpuIntensity)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>三种模式的意义不同：</p>
 <ul>
 <li>CPU Only：观察 CPU 持续功耗和频率；</li>
@@ -431,7 +398,6 @@
 </tbody>
 </table></div>
 <p>阶段时长来自 <code>TestConfiguration</code>。进 Loading 前启动 workload，进入 Transition 时停止 workload，采样本身持续贯穿全部阶段。</p>
-<p>阶段标签为曲线提供解释上下文，使空闲基线、负载施加与停止后冷却能够在记录中明确区分。</p>
 <h3 id="5-2-正常完成、Stop-and-Save-与-Discard">5.2 正常完成、Stop and Save 与 Discard</h3>
 <p>测试有三种主要结局：</p>
 <ul>
@@ -439,8 +405,6 @@
 <li><strong>Stop and Save</strong>：用户提前停止，但保留已经采集的数据；</li>
 <li><strong>Discard</strong>：终止并删除本次测试产生的数据。</li>
 </ul>
-<p>UI 按钮不会直接创建 RunRecord，也不会直接删除文件。它们只提出终止请求，真正的清理、刷盘和状态切换由主测试任务完成。</p>
-<p>UI 仅提交终止意图，可以避免按钮处理与后台任务分别执行收尾，从而产生重复记录或状态覆盖。</p>
 <h3 id="5-3-测试收尾的单一所有权">5.3 测试收尾的单一所有权</h3>
 <p>早期实现中，Stop 按钮会立即构造一条记录，而正在运行的 <code>start()</code> 任务在发现取消后也会构造记录。两个路径都认为自己有权结束测试，于是可能出现：</p>
 <ul>
@@ -449,36 +413,32 @@
 <li>一个路径删文件，另一个路径仍保存文件路径；</li>
 <li><code>.cancelled</code> 很快又被 <code>.complete</code> 覆盖。</li>
 </ul>
-<p>最终方案是让主任务成为唯一的 finalization owner：</p>
-<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">switch</span> finishReason {</span><br><span class="line"><span class="keyword">case</span> .discarded:</span><br><span class="line">    <span class="type">SampleArchive</span>.deleteFiles(uuid: runUUID)</span><br><span class="line">    state <span class="operator">=</span> .discarded</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> .saveInterrupted:</span><br><span class="line">    <span class="keyword">let</span> analysis <span class="operator">=</span> accumulator.makeAnalysis(config: testConfig)</span><br><span class="line">    <span class="keyword">let</span> run <span class="operator">=</span> buildRunRecord(analysis: analysis, <span class="operator">...</span>)</span><br><span class="line">    state <span class="operator">=</span> .cancelled(run)</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> .failedSavePartial(<span class="keyword">let</span> message):</span><br><span class="line">    <span class="keyword">let</span> run <span class="operator">=</span> buildPartialRun(<span class="operator">...</span>)</span><br><span class="line">    state <span class="operator">=</span> .failed(message)</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> <span class="literal">nil</span>:</span><br><span class="line">    <span class="keyword">let</span> run <span class="operator">=</span> buildCompletedRun(<span class="operator">...</span>)</span><br><span class="line">    state <span class="operator">=</span> .complete(run)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>Stop、Discard 和 fatal failure 只设置 <code>finishReason</code>。一旦已经有终止原因，后来的请求不会覆盖它。</p>
-<p>主任务拥有唯一的收尾权，其余入口只提交终止原因。记录构造、资源清理和终态发布由同一流程完成。</p>
+<p>现在按钮只发出停止或丢弃的请求。<code>start()</code> 停掉负载和遥测，尝试写完最后一批样本，再决定要交给界面什么。下面是<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TestCoordinator.swift#L182-L235">这段代码</a>的伪代码，省略了设备快照、时间和归档状态等细节。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">switch</span> finishReason {</span><br><span class="line"><span class="keyword">case</span> .discarded:</span><br><span class="line">    <span class="type">SampleArchive</span>.deleteFiles(uuid: runUUID)</span><br><span class="line">    state <span class="operator">=</span> .discarded</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> .saveInterrupted:</span><br><span class="line">    <span class="keyword">let</span> analysis <span class="operator">=</span> accumulator.makeAnalysis(config: testConfig)</span><br><span class="line">    <span class="keyword">let</span> run <span class="operator">=</span> <span class="keyword">Self</span>.buildRunRecord(analysis: analysis, <span class="operator">...</span>)</span><br><span class="line">    run.wasInterrupted <span class="operator">=</span> <span class="literal">true</span></span><br><span class="line">    state <span class="operator">=</span> .cancelled(run)</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> .failedSavePartial:</span><br><span class="line">    <span class="keyword">if</span> accumulator.sampleCount <span class="operator">&gt;</span> <span class="number">0</span> {</span><br><span class="line">        <span class="keyword">let</span> analysis <span class="operator">=</span> accumulator.makeAnalysis(config: testConfig)</span><br><span class="line">        <span class="keyword">let</span> run <span class="operator">=</span> <span class="keyword">Self</span>.buildRunRecord(analysis: analysis, <span class="operator">...</span>)</span><br><span class="line">        run.wasInterrupted <span class="operator">=</span> <span class="literal">true</span></span><br><span class="line">        partialRun <span class="operator">=</span> run</span><br><span class="line">    }</span><br><span class="line">    state <span class="operator">=</span> .failed(lastTelemetryError <span class="operator">??</span> <span class="string">"Telemetry read failed"</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> <span class="literal">nil</span>:</span><br><span class="line">    <span class="keyword">let</span> analysis <span class="operator">=</span> accumulator.makeAnalysis(config: testConfig)</span><br><span class="line">    <span class="keyword">let</span> run <span class="operator">=</span> <span class="keyword">Self</span>.buildRunRecord(analysis: analysis, <span class="operator">...</span>)</span><br><span class="line">    state <span class="operator">=</span> .complete(run)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>真正往 SwiftData 里存的是 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Views/TestView.swift#L60-L88">TestView</a>。它收到 <code>.complete(run)</code> 或 <code>.cancelled(run)</code> 后，先看样本数和时长是不是都大于 0，再调用 <code>persistRun</code>。收到 <code>.discarded</code>，直接回首页。</p>
 <h3 id="5-4-测试开始时间、总时长和样本跨度">5.4 测试开始时间、总时长和样本跨度</h3>
 <p>项目中有三个容易混淆的时间：</p>
 <ul>
 <li><code>createdAt</code>：测试真正开始的墙钟时间；</li>
 <li><code>duration</code>：遥测运行到最后一条样本的总时长；</li>
-<li><code>sampleSpan</code>：第一条有效样本与最后一条有效样本之间的跨度。</li>
+<li><code>sampleSpan</code>：读到的第一条和最后一条样本之间的时间差。</li>
 </ul>
 <p>早期版本在测试结束时才初始化 RunRecord，导致 Results 中的 “Started” 实际接近保存时间。另一个版本用 <code>lastElapsed - firstElapsed</code> 作为 duration，漏掉了启动到第一条样本之间的时间。</p>
-<p>最终做法是在 <code>start()</code> 开头快照 <code>runStartedAt</code>，总时长和样本跨度分别保存，避免用一个字段承载三种语义。</p>
+<p>现在一进 <code>start()</code> 就记下 <code>runStartedAt</code>。每条样本的已用时间则在 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TelemetryService.swift#L180-L187">Swift 收到读数时</a>用单调时钟算。假设遥测启动后第 5 秒才读到第一条，第 65 秒读到最后一条，<code>duration</code> 是 65 秒，<code>sampleSpan</code> 只有 60 秒。</p>
 <h3 id="5-5-电源、低电量模式和环境变化">5.5 电源、低电量模式和环境变化</h3>
-<p>对笔记本来说，供电条件会直接影响性能策略。测试开始是 AC、结束时是 Battery，和全程 AC 并不是同一种实验。</p>
-<p>因此 RunRecord 不只存最后一条样本，而是保存：</p>
+<p>跑到一半拔掉电源，光看最后一条就会以为全程在用电池。<code>RunRecord</code> 会把首尾两条样本里的供电和低电量模式都记下来。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">powerSourceAtStart</span><br><span class="line">powerSourceAtEnd</span><br><span class="line">powerSourceChanged</span><br><span class="line">lowPowerModeAtStart</span><br><span class="line">lowPowerModeAtEnd</span><br><span class="line">lowPowerModeChanged</span><br></pre></td></tr></tbody></table></figure>
-<p>当系统无法可靠读取电源状态时，值是 Unknown，而不是默认写成 Battery。Compare 遇到电源切换或低电量模式变化，会降低可比性并显示告警。</p>
-<p>环境温度是可选人工输入。未填写时保存为 <code>nil</code>，不会自动假设为 25°C。</p>
+<p>电源状态读不到就记 Unknown。首尾的供电或低电量模式不同，Compare 会告警。这个比较也可能漏掉一次切换，比如拔过电源，又在测试结束前插回去了。</p>
+<p>室温得手填。空着就存 <code>nil</code>。哪怕两次都没填，Compare 也会提醒我，两次的室温是不是一样还不知道。</p>
 <h3 id="5-6-失败后的部分结果保存">5.6 失败后的部分结果保存</h3>
-<p>遥测偶发一次读取失败不应该立刻终止测试，因此 Coordinator 维护连续失败计数；成功采样后计数清零。超过阈值后，才把它视为 fatal failure。</p>
-<p>早期失败路径直接 <code>return</code>，会绕过尾部缓冲刷盘和统一清理。现在 fatal failure 也进入同一个 finalization 流程：</p>
+<p>偶尔读不到一次，下一条成功就把失败计数清零。v0.2.1 的 <code>TestCoordinator</code> 数的是 <code>readSample()</code> 报错的次数，连续 11 次才结束采样。</p>
+<p>早期失败路径直接 <code>return</code>，会绕过尾部缓冲刷盘和统一清理。现在即使连续读取失败，也按下面的顺序收尾。</p>
 <ol>
-<li>停止 CPU/GPU workload；</li>
-<li>停止并销毁 telemetry；</li>
-<li>尝试刷入最后一批 JSONL；</li>
-<li>基于 accumulator 生成 partial summary；</li>
-<li>让用户选择保存部分记录或丢弃。</li>
+<li>停止 CPU/GPU 负载和遥测，销毁句柄。</li>
+<li>尝试把最后一批样本写进 JSONL。</li>
+<li>如果已经采到数据，用累加器生成一份带有中断标记的摘要。</li>
+<li>有这份摘要才给出 Save Partial Run 和 Discard 两个选项。一条都没采到，就直接报错。</li>
 </ol>
-<p>已采集的数据仍有保留价值，但必须连同失败原因和部分完成状态一起保存，不能沿正常完成路径生成完整结果。</p>
 <h2 id="6-数据模型与完整性管理">6. 数据模型与完整性管理</h2>
 <h3 id="6-1-TelemetrySample-与-RunRecord">6.1 TelemetrySample 与 RunRecord</h3>
 <p>Silemetry 有两个主要数据模型：</p>
@@ -487,60 +447,42 @@
 <li><code>RunRecord</code>：一次测试的摘要、配置和环境元数据。</li>
 </ul>
 <p><code>TelemetrySample</code> 写入 JSONL，包含时间、阶段、温度、功耗、频率、利用率和电源状态；<code>RunRecord</code> 存进 SwiftData，包含峰值、平均值、样本数、覆盖率、设备快照、归档状态和 Compare 所需配置。</p>
-<p>数据链路保持单向：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">采样 → 有效性判断 → 流式统计 → JSONL → RunRecord → History → Compare</span><br></pre></td></tr></tbody></table></figure>
-<p>存储设计需要保留未知与不完整状态，使数据质量问题能够继续传递到结果页和比较逻辑。</p>
+<p>从一条样本到历史记录，关键分岔就在 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TestCoordinator.swift#L239-L246"><code>record</code></a> 这个函数里。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">func</span> <span class="title function_">record</span>(<span class="keyword">_</span> <span class="params">sample</span>: <span class="type">TelemetrySample</span>) {</span><br><span class="line">    accumulator.add(sample)</span><br><span class="line">    <span class="keyword">guard</span> <span class="operator">!</span>archiveUnhealthy <span class="keyword">else</span> { <span class="keyword">return</span> }</span><br><span class="line">    archiveBuffer.append(sample)</span><br><span class="line">    <span class="keyword">if</span> archiveBuffer.count <span class="operator">&gt;=</span> <span class="type">SampleArchive</span>.batchSize {</span><br><span class="line">        flushArchive()</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>就算归档已经出错，样本也会先经过 <code>accumulator.add</code>，然后才在 <code>guard</code> 那里返回。开头说的“摘要全、曲线短”，原因就在这两行的先后顺序。</p>
 <h3 id="6-2-缺失值的存储与统计语义">6.2 缺失值的存储与统计语义</h3>
-<p>传感器没有提供 GPU 温度，<code>gpuTemp</code> 就应为 <code>nil</code>。填 0 会影响整条统计链：</p>
-<ul>
-<li>平均值会被拉低；</li>
-<li>峰值逻辑可能错误；</li>
-<li>数据覆盖率会虚高；</li>
-<li>UI 会显示一个看似真实的 0°C；</li>
-<li>Compare 会把两个不存在的值当作相同。</li>
-</ul>
-<p>缺失语义从 Rust mask、Swift Optional、RunAccumulator 一直保留到 RunRecord、JSONL 和图表，最终显示为 <code>Not available</code> 或 <code>—</code>。任何一层以 0 代填，都会改变后续统计的含义。</p>
+<p>传感器没有提供 GPU 温度，<code>gpuTemp</code> 就是 <code>nil</code>。填个 0 进去，平均温度会被拉低，覆盖率反而可能变高。两次都没测着，Compare 还会把两个 0 °C 当成相同的读数。</p>
+<p>所以从 Rust 的 mask 到 Swift 的 Optional，再到摘要、JSONL 和图表，我都留着这个空缺。界面上显示 <code>Not available</code> 或 <code>—</code>。</p>
 <h3 id="6-3-流式-RunAccumulator">6.3 流式 RunAccumulator</h3>
-<p>实时曲线只需要一个有界的显示窗口；全程统计则必须覆盖全部有效样本，两者不能共享同一套截断规则。</p>
-<p><code>RunAccumulator</code> 对每条样本进行 O(1) 聚合：</p>
-<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">RunAccumulator</span> {</span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> sampleCount <span class="operator">=</span> <span class="number">0</span></span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> cpuPeakTemp: <span class="type">Double</span>?</span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> cpuTempSum <span class="operator">=</span> <span class="number">0.0</span></span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> cpuTempCount <span class="operator">=</span> <span class="number">0</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">mutating</span> <span class="keyword">func</span> <span class="title function_">add</span>(<span class="keyword">_</span> <span class="params">sample</span>: <span class="type">TelemetrySample</span>) {</span><br><span class="line">        sampleCount <span class="operator">+=</span> <span class="number">1</span></span><br><span class="line">        <span class="comment">// 更新峰值、总和、有效计数和阶段统计</span></span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">func</span> <span class="title function_">makeAnalysis</span>(<span class="params">config</span>: <span class="type">TestConfiguration</span>) -&gt; <span class="type">RunAnalysis</span> {</span><br><span class="line">        <span class="comment">// 从聚合状态生成最终摘要</span></span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>RunAccumulator 不保存完整样本，其内存占用不随测试时长增长。正常完成、Stop and Save 与 fatal partial 都使用同一个 accumulator 生成摘要，使不同终止路径遵循相同统计口径。</p>
-<h3 id="6-4-7200-条环形缓冲与全程统计">6.4 7200 条环形缓冲与全程统计</h3>
-<p>环形缓冲最多保留 7200 条样本。它的实际覆盖时长取决于采样间隔：</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/RunAccumulator.swift#L7-L59">RunAccumulator</a> 对每条样本做一次 O(1) 聚合。下面只留 CPU 温度这一项，省略其他指标和阶段统计。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">RunAccumulator</span> {</span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> sampleCount <span class="operator">=</span> <span class="number">0</span></span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> cpuPeakTemp: <span class="type">Double</span>?</span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> cpuAvgSum: <span class="type">Double</span> <span class="operator">=</span> <span class="number">0</span></span><br><span class="line">    <span class="keyword">private(set)</span> <span class="keyword">var</span> cpuAvgCount <span class="operator">=</span> <span class="number">0</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">mutating</span> <span class="keyword">func</span> <span class="title function_">add</span>(<span class="keyword">_</span> <span class="params">s</span>: <span class="type">TelemetrySample</span>) {</span><br><span class="line">        sampleCount <span class="operator">+=</span> <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">let</span> v <span class="operator">=</span> s.cpuTempHottest { cpuPeakTemp <span class="operator">=</span> <span class="built_in">max</span>(cpuPeakTemp <span class="operator">??</span> <span class="number">0</span>, v) }</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">let</span> v <span class="operator">=</span> s.cpuTemp { cpuAvgSum <span class="operator">+=</span> v; cpuAvgCount <span class="operator">+=</span> <span class="number">1</span> }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>没读到平均温度，<code>sampleCount</code> 照加，算平均值的分母 <code>cpuAvgCount</code> 不加。要是从头到尾一条平均温度都没读到，<code>makeAnalysis</code> 就给 <code>cpuAvgTemp</code> 填 <code>nil</code>。</p>
+<p>除了一组计数和统计量，累加器只留首尾两条样本，内存占用不随测试时长增长。正常完成、Stop and Save 与遥测失败后的部分摘要都用这一个累加器。</p>
+<h3 id="6-4-曲线能往回看多久">6.4 曲线能往回看多久</h3>
+<p>实时曲线的 <code>samples</code> 是个数组。超过 7200 条就删掉最早的一条，能看到多久取决于实际采样间隔。</p>
 <ul>
 <li>1 秒采样：约 2 小时；</li>
 <li>0.5 秒采样：约 1 小时；</li>
 <li>2 秒采样：约 4 小时。</li>
 </ul>
-<p>早期摘要直接由结束时的图表样本 <code>samples</code> 计算，环形缓冲覆盖旧数据后，测试初期的峰值也随之丢失。JSONL 仍保留早期高温，Summary 和 Compare 却已遗漏它，使摘要与原始记录不一致。</p>
-<p>显示窗口和统计范围由此分开：前者控制内存与绘制成本，后者保证结果覆盖完整测量过程。</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">环形缓冲 → 只服务实时 UI</span><br><span class="line">RunAccumulator → 负责全程摘要</span><br><span class="line">JSONL → 保存完整原始样本</span><br></pre></td></tr></tbody></table></figure>
 <h3 id="6-5-JSONL-原始数据与-SwiftData-摘要">6.5 JSONL 原始数据与 SwiftData 摘要</h3>
-<p>JSONL 每行一条独立 JSON，适合追加和流式读取。写入使用批量缓冲，达到 batch size 或测试结束时再刷盘，减少频繁小写入。</p>
+<p>JSONL 每行一条独立 JSON。<code>SampleArchive.batchSize</code> 是 500，攒到 500 条写一次，测试结束再写最后不足一批的部分。</p>
 <p>SwiftData 只保存测试级别摘要，因此 History 可以快速加载，不需要每次启动都解析所有原始文件。</p>
 <p>Results 和 Compare 需要画曲线时，才在后台加载对应 JSONL。大文件不会在 SwiftUI <code>body</code> 中同步解析，避免窗口重绘时反复读盘。</p>
 <h3 id="6-6-Complete、Partial-与-Unavailable">6.6 Complete、Partial 与 Unavailable</h3>
 <p>原始数据有三种状态：</p>
 <ul>
-<li><strong>Complete</strong>：文件存在、可读取、行数与记录匹配且没有坏行；</li>
-<li><strong>Partial</strong>：存在截断、坏行、重复/缺失行或写盘中断；</li>
-<li><strong>Unavailable</strong>：文件不存在或无法读取。</li>
+<li><strong>Complete</strong>：文件可读，行数与摘要里的样本数一致，未发现坏行；</li>
+<li><strong>Partial</strong>：写入中断、存在坏行，或行数对不上；</li>
+<li><strong>Unavailable</strong>：没有文件或读取失败。</li>
 </ul>
-<p>加载器返回的不只是 <code>[TelemetrySample]</code>，还包括诊断信息：</p>
-<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">ArchiveLoadResult</span> {</span><br><span class="line">    <span class="keyword">let</span> samples: [<span class="type">TelemetrySample</span>]</span><br><span class="line">    <span class="keyword">let</span> totalLines: <span class="type">Int</span></span><br><span class="line">    <span class="keyword">let</span> malformedLines: <span class="type">Int</span></span><br><span class="line">    <span class="keyword">let</span> fileExists: <span class="type">Bool</span></span><br><span class="line">    <span class="keyword">let</span> readError: <span class="type">String</span>?</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>加载时将数据库保存的状态与磁盘实际情况交叉核验。即使记录曾标为 Complete，只要文件随后被删除或损坏，当前有效状态也应降为 Partial 或 Unavailable。</p>
-<p>可比性判断必须使用核验后的数据状态，避免界面同时给出 Highly Comparable 与原始文件损坏两种相互矛盾的提示。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/SampleArchive.swift#L14-L40">加载器</a>还返回这些诊断信息。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">ArchiveLoadResult</span> {</span><br><span class="line">    <span class="keyword">let</span> samples: [<span class="type">TelemetrySample</span>]</span><br><span class="line">    <span class="keyword">let</span> totalLines: <span class="type">Int</span></span><br><span class="line">    <span class="keyword">let</span> malformedLines: <span class="type">Int</span></span><br><span class="line">    <span class="keyword">let</span> fileExists: <span class="type">Bool</span></span><br><span class="line">    <span class="keyword">let</span> readError: <span class="type">String</span>?</span><br><span class="line">    <span class="keyword">let</span> isFileBacked: <span class="type">Bool</span></span><br><span class="line">    <span class="comment">// 省略 effectiveRawStatus 方法</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>比如一份标成 Complete 的记录，后来多复制了一行，行数对不上，打开时就降到 Partial。要是漏写一条，又把另一条完整地写了两遍，行数正好对上，每行也都能解码，这项检查就发现不了。</p>
+<p>这项检查只用于原来标成 Complete 的文件归档。旧版内嵌数据仍沿用已存的状态。</p>
 <h3 id="6-7-文件和数据库的一致性">6.7 文件和数据库的一致性</h3>
-<p>文件系统操作与 SwiftData 提交无法天然组成原子事务。删除历史记录时，无论先删除文件还是先删除数据库对象，后续步骤失败都可能破坏两者的一致性。</p>
-<p>最终使用 staging 思路：</p>
-<ol>
-<li>把 Run 目录移动到临时 Trash；</li>
-<li>删除 SwiftData 对象；</li>
-<li>调用 <code>modelContext.save()</code>；</li>
-<li>成功后永久删除 Trash；</li>
-<li>失败则 rollback，并把目录恢复到原位置。</li>
-</ol>
-<p>重命名失败时同样恢复旧名称。保存失败产生的 pending insert 则显式 rollback，避免后续无关的 <code>save()</code> 再次提交该对象，形成“幽灵记录”。</p>
+<p>在 History 里删一条记录，得连它的 JSONL 一起删。先把文件删了，万一 SwiftData 提交失败，History 里就会剩一条点开却没有曲线的记录。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Views/SecondaryViews.swift#L620-L634">删除时</a>，我先把这次测试的目录移进应用自己的 <code>Trash</code>，再删除 SwiftData 对象，调用 <code>modelContext.save()</code>。成功了才清掉暂存的目录。提交失败就回滚，再尝试把目录移回原处。重命名失败也要恢复旧名称，并把错误显示出来。</p>
 <h3 id="6-8-History-与-Compare">6.8 History 与 Compare</h3>
 <p>History 管理记录的打开、重命名与删除，Results 展示单轮测量过程，Compare 则先判断测试条件与数据质量是否支持比较，再呈现差异。</p>
 <p>Compare 页面分成三层：</p>
@@ -549,9 +491,9 @@
 <li>配置、设备和环境字段对照；</li>
 <li>时间曲线和摘要差异。</li>
 </ol>
-<p>曲线在后台加载，并采用磁盘诊断后的 effective raw status。原始数据 unavailable 时，持久化摘要仍可用于有限比较，但界面不生成缺乏原始样本支持的曲线。</p>
+<p>Compare 在后台读完文件，用刚核对过的归档状态判断可比性。文件读不到，还能对照两份摘要，曲线就没法画了。</p>
 <h3 id="6-9-测试可比性的判定条件">6.9 测试可比性的判定条件</h3>
-<p>两轮测试设备相同，并不等于结果可比。<code>CompareAnalyzer</code> 会检查：</p>
+<p><code>CompareAnalyzer</code> 会逐项检查两次测试的条件。</p>
 <ul>
 <li>是否是同一条记录；</li>
 <li>设备型号和芯片是否一致；</li>
@@ -559,101 +501,70 @@
 <li>CPU 核心目标、线程数和 GPU 强度是否一致；</li>
 <li>Baseline、Loading、Cooldown 和采样间隔是否一致；</li>
 <li>AC/Battery、Low Power Mode 是否相同；</li>
-<li>测试期间是否发生电源切换；</li>
-<li>环境温度差是否过大；</li>
-<li>App、TelemetryCore 和 analysis version 是否一致；</li>
+<li>首尾样本的电源和低电量模式有没有变化；</li>
+<li>有没有记录室温，差值是否超过 2 °C；</li>
+<li>macOS、App、TelemetryCore 和分析版本是否一致；</li>
 <li>样本数量、覆盖率和归档完整性是否足够。</li>
 </ul>
 <p>最终结论分为：</p>
 <ul>
 <li><code>Highly Comparable</code> / 可直接比较；</li>
 <li><code>Comparable with Warnings</code> / 可以看，但必须注意差异；</li>
-<li><code>Invalid</code> / 不应该生成误导性差值。</li>
+<li><code>Invalid Comparison</code> / 不显示差值，例如拿同一条记录与自己比，或其中一轮的覆盖率为零。</li>
 </ul>
-<p>当配置或数据质量不足以支持比较时，省略差值比输出缺乏解释条件的百分比更符合测量工具的职责。</p>
-<h2 id="7-关键缺陷及其修复机制">7. 关键缺陷及其修复机制</h2>
-<p>开发中较重要的缺陷集中在快速停止、长期运行、磁盘异常和旧 SDK 编译等条件下。一次正常启动并完成的测试，只能验证其中有限的一条执行路径。</p>
+<h2 id="7-快速停止、重新启动和写盘失败">7. 快速停止、重新启动和写盘失败</h2>
 <h3 id="7-1-Metal-输出缓冲区越界">7.1 Metal 输出缓冲区越界</h3>
-<p><strong>现象</strong>：GPU workload 运行时可能出现 Metal validation error、command buffer failure，严重时应用不稳定。</p>
-<p><strong>根因</strong>：最初只为 16 个 <code>float4</code> 分配了输出 buffer，却 dispatch 了 1024 个线程。shader 中每个线程都会执行：</p>
+<p>最初我只给 16 个 <code>float4</code> 分配了输出 buffer，却 dispatch 了 1024 个线程。回头看第 4 节的 shader，读输入用的是 <code>input[id % 16]</code>，写输出可没有这个取模。</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">output[id] = c;</span><br></pre></td></tr></tbody></table></figure>
-<p>当 <code>id</code> 大于 15 时就是越界写。</p>
-<p>Swift 侧成功创建对象并提交命令，不能证明 GPU 执行阶段没有越界。未启用验证时，这一问题还可能表现为偶发 command buffer error，而非稳定复现的崩溃。</p>
-<p><strong>最终修复</strong>：输出 buffer 大小严格由 dispatch element count 派生，并检查 command buffer 状态：</p>
-<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> elementCount <span class="operator">=</span> <span class="number">1024</span></span><br><span class="line"><span class="keyword">let</span> bufferSize <span class="operator">=</span> elementCount <span class="operator">*</span> <span class="type">MemoryLayout</span>&lt;<span class="type">SIMD4</span>&lt;<span class="type">Float</span>&gt;&gt;.stride</span><br></pre></td></tr></tbody></table></figure>
-<p>同时把 grid size 收敛到单一常量，避免 Swift 与 shader 两边各自硬编码。</p>
-<p>buffer 容量与 dispatch 数量应由同一尺寸定义派生，避免两端独立维护常量后发生偏离。</p>
+<p>所以从 <code>id == 16</code> 起就越界了。Swift 端提交命令时可以一切正常，轮到 GPU 执行，才冒出 Metal validation error。关掉验证，有时只能看到偶发的 command buffer error。</p>
+<p>一个 <code>float4</code> 占 16 字节，原先分了 256 字节，实际需要 16 KiB。后来我让 buffer 长度和 grid 宽度都取自同一个 <code>elementCount</code>，命令结束后再查 <code>cmdBuf.status</code>。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">let</span> elementCount <span class="operator">=</span> <span class="number">1024</span></span><br><span class="line"><span class="comment">// prepare() 中分配缓冲区</span></span><br><span class="line"><span class="keyword">let</span> bufSize <span class="operator">=</span> <span class="keyword">Self</span>.elementCount <span class="operator">*</span> <span class="type">MemoryLayout</span>&lt;<span class="type">SIMD4</span>&lt;<span class="type">Float</span>&gt;&gt;.stride</span><br><span class="line"><span class="comment">// gpuLoop() 中提交计算</span></span><br><span class="line"><span class="keyword">let</span> gridSize <span class="operator">=</span> <span class="type">MTLSize</span>(width: <span class="keyword">Self</span>.elementCount, height: <span class="number">1</span>, depth: <span class="number">1</span>)</span><br></pre></td></tr></tbody></table></figure>
 <h3 id="7-2-GPU-Stop-Start-竞争">7.2 GPU Stop / Start 竞争</h3>
-<p><strong>现象</strong>：Stop 后快速重新 Start，旧循环可能继续提交 command buffer，新循环同时启动，导致两套 workload 重叠。</p>
-<p><strong>根因</strong>：<code>stop()</code> 很快把 <code>isRunning</code> 改成 false，但旧 dispatch loop 仍在等待最后一个 command buffer 完成。新的 <code>start()</code> 看到 false 后重新启动，并把共享 stop flag 重置。</p>
-<p>锁只能约束 Bool 的并发读写，不能证明旧循环已经退出；<code>DispatchWorkItem.cancel()</code> 也依赖循环主动检查取消状态。</p>
-<p><strong>最终修复</strong>：使用 generation token 和串行状态队列。每次 start 获取一个 generation，循环在每轮提交前验证自己仍然是当前 generation；stop 让旧 generation 失效，并等待 loop 确认退出。</p>
-<p>因此，Stop 的完成条件必须包含异步循环退出确认。仅修改运行标志就允许下一轮复用资源，无法保证生命周期交接安全。</p>
-<h3 id="7-3-Stop、Cancel-和-Discard-的双终态">7.3 Stop、Cancel 和 Discard 的双终态</h3>
-<p><strong>现象</strong>：用户点击 Stop 后，记录先进入 <code>.cancelled</code>，随后又被后台主任务改成 <code>.complete</code>；Monitor Only 的 Discard 也可能留下残缺记录。</p>
-<p><strong>根因</strong>：UI action 和采样任务都在做 finalization，没有唯一所有者。</p>
-<p><strong>最终修复</strong>：按钮只提交意图，主任务统一消费 <code>finishReason</code>，所有 workload cleanup、telemetry stop、archive flush 和 RunRecord 构造只执行一次。</p>
-<p>缺陷来自多个入口同时拥有终结权。将资源清理和记录生成统一交由主任务后，终态覆盖才有明确的控制边界。</p>
-<h3 id="7-4-遥测读取期间销毁-FFI-Handle">7.4 遥测读取期间销毁 FFI Handle</h3>
-<p><strong>现象</strong>：测试运行中快速 Stop，偶发野指针或崩溃。</p>
-<p><strong>根因</strong>：<code>TelemetryService</code> 虽然是 actor，但 <code>readSampleOnce()</code> 在等待后台队列结果时会 <code>await</code>。actor 在挂起期间是可重入的，<code>stopTelemetry()</code> 可能插入并执行 <code>destroy(handle)</code>，而后台 <code>wait_next</code> 仍在使用同一个裸指针。</p>
-<p><strong>最终修复</strong>：create、start、wait、stop 和 destroy 全部进入同一条串行 telemetry queue。stop/destroy 只能排在已经提交的 wait 后面，确保裸指针不会在使用期间释放。</p>
-<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">let</span> queue <span class="operator">=</span> <span class="type">DispatchQueue</span>(</span><br><span class="line">    label: <span class="string">"com.leecdiang.silemetry.telemetry"</span></span><br><span class="line">)</span><br></pre></td></tr></tbody></table></figure>
-<p>actor 在 <code>await</code> 处允许重入，其隔离机制不能自动保护外部裸指针跨挂起点的使用期。FFI handle 的创建、使用与销毁仍需要独立的串行生命周期约束。</p>
+<p>点 Stop，立刻再点 Start。旧循环还在等最后一个 command buffer 完成，<code>isRunning</code> 已经变成了 false。新的 <code>start()</code> 把共享的 stop flag 清掉，旧循环回来一看，又可以继续提交了。</p>
+<p>锁只能约束 Bool 的并发读写，不能证明旧循环已经退出。<code>DispatchWorkItem.cancel()</code> 也依赖循环主动检查取消状态。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/GPUWorkloadManager.swift#L87-L161">GPUWorkloadManager</a> 现在用锁保护启动状态，每次启动递增 <code>generation</code>。旧循环即便读到清零的 stop flag，也得核对自己是哪一代。<code>stop()</code> 通过 <code>DispatchGroup</code> 等待循环退出，最多等两秒，超时会记一条警告。</p>
+<h3 id="7-3-Stop-之后又变成-Complete">7.3 Stop 之后又变成 Complete</h3>
+<p>以前点 Stop，状态先变成 <code>.cancelled</code>，转眼又被 <code>.complete</code> 盖掉。Monitor Only 的 Discard 也可能留下残缺记录。</p>
+<p>现在看 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Views/TestView.swift#L247-L302">Monitor Only 的两个按钮</a>就能看出区别。点 Finish Recording 只设 <code>untilStoppedFlag</code>，正常跳出采样循环后走第 5 节的 <code>case nil</code>。点 Cancel，再确认 Discard，才走删除样本的分支。</p>
+<h3 id="7-4-等待遥测样本时，谁释放了句柄">7.4 等待遥测样本时，谁释放了句柄</h3>
+<p>测试还在跑，快速点 Stop，偶尔会崩。负责遥测的 <code>TelemetryService</code> 已经是 actor 了，问题出在 <code>readSampleOnce()</code> 的那个 <code>await</code>。</p>
+<ol>
+<li>Swift 把 Rust 句柄交给后台队列，队列里正阻塞在 <code>tb_telemetry_wait_next</code>。</li>
+<li><code>readSampleOnce()</code> 挂起，actor 可以处理下一个调用。</li>
+<li><code>stopTelemetry()</code> 进来，销毁了同一个句柄。后台那次等待还没返回。</li>
+</ol>
+<p>actor 在 <code>await</code> 处允许重入。要让这两次对裸指针的访问有个先后顺序，我把 create、start、wait、stop 和 destroy 都放进了同一条串行队列。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">let</span> queue <span class="operator">=</span> <span class="type">DispatchQueue</span>(label: <span class="string">"com.leecdiang.thermalbench.telemetry"</span>)</span><br></pre></td></tr></tbody></table></figure>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TelemetryService.swift#L277-L291"><code>stopTelemetry()</code></a> 先把 actor 里的 <code>handle</code> 清空，挡住新的读取，再把 stop 和 destroy 排到队尾。已经提交的 wait 得先返回或超时，连错误详情也在队列里读完，之后才能释放句柄。</p>
 <h3 id="7-5-第一条-Rust-样本被跳过">7.5 第一条 Rust 样本被跳过</h3>
-<p><strong>现象</strong>：每次启动都比预期少一条样本，并额外等待一个采样周期。</p>
-<p><strong>根因</strong>：Swift 的 <code>lastSeq</code> 从 0 开始，Rust 第一条样本也编号 0，而查询条件是：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sample.sequence_id &gt; after_sequence_id</span><br></pre></td></tr></tbody></table></figure>
-<p>于是第一条 <code>0 &gt; 0</code> 永远不成立。</p>
-<p><strong>最终修复</strong>：Rust 序列号从 1 开始，Swift 保持 <code>lastSeq = 0</code>。并增加测试锁定两端初始化约定。</p>
-<p>序列号的初始值属于跨语言协议的一部分。两端即使各自逻辑成立，只要初始约定不同，仍会稳定遗漏第一条样本，因此需要将其纳入协议测试。</p>
+<p>启动时还稳定地少一条样本，多等一个采样周期。Swift 的 <code>lastSeq</code> 从 0 开始，Rust 的第一条也编成了 0，<code>wait_next</code> 要求 <code>sequence_id &gt; after_sequence_id</code>，第一条就得满足 <code>0 &gt; 0</code>。</p>
+<p>后来 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/TelemetryCore/src/sampler.rs#L60-L63">Rust 从 1 编号</a>，Swift 继续从 0 等。</p>
 <h3 id="7-6-Sendable、裸指针与-unchecked-Sendable">7.6 <code>Sendable</code>、裸指针与 <code>@unchecked Sendable</code></h3>
-<p><strong>现象</strong>：Xcode 15.4 的严格并发检查提示：</p>
+<p>Xcode 15.4 的严格并发检查报过这个警告。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">capture of 'h' with non-Sendable type 'TBTelemetryHandle'</span><br><span class="line">in a @Sendable closure</span><br></pre></td></tr></tbody></table></figure>
 <p><code>TBTelemetryHandle</code> 本质是 <code>void *</code>，在 Swift 中是 <code>UnsafeMutableRawPointer</code>，默认不满足 <code>Sendable</code>。</p>
-<p><strong>第一次修复的问题</strong>：即使引入包装对象，如果先在闭包外写 <code>let h = box.raw</code>，闭包最终捕获的仍然是裸指针，警告不会消失。</p>
-<p><strong>最终修复</strong>：闭包直接捕获 <code>TelemetryHandleBox</code>，进入串行队列后再读取 <code>.raw</code>：</p>
+<p>第一次加了包装对象，警告没消失。闭包外面那句 <code>let h = box.raw</code> 已经把裸指针取出来了，闭包捕获的还是 <code>h</code>。</p>
+<p>后来改成让闭包捕获 <code>TelemetryHandleBox</code>，进串行队列后再读 <code>.raw</code>。</p>
 <figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">TelemetryHandleBox</span>: @unchecked <span class="title class_ inherited__">Sendable</span> {</span><br><span class="line">    <span class="keyword">let</span> raw: <span class="type">TBTelemetryHandle</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">init</span>(<span class="keyword">_</span> <span class="params">raw</span>: <span class="type">TBTelemetryHandle</span>) {</span><br><span class="line">        <span class="keyword">self</span>.raw <span class="operator">=</span> raw</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>这里使用 <code>@unchecked Sendable</code> 的安全前提非常具体：所有 FFI 访问都在同一个串行队列，stop/destroy 不会与 wait 并发。</p>
-<p><code>@unchecked Sendable</code> 的合理性建立在上述队列不变式上。标注本身不提供同步，也不能替代对指针访问范围和销毁时序的约束。</p>
+<p><code>@unchecked Sendable</code> 这几个字不会替我加锁。这里能这么写，靠的是 7.4 节那条串行队列。只要 wait 还没返回，destroy 就得等着。</p>
 <h3 id="7-7-SwiftData-保存失败后的幽灵记录">7.7 SwiftData 保存失败后的幽灵记录</h3>
-<p><strong>现象</strong>：保存失败后，当前页面看似没有记录，但后续某次 <code>modelContext.save()</code> 又把之前的对象写进 History。与此同时，关联的 JSONL 可能已经删除，形成一条无法打开的记录。</p>
-<p><strong>根因</strong>：SwiftData 的 insert 已经进入 ModelContext，只是提交失败。失败路径没有 rollback，pending 状态一直存在。</p>
-<p><strong>最终修复</strong>：</p>
-<ul>
-<li>保存失败时显式 rollback；</li>
-<li>pending run 的 Discard 同时回滚模型和处理样本文件；</li>
-<li>History 删除使用 staging/restore；</li>
-<li>重命名失败恢复旧值；</li>
-<li>任何数据库错误都向用户可见，不再 <code>try?</code> 静默吞掉。</li>
-</ul>
-<p>提交失败并不意味着 ModelContext 自动恢复到插入前的状态；失败路径需要显式处理 pending 对象及其关联文件。</p>
+<p>保存失败后，当前页面没有这条记录，后来一次不相关的 <code>modelContext.save()</code> 却又把它存进了 History。更糟的是，对应的 JSONL 可能已经删了。</p>
+<p>第一次 <code>insert</code> 的对象还留在 ModelContext 里。现在 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Views/TestView.swift#L358-L407">persistRun</a> 一旦保存失败，马上调用 <code>rollback()</code>，界面另用 <code>pendingRun</code> 把记录留着，等用户处理。</p>
+<p>点 Retry 就重新 <code>insert</code>，再试一次。也可以先用 Export Raw Data 把 JSONL 另存一份。等到点 Discard，数据库早就回滚过了，这时只要删掉样本文件、清空 <code>pendingRun</code> 就行。</p>
 <h3 id="7-8-JSONL-写盘失败导致摘要与曲线不一致">7.8 JSONL 写盘失败导致摘要与曲线不一致</h3>
-<p><strong>现象</strong>：磁盘满、权限异常或 I/O 失败时，RunAccumulator 仍然继续统计后续样本，因此 Summary 看起来完整；但 JSONL 只保存了前半段，曲线是不完整的。</p>
-<p><strong>根因</strong>：摘要和归档是两条并行数据路径，早期只关注摘要，没有把 archive failure 提升为测试数据状态。</p>
-<p><strong>最终修复</strong>：</p>
-<ul>
-<li><code>SampleArchive.append</code> 改为 <code>throws</code>；</li>
-<li>只有写入成功才清空 buffer；</li>
-<li>写入失败设置 <code>archiveUnhealthy</code> 和错误信息；</li>
-<li>RunRecord 保存 <code>complete / partial / unavailable</code>；</li>
-<li>Results 和 Compare 读取磁盘后再次核验；</li>
-<li>用户能看到“摘要完整但原始曲线不完整”的明确提示。</li>
-</ul>
-<p>摘要完整性与归档完整性分别描述两条数据路径，必须独立记录。只有同时呈现这两种状态，使用者才能判断结果能否由原始样本复核。</p>
+<p>假设磁盘满了，<code>SampleArchive.append</code> 抛出错误。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBench/Services/TestCoordinator.swift#L271-L292">flushArchive</a> 会把没写成的那批留在缓冲里，记下错误，置位 <code>archiveUnhealthy</code>。界面上这时就能看到 <code>Raw sample archive incomplete</code>。</p>
+<p>要是后面的样本也一直往缓冲里塞，磁盘没写成，内存倒越占越多。所以第 6 节的 <code>record</code> 继续更新统计量，遇到这个标志就不再追加样本。收尾时还会试着把原来那一批写完，写成功才清空缓冲。</p>
+<p>即使最后这次写成了，中间没进缓冲的样本也补不回来。只要这轮出过写入错误，收尾时文件有数据就记 <code>partial</code>，没有就记 <code>unavailable</code>。这条记录的摘要可以是全程的，Results 和 Compare 画出来的曲线却可能短一截。</p>
 <h2 id="8-构建、测试与发布验证">8. 构建、测试与发布验证</h2>
 <h3 id="8-1-SwiftUI-页面与实时图表">8.1 SwiftUI 页面与实时图表</h3>
-<p>实时图表使用 Swift Charts。测试中只渲染有限环形缓冲，避免长期运行后 View 持有无限样本。Results 按 Summary、Thermal、Power、Frequency、Cores、Timeline 和 Quality 组织。</p>
-<p>布局使用 adaptive grid 和 <code>ViewThatFits</code>，避免窗口缩小时三个固定列把文字挤到重叠。状态胶囊、设备摘要和电池图标也都根据真实状态渲染，而不是依赖固定宽度和硬编码设备信息。</p>
-<p>Thermal State 与温度曲线被明确区分：前者是系统级离散状态，后者是传感器数值。一次测试如果全程 Nominal，就显示简洁结论，而不是绘制一条占据大量空间的水平线。</p>
+<p>实时曲线用 Swift Charts，画的是第 6 节那 7200 条以内的样本。Results 按 Summary、Thermal、Power、Frequency、Cores、Timeline 和 Quality 组织。</p>
+<p>温度可以一直变，系统的 Thermal State 却可能从头到尾都是 Nominal。碰到这种情况，写一行“全程 Nominal”就够了，没必要再占一块地方画条水平线。</p>
 <h3 id="8-2-动态设备识别与历史快照">8.2 动态设备识别与历史快照</h3>
 <p>Home 页显示的设备摘要来自 <code>DeviceProfile.current</code>，例如：</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Apple M4 · 10 cores (4P + 6E) · 24 GB</span><br></pre></td></tr></tbody></table></figure>
-<p>但 RunRecord 使用的是测试开始时的快照，而不是页面打开时重新读取。这样 History 和 Compare 中的设备信息具备可追溯性。</p>
-<p>旧记录缺少字段时显示 Unknown，不用当前设备回填，也不猜测 GPU core count。</p>
+<p>旧记录的设备信息缺了就显示 Unknown。要是拿我现在这台 Mac 的配置去补，几年后换了机器再翻 History，连当初在哪台机器上跑的都说不清了。</p>
 <h3 id="8-3-小窗口和状态展示">8.3 小窗口和状态展示</h3>
-<p>macOS 应用不能假设用户始终最大化窗口。开发中出现过状态胶囊换行、结果选择器覆盖 Done 按钮、指标卡在窄窗口挤压等问题。</p>
-<p>最终采用：</p>
+<p>开发中出现过状态胶囊换行、结果选择器覆盖 Done 按钮、指标卡在窄窗口挤压等问题。后来用了 <code>ViewThatFits</code>，按窗口宽度分别处理。</p>
 <ul>
 <li><code>lineLimit(1)</code> 和 <code>fixedSize</code> 保证状态标签不折行；</li>
 <li>Done 放进 toolbar；</li>
@@ -661,7 +572,6 @@
 <li>指标区使用 adaptive grid；</li>
 <li>异步文件加载显示 <code>ProgressView</code>。</li>
 </ul>
-<p>这些调整针对窄窗口下实际出现的遮挡、折行和挤压，使状态与操作在不同窗口尺寸下仍可辨识。</p>
 <h3 id="8-4-Swift、Rust、C、Metal-混合构建">8.4 Swift、Rust、C、Metal 混合构建</h3>
 <p><code>build_app.sh</code> 负责完整构建：</p>
 <ol>
@@ -686,7 +596,6 @@
 <li>SwiftData <code>@Model</code> 被错误地跨 actor 返回。</li>
 </ul>
 <p>最后一轮修复把测试套件整体放到 <code>@MainActor</code>，让 <code>RunRecord</code> 不再跨隔离边界；Telemetry handle 改为捕获 Sendable wrapper；CI 同款编译参数下 Swift warning 清零。</p>
-<p>CI 工具链也是项目需要支持的构建环境。本地较新工具链编译通过，不能替代对最低支持工具链的验证。</p>
 <h3 id="8-6-Swift-5-与-Swift-6-严格并发检查">8.6 Swift 5 与 Swift 6 严格并发检查</h3>
 <p>项目为了兼容 Xcode 15.4 仍使用 Swift 5 language mode，但尽量按 Swift 6 的并发规则写代码。</p>
 <p>这意味着：</p>
@@ -697,22 +606,20 @@
 <li>资源清理不依赖 actor “看起来是串行的”；</li>
 <li>在 CI 中把 concurrency warning 当作未来 error 处理。</li>
 </ul>
-<p>本地与 CI 最终均消除了 Swift 编译警告。这些修复没有扩展功能范围，但提前处理了迁移 Swift 6 时已知的并发约束问题。</p>
 <h3 id="8-7-70-项测试与-GitHub-Actions">8.7 70 项测试与 GitHub Actions</h3>
-<p>测试套件覆盖的重点不是 UI 快照，而是数据和状态语义：</p>
+<p>测试套件里我最关心这几项。</p>
 <ul>
 <li>Hottest 字段是否用于 peak；</li>
 <li>Optional 是否保持 unavailable；</li>
 <li>Compare 的三档判定；</li>
 <li>同一记录是否禁止比较；</li>
 <li>long-run accumulator 是否保留早期峰值；</li>
-<li>JSONL 的 malformed / missing / duplicate 行处理；</li>
+<li>JSONL 坏行、缺行和多出重复行时的处理；</li>
 <li>Stop、Discard 和 partial failure 终结；</li>
 <li>DeviceProfile 和 RunRecord 编解码；</li>
 <li>文件 staging 与恢复。</li>
 </ul>
-<p>最终测试结果为 70/70，CI #15 在 Xcode 15.4 / macOS 14 环境全绿。</p>
-<p>测试框架目前仍是轻量自定义 runner，而不是标准 SwiftPM <code>testTarget</code>。这不是最理想的终局，但对 v0.2.1 来说已经能覆盖核心回归，标准测试 target 可以在后续独立重构。</p>
+<p>v0.2.1 用的是自写的轻量测试程序，<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/Docs/Releases/v0.2.1-release-notes.md">70/70 项通过</a>。CI #15 用 Xcode 15.4，在 macOS 14 运行，也通过了。当时还没迁移到 SwiftPM 的 <code>testTarget</code>。</p>
 <h3 id="8-8-DMG、ZIP、SHA256-与-Release">8.8 DMG、ZIP、SHA256 与 Release</h3>
 <p>发布产物包括：</p>
 <ul>
@@ -721,105 +628,35 @@
 <li><code>Silemetry-v0.2.1-SHA256SUMS.txt</code>。</li>
 </ul>
 <p>DMG 是标准拖拽安装布局，ZIP 方便直接解压，SHA256 用于校验文件完整性。</p>
-<p>发布前从最终 DMG 安装，而不是直接运行 build 目录里的 App，并完成：</p>
-<ul>
-<li>Quick Check；</li>
-<li>GPU Only；</li>
-<li>CPU + GPU Combined；</li>
-<li>Monitor Only；</li>
-<li>Stop and Save；</li>
-<li>重启后 History 恢复；</li>
-<li>两条有效记录 Compare；</li>
-<li>删除记录并确认样本目录同步清理。</li>
-</ul>
-<p>最终 DMG 的验收通过以后才创建 tag 和 Release。构建、CI 与真实传感器、安装包验证各检查不同环节，不能彼此代替。</p>
-<h2 id="9-数据可信度与工程边界">9. 数据可信度与工程边界</h2>
-<h3 id="9-1-数据可信度审查">9.1 数据可信度审查</h3>
-<p>开发前半段主要扩展功能，包括动态设备识别、GPU workload、自定义测试、History 与 Compare；后半段的工作重心则转向数据可信度和异常路径。</p>
-<p>对测量工具而言，未被察觉的口径错误尤其难以接受。页面缺失容易暴露，峰值被系统性低估却可能长期影响使用者的判断。</p>
-<p>后续审查因此优先沿以下问题展开：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">采集是否真实 → 缺失是否诚实 → 存储是否完整 → 比较是否有条件 → 错误是否可见</span><br></pre></td></tr></tbody></table></figure>
-<h3 id="9-2-异常路径的状态组合">9.2 异常路径的状态组合</h3>
-<p>启动、采样、结束与保存构成最先验证通过的正常流程。</p>
-<p>但资源和数据的一致性更多是在以下条件下受到考验：</p>
-<ul>
-<li>Stop 时后台 wait 还没有返回；</li>
-<li>GPU command buffer 正在执行时又重新 Start；</li>
-<li>JSONL 写入失败，但 accumulator 仍有数据；</li>
-<li>SwiftData save 失败，ModelContext 里还有 pending insert；</li>
-<li>文件已经移动，数据库事务却回滚；</li>
-<li>Monitor Only 偶发读取失败，但下一次采样又成功；</li>
-<li>两条记录摘要可比，原始曲线却只有一条完整。</li>
-</ul>
-<p>这些异常还可能叠加，例如用户 Stop 时恰逢写盘失败。测试需要覆盖关键状态组合，单独验证每一种错误仍不足以约束组合后的行为。</p>
-<h3 id="9-3-测量结果的解释条件">9.3 测量结果的解释条件</h3>
-<p>测量工具应直接呈现未知、缺失和不完整状态，使结果的证据边界可见。</p>
-<ul>
-<li>没测到就是 <code>nil</code>，不是 0；</li>
-<li>文件坏了就是 Partial，不是 Complete；</li>
-<li>环境不同就给 warning，不是假装 Highly Comparable；</li>
-<li>QoS 只是调度倾向，就不能写成 P-Core 硬绑定；</li>
-<li>IOReport 存在兼容性风险，就应该在局限里写清楚。</li>
-</ul>
-<p>当数值缺乏完整解释条件时，结果页需要说明缺失的条件，以及它们对结论的影响。</p>
-<h3 id="9-4-跨语言接口的协议与生命周期">9.4 跨语言接口的协议与生命周期</h3>
-<p>跨语言工程中，较难排查的问题往往来自接口两端没有共享同一组约定：</p>
-<ul>
-<li>Rust 与 Swift 对序列号起点的约定；</li>
-<li>C ABI 结构体的 Optional 语义；</li>
-<li>Swift closure 捕获裸指针的 Sendable 规则；</li>
-<li>GPU buffer 与 dispatch grid 的元素数量；</li>
-<li>actor 生命周期与 FFI handle 生命周期；</li>
-<li>数据库对象和文件目录之间的事务关系。</li>
-</ul>
-<p>每条边界都需要明确约定的定义方和维护责任，并尽可能以测试固定下来，避免协议只存在于注释或开发者的默认理解中。</p>
-<h3 id="9-5-AI-Agent-在项目中的作用与局限">9.5 AI Agent 在项目中的作用与局限</h3>
-<p>Silemetry 的开发大量借助了 AI Agent：从 SwiftUI 页面、Rust FFI、测试补全，到多轮代码审查、CI 排障和发布流程。</p>
-<p>审查中，Agent 能沿数据从采集到展示的链路反复追踪：</p>
+<p>我从<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/Docs/Releases/v0.2.1-validation.md">最后打出来的 DMG</a> 安装，再试 Quick Check、GPU Only、CPU + GPU Combined 和 Monitor Only。GPU Only 和 Combined 都中途点了 Stop and Save，重启后再去 History 找这两条记录。</p>
+<p>Compare 还给出过一次 <code>Comparable with Warnings</code>。一条是 Monitor Only，一条是自定义负载，模式不同，两轮的室温也都没填。</p>
+<p>删除记录后清理样本目录，另有一条<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Silemetry-mac/blob/v0.2.1/ThermalBenchTests/ThermalBenchTestSuite.swift#L598-L615">针对文件路径和 UUID 目录的测试</a>。</p>
+<p>这些安装包检查做完，才创建 tag 和 Release。</p>
+<h2 id="9-代码审查和实机验收">9. 代码审查和实机验收</h2>
+<p>做 Silemetry 这一周，我用 AI Agent 写 SwiftUI 页面、接 Rust FFI、补测试，后来查 CI 报错和发版也用到了它。起初忙着加设备识别、GPU 负载、自定义测试、History 和 Compare，后面花在审查上的时间多了起来。</p>
+<p>审查时，Agent 可以跟着一条记录一路查下去。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">采样 → 状态机 → 存储 → Results → History → Compare → 删除</span><br></pre></td></tr></tbody></table></figure>
-<p>多轮审查逐步发现了 GPU buffer 越界、双终态、长测试摘要丢失、数据库幽灵记录、FFI use-after-free 和严格并发警告。</p>
-<p>但 Agent 也有很清楚的局限：</p>
+<p>开头丢掉的最高温和 History 里的幽灵记录，都是几轮审查里查出来的。可让它消掉一个 <code>Sendable</code> 警告，改完我还得看一眼，闭包里最后拿到的是 box，还是从 box 取出来的裸指针。</p>
+<p>它也容易盯住正常路径，漏看几件事撞到一起的情况。比如我点 Stop 的时候，最后一批 JSONL 正好没写进去，History 里该留下什么？</p>
+<p>测量口径得我自己定，传感器和安装包也得拿到真实的 Mac 上验收。</p>
+<h3 id="v0-2-1-还有哪些局限">v0.2.1 还有哪些局限</h3>
 <ul>
-<li>它可能修复一个局部 warning，却没有真正理解闭包捕获的是 box 还是裸指针；</li>
-<li>它容易关注正常路径，忽略失败后的资源状态；</li>
-<li>它无法替代真实 Mac 上的传感器和安装包验收；</li>
-<li>跨语言约定仍需要人来确认“哪一边才是事实来源”。</li>
+<li>只提供 Apple Silicon 的 arm64 版本，做了 ad-hoc 签名，还没做 Developer ID 签名和公证。</li>
+<li>IOReport 在别的机型和系统上能读到哪些指标，我还得找更多机器试。GPU 核心数缺少可靠来源，先留空。</li>
+<li>Compare 主要做条件一致性和描述性差异，没有统计显著性分析。</li>
+<li>超长曲线还可以做分层降采样，完整的测试报告也想做成能导出的。测试套件后续再迁到 XCTest / SwiftPM。</li>
 </ul>
-<p>AI 提高了实现和审查效率，但测量目标、数据口径及最终验收仍需由我判断，尤其是自动检查无法覆盖的真实设备行为。</p>
-<h3 id="9-6-当前局限与后续计划">9.6 当前局限与后续计划</h3>
-<p>当前版本仍有明确局限：</p>
-<ul>
-<li>目前是 ad-hoc 签名，尚未完成 Developer ID notarization；</li>
-<li>只面向 Apple Silicon / arm64；</li>
-<li>IOReport 相关接口可能随系统版本变化；</li>
-<li>GPU 核心数没有可靠公开读取方式，当前不猜；</li>
-<li>Compare 主要做条件一致性和描述性差异，没有统计显著性分析；</li>
-<li>超长曲线虽然后台加载，但未来仍可增加分层降采样；</li>
-<li>测试套件尚未迁移为标准 SwiftPM <code>testTarget</code>。</li>
-</ul>
-<p>后续更有价值的方向包括：</p>
-<ul>
-<li>Developer ID 签名与 notarization；</li>
-<li>温升速率和降频点自动检测；</li>
-<li>更明确的稳态区间识别；</li>
-<li>可导出的完整测试报告；</li>
-<li>更多不同 Apple Silicon 机型的兼容性验证；</li>
-<li>标准 XCTest / SwiftPM 测试集成。</li>
-</ul>
-<p>v0.2.1 的工作重点是明确记录数据来源、完整性和比较条件。上述能力将在此基础上逐项补充，而不会改变现有结果的解释范围。</p>
-<h3 id="9-7-项目地址和下载方式">9.7 项目地址和下载方式</h3>
+<p>至于我一开始想知道的“第几分钟降频”，现在还得自己对着曲线看。我想把温升速率、稳态区间和降频点的检测也加进去。</p>
+<h3 id="项目地址和下载方式">项目地址和下载方式</h3>
 <div style="display: flex; justify-content: center; gap: 16px; margin: 24px 0;">
   <a class="glass-pill" href="https://github.com/leecdiang/Silemetry-mac" target="_blank"><i class="fab fa-github"></i> 项目仓库</a>
-  <a class="glass-pill" href="https://github.com/leecdiang/Silemetry-mac/releases/latest" target="_blank"><i class="fab fa-apple"></i> 下载 Releases</a>
+  <a class="glass-pill" href="https://github.com/leecdiang/Silemetry-mac/releases/tag/v0.2.1" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> 下载 v0.2.1</a>
 </div>
 <ul>
-<li>推荐文件：<code>Silemetry-v0.2.1-arm64.dmg</code></li>
+<li>对应文件：<code>Silemetry-v0.2.1-arm64.dmg</code></li>
 <li>平台要求：Apple Silicon Mac，macOS 14.0+</li>
 <li>仓库内容：源码、测试、构建脚本、发布说明和验收记录</li>
 </ul>
-<div class="note default"><p>最初的问题是 MacBook Air 在持续负载下如何降频。一周开发后，更大一部分精力用于确认测量链路的失败行为：数据未读到、文件未写完或任务尚未退出时，应用能否准确呈现结果的实际状态。</p>
-<p>后续版本会继续检查这些边界，再扩展测量与分析能力。</p>
-</div>
 
     </div>
 

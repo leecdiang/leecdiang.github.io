@@ -31,7 +31,7 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 11, "axes.titlesize": 14,
     "axes.labelsize": 12, "axes.labelcolor": NAVY, "text.color": NAVY,
     "xtick.color": NAVY, "ytick.color": NAVY, "axes.edgecolor": GRID,
-    "svg.fonttype": "none", "pdf.fonttype": 42, "axes.titleweight": "medium",
+    "svg.fonttype": "none", "svg.hashsalt": "inference", "pdf.fonttype": 42, "axes.titleweight": "medium",
     "axes.spines.top": False, "axes.spines.right": False,
 })
 manifest = []
@@ -64,6 +64,7 @@ def save(fig, stem, description, provenance="Analytical illustration, not a benc
         s = s.replace('href="#' + old + '"', 'href="#' + stem + "-" + old + '"')
     s = s.replace("<svg ", '<svg role="img" aria-label="' + description + '" ', 1)
     s = re.sub(r">\s+<", "><", s)
+    s = re.sub(r" +\n", "\n", s)
     (SVG / (stem + ".svg")).write_text(s, encoding="utf-8")
     manifest.append({"id": stem, "description": description,
                      "type": "analytical" if "Analytical" in provenance else "schematic",
@@ -97,17 +98,17 @@ def arrow(ax, start, end, color=GREY, style="-|>", rad=0):
 fig,ax=plt.subplots(figsize=(11.6,6.0))
 ax.set(xlim=(0,11.6),ylim=(0,6));ax.axis("off")
 ax.text(.2,5.65,"A request: known prompt tokens, then dependent output tokens",fontsize=15)
-node(ax,(.3,3.85),2.1,1.0,"Chat template","text + roles + tool schema")
-node(ax,(3.0,3.85),2.1,1.0,"Tokenizer","a sequence of token IDs")
+node(ax,(.3,3.85),2.1,1.0,"Chat template","text, roles, tool specs")
+node(ax,(3.0,3.85),2.1,1.0,"Tokenizer","token IDs")
 node(ax,(5.7,3.85),2.5,1.0,"Prefill","all prompt positions")
 node(ax,(8.8,3.85),2.3,1.0,"First token","sample from final logits",GREEN)
 for a,b in [((2.4,4.35),(3,4.35)),((5.1,4.35),(5.7,4.35)),((8.2,4.35),(8.8,4.35))]:
     arrow(ax,a,b)
-node(ax,(5.7,1.5),2.5,1.15,"Decode one token","query cached K/V; run FFN")
+node(ax,(5.7,1.5),2.5,1.15,"Decode one token","read K/V and run FFN")
 node(ax,(8.8,1.5),2.3,1.15,"Next token","sample / check stop",GREEN)
 node(ax,(2.5,1.5),2.3,1.15,"KV cache","per layer, per sequence",AMBER)
 arrow(ax,(6.95,3.85),(4.1,2.65),AMBER)
-ax.text(4.75,3.18,"store prompt K/V",fontsize=10,color=GREY,ha="center")
+ax.text(4.50,3.36,"store prompt K/V",fontsize=10,color=GREY,ha="center")
 arrow(ax,(9.95,3.85),(7.7,2.65))
 arrow(ax,(4.8,2.07),(5.7,2.07),AMBER,style="<->")
 arrow(ax,(8.2,2.07),(8.8,2.07))

@@ -4,7 +4,7 @@
 
 ## 运行
 
-从压缩包根目录执行（Python 3.10+，仅使用标准库）：
+从源码根目录执行（Python 3.10+，仅使用标准库）：
 
 ```bash
 python3 source/_posts/flow-control-from-pfc-to-backpressure/reproduce/generate_figures.py
@@ -26,6 +26,6 @@ GB/Gb 使用十进制，KiB = 1024 B。CSV 的零延迟只出现在 `H=R×T` 模
 
 ## 编辑与使用
 
-修改 `generate_figures.py` 后重新生成，不要手改输出 SVG。SVG 使用博客现有主题变量，适合通过 `visual_svg` 内联；单独作为没有主题 CSS 的外部图片打开，颜色未必符合预期。阅读时优先打开包根目录的 `preview.html`。
+修改 `generate_figures.py` 后重新生成，不要手改输出 SVG。SVG 使用博客现有主题变量，通过 `visual_svg` 内联。请在[博文](https://leecdiang.com/2026/11/05/flow-control-from-pfc-to-backpressure/)或本地博客预览中查看图表，单独打开 SVG 会缺少主题配色。
 
 `figure_manifest.json` 标出每幅图的标题、视口和示意/理论类别。图 4 与图 9 的曲线同时使用颜色、标签与线型；没有把文献的历史性能结果画成当前产品的性能结论。

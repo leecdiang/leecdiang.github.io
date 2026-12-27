@@ -38,7 +38,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -120,28 +120,28 @@
     <a class="register-row cat-list-item" href="/2026/06/28/ai-compute-interconnect-part1-communication-wall/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">智算互联（上）：训练吞吐与通信瓶颈</span>
     <time datetime="2026-06-28T22:39:30+08:00" aria-label="2026年06月28日">2026.06.28</time>
-    <span class="cat-list-desc" lang="zh-CN">多维并行改变消息尺寸、同步频率与依赖关系。本文联系 MFU、集合通信、网络拓扑和尾延迟，分析理论算力为何未必转化为有效训练吞吐。</span>
+    <span class="cat-list-desc" lang="zh-CN">32 台服务器共用 16 条上行链路，每台发 1 MiB 可能多花 21 µs。训练会慢多少，取决于这段通信能和多少反向计算重叠。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/06/28/ai-compute-interconnect-part2-reliability-rethink/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">智算互联（中）：RDMA 可靠性与拥塞控制</span>
     <time datetime="2026-06-28T22:39:00+08:00" aria-label="2026年06月28日">2026.06.28</time>
-    <span class="cat-list-desc" lang="zh-CN">区分 Fabric 容损、端到端可靠性与排序语义，分析 PFC、ECN、DCQCN 的职责，并比较 IRN、TTPoE 与 Ultra Ethernet 对恢复和拥塞控制的不同安排。</span>
+    <span class="cat-list-desc" lang="zh-CN">一条消息拆成四个包，丢了第 2 个。只补一个包，还是把后面两个也重发？答案和接收网卡怎样处理乱序包有关。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/06/28/ai-compute-interconnect-part3-smart-nic-chip/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">智算互联（下）：高性能网卡的芯片架构</span>
     <time datetime="2026-06-28T22:38:30+08:00" aria-label="2026年06月28日">2026.06.28</time>
-    <span class="cat-list-desc" lang="zh-CN">沿 RNIC 数据路径分析 PCIe、DMA、Transport 状态、NoC 与 SRAM 的吞吐约束，进一步讨论 112G/224G SerDes、FEC、软件栈和光互联的工程取舍。</span>
+    <span class="cat-list-desc" lang="zh-CN">一条 512 位宽、跑在 1 GHz 的总线，带得动 400G 网卡吗？从主机内存到网口，沿途要过 PCIe、DMA 和片上互联，传数据的同时还得查队列状态。</span>
   </a>
   
   
     <a class="register-row cat-list-item" href="/2026/03/18/silicon-roadmap/" itemprop="url">
     <span class="archive-copy" lang="zh-CN" itemprop="name">Intel IBOT 与 Arrow Lake Refresh 的软硬件优化</span>
     <time datetime="2026-03-18T12:00:00+08:00" aria-label="2026年03月18日">2026.03.18</time>
-    <span class="cat-list-desc" lang="zh-CN">围绕 Intel Binary Optimisation Tool（IBOT）与 Arrow Lake Refresh 的互连调整，分析二进制优化、数据供给和资源争用的关系，区分公开说明、机制推导与实测收益。</span>
+    <span class="cat-list-desc" lang="zh-CN">Core Ultra 200S Plus 的片间互连最多提频 900 MHz，部分游戏还能开启 IBOT。用两次链表访问，看看缩短一次访存的延迟和让两次访存重叠各能省下多少时间。</span>
   </a>
   
 

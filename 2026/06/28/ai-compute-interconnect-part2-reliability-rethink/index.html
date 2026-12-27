@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -48,16 +48,16 @@
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
   <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
-    <meta name="description" content="区分 Fabric 容损、端到端可靠性与排序语义，分析 PFC、ECN、DCQCN 的职责，并比较 IRN、TTPoE 与 Ultra Ethernet 对恢复和拥塞控制的不同安排。">
+    <meta name="description" content="一条消息拆成四个包，丢了第 2 个。只补一个包，还是把后面两个也重发？答案和接收网卡怎样处理乱序包有关。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="智算互联（中）：RDMA 可靠性与拥塞控制">
 <meta property="og:url" content="https://leecdiang.com/2026/06/28/ai-compute-interconnect-part2-reliability-rethink/">
 <meta property="og:site_name" content="Beyond the Clock">
-<meta property="og:description" content="区分 Fabric 容损、端到端可靠性与排序语义，分析 PFC、ECN、DCQCN 的职责，并比较 IRN、TTPoE 与 Ultra Ethernet 对恢复和拥塞控制的不同安排。">
+<meta property="og:description" content="一条消息拆成四个包，丢了第 2 个。只补一个包，还是把后面两个也重发？答案和接收网卡怎样处理乱序包有关。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://leecdiang.com/images/social/605cfc782183.png">
 <meta property="article:published_time" content="2026-06-28T14:39:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T10:03:52.865Z">
+<meta property="article:modified_time" content="2026-12-27T12:01:51.000Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="ECN">
 <meta property="article:tag" content="In-Network-Computing">
@@ -129,7 +129,7 @@
   <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
     
 
-  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81RDMA-%E7%9A%84%E6%89%A7%E8%A1%8C%E8%B7%AF%E5%BE%84%E4%B8%8E-RoCE-%E9%83%A8%E7%BD%B2%E5%9F%BA%E7%A1%80"><span class="toc-text">一、RDMA 的执行路径与 RoCE 部署基础</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%BB%E6%9C%BA%E5%8D%8F%E8%AE%AE%E6%A0%88%E7%9A%84%E5%8F%82%E4%B8%8E%E6%88%90%E6%9C%AC"><span class="toc-text">1. 主机协议栈的参与成本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-RoCEv2-%E6%8A%8A-RDMA-%E6%94%BE%E5%88%B0%E5%8F%AF%E8%B7%AF%E7%94%B1%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%B8%8A"><span class="toc-text">2. RoCEv2 把 RDMA 放到可路由以太网上</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81PFC%E3%80%81ECN-%E4%B8%8E-DCQCN-%E7%9A%84%E6%8E%A7%E5%88%B6%E8%81%8C%E8%B4%A3"><span class="toc-text">二、PFC、ECN 与 DCQCN 的控制职责</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-PFC-%E9%80%90%E8%B7%B3%E3%80%81%E6%8C%89%E4%BC%98%E5%85%88%E7%BA%A7%E6%9A%82%E5%81%9C"><span class="toc-text">1. PFC:逐跳、按优先级暂停</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-ECN-%E4%BA%A4%E6%8D%A2%E6%9C%BA%E6%A0%87%E8%AE%B0%E6%8B%A5%E5%A1%9E-%E8%80%8C%E4%B8%8D%E6%98%AF%E7%AB%8B%E5%88%BB%E4%B8%A2%E5%8C%85"><span class="toc-text">2. ECN:交换机标记拥塞,而不是立刻丢包</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-DCQCN-%E4%B8%BA-RoCEv2-%E8%AE%BE%E8%AE%A1%E7%9A%84%E7%AB%AF%E5%88%B0%E7%AB%AF%E9%80%9F%E7%8E%87%E6%8E%A7%E5%88%B6"><span class="toc-text">3. DCQCN:为 RoCEv2 设计的端到端速率控制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E4%B8%89%E8%80%85%E4%BD%9C%E7%94%A8%E5%9C%A8%E4%B8%8D%E5%90%8C%E6%97%B6%E9%97%B4%E5%B0%BA%E5%BA%A6"><span class="toc-text">4. 三者作用在不同时间尺度</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%80%90%E8%B7%B3%E6%9A%82%E5%81%9C%E7%9A%84%E7%B3%BB%E7%BB%9F%E6%80%A7%E4%BB%A3%E4%BB%B7"><span class="toc-text">三、逐跳暂停的系统性代价</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Head-of-Line-Blocking%EF%BC%9A%E5%85%B1%E4%BA%AB%E9%98%9F%E5%88%97%E7%9A%84%E8%BF%9E%E5%B8%A6%E9%98%BB%E5%A1%9E"><span class="toc-text">1. Head-of-Line Blocking：共享队列的连带阻塞</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%8D%E5%8E%8B%E4%BC%A0%E6%92%AD%E4%B8%8E-Congestion-Tree"><span class="toc-text">2. 反压传播与 Congestion Tree</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%BE%AA%E7%8E%AF%E7%BC%93%E5%86%B2%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%AD%BB%E9%94%81%E6%9D%A1%E4%BB%B6"><span class="toc-text">3. 循环缓冲依赖与死锁条件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Headroom-%E4%B8%8E%E6%9A%82%E5%81%9C%E5%93%8D%E5%BA%94%E6%9C%9F%E9%97%B4%E7%9A%84%E5%9C%A8%E9%80%94%E6%95%B0%E6%8D%AE"><span class="toc-text">4. Headroom 与暂停响应期间的在途数据</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81Fabric-%E5%AE%B9%E6%8D%9F%E3%80%81%E4%BC%A0%E8%BE%93%E5%8F%AF%E9%9D%A0%E6%80%A7%E4%B8%8E%E6%9C%89%E5%BA%8F%E8%AF%AD%E4%B9%89"><span class="toc-text">四、Fabric 容损、传输可靠性与有序语义</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Fabric-%E6%98%AF%E5%90%A6%E5%85%81%E8%AE%B8%E4%B8%A2%E5%8C%85"><span class="toc-text">1. Fabric 是否允许丢包</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%AB%AF%E5%88%B0%E7%AB%AF%E4%BC%A0%E8%BE%93%E6%98%AF%E5%90%A6%E5%8F%AF%E9%9D%A0"><span class="toc-text">2. 端到端传输是否可靠</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E6%98%AF%E5%90%A6%E5%BF%85%E9%A1%BB%E4%B8%A5%E6%A0%BC%E6%9C%89%E5%BA%8F"><span class="toc-text">3. 数据是否必须严格有序</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E9%80%89%E6%8B%A9%E6%80%A7%E9%87%8D%E4%BC%A0%E4%B8%8E%E7%AB%AF%E7%82%B9%E7%8A%B6%E6%80%81%E6%88%90%E6%9C%AC"><span class="toc-text">五、选择性重传与端点状态成本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81IRN%EF%BC%9A%E9%87%8D%E6%96%B0%E5%AE%A1%E8%A7%86-RoCE-%E5%AF%B9-PFC-%E7%9A%84%E4%BE%9D%E8%B5%96"><span class="toc-text">六、IRN：重新审视 RoCE 对 PFC 的依赖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81TTPoE%EF%BC%9A%E5%9E%82%E7%9B%B4%E6%95%B4%E5%90%88%E6%9D%A1%E4%BB%B6%E4%B8%8B%E7%9A%84%E4%BC%A0%E8%BE%93%E8%AE%BE%E8%AE%A1"><span class="toc-text">七、TTPoE：垂直整合条件下的传输设计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%B3%BB%E7%BB%9F%E6%8E%A7%E5%88%B6%E8%8C%83%E5%9B%B4%E4%B8%8E%E9%80%9A%E7%94%A8%E6%80%A7%E5%8F%96%E8%88%8D"><span class="toc-text">1. 系统控制范围与通用性取舍</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81Ultra-Ethernet-%E7%9A%84%E5%8D%8F%E5%90%8C%E4%BC%A0%E8%BE%93%E6%9E%B6%E6%9E%84"><span class="toc-text">八、Ultra Ethernet 的协同传输架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Packet-Spraying%EF%BC%9A%E5%8C%85%E7%BA%A7%E5%A4%9A%E8%B7%AF%E5%BE%84%E4%B8%8E%E4%B9%B1%E5%BA%8F%E4%BB%A3%E4%BB%B7"><span class="toc-text">1. Packet Spraying：包级多路径与乱序代价</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Flexible-Ordering%EF%BC%9A%E6%8C%89%E5%BA%94%E7%94%A8%E9%9C%80%E6%B1%82%E7%BA%A6%E6%9D%9F%E9%A1%BA%E5%BA%8F"><span class="toc-text">2. Flexible Ordering：按应用需求约束顺序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Sender-based-CC-%E4%B8%8E-Receiver-Credit"><span class="toc-text">3. Sender-based CC 与 Receiver Credit</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Packet-Trimming%EF%BC%9A%E4%BF%9D%E7%95%99%E6%8B%A5%E5%A1%9E%E5%8F%8D%E9%A6%88%E4%BF%A1%E6%81%AF"><span class="toc-text">4. Packet Trimming：保留拥塞反馈信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-Transport-%E4%B8%8E%E5%A4%9A%E7%A7%9F%E6%88%B7%E5%AE%89%E5%85%A8"><span class="toc-text">5. Transport 与多租户安全</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81RoCE%E3%80%81TTPoE-%E4%B8%8E-UET-%E7%9A%84%E6%AF%94%E8%BE%83%E5%8F%A3%E5%BE%84"><span class="toc-text">九、RoCE、TTPoE 与 UET 的比较口径</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E7%AB%AF%E7%82%B9%E3%80%81%E4%BA%A4%E6%8D%A2%E6%9C%BA%E4%B8%8E-Fabric-Controller-%E7%9A%84%E9%97%AD%E7%8E%AF"><span class="toc-text">十、端点、交换机与 Fabric Controller 的闭环</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Endpoint-RNIC"><span class="toc-text">1. Endpoint / RNIC</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Switch"><span class="toc-text">2. Switch</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Fabric-Controller"><span class="toc-text">3. Fabric Controller</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E5%9C%A8%E7%BD%91%E8%AE%A1%E7%AE%97%E7%9A%84%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4"><span class="toc-text">十一、在网计算的适用范围</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-SHARP-%E4%B8%8E%E9%9B%86%E5%90%88%E9%80%9A%E4%BF%A1%E5%8D%B8%E8%BD%BD"><span class="toc-text">1. SHARP 与集合通信卸载</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%80%82%E5%90%88%E6%95%B0%E6%8D%AE%E9%9D%A2%E7%9A%84%E8%AE%A1%E7%AE%97%E7%89%B9%E5%BE%81"><span class="toc-text">2. 适合数据面的计算特征</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87%E7%9A%84%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%8A%B6%E6%80%81%E8%BE%B9%E7%95%8C"><span class="toc-text">3. 交换芯片的计算与状态边界</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81FPGA%E3%80%81CGRA-%E4%B8%8E%E5%BE%AE%E5%BC%95%E6%93%8E%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%8F%96%E8%88%8D"><span class="toc-text">十二、FPGA、CGRA 与微引擎的实现取舍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%89%E3%80%81%E6%97%A0-PFC-%E6%96%B9%E6%A1%88%E7%9A%84%E9%AA%8C%E8%AF%81%E7%BB%B4%E5%BA%A6"><span class="toc-text">十三、无 PFC 方案的验证维度</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%80%A7%E8%83%BD"><span class="toc-text">1. 性能</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8B%A5%E5%A1%9E"><span class="toc-text">2. 拥塞</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8F%AF%E9%9D%A0%E6%80%A7"><span class="toc-text">3. 可靠性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%94%9F%E6%80%81"><span class="toc-text">4. 生态</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AF%E9%9D%A0%E6%80%A7%E8%81%8C%E8%B4%A3%E7%9A%84%E9%87%8D%E6%96%B0%E5%88%86%E9%85%8D"><span class="toc-text">可靠性职责的重新分配</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%B0%91%E4%BA%86%E7%AC%AC-2-%E4%B8%AA%E5%8C%85"><span class="toc-text">一、少了第 2 个包</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%AC%AC-3%E3%80%814-%E4%B8%AA%E5%8C%85%E7%95%99%E4%B8%8D%E7%95%99"><span class="toc-text">1. 第 3、4 个包留不留</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-IRN-%E7%BB%99%E4%B9%B1%E5%BA%8F%E7%8A%B6%E6%80%81%E8%AE%BE%E4%BA%86%E4%B8%AA%E4%B8%8A%E9%99%90"><span class="toc-text">2. IRN 给乱序状态设了个上限</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81RoCE-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B8%B8%E5%92%8C-PFC-%E4%B8%80%E8%B5%B7%E7%94%A8"><span class="toc-text">二、RoCE 为什么常和 PFC 一起用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%BB%E6%9C%BA%E5%8D%8F%E8%AE%AE%E6%A0%88%E7%9A%84%E5%8F%82%E4%B8%8E%E6%88%90%E6%9C%AC"><span class="toc-text">1. 主机协议栈的参与成本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-RoCEv2-%E6%8A%8A-RDMA-%E6%94%BE%E5%88%B0%E5%8F%AF%E8%B7%AF%E7%94%B1%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%B8%8A"><span class="toc-text">2. RoCEv2 把 RDMA 放到可路由以太网上</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%85%88%E5%8F%AB%E8%B0%81%E5%81%9C%EF%BC%8C%E7%AD%89%E8%B0%81%E5%87%8F%E9%80%9F"><span class="toc-text">三、先叫谁停，等谁减速</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-PFC-%E6%9A%82%E5%81%9C%E4%B8%8A%E4%B8%80%E8%B7%B3"><span class="toc-text">1. PFC 暂停上一跳</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-ECN-%E6%8A%8A%E6%8B%A5%E5%A1%9E%E4%BF%A1%E5%8F%B7%E5%B8%A6%E5%88%B0%E6%8E%A5%E6%94%B6%E7%AB%AF"><span class="toc-text">2. ECN 把拥塞信号带到接收端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-DCQCN-%E8%AE%A9%E6%BA%90%E7%AB%AF%E8%B0%83%E6%95%B4%E9%80%9F%E7%8E%87"><span class="toc-text">3. DCQCN 让源端调整速率</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%81%9C%E4%B8%8B%E6%9D%A5%E7%9A%84%E8%BF%98%E6%9C%89%E8%B0%81"><span class="toc-text">四、停下来的还有谁</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Head-of-Line-Blocking%EF%BC%9A%E5%85%B1%E4%BA%AB%E9%98%9F%E5%88%97%E7%9A%84%E8%BF%9E%E5%B8%A6%E9%98%BB%E5%A1%9E"><span class="toc-text">1. Head-of-Line Blocking：共享队列的连带阻塞</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%8D%E5%8E%8B%E4%BC%A0%E6%92%AD%E4%B8%8E-Congestion-Tree"><span class="toc-text">2. 反压传播与 Congestion Tree</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%BE%AA%E7%8E%AF%E7%BC%93%E5%86%B2%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%AD%BB%E9%94%81%E6%9D%A1%E4%BB%B6"><span class="toc-text">3. 循环缓冲依赖与死锁条件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Headroom-%E4%B8%8E%E6%9A%82%E5%81%9C%E5%93%8D%E5%BA%94%E6%9C%9F%E9%97%B4%E7%9A%84%E5%9C%A8%E9%80%94%E6%95%B0%E6%8D%AE"><span class="toc-text">4. Headroom 与暂停响应期间的在途数据</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81TTPoE-%E6%8A%8A%E6%81%A2%E5%A4%8D%E4%BA%A4%E7%BB%99%E7%AB%AF%E7%82%B9"><span class="toc-text">五、TTPoE 把恢复交给端点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81Ultra-Ethernet-%E9%87%8C%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%8C%85%E5%8F%AF%E4%BB%A5%E5%88%86%E5%A4%B4%E8%B5%B0"><span class="toc-text">六、Ultra Ethernet 里的四个包可以分头走</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Packet-Spraying%EF%BC%9A%E5%8C%85%E7%BA%A7%E5%A4%9A%E8%B7%AF%E5%BE%84%E4%B8%8E%E4%B9%B1%E5%BA%8F%E4%BB%A3%E4%BB%B7"><span class="toc-text">1. Packet Spraying：包级多路径与乱序代价</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Flexible-Ordering%EF%BC%9A%E6%8C%89%E5%BA%94%E7%94%A8%E9%9C%80%E6%B1%82%E7%BA%A6%E6%9D%9F%E9%A1%BA%E5%BA%8F"><span class="toc-text">2. Flexible Ordering：按应用需求约束顺序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Sender-based-CC-%E4%B8%8E-Receiver-Credit"><span class="toc-text">3. Sender-based CC 与 Receiver Credit</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Packet-Trimming%EF%BC%9A%E4%BF%9D%E7%95%99%E6%8B%A5%E5%A1%9E%E5%8F%8D%E9%A6%88%E4%BF%A1%E6%81%AF"><span class="toc-text">4. Packet Trimming：保留拥塞反馈信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-Transport-%E4%B8%8E%E5%A4%9A%E7%A7%9F%E6%88%B7%E5%AE%89%E5%85%A8"><span class="toc-text">5. Transport 与多租户安全</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E4%B8%89%E7%A7%8D%E4%BC%A0%E8%BE%93%E6%80%8E%E6%A0%B7%E5%88%86%E5%B7%A5"><span class="toc-text">七、三种传输怎样分工</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AB%AF%E7%82%B9%E3%80%81%E4%BA%A4%E6%8D%A2%E6%9C%BA%E5%92%8C%E6%8E%A7%E5%88%B6%E5%99%A8%E5%90%84%E8%83%BD%E7%9C%8B%E8%A7%81%E4%BB%80%E4%B9%88"><span class="toc-text">端点、交换机和控制器各能看见什么</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%88%91%E4%BC%9A%E6%8A%8A%E4%B8%A2%E5%8C%85%E5%92%8C%E4%B9%B1%E5%BA%8F%E5%88%86%E5%BC%80%E6%B5%8B"><span class="toc-text">八、我会把丢包和乱序分开测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
   
 
 
@@ -138,7 +138,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/605cfc782183.png"><meta itemprop="dateModified" content="2026-12-10T10:03:52.865Z"><meta itemprop="datePublished" content="2026-06-28T14:39:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/605cfc782183.png"><meta itemprop="dateModified" content="2026-12-27T12:01:51.000Z"><meta itemprop="datePublished" content="2026-06-28T14:39:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/06/28/ai-compute-interconnect-part2-reliability-rethink/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -169,7 +169,7 @@
   
 </div>
 
-            <div class="post-description">区分 Fabric 容损、端到端可靠性与排序语义，分析 PFC、ECN、DCQCN 的职责，并比较 IRN、TTPoE 与 Ultra Ethernet 对恢复和拥塞控制的不同安排。</div>
+            <div class="post-description">一条消息拆成四个包，丢了第 2 个。只补一个包，还是把后面两个也重发？答案和接收网卡怎样处理乱序包有关。</div>
           
         </div>
         
@@ -183,70 +183,108 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p><strong>Abstract - Part 2</strong><br>
-Priority-based Flow Control protects Ethernet buffers through hop-by-hop backpressure, but can also cause head-of-line blocking and propagate congestion upstream. This article distinguishes fabric loss tolerance, end-to-end reliability, and ordering requirements, then compares how RoCE, IRN, TTPoE, and Ultra Ethernet distribute recovery and congestion-control responsibilities. The analysis follows the resulting trade-offs across endpoint state, switch buffering, multipath transport, and control-plane coordination, and outlines the evidence needed to evaluate alternatives to PFC-dependent operation.</p>
-</blockquote>
-<div class="note info"><p>本文是「智算互联」系列中篇。<a href="/series/ai-interconnect/">查看系列目录 →</a><br><br>
-上篇讨论通信墙与流量指纹；本文讨论传输与 Fabric；下篇将讨论网卡芯片、SerDes、PCIe 与光互联。</p>
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p><a href="/series/ai-interconnect/">智算互联 · 中篇</a>　上篇最后那张卡迟迟收不齐数据。这回看网卡怎样补包，以及交换机为了尽量不丢包，会让哪些流一起停下来。</p>
 </div>
-<hr>
-<p>同步训练的完成时间受最慢 Rank 约束，丢包恢复、乱序处理和队列等待都可能进入 Collective 的关键路径。为维持 RDMA（Remote Direct Memory Access，远程直接内存访问）的低时延与高吞吐，智算网络长期倾向于在交换 Fabric 中尽量避免丢包。</p>
-<p>这种部署选择将一部分可靠性压力转化为了交换网络的缓冲与流控要求。</p>
-<p>PFC（Priority-based Flow Control）在队列接近溢出时暂停上游发送，但未被消除的数据会在上游继续积压，使暂停向更大范围传播。共享优先级的无关流也可能被阻塞；若缓冲依赖形成循环，还存在死锁风险。</p>
-<p>另一条设计路径允许 Fabric 在拥塞时丢包，由端点检测并恢复，同时通过端网协同控制发送节奏和路径使用。</p>
-<p>两条路径都需要可靠交付，区别在于恢复责任的分配，以及为此付出的状态、缓冲和控制成本。</p>
-<hr>
-<h2 id="一、RDMA-的执行路径与-RoCE-部署基础">一、RDMA 的执行路径与 RoCE 部署基础</h2>
+<span id="more"></span>
+<details>
+<summary>Abstract · Part 2</summary>
+<p lang="en">A receiver sees packets 1, 3 and 4. What does it do with 3 and 4 while it waits for 2? That choice affects how much data the sender has to retransmit and how much state the receiver needs. I compare loss recovery in RoCE and IRN, trace a pause across switches and look at how TTPoE and Ultra Ethernet handle loss and congestion.</p>
+</details>
+<h2 id="一、少了第-2-个包">一、少了第 2 个包</h2>
+<p>假设发送网卡把一条消息拆成四个包。接收端先后看到了 1、3、4。光看序号，分不清 2 是丢了还是迟到了。先看真丢了的情况。</p>
+<h3 id="1-第-3、4-个包留不留">1. 第 3、4 个包留不留</h3>
+<p>按传统的 Go-Back-N 做法，接收端等的是 2，先到的 3、4 都丢掉。假设发送端已经发完四个包，发现缺口后就得从 2 发到 4。链路上只丢了一个包，重传却用了三个包的带宽。</p>
+<p>如果接收端留下 3、4，再用选择性确认（SACK）告诉对端这两个包已经到了，发送端收到反馈后，只需补发 2。</p>
+<p>这时，光记一个“下次等 2”就不够了。接收窗口里可以放一张位图，收到哪个包就置哪一位。2 补上时，查到 3、4 对应的位也都是 1，窗口起点就可以直接移到序号 5。发送端也有一份状态，用来跟踪哪些包已经发出、哪些收到了确认、哪些还得重传。</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:left">环节</th>
+<th style="text-align:left">由谁处理</th>
+<th style="text-align:left">第 2 个包出了问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">交换网络</td>
+<td style="text-align:left">交换机和链路流控</td>
+<td style="text-align:left">缓冲区快满时，可以暂停上游，也可以丢包。</td>
+</tr>
+<tr>
+<td style="text-align:left">可靠传输</td>
+<td style="text-align:left">两端网卡</td>
+<td style="text-align:left">缺了 2，要能检测、重传，恢复失败得报错。</td>
+</tr>
+<tr>
+<td style="text-align:left">数据放置与完成</td>
+<td style="text-align:left">传输协议和应用接口</td>
+<td style="text-align:left">即使 3、4 已经写进内存，缺了 2 也不能把这条消息报告为接收成功。</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>丢包、可靠交付与顺序要求的几种组合</summary>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:left">交换网络</th>
+<th style="text-align:left">传输</th>
+<th style="text-align:left">包到达后怎样处理</th>
+<th style="text-align:left">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">尽量无损</td>
+<td style="text-align:left">可靠</td>
+<td style="text-align:left">按序接收，丢弃超前的包</td>
+<td style="text-align:left">使用 Go-Back-N 的传统 RoCE 可靠连接</td>
+</tr>
+<tr>
+<td style="text-align:left">允许丢包</td>
+<td style="text-align:left">可靠</td>
+<td style="text-align:left">暂存乱序包，等缺口补齐后按序交付</td>
+<td style="text-align:left">接收端用缓冲区重排，端点负责重传</td>
+</tr>
+<tr>
+<td style="text-align:left">允许丢包</td>
+<td style="text-align:left">可靠</td>
+<td style="text-align:left">允许乱序写入，按协议要求报告完成</td>
+<td style="text-align:left">IRN 可以把先到的 WRITE 数据直接放到各自的目的地址</td>
+</tr>
+<tr>
+<td style="text-align:left">允许丢包</td>
+<td style="text-align:left">不可靠</td>
+<td style="text-align:left">不保证顺序</td>
+<td style="text-align:left">应用自己处理丢失或乱序的数据报</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="2-IRN-给乱序状态设了个上限">2. IRN 给乱序状态设了个上限</h3>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1806.08159">SIGCOMM 2018 的 IRN（Improved RoCE NIC）</a> 把选择性重传用在了 RDMA 网卡上。按论文第 3.1 节，3 到达时，接收端就回一条 NACK，里面有两个序号。一个是还在等的 2，另一个是刚收到的 3。等 4 到了，再回一条，报 2 和 4。发送端据此知道该补哪个包，不必一直等到超时。</p>
+<p>IRN 不用把 3、4 的载荷缓存在网卡上。拿多包 RDMA WRITE 来说，原本只有首包带着远端地址等信息。如果恰好迟到的是首包，接收端就不知道该把后面的数据放在哪儿。IRN 让每个 WRITE 包都带上这个头（RETH），收到就能直接往目标内存写。</p>
+<p>这样省了缓存，包头却变长了。如果前后两次 WRITE 还要写同一块内存，旧数据晚到就有可能覆盖新数据。论文也讨论了由应用或驱动在两次写入之间加一道屏障（fence）的做法。<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1806.08159#page=9">论文 §5.3</a></p>
+<p>位图得能记下从第一个缺口一直到最新收到的包。IRN 用最长路径的带宽时延积（BDP）除以每包的载荷上限，限制每条流的在途包数。发到窗口尽头，缺口没补上，发送端就不能再往后发新包。</p>
+<p>论文第 6.1 节以 40 Gb/s、往返传播时延最多 24 µs 为例，给每张位图留了 128 位。一个队列对（QP）要五张。响应端用两张分别记哪些包到了、哪些是消息的末包。请求端用一张跟踪读响应，两端还各用一张跟踪选择性确认。光位图就占了 640 位，序号、计时器等又要 160 位。</p>
+<p>此外，部分工作队列项每条还得多存 3 B。作者按几千个队列对、几万条工作队列项估计，新增状态会占当时网卡缓存的约 3%–10%，这个估计还考虑了 100 Gb/s 的链路。</p>
+<p>传统 RoCE 部署常用按优先级流控（PFC），让交换机在缓冲区接近溢出时暂停上游。既然 IRN 能限制在途包数，又能选择性重传，作者就把关掉 PFC 的 IRN 和开着 PFC 的 RoCE 放在一起做了仿真。</p>
+<p>默认拓扑是 54 台服务器、40 Gb/s 链路的三层 Fat-tree。论文第 4.4.1 节改变负载、拓扑、链路速率和缓冲大小等条件，比较平均减速比、平均流完成时间和 P99 流完成时间。按这三项指标，各组改善在 6%–83% 之间。</p>
+<h2 id="二、RoCE-为什么常和-PFC-一起用">二、RoCE 为什么常和 PFC 一起用</h2>
 <h3 id="1-主机协议栈的参与成本">1. 主机协议栈的参与成本</h3>
-<p>普通 Socket 通信可能经历:</p>
-<ol>
-<li>应用缓冲区;</li>
-<li>用户态与内核态切换;</li>
-<li>内核 TCP/IP 协议栈;</li>
-<li>内核网络缓冲区;</li>
-<li>网卡 DMA;</li>
-<li>接收端反向执行类似路径。</li>
-</ol>
+<p>普通 Socket 发送数据，应用通过系统调用进入内核，数据常要从用户缓冲区复制到内核缓冲区，经过 TCP/IP 协议栈，再由网卡做 DMA。接收端反过来走一遍。</p>
 <p>零拷贝与硬件卸载已降低传统网络栈的成本，但在微秒级通信中，CPU 介入、数据复制及上下文切换仍可能构成显著开销。</p>
-<p>RDMA 通过网卡访问已注册内存，以较少的 CPU 参与完成远端读写和 Send/Recv。GPUDirect RDMA 进一步连接网卡与 GPU 显存，减少经由主机内存中转的路径。</p>
+<p>RDMA（Remote Direct Memory Access，远程直接内存访问）通过网卡访问已注册内存，以较少的 CPU 参与完成远端读写和 Send/Recv。GPUDirect RDMA 进一步连接网卡与 GPU 显存，减少经由主机内存中转的路径。</p>
 <h3 id="2-RoCEv2-把-RDMA-放到可路由以太网上">2. RoCEv2 把 RDMA 放到可路由以太网上</h3>
-<p>RDMA over Converged Ethernet version 2(RoCEv2)通常封装在 UDP/IP 之上,因此可以跨三层网络路由。它保留 RDMA 的队列对(Queue Pair, QP)、完成队列(Completion Queue, CQ)、内存注册和可靠连接等语义,同时利用成熟的 Ethernet 交换生态。</p>
-<p>这一选择能够利用以太网已有的部署条件：</p>
-<ul>
-<li>Ethernet 设备和运维体系成熟;</li>
-<li>可以与 IP 路由和 Clos Fabric 结合;</li>
-<li>服务器、网卡和交换机供应商众多;</li>
-<li>与 MPI、NCCL、存储和云平台生态衔接。</li>
-</ul>
-<p>传统 RoCE 可靠连接对丢包与乱序较为敏感，因此部署中常组合使用 PFC、ECN 和端到端拥塞控制，尽量避免进入代价较高的重传路径。</p>
-<h2 id="二、PFC、ECN-与-DCQCN-的控制职责">二、PFC、ECN 与 DCQCN 的控制职责</h2>
-<p>三者分别承担逐跳暂停、拥塞信号传递和源端速率调整，作用范围与响应时间并不相同。</p>
-<h3 id="1-PFC-逐跳、按优先级暂停">1. PFC:逐跳、按优先级暂停</h3>
-<p>Priority-based Flow Control(PFC)由 IEEE 802.1Qbb 定义。与暂停整个端口的传统 Pause Frame 不同,PFC 可以暂停某个优先级类别。</p>
-<p>下游优先级队列达到阈值后，向上游发送 PFC Pause，暂时阻止同优先级流量继续进入，为队列排空提供时间。</p>
-<p>逐跳控制具有以下特征：</p>
-<ul>
-<li>响应发生在相邻链路之间;</li>
-<li>不必等待端到端控制环路;</li>
-<li>能防止队列立即溢出;</li>
-<li>对不擅长处理丢包的旧式 RoCE 端点友好。</li>
-</ul>
-<p>但暂停并不消除待传输数据，积压只是向上游转移；其影响范围取决于后续缓冲与流量依赖。</p>
-<h3 id="2-ECN-交换机标记拥塞-而不是立刻丢包">2. ECN:交换机标记拥塞,而不是立刻丢包</h3>
-<p>Explicit Congestion Notification(ECN)允许交换机在队列达到标记阈值时,为报文设置拥塞标志。接收端把拥塞信息反馈给发送端,发送端再降低速率。</p>
-<p>ECN 的作用是将队列压力在溢出前反馈给源端，为主动减速提供信号。</p>
-<p>源端速率调整需要经过完整的反馈环路：</p>
-<ul>
-<li>报文抵达接收端;</li>
-<li>接收端生成反馈;</li>
-<li>反馈返回发送端;</li>
-<li>发送端调整发送速率。</li>
-</ul>
-<p>在 400G、800G 链路上，一个反馈周期内仍可能注入大量数据。若标记阈值、缓冲容量与控制参数不匹配，源端完成减速之前队列就可能继续增长。</p>
-<h3 id="3-DCQCN-为-RoCEv2-设计的端到端速率控制">3. DCQCN:为 RoCEv2 设计的端到端速率控制</h3>
-<p>Data Center Quantized Congestion Notification(DCQCN)由 Microsoft 等提出,用于大规模 RoCEv2 部署。交换机使用 ECN 标记,接收端向发送端发送 Congestion Notification Packet(CNP),发送端根据反馈调整速率。<a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/publication/congestion-control-for-large-scale-rdma-deployments/">Congestion Control for Large-Scale RDMA Deployments</a></p>
-<p>DCQCN 希望通过端到端调速减少 PFC 触发，将逐跳暂停保留为缓冲紧张时的保护机制。</p>
+<p>RoCEv2（RDMA over Converged Ethernet v2）把 RDMA 传输包封装在 UDP/IP 里，能经三层网络路由。应用照旧使用队列对、完成队列（CQ）和内存注册。机房可以沿用以太网交换机、Clos 拓扑和 IP 路由，服务器和网卡也有多家可选。往上，MPI、NCCL、存储系统和云平台都能接入。</p>
+<p>外面套了 UDP，里面仍然可以跑可靠连接（RC）。传统 RoCE RC 对丢包与乱序敏感，部署时常用 PFC 保护缓冲区，配合拥塞标记和源端调速，减少走到重传这一步的机会。</p>
+<h2 id="三、先叫谁停，等谁减速">三、先叫谁停，等谁减速</h2>
+<h3 id="1-PFC-暂停上一跳">1. PFC 暂停上一跳</h3>
+<p>传统以太网 PAUSE 一停就把这个方向的普通数据帧都停了。IEEE 802.1Qbb 定义的 PFC（Priority-based Flow Control）可以只暂停链路上的某个优先级。下游缓冲占用达到阈值，就给直接相连的上游端口发 Pause。上游收到后，暂时停止发送这个优先级的流量，不必等远处的源端降速。</p>
+<h3 id="2-ECN-把拥塞信号带到接收端">2. ECN 把拥塞信号带到接收端</h3>
+<p>显式拥塞通知（Explicit Congestion Notification, ECN）允许交换机给支持 ECN 的 IP 包打上拥塞标记。这个包仍然往前走。即使交换机就在发送端旁边，发送端也要等标记传到接收端、反馈再回来，才能据此减速。</p>
+<h3 id="3-DCQCN-让源端调整速率">3. DCQCN 让源端调整速率</h3>
+<p>在 Microsoft 等提出的 <a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/publication/congestion-control-for-large-scale-rdma-deployments/">DCQCN（Data Center Quantized Congestion Notification）</a> 里，接收网卡看到标记，可以向源网卡发拥塞通知包（CNP）。源网卡收到反馈后调低发送速率。</p>
 <pre><code class="mermaid">
 
 sequenceDiagram
@@ -257,188 +295,76 @@ sequenceDiagram
     SW-&gt;&gt;R: ECN-marked Data
     R--&gt;&gt;S: CNP / Congestion Feedback
     S-&gt;&gt;S: Reduce sending rate
-    Note over SW,S: If queue rises too fast, PFC may pause upstream before end-to-end loop converges
+    Note over S,SW: PFC may pause the previous hop&lt;br/&gt;before the sender slows down
 </code>
 </pre>
-<h3 id="4-三者作用在不同时间尺度">4. 三者作用在不同时间尺度</h3>
+<p>在 400 Gb/s 链路上，反馈每多花 1 µs，源端就可能再送出 50,000 B。队列净增多少，还要把其他入口送来的数据加上，再扣掉出口已经发走的。要是源端还没降速，缓冲就快满了，启用 PFC 的交换机仍可能要求上游停发。配阈值时，先弄清 ECN 和 PFC 各自看的是哪条队列、哪个缓冲池的水位，再看标记以后留给源端降速的时间够不够。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
 <th style="text-align:left">机制</th>
 <th style="text-align:left">作用位置</th>
 <th style="text-align:left">主要动作</th>
-<th style="text-align:left">优势</th>
-<th style="text-align:left">主要代价</th>
+<th style="text-align:left">好处</th>
+<th style="text-align:left">代价</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left">PFC</td>
 <td style="text-align:left">相邻链路</td>
-<td style="text-align:left">暂停某优先级</td>
-<td style="text-align:left">反应快,避免瞬时丢包</td>
-<td style="text-align:left">Pause 传播、HoL Blocking、死锁风险</td>
+<td style="text-align:left">暂停某个优先级</td>
+<td style="text-align:left">响应快，给缓冲区争取时间</td>
+<td style="text-align:left">暂停传播、队头阻塞、死锁风险</td>
 </tr>
 <tr>
 <td style="text-align:left">ECN</td>
 <td style="text-align:left">交换机到端点</td>
 <td style="text-align:left">标记拥塞</td>
-<td style="text-align:left">不必立刻丢包,可提前反馈</td>
-<td style="text-align:left">依赖端到端控制环路</td>
+<td style="text-align:left">丢包前就能发出信号</td>
+<td style="text-align:left">还得等反馈和调速</td>
 </tr>
 <tr>
 <td style="text-align:left">DCQCN</td>
-<td style="text-align:left">发送端</td>
+<td style="text-align:left">接收端反馈、发送端执行</td>
 <td style="text-align:left">调整发送速率</td>
-<td style="text-align:left">改善吞吐、公平性和队列</td>
-<td style="text-align:left">参数复杂,对突发流量反应有限</td>
+<td style="text-align:left">缓解持续积压，改善吞吐与公平性</td>
+<td style="text-align:left">参数多，短突发可能赶不上</td>
 </tr>
 </tbody>
 </table></div>
-<p>实际 RoCE 部署常将三者组合使用。规模、线速和同步流量增加后，控制环路与缓冲参数需要共同匹配，维持低丢包运行的配置和运维成本也随之上升。</p>
-<h2 id="三、逐跳暂停的系统性代价">三、逐跳暂停的系统性代价</h2>
+<h2 id="四、停下来的还有谁">四、停下来的还有谁</h2>
 <h3 id="1-Head-of-Line-Blocking：共享队列的连带阻塞">1. Head-of-Line Blocking：共享队列的连带阻塞</h3>
-<p>队头阻塞(Head-of-Line Blocking, HoL Blocking)指的是:队列前部的报文被阻塞,后面的报文即使目的地和路径并不拥塞,也无法前进。</p>
-<p>PFC 按优先级暂停,而不是按单条流暂停。如果多条流共享同一优先级和队列,一条热点流触发 Pause,其他流也可能被迫等待。</p>
+<p>同一个队列里，队首的包被堵住了，后面的包哪怕能去另一个空闲出口，也得跟着等。这叫队头阻塞（Head-of-Line Blocking，HoL）。</p>
+<p>PFC 的暂停范围还要看链路和优先级。只要在同一条链路上进入了被暂停的优先级，哪怕单独排队，也发不过去。</p>
 <h3 id="2-反压传播与-Congestion-Tree">2. 反压传播与 Congestion Tree</h3>
-<p>若 A 的出口拥塞并暂停 B，B 无法排出数据后又暂停 C，压力便沿反向路径扩散，可能形成 Congestion Tree。最初的局部热点因此能够影响更大范围。</p>
-<p>其可观察后果包括：</p>
-<ul>
-<li>原本不经过热点出口的流也可能受影响;</li>
-<li>故障定位变得困难,因为看到 Pause 的设备未必是拥塞根源。</li>
-</ul>
+<p>假设流量沿 C → B → A 走。A 的一个出口堵了，入口缓冲不断上涨，A 通知 B 暂停。B 发不出去，自己的缓冲也快满了，又通知 C 暂停。</p>
+<p>现在加一条 C → B → D 的流。它连 A 都不经过，但要和第一条流共用 C → B 这条链路。两条流如果是同一个优先级，B 一发 Pause，它也得停。积压沿多条上游链路继续扩散，就可能形成拥塞树（Congestion Tree）。只在 C 上看见 Pause 计数往上跳，离找到 A 还差两跳。</p>
 <h3 id="3-循环缓冲依赖与死锁条件">3. 循环缓冲依赖与死锁条件</h3>
 <p>当多个队列循环等待下游释放缓冲，且没有队列能够先恢复发送时，就可能形成 PFC Deadlock。</p>
-<p>启用 PFC 本身不意味着必然死锁，而“配置正确”也不能替代对循环依赖条件的分析。</p>
-<p>拓扑、路由、虚拟通道、优先级、缓冲分配和故障状态都会改变依赖关系。规模扩大、路径动态变化及业务混合，使得持续证明依赖无环更加困难。</p>
-<p>Microsoft 的研究和后续 IRN 工作都把 Head-of-Line Blocking、Congestion Spreading 与偶发死锁列为 PFC 的核心问题。<a target="_blank" rel="noopener" href="https://dl.acm.org/doi/10.1145/3230543.3230557">Revisiting Network Support for RDMA</a></p>
+<p>拓扑、路由、虚拟通道、优先级和缓冲分配都会改变这些依赖。比如正常路由下没有环，断一条链路，流量改道后还得再查一次。<a target="_blank" rel="noopener" href="https://dl.acm.org/doi/10.1145/3230543.3230557">IRN 论文第 1 节</a>也讨论了这几种代价。</p>
 <h3 id="4-Headroom-与暂停响应期间的在途数据">4. Headroom 与暂停响应期间的在途数据</h3>
-<p>PFC Pause 发出后，到上游实际停止发送之前仍会有数据到达。因此，Headroom 至少需要考虑：</p>
-<ul>
-<li>链路速率;</li>
-<li>电缆与光纤传播时延;</li>
-<li>交换机处理延迟;</li>
-<li>对端响应时间;</li>
-<li>最大帧长;</li>
-<li>多个上游端口同时注入的情况。</li>
-</ul>
-<p>阈值过低可能导致频繁暂停，过高则可能无法及时避免溢出。从 100G 提高到 400G、800G 后，相同响应时间对应更多在途字节，预留缓冲也需要重新计算。</p>
-<h2 id="四、Fabric-容损、传输可靠性与有序语义">四、Fabric 容损、传输可靠性与有序语义</h2>
-<p>这三个概念对应不同系统层面的约束。交换机允许丢包，并不意味着应用最终收到的数据可以不完整。</p>
-<h3 id="1-Fabric-是否允许丢包">1. Fabric 是否允许丢包</h3>
-<p>这是交换网络层面的问题:队列满时,交换机是否可以 Drop 或 Trim 报文。</p>
-<h3 id="2-端到端传输是否可靠">2. 端到端传输是否可靠</h3>
-<p>这是 Transport 的问题:如果报文丢失,端点是否检测、确认并重传,最终保证完整数据抵达。</p>
-<h3 id="3-数据是否必须严格有序">3. 数据是否必须严格有序</h3>
-<p>这是 Ordering 的问题:应用是否要求所有报文严格按发送顺序交付,还是允许报文乱序到达后直接放入最终内存位置。</p>
-<p>三者可以形成不同组合:</p>
-<div class="table-container"><table>
-<thead>
-<tr>
-<th style="text-align:left">Fabric</th>
-<th style="text-align:left">Transport</th>
-<th style="text-align:left">Ordering</th>
-<th style="text-align:left">含义</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">尽量无损</td>
-<td style="text-align:left">可靠</td>
-<td style="text-align:left">严格有序</td>
-<td style="text-align:left">传统 RoCE RC 的典型部署思路</td>
-</tr>
-<tr>
-<td style="text-align:left">允许丢包</td>
-<td style="text-align:left">可靠</td>
-<td style="text-align:left">严格有序</td>
-<td style="text-align:left">端点承担重传,但可能需要重排缓存</td>
-</tr>
-<tr>
-<td style="text-align:left">允许丢包</td>
-<td style="text-align:left">可靠</td>
-<td style="text-align:left">灵活有序</td>
-<td style="text-align:left">可使用包级多路径和直接数据放置</td>
-</tr>
-<tr>
-<td style="text-align:left">允许丢包</td>
-<td style="text-align:left">不可靠</td>
-<td style="text-align:left">不保证有序</td>
-<td style="text-align:left">适合能自行容错的特殊应用,不适合普通 RDMA 语义</td>
-</tr>
-</tbody>
-</table></div>
-<p>新的 AI Transport 常采用表中第二或第三种组合：允许 Fabric 在极端拥塞时丢包，同时由端点承担最终可靠交付。</p>
-<h2 id="五、选择性重传与端点状态成本">五、选择性重传与端点状态成本</h2>
-<p>采用 Go-Back-N 时，单个包丢失可能触发从缺口开始的连续重发，使已经到达的数据再次消耗链路带宽。</p>
-<p>选择性确认与重传仅补发缺失部分，可以减少高速有损 Fabric 上的重复传输，但需要更细粒度的接收和恢复状态。</p>
-<p>这需要端点维护更多状态：</p>
-<ul>
-<li>更精确的序列号和丢包检测;</li>
-<li>更复杂的 Outstanding Packet 状态;</li>
-<li>每包直接数据放置;</li>
-<li>乱序完成管理;</li>
-<li>更细粒度的计时器与重传队列;</li>
-<li>防止重复写入或状态失配。</li>
-</ul>
-<p>因此，允许丢包并未消除可靠传输的硬件成本，而是将部分复杂性从交换机缓冲与 PFC 运维转移到 RNIC Transport Engine。</p>
-<h2 id="六、IRN：重新审视-RoCE-对-PFC-的依赖">六、IRN：重新审视 RoCE 对 PFC 的依赖</h2>
-<p>SIGCOMM 2018 的 IRN（Improved RoCE NIC）将 RoCE 对 PFC 的依赖归因于当时的 NIC 设计选择，而非 RDMA 语义本身的必然约束。</p>
-<p>IRN 结合有限接收窗口、选择性重传与丢包处理，使 RoCE 可以在无 PFC 条件下运行。论文在典型实验场景中报告，相对传统 RoCE + PFC 的性能提升为 6%–83%，NIC 资源开销约为 3%–10%。这些数字仅适用于其实现与实验条件，不能直接外推到商用网络；其主要意义在于展示另一种可靠传输设计的可行性。</p>
-<p>由此，依靠全网强无损维持 RDMA 运行，是一种实现路径，而非唯一前提。</p>
-<p><a target="_blank" rel="noopener" href="https://dl.acm.org/doi/10.1145/3230543.3230557">Revisiting Network Support for RDMA</a></p>
-<h2 id="七、TTPoE：垂直整合条件下的传输设计">七、TTPoE：垂直整合条件下的传输设计</h2>
-<p>Tesla Transport Protocol over Ethernet(TTPoE)常被误写成 Tensor over Ethernet。Tesla 在 Hot Chips 2024 后公开了相关代码与说明。<a target="_blank" rel="noopener" href="https://github.com/teslamotors/ttpoe">Tesla TTPoE GitHub Repository</a></p>
-<p>Tesla 的官方 README 给出了几个关键设计取向:</p>
-<ul>
-<li>丢包和重放被视为可接受的默认情况,但完整传输仍得到保证;</li>
-<li>初始部署用于 Dojo v1;</li>
-<li>协议在硬件中执行;</li>
-<li>数据链路不需要 CPU 或操作系统参与;</li>
-<li>拥塞管理强调端点自治,而不是集中式控制。</li>
-</ul>
-<h3 id="1-系统控制范围与通用性取舍">1. 系统控制范围与通用性取舍</h3>
-<p>同时掌握加速器、接口、拓扑与软件栈，可以围绕特定系统设计 Transport，并舍弃部分通用兼容性。TTPoE 提供了这一取舍的具体案例。</p>
-<p>其向行业通用部署推广时，仍受到以下条件限制：</p>
-<ul>
-<li>公开实现和生态远小于 RoCE;</li>
-<li>部署条件高度特定;</li>
-<li>与通用 Verbs、libfabric 和多厂商交换生态的兼容性有限;</li>
-<li>公开材料不足以完整评估大规模故障、隔离和安全语义。</li>
-</ul>
-<p>因此，更合理的定位是垂直整合系统中的定制传输案例。现有公开证据不足以将其认定为 RoCE 的通用继任方案。</p>
-<h2 id="八、Ultra-Ethernet-的协同传输架构">八、Ultra Ethernet 的协同传输架构</h2>
-<p>Ultra Ethernet Consortium(UEC)在 2025 年发布 Ultra Ethernet Specification 1.0,目标是为 AI 与 HPC 的 Scale-out 网络提供开放、多厂商的完整通信架构。<a target="_blank" rel="noopener" href="https://ultraethernet.org/ultra-ethernet-consortium-uec-launches-specification-1-0-transforming-ethernet-for-ai-and-hpc-at-scale/">Ultra Ethernet Specification 1.0 Announcement</a></p>
-<p>UET（Ultra Ethernet Transport）处于同时协调 Transport、API、交换机、安全与物理层的架构中，其设计范围超出了为 RoCE 增加单一拥塞算法。</p>
+<p>发出 Pause 以后，光纤上已经有一截数据，上游收到暂停帧、处理它、停下发送也要时间。给这些数据预留的缓冲叫 headroom。算它时要计入双向传播、两端处理和正在发送的帧，还要看几个上游是否共用缓冲。</p>
+<p>阈值过低可能导致频繁暂停，过高则可能来不及避免溢出。例如 400 Gb/s 的入口要再接 2 µs 的数据，不计排空就得接住约 97.7 KiB。换成 800 Gb/s，同样的等待要留两倍的空间。<a href="/2026/11/05/flow-control-from-pfc-to-backpressure/">这篇流控笔记</a>里有不同响应时间下的曲线。</p>
+<h2 id="五、TTPoE-把恢复交给端点">五、TTPoE 把恢复交给端点</h2>
+<p>Tesla 在 Hot Chips 2024 后公开了 <a target="_blank" rel="noopener" href="https://github.com/teslamotors/ttpoe">Tesla Transport Protocol over Ethernet（TTPoE）</a> 的代码与说明。README 里写得很直白，丢包、重放都是协议要应付的日常情况，仍然要求完整交付。拥塞管理也交给各个端点。</p>
+<p>最初部署在 Dojo v1 上时，协议由硬件运行，建立连接和传数据都不需要 CPU 或操作系统参与。仓库里用来演示协议行为的 Linux 内核模块是对应 TTP 规范 v1.5 的软件参考模型。</p>
+<p>Tesla 自己控制加速器、接口、拓扑和软件栈。若换到通用服务器，我会先看它怎样接入 Verbs 或 libfabric、怎样和不同厂商的交换机互通，以及大规模故障时怎样隔离流量。这些问题靠 Dojo 这一例还回答不了。</p>
+<h2 id="六、Ultra-Ethernet-里的四个包可以分头走">六、Ultra Ethernet 里的四个包可以分头走</h2>
+<p>Ultra Ethernet Consortium（UEC）在 2025 年发布的 <a target="_blank" rel="noopener" href="https://ultraethernet.org/ultra-ethernet-consortium-uec-launches-specification-1-0-transforming-ethernet-for-ai-and-hpc-at-scale/">Ultra Ethernet Specification 1.0</a> 从应用接口、传输写到交换、安全和物理层。用它的传输协议 UET（Ultra Ethernet Transport）发开头那四个包，2 和 3 可以走不同的路。要是 2 那条路上多排了一会儿队，3 就先到了。</p>
 <h3 id="1-Packet-Spraying：包级多路径与乱序代价">1. Packet Spraying：包级多路径与乱序代价</h3>
-<p>传统 ECMP 通常对五元组做哈希,同一条流固定走一条路径。这能避免乱序,但当少数大流碰巧哈希到同一路径时,其他路径可能空闲,热点路径却拥塞。</p>
-<p>UET 支持多路径 Packet Spraying,让同一传输的不同包使用多条可用路径,并结合端点与网络的实时拥塞信息进行更细粒度负载均衡。<a target="_blank" rel="noopener" href="https://ultraethernet.org/uec-progresses-towards-v1-0-set-of-specifications/">UEC Progresses Towards v1.0 Set of Specifications</a></p>
-<p>包级分散有助于提高路径利用率、缓解 Flow Collision 与尾延迟，但也要求接收端处理由多路径时延差异产生的乱序。实际收益取决于这两方面能否匹配。</p>
+<p>传统 ECMP 通常按五元组哈希，同一条流在路径稳定时一直走同一条路。几条大流碰巧哈希到一起，就会出现一条路挤满、另一条路闲着的情况。</p>
+<p>UET 支持<a target="_blank" rel="noopener" href="https://ultraethernet.org/uec-progresses-towards-v1-0-set-of-specifications/">包级多路径（Packet Spraying）</a>，可以结合拥塞反馈，把同一传输的不同包分散到多条路径上。这样可以用上空闲带宽，也把各条路径的时延差带给了接收端。</p>
 <h3 id="2-Flexible-Ordering：按应用需求约束顺序">2. Flexible Ordering：按应用需求约束顺序</h3>
-<p>有些应用只关心整个消息何时完成,并不要求每个包按顺序交给软件。UET 允许应用通过 libfabric 表达不同的 Ordering 需求。</p>
-<p>如果报文携带目标位置等元数据,接收端可以将乱序到达的包直接放入最终内存位置,而不是先写入巨大 Reorder Buffer,再按顺序复制。</p>
+<p>有些应用只关心整条消息何时完成。UET 允许应用通过 libfabric 表达顺序要求。如果每个包携带足够的定位信息，接收端可以直接把 3、4 放进目标缓冲区，省下一次从重排缓冲区到最终位置的复制。</p>
+<p>4 是这条消息的最后一个包，却可以比 2 先到。网卡已经把 4 写进了内存，仍得等 2 补齐，才能向应用报告整条消息接收成功。</p>
 <h3 id="3-Sender-based-CC-与-Receiver-Credit">3. Sender-based CC 与 Receiver Credit</h3>
-<p>UEC 公开资料描述的基础路径是可扩展的发送端拥塞控制,并可选用接收端基于 Credit 的控制来缓解 All-to-All Incast。</p>
-<p>路径拥塞与接收侧拥塞所需的观测信息并不相同：</p>
-<ul>
-<li>Fabric 中间链路拥塞,适合由路径遥测和发送端调速处理;</li>
-<li>接收端口或最终 ToR 出口 Incast,接收端更清楚自己能够接收多少数据。</li>
-</ul>
+<p>中间一条链路堵了，发送端可以根据路径反馈调速。可要是 All-to-All 里很多端点同时往一张网卡发，堵的是最后一台机架顶交换机通往这张网卡的出口，换条中间链路也绕不过去。UET 在发送端拥塞控制之外，还提供可选的接收端额度控制，应付这种多对一汇聚（Incast）。</p>
 <h3 id="4-Packet-Trimming：保留拥塞反馈信息">4. Packet Trimming：保留拥塞反馈信息</h3>
-<p>在极端拥塞时,交换机可以截断报文 Payload,只把 Header 和拥塞信息送到接收端。这样接收端更快知道哪个包受损,而不必等待超时。</p>
-<p>Header 得以保留后，接收端能够更早获得受损包信息，减少静默丢包后等待超时的恢复延迟。</p>
+<p>假如交换机实在装不下第 2 个包，支持 Packet Trimming 的路径还可以裁掉载荷，保留首部和拥塞信息。只要这个短包送得到，接收端就有机会在超时前得知 2 的载荷丢了。</p>
 <h3 id="5-Transport-与多租户安全">5. Transport 与多租户安全</h3>
-<p>多租户云中，训练数据、参数、梯度与 KV Cache 会跨越主机和网络边界。UEC 因而将安全纳入 Transport 协同设计，使其与传输和隔离机制共同考虑。</p>
-<p>规范发布并不等于完整部署链路已得到验证，后续仍需检查：</p>
-<ul>
-<li>RNIC 实现;</li>
-<li>Switch 支持;</li>
-<li>libfabric 与 Collective Library 集成;</li>
-<li>跨厂商互操作;</li>
-<li>大规模故障和性能测试;</li>
-<li>与现有 RoCE 网络的迁移成本。</li>
-</ul>
-<h2 id="九、RoCE、TTPoE-与-UET-的比较口径">九、RoCE、TTPoE 与 UET 的比较口径</h2>
+<p>多租户云里，跨主机传输的有训练数据、参数、梯度和 KV 缓存。UEC 把安全机制纳入传输设计。部署时，同一条连接从 libfabric、集合通信库到两端网卡和中间交换机，还要逐项验证功能支持、跨厂商互通和故障恢复。</p>
+<h2 id="七、三种传输怎样分工">七、三种传输怎样分工</h2>
 <div class="table-container"><table>
 <thead>
 <tr>
@@ -456,16 +382,10 @@ sequenceDiagram
 <td style="text-align:left">开放 AI/HPC Scale-out Transport</td>
 </tr>
 <tr>
-<td style="text-align:left">生态成熟度</td>
-<td style="text-align:left">高</td>
-<td style="text-align:left">有限、特定部署</td>
-<td style="text-align:left">规范与产品生态建设中</td>
-</tr>
-<tr>
 <td style="text-align:left">典型可靠性思路</td>
-<td style="text-align:left">强无损部署 + 端到端 RC</td>
-<td style="text-align:left">允许丢包并由端点保证传输</td>
-<td style="text-align:left">容损、选择性恢复、灵活 Ordering</td>
+<td style="text-align:left">传统 RC 部署常借助 PFC 减少丢包</td>
+<td style="text-align:left">允许丢包，由端点恢复</td>
+<td style="text-align:left">容损、选择性恢复、灵活排序</td>
 </tr>
 <tr>
 <td style="text-align:left">多路径</td>
@@ -481,9 +401,9 @@ sequenceDiagram
 </tr>
 <tr>
 <td style="text-align:left">拥塞控制</td>
-<td style="text-align:left">PFC、ECN、DCQCN 等</td>
+<td style="text-align:left">如 ECN 标记、DCQCN 调速</td>
 <td style="text-align:left">分布式端点自治</td>
-<td style="text-align:left">Sender CC、可选 Receiver Credit、Telemetry</td>
+<td style="text-align:left">发送端调速、可选的接收端额度、遥测</td>
 </tr>
 <tr>
 <td style="text-align:left">通用性</td>
@@ -493,56 +413,10 @@ sequenceDiagram
 </tr>
 </tbody>
 </table></div>
-<div class="v-figure">
-<div class="table-container"><table class="v-matrix">
-<thead><tr><th>维度</th><th>RoCEv2</th><th>TTPoE</th><th>UET</th></tr></thead>
-<tbody>
-<tr><td>生态成熟度</td><td class="lv4">高</td><td class="lv1">有限</td><td class="lv2">建设中</td></tr>
-<tr><td>容损能力</td><td class="lv1">弱</td><td class="lv3">端点保证</td><td class="lv4">强</td></tr>
-<tr><td>多路径</td><td class="lv2">ECMP</td><td class="lv2">定制</td><td class="lv4">Packet Spraying</td></tr>
-<tr><td>乱序处理</td><td class="lv2">敏感</td><td class="lv3">自定义</td><td class="lv4">灵活排序</td></tr>
-<tr><td>拥塞控制</td><td class="lv3">PFC / ECN / DCQCN</td><td class="lv3">端点自治</td><td class="lv4">Sender CC + Credit</td></tr>
-<tr><td>通用性</td><td class="lv4">广泛</td><td class="lv1">特定</td><td class="lv3">多厂商</td></tr>
-</tbody>
-</table></div>
-<p class="v-caption">图 1：三种 Transport 的定性对比。lv0–lv4 是作者主观分级，不是性能测试。</p>
-</div>
-<p>RoCE 的既有部署与软件生态构成实际优势，TTPoE 通过限定通用性适配特定系统，UET 则推进开放的多厂商架构。表中分级仅概括这些设计方向，不能用作实测性能排名。</p>
-<h2 id="十、端点、交换机与-Fabric-Controller-的闭环">十、端点、交换机与 Fabric Controller 的闭环</h2>
-<p>NIC、Switch 与 Controller 分别掌握不同粒度的信息，适合承担不同时间尺度的控制任务。</p>
-<h3 id="1-Endpoint-RNIC">1. Endpoint / RNIC</h3>
-<p>端点最适合承担:</p>
-<ul>
-<li>Pacing 与发送速率控制;</li>
-<li>Packet Spraying;</li>
-<li>选择性重传;</li>
-<li>乱序接收与直接数据放置;</li>
-<li>QP、CQ、内存注册和 DMA;</li>
-<li>应用语义与 Transport 的映射;</li>
-<li>多租户隔离和安全上下文。</li>
-</ul>
-<h3 id="2-Switch">2. Switch</h3>
-<p>交换机最适合承担:</p>
-<ul>
-<li>高速转发;</li>
-<li>队列管理与调度;</li>
-<li>ECN 标记;</li>
-<li>遥测与路径状态;</li>
-<li>Packet Trimming;</li>
-<li>Congestion Isolation;</li>
-<li>特定 Collective 的在网卸载。</li>
-</ul>
-<h3 id="3-Fabric-Controller">3. Fabric Controller</h3>
-<p>控制平面最适合处理较慢时间尺度的全局问题:</p>
-<ul>
-<li>拓扑与路径规划;</li>
-<li>作业放置;</li>
-<li>Rail 与租户分配;</li>
-<li>故障隔离;</li>
-<li>流量工程;</li>
-<li>策略下发;</li>
-<li>网络遥测分析。</li>
-</ul>
+<h3 id="端点、交换机和控制器各能看见什么">端点、交换机和控制器各能看见什么</h3>
+<p>丢了 2，知道要补发哪些包的是端点。网卡保存着连接状态，负责收发节奏、重传和乱序数据放置。以 RoCE 为例，它还得管好 QP、CQ、内存注册、DMA 和租户隔离。</p>
+<p>最先看到本地队列涨起来的是交换机。转发、调度、ECN 标记、遥测、报文裁剪和拥塞隔离都可以在这里做。</p>
+<p>至于训练作业放在哪几台机器、怎么分配 Rail 和租户、链路断了从哪儿绕，这些问题需要看全网拓扑。控制器可以汇总遥测信息，规划路径并下发策略，不必参与每个包的重传。</p>
 <pre><code class="mermaid">
 
 flowchart TB
@@ -555,42 +429,46 @@ flowchart TB
     B --&gt;|Endpoint statistics| D
 </code>
 </pre>
-<p>端点掌握连接状态与应用语义，交换机观测局部队列和链路，Controller 掌握全局拓扑。三者需要依据各自的观测范围与响应时间协作，任何单层都不足以独立完成全部控制。</p>
-<h2 id="十一、在网计算的适用范围">十一、在网计算的适用范围</h2>
-<h3 id="1-SHARP-与集合通信卸载">1. SHARP 与集合通信卸载</h3>
-<p>NVIDIA Scalable Hierarchical Aggregation and Reduction Protocol(SHARP)把 AllReduce、Reduce 和 Broadcast 等 Collective 的部分操作卸载到交换 Fabric 中。交换 ASIC 在数据经过时完成归约,减少端点之间重复传输的数据量。<a target="_blank" rel="noopener" href="https://developer.nvidia.com/blog/advancing-performance-with-nvidia-sharp-in-network-computing/">NVIDIA SHARP In-Network Computing</a></p>
-<p>公开资料将 SHARP 描述为集成在交换 ASIC 中的在网集合通信能力，并未披露其采用通用 CGRA。因此，不能由“可执行归约”反推内部阵列结构。</p>
-<h3 id="2-适合数据面的计算特征">2. 适合数据面的计算特征</h3>
-<p>适合放入数据面的任务通常具备以下约束：</p>
-<ul>
-<li>操作简单;</li>
-<li>状态有限;</li>
-<li>数据流式经过;</li>
-<li>需要线速;</li>
-<li>能显著减少后续流量;</li>
-<li>对确定性和延迟敏感。</li>
-</ul>
-<p>例如:</p>
-<ul>
-<li>Sum、Min、Max 等归约;</li>
-<li>Telemetry;</li>
-<li>Sketch 和计数;</li>
-<li>报文裁剪与拥塞信号;</li>
-<li>某些安全、压缩或校验操作。</li>
-</ul>
-<h3 id="3-交换芯片的计算与状态边界">3. 交换芯片的计算与状态边界</h3>
-<p>交换芯片受到严格约束:</p>
-<ul>
-<li>每包处理时间固定;</li>
-<li>片上 SRAM 有限;</li>
-<li>外部 HBM 会增加成本和功耗;</li>
-<li>浮点精度、状态一致性和多租户隔离复杂;</li>
-<li>可编程性越强,PPA 与验证代价越高;</li>
-<li>交换机故障会影响整个 Fabric,不能随意运行复杂代码。</li>
-</ul>
-<p>在这些限制下，有限的归约和反馈操作能够减少后续流量；完整训练算子则会显著改变面积、存储、隔离与故障约束，不能直接沿用 GPU 的计算组织方式。</p>
-<h2 id="十二、FPGA、CGRA-与微引擎的实现取舍">十二、FPGA、CGRA 与微引擎的实现取舍</h2>
-<p>网络数据面可以采用多种实现:</p>
+<h2 id="八、我会把丢包和乱序分开测">八、我会把丢包和乱序分开测</h2>
+<p>把开头的四个包再发两遍，第一遍只丢 2，第二遍让 2 晚于 4 到达，但在重传定时器到期前送到。其余条件相同。</p>
+<p>第一遍数重发的包，看是 2、3、4 还是只有 2。第二遍要把时间记细些。按 IRN 的做法，3 一到就会触发 NACK。即使 2 赶在超时前到了，发送端也可能早就补了一份 2。</p>
+<p>两遍都要对照接收缓冲区和完成记录，确认补齐前不会过早报成功，补齐后也不会重复报告完成。只看最后四段数据对不对，抓不到第一份完成通知发早了的错误。</p>
+<p>再让许多发送端同时往一个接收端发，开关 PFC 各测一遍。除了记 P99 完成时间和重传字节数，还可以加一批不走热点出口、却共用上游链路和优先级的流，看它们跟着等了多久。用了接收端额度控制，再记下额度耗尽后停了多久。</p>
+<details>
+<summary>其他测试条件与兼容性检查</summary>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:left">类别</th>
+<th style="text-align:left">还要检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">性能</td>
+<td style="text-align:left">AllReduce 总线带宽、All-to-All 完成时间、64 B 小包包率、大消息 Goodput、多跳与跨机架的 P50、P99 和 P99.9 时延</td>
+</tr>
+<tr>
+<td style="text-align:left">拥塞</td>
+<td style="text-align:left">多个集合通信同时运行、长短流混合、链路故障后的路径收敛、包级多路径带来的乱序深度、接收端过载</td>
+</tr>
+<tr>
+<td style="text-align:left">可靠性</td>
+<td style="text-align:left">突发丢包、纠错后残留的误码、QP 扩容、网卡重置、进程退出、节点故障、重传风暴和超时恢复</td>
+</tr>
+<tr>
+<td style="text-align:left">兼容性</td>
+<td style="text-align:left">NCCL、MPI、libfabric、Verbs、GPUDirect RDMA 和国产加速器适配，交换机互通、遥测与故障定位，以及现有 RoCE 网络的迁移方式</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>延伸阅读 · SHARP、FPGA、CGRA 与微引擎</summary>
+<p><a target="_blank" rel="noopener" href="https://developer.nvidia.com/blog/advancing-performance-with-nvidia-sharp-in-network-computing/">NVIDIA SHARP</a>（Scalable Hierarchical Aggregation and Reduction Protocol）把 AllReduce、Reduce 和 Broadcast 等集合通信的部分操作卸载到交换网络中。交换 ASIC 可以把几路数据加起来，往下游只送一份和。</p>
+<p>求和、取最小值或最大值，数据经过时就能算。如果只要保留一份中间结果，就省得把所有输入都存下来。遥测、Sketch 计数、报文裁剪，以及部分校验、安全和压缩操作也可以放在数据路径上做。</p>
+<p>如果要把完整的训练算子搬进交换机，每包能用几个周期、片上 SRAM 有几个端口、能存多少中间状态，都会限制能做的运算。外接 HBM 要加成本和功耗，可编程逻辑要占面积，还得过时序和验证。浮点精度、状态一致性和多租户隔离也要管。尤其是交换机出故障，受影响的可能是整批作业。</p>
+<p>我会把“能做归约”和“用什么硬件做归约”分开看。SHARP 公开资料能回答前一个问题，没给出足以判断内部是否采用粗粒度可重构阵列（CGRA）的结构细节。下面几种架构都可以用在网络数据面上。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
@@ -603,7 +481,7 @@ flowchart TB
 <tbody>
 <tr>
 <td style="text-align:left">固定功能 ASIC</td>
-<td style="text-align:left">最高吞吐和能效、确定性强</td>
+<td style="text-align:left">吞吐和能效高、确定性强</td>
 <td style="text-align:left">灵活性低</td>
 <td style="text-align:left">稳定协议、核心转发路径</td>
 </tr>
@@ -616,7 +494,7 @@ flowchart TB
 <tr>
 <td style="text-align:left">多核网络处理器</td>
 <td style="text-align:left">软件灵活、生态友好</td>
-<td style="text-align:left">单核无法承担全线速数据面</td>
+<td style="text-align:left">小包线速下单核的周期预算紧</td>
 <td style="text-align:left">控制面、异常路径、复杂协议</td>
 </tr>
 <tr>
@@ -628,7 +506,7 @@ flowchart TB
 <tr>
 <td style="text-align:left">FPGA</td>
 <td style="text-align:left">开发快、位级可重构</td>
-<td style="text-align:left">面积、功耗和频率劣于 ASIC</td>
+<td style="text-align:left">同工艺下通常要付出面积、功耗和频率代价</td>
 <td style="text-align:left">原型、小批量、快速变化功能</td>
 </tr>
 <tr>
@@ -639,56 +517,13 @@ flowchart TB
 </tr>
 </tbody>
 </table></div>
-<p>FPGA、CGRA 与 ASIC 的选择，需要结合位级灵活性、控制流、状态规律、并行吞吐和产量摊销分析。仅凭“FPGA 能效低”或“CGRA 更好”，无法形成充分的工程判断。</p>
-<h2 id="十三、无-PFC-方案的验证维度">十三、无 PFC 方案的验证维度</h2>
-<p>支持包喷洒、乱序接收和重传，说明方案具备相应机制，却不能直接证明任务完成时间更短。性能收益需要在拥塞、故障与混合负载条件下测量。</p>
-<p>评估至少应覆盖以下结果与测试条件：</p>
-<h3 id="1-性能">1. 性能</h3>
-<ul>
-<li>AllReduce Bus Bandwidth;</li>
-<li>All-to-All Job Completion Time;</li>
-<li>64B 小包 Mpps;</li>
-<li>大消息 Goodput;</li>
-<li>P50、P99、P999 延迟;</li>
-<li>多跳与跨机架性能。</li>
-</ul>
-<h3 id="2-拥塞">2. 拥塞</h3>
-<ul>
-<li>Many-to-One Incast;</li>
-<li>多个 Collective 叠加;</li>
-<li>Elephant 与 Mice Flow 混合;</li>
-<li>链路故障后的路径收敛;</li>
-<li>Packet Spraying 下的乱序程度;</li>
-<li>Credit 耗尽与接收端过载。</li>
-</ul>
-<h3 id="3-可靠性">3. 可靠性</h3>
-<ul>
-<li>单包和突发丢包;</li>
-<li>Reorder;</li>
-<li>Bit Error 与 FEC 后残余错误;</li>
-<li>QP 数量扩大后的状态压力;</li>
-<li>网卡重置、进程退出和节点故障;</li>
-<li>重传风暴与超时恢复。</li>
-</ul>
-<h3 id="4-生态">4. 生态</h3>
-<ul>
-<li>NCCL、MPI、libfabric、Verbs 支持;</li>
-<li>GPU Direct 与国产加速器适配;</li>
-<li>Switch 多厂商互操作;</li>
-<li>遥测、调试与故障定位;</li>
-<li>与现有 RoCE Fabric 的迁移方式。</li>
-</ul>
-<h2 id="可靠性职责的重新分配">可靠性职责的重新分配</h2>
-<p>传统 RoCE 端点处理丢包的代价较高，PFC 通过逐跳暂停保护有限缓冲，为大规模部署提供了可行条件。既有系统仍依赖这些能力，其价值不能因新协议出现而被忽略。</p>
-<p>但在 400G、800G 下，更强的同步、Incast 与多路径需求，也增加了逐跳暂停所需的缓冲、配置和运维成本。</p>
-<p>IRN 重新设计端点恢复机制，TTPoE 借助定制系统实现端点自治，UET 则将多路径、排序、重传、遥测与安全纳入开放架构。</p>
-<p>这些路线的共同问题，是如何在端点、交换机和控制平面之间分配拥塞控制与恢复职责，并控制由此产生的复杂性。</p>
-<p>因此，是否采用 PFC 需要与替代机制一并评估：关闭逐跳暂停后，哪些组件负责检测、恢复、限速和隔离，才是判断方案是否完整的依据。</p>
-<p>下篇将把这些需求映射到芯片实现，从 PCIe、DMA、NoC 与 RDMA Engine，到 112G/224G SerDes 和可编程微引擎，分析维持线速所需的资源，并据此讨论沐创 N20、N30 等公开路线。</p>
+<p>协议字段还在改、需要反复调试位级逻辑时，FPGA 用起来方便。计算图规则、数据流稳定，才值得看能否映射到 CGRA。要做成 ASIC，还得算出货量能不能摊平流片和验证成本。</p>
+</details>
+<p>回到接收端的那张位图。第 2 个包一到，网卡就要查后面还有哪些包已到、有没有碰到消息末尾，决定能不能报完成。与此同时，下一条连接的包可能也到了。下篇就从网卡里一条 512 位宽的数据通路算起。</p>
 <link rel="stylesheet" href="/css/series-page.css">
 <div class="series-nav series-nav--both">
-  <a href="/2026/06/28/ai-compute-interconnect-part1-communication-wall/" class="series-nav__link">← 上一篇：通信墙</a>
-  <a href="/2026/06/28/ai-compute-interconnect-part3-smart-nic-chip/" class="series-nav__link">下一篇：智算网卡芯片 →</a>
+  <a href="/2026/06/28/ai-compute-interconnect-part1-communication-wall/" class="series-nav__link">← 上一篇：训练吞吐与通信瓶颈</a>
+  <a href="/2026/06/28/ai-compute-interconnect-part3-smart-nic-chip/" class="series-nav__link">下一篇：高性能网卡的芯片架构 →</a>
 </div>
 <h2 id="参考资料">参考资料</h2>
 <ol>
@@ -701,7 +536,6 @@ flowchart TB
 <li><a target="_blank" rel="noopener" href="https://developer.nvidia.com/blog/advancing-performance-with-nvidia-sharp-in-network-computing/">NVIDIA SHARP In-Network Computing</a></li>
 <li><a target="_blank" rel="noopener" href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/">NVIDIA NCCL User Guide</a></li>
 </ol>
-<!-- 中篇:重构可靠性--从强制无损到端网协同 -->
 
     </div>
 
@@ -742,11 +576,11 @@ flowchart TB
 </div>
 
           <div class="post-tags">
+              <a href="/tags/%E6%99%BA%E7%AE%97%E7%BD%91%E7%BB%9C/" rel="tag"># 智算网络</a>
               <a href="/tags/RoCE/" rel="tag"># RoCE</a>
               <a href="/tags/RDMA/" rel="tag"># RDMA</a>
               <a href="/tags/%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6/" rel="tag"># 拥塞控制</a>
               <a href="/tags/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%BD%91%E7%BB%9C/" rel="tag"># 数据中心网络</a>
-              <a href="/tags/%E6%99%BA%E7%AE%97%E7%BD%91%E7%BB%9C/" rel="tag"># 智算网络</a>
               <a href="/tags/PFC/" rel="tag"># PFC</a>
               <a href="/tags/ECN/" rel="tag"># ECN</a>
               <a href="/tags/Ultra-Ethernet/" rel="tag"># Ultra-Ethernet</a>

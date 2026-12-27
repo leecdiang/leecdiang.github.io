@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 function renderFigure(data) {
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const colors = {
-    ink: 'var(--ink, #293441)', subdued: 'var(--muted, #526071)', grid: 'var(--line, #dce2e9)',
+    ink: 'var(--ink, #293441)', subdued: 'var(--muted, #526071)',
     gain: 'var(--chart-teal, #2b7975)', loss: 'var(--chart-red, #ac4d5b)'
   };
   function text(x, y, value, { size = 18, weight = 450, anchor = 'start', color = colors.ink } = {}) {
@@ -32,7 +32,6 @@ function renderFigure(data) {
       text(8, y, row.name, { size: 20, weight: 620 }),
       text(472, y, raw, { size: 20, anchor: 'end' }),
       text(8, y + 23, row.metric, { color: colors.subdued }),
-      `  <path d="M 61 ${y+43} H 449" stroke="${colors.grid}" fill="none" stroke-width="1.5"/>`,
       `  <path d="M ${zero} ${y+33} v 20" stroke="${colors.subdued}" fill="none" stroke-width="1.2"/>`,
       `  <path d="M ${zero} ${y+43} H ${endpoint}" stroke="${color}" fill="none" stroke-width="7"/>`,
       text(endpoint + (delta >= 0 ? 9 : -9), y + 49, signed, { anchor: delta >= 0 ? 'start' : 'end', weight: 650, color })

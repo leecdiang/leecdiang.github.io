@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -48,20 +48,19 @@
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
   <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
-    <meta name="description" content="Apple Health Pro 将健康 App 导出的 ZIP/XML 记录转换为可按来源和日期筛选的 CSV。本文介绍数据分类、流式清洗、重复字符串存储与分卷导出的实现。">
+    <meta name="description" content="我写了个小工具，把 iPhone 健康 App 导出的 ZIP 按来源和日期筛选，分成最多 15 类 CSV。支持 macOS、Windows 和 Linux。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Apple Health Pro：XML 数据解析与 CSV 转换">
 <meta property="og:url" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/">
 <meta property="og:site_name" content="Beyond the Clock">
-<meta property="og:description" content="Apple Health Pro 将健康 App 导出的 ZIP/XML 记录转换为可按来源和日期筛选的 CSV。本文介绍数据分类、流式清洗、重复字符串存储与分卷导出的实现。">
+<meta property="og:description" content="我写了个小工具，把 iPhone 健康 App 导出的 ZIP 按来源和日期筛选，分成最多 15 类 CSV。支持 macOS、Windows 和 Linux。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260405-2.jpg">
 <meta property="og:image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260503.png">
-<meta property="og:image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260405-1.png">
 <meta property="og:image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260407.png">
 <meta property="og:image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260407-1.png">
 <meta property="article:published_time" content="2026-04-05T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T10:03:52.836Z">
+<meta property="article:modified_time" content="2026-12-27T12:00:54.000Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Apple">
@@ -94,7 +93,7 @@
 
   
   
-  
+  <script defer="" src="/js/visual-diagrams.js"></script>
   <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
   
   
@@ -129,7 +128,7 @@
   <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
     
 
-  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#01-Apple-Health-%E5%AF%BC%E5%87%BA%E6%95%B0%E6%8D%AE%E7%9A%84%E5%A4%84%E7%90%86%E9%99%90%E5%88%B6"><span class="toc-text">01. Apple Health 导出数据的处理限制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#02-%E6%95%B0%E6%8D%AE%E5%AF%BC%E5%87%BA%E3%80%81%E6%9D%A5%E6%BA%90%E7%AD%9B%E9%80%89%E4%B8%8E%E5%88%86%E7%B1%BB%E7%BB%93%E6%9E%9C"><span class="toc-text">02. 数据导出、来源筛选与分类结果</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9AiPhone-%E7%AB%AF%E7%9A%84%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA"><span class="toc-text">第一步：iPhone 端的原始导出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%AD%9B%E9%80%89%E6%9D%A5%E6%BA%90%E4%B8%8E%E6%97%A5%E6%9C%9F"><span class="toc-text">第二步：筛选来源与日期</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%9F%A5%E7%9C%8B%E5%88%86%E7%B1%BB%E5%90%8E%E7%9A%84%E6%96%87%E4%BB%B6"><span class="toc-text">第三步：查看分类后的文件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#03-15GB-XML-%E7%9A%84%E6%B5%81%E5%BC%8F%E5%A4%84%E7%90%86%E4%B8%8E%E5%86%85%E5%AD%98%E6%8E%A7%E5%88%B6"><span class="toc-text">03. 15GB+ XML 的流式处理与内存控制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#04-%E5%BC%80%E6%BA%90%E4%B8%8E%E5%90%8E%E7%BB%AD%E8%AE%A1%E5%88%92"><span class="toc-text">04. 开源与后续计划</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E5%81%A5%E5%BA%B7-App-%E5%AF%BC%E5%87%BA-CSV"><span class="toc-text">从健康 App 导出 CSV</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9AiPhone-%E7%AB%AF%E7%9A%84%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA"><span class="toc-text">第一步：iPhone 端的原始导出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%AD%9B%E9%80%89%E6%9D%A5%E6%BA%90%E4%B8%8E%E6%97%A5%E6%9C%9F"><span class="toc-text">第二步：筛选来源与日期</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%9F%A5%E7%9C%8B%E5%88%86%E7%B1%BB%E5%90%8E%E7%9A%84%E6%96%87%E4%BB%B6"><span class="toc-text">第三步：查看分类后的文件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%87%A0-GB-%E7%9A%84-XML-%E6%80%8E%E4%B9%88%E8%AF%BB"><span class="toc-text">十几 GB 的 XML 怎么读</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%85%E5%AD%98%E8%BF%98%E8%8A%B1%E5%9C%A8%E5%93%AA%E5%84%BF%E4%BA%86"><span class="toc-text">内存还花在哪儿了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BA%90%E7%A0%81"><span class="toc-text">源码</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
   
 
 
@@ -138,7 +137,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260405-2.jpg"><meta itemprop="dateModified" content="2026-12-10T10:03:52.836Z"><meta itemprop="datePublished" content="2026-04-05T12:00:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/2026/04/05/Apple-Health-Pro/Apple-Health-Pro-20260405-2.jpg"><meta itemprop="dateModified" content="2026-12-27T12:00:54.000Z"><meta itemprop="datePublished" content="2026-04-05T12:00:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/04/05/Apple-Health-Pro/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -169,7 +168,7 @@
   
 </div>
 
-            <div class="post-description">Apple Health Pro 将健康 App 导出的 ZIP/XML 记录转换为可按来源和日期筛选的 CSV。本文介绍数据分类、流式清洗、重复字符串存储与分卷导出的实现。</div>
+            <div class="post-description">我写了个小工具，把 iPhone 健康 App 导出的 ZIP 按来源和日期筛选，分成最多 15 类 CSV。支持 macOS、Windows 和 Linux。</div>
           
         </div>
         
@@ -183,33 +182,36 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="01-Apple-Health-导出数据的处理限制">01. Apple Health 导出数据的处理限制</h2>
-<p>Apple 健康允许导出全部记录，但原始归档仍需经过解析、来源筛选和结构化转换，才能用于后续分析。</p>
-<p><code>导出.xml</code> 可能达到数 GB，超出常用文本编辑器的有效处理范围，也可能使 Excel 面临内存压力。数据可导出与数据便于处理，是两个不同条件。</p>
-<p>直接将层级冗长的 XML 交给大模型，也不利于核查长期趋势；模型还可能产生缺少记录依据的解释。</p>
-<p>我开发 Apple Health Pro🍎，主要解决这一数据准备环节：将原始记录转换为可筛选、按维度归类的 CSV，降低后续读取与分析的成本。</p>
-<p>安装包：<a href="https://github.com/leecdiang/Apple-Health-Pro/releases" target="_blank" class="glass-pill download-btn"><i class="fab fa-github"></i> 前往 GitHub 下载安装包</a></p>
-<hr>
-<h2 id="02-数据导出、来源筛选与分类结果">02. 数据导出、来源筛选与分类结果</h2>
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>有用户的 <code>导出.xml</code> 超过了 13 GB。文件里偶尔混进一个垂直制表符 <code>\x0b</code>，XML 解析器读到这里就停了。为了删掉这一个字节，得先把十几 GB 全读进内存吗？</p>
+</div>
+<span id="more"></span>
+<p><a href="https://github.com/leecdiang/Apple-Health-Pro/releases" target="_blank" rel="noopener" class="glass-pill download-btn"><i class="fab fa-github" aria-hidden="true"></i> 下载 Apple Health Pro</a></p>
+<h2 id="从健康-App-导出-CSV">从健康 App 导出 CSV</h2>
 <h3 id="第一步：iPhone-端的原始导出">第一步：iPhone 端的原始导出</h3>
 <p>在健康 App 中点击头像，选择“导出所有健康数据”，保存生成的 <code>导出.zip</code>。</p>
-<p><img alt="" src="Apple-Health-Pro-20260405-2.jpg" decoding="async" loading="lazy" width="1179" height="563"></p>
+<p><img alt="健康 App 中导出所有健康数据的入口" src="Apple-Health-Pro-20260405-2.jpg" decoding="async" loading="lazy" width="1179" height="563"></p>
 <h3 id="第二步：筛选来源与日期">第二步：筛选来源与日期</h3>
-<p>启动应用，macOS、Windows 和 Linux 均支持。</p>
-<p>点击 <code>SELECT DATA ARCHIVE</code>，选择刚导出的 ZIP。</p>
-<p>在 <code>IDENTIFIED SOURCES</code> 中选择保留的来源，以排除不需要的第三方 App 记录。来源筛选决定后续统计实际包含哪些数据。</p>
-<p>在 <code>Date range</code> 设置起止日期；设备名可按需匿名化，导出时统一替换为 <code>AppleHealthPro_device</code>。</p>
-<p>点击 <code>EXECUTE EXPORT</code> 开始转换。</p>
-<p><img alt="" src="Apple-Health-Pro-20260503.png" decoding="async" loading="lazy" width="2100" height="1470"></p>
+<p>在 Apple Health Pro 里点 <code>SELECT DATA ARCHIVE</code>，直接选刚才的 ZIP。程序会在压缩包里找 XML，读出有哪些来源、记录最早和最晚到哪天。</p>
+<p>在 <code>IDENTIFIED SOURCES</code> 勾选要保留的设备或 App，在 <code>Date range</code> 选起止日期。v8.6.0 按记录开始时间的日期筛选，首尾两天都算。</p>
+<p>勾选 <code>Mask Device Names</code> 后，各个来源会分别改成 <code>AppleHealthPro_Device_01</code>、<code>AppleHealthPro_Device_02</code> 等。程序<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Apple-Health-Pro/blob/v8.6.0/health_app.py#L160-L175">在筛选之后才给来源编号</a>，换个日期范围重新导出，两个文件里的 <code>Device_01</code> 可能指向不同设备。时间和数值仍然保留，分享前记得检查这几列。</p>
+<p>点击 <code>EXECUTE EXPORT</code>，CSV 就保存在 ZIP 所在的目录里。换条件重导前，先把上次的 CSV 移走。同名文件会被覆盖，多出来的旧分卷还会留在原处。</p>
+<p><img alt="导出日志中，日常活动记录拆成两卷，游泳等没有记录的类别被跳过" src="Apple-Health-Pro-20260503.png" decoding="async" loading="lazy" width="2100" height="1470"></p>
 <h3 id="第三步：查看分类后的文件">第三步：查看分类后的文件</h3>
-<p>v8.6.0 将结果按 15 个医疗与运动维度组织，分类见下表。没有提取到记录的类别不生成文件，因此文件集合取决于输入数据。</p>
+<p>比如想查这几个月哪天没记上步数，打开 <code>3_Daily_Activity.csv</code>。如果日志里说拆成了两卷，就把这次导出的 <code>3_Daily_Activity_Part1.csv</code> 和 <code>3_Daily_Activity_Part2.csv</code> 合起来看。用数据透视表就能查，也可以这样问模型。</p>
+<blockquote>
+<p>只看 <code>type</code> 为 <code>HKQuantityTypeIdentifierStepCount</code> 的记录。按 <code>sourcename</code> 分组，取 <code>startdate</code> 的前十位作日期，统计每个来源每天有几条记录。对照我选的起止日期，列出各来源缺记录的日子。</p>
+</blockquote>
+<p>一天没有记录，跟有一条记录写着 0 步，是两回事。如果从某一天起所有来源一起断了，先核对原始导出。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Apple-Health-Pro/blob/v8.6.0/health_app.py#L95-L136">v8.6.0 的解析循环</a>遇到 <code>ParseError</code> 会停下来，已经读到的那部分却仍然能导出。</p>
+<p>再打开第 11 组的 <code>11_Workouts_Training.csv</code>，同一列 <code>value</code> 里既可能有运动时长，也可能有跑步功率。</p>
+<p>先看<a target="_blank" rel="noopener" href="https://github.com/leecdiang/Apple-Health-Pro/blob/v8.6.0/health_app.py#L103-L124">这三列是怎么填的</a>。遇到 <code>Workout</code>，<code>type</code> 取自 <code>workoutActivityType</code>，<code>value</code> 和 <code>unit</code> 存的是运动时长和时长单位。遇到普通的 <code>Record</code>，三列就照抄原来的类型、数值和单位。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/Apple-Health-Pro/blob/v8.6.0/health_app.py#L178-L219">分类代码</a>按关键词逐组匹配，<code>RunningPower</code> 既命中第 8 组的 <code>runningpower</code>，又命中第 11 组的 <code>running</code>。所以算时长得先挑出相应的运动记录，统一单位。统计总记录数时，直接把各文件的行数相加又会重复计算。没有匹配记录的组不生成文件。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
-<th style="text-align:center">分类序号</th>
-<th style="text-align:left">维度名称 (Category)</th>
-<th style="text-align:left">导出文件名 (Exported CSV)</th>
-<th style="text-align:left">核心指标涵盖 (Key Metrics Included)</th>
+<th style="text-align:center">序号</th>
+<th style="text-align:left">分类</th>
+<th style="text-align:left">文件名（未分卷）</th>
+<th style="text-align:left">匹配示例</th>
 </tr>
 </thead>
 <tbody>
@@ -257,7 +259,7 @@
 </tr>
 <tr>
 <td style="text-align:center"><strong>08</strong></td>
-<td style="text-align:left"><strong>跑步硬核动态</strong> (Running Dynamics)</td>
+<td style="text-align:left"><strong>跑步动态</strong> (Running Dynamics)</td>
 <td style="text-align:left"><code>8_Running_Dynamics.csv</code></td>
 <td style="text-align:left">跑步功率、垂直振幅、触地时间、跑步步幅、跑步速度</td>
 </tr>
@@ -277,7 +279,7 @@
 <td style="text-align:center"><strong>11</strong></td>
 <td style="text-align:left"><strong>通用体能训练</strong> (Workouts &amp; Training)</td>
 <td style="text-align:left"><code>11_Workouts_Training.csv</code></td>
-<td style="text-align:left">力量训练、瑜伽、HIIT、传统跑/骑/游等所有手动开启的运动记录</td>
+<td style="text-align:left">类型名含 <code>workout</code>、<code>running</code>、<code>walking</code>、<code>cycling</code> 或 <code>strength</code> 的记录</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>12</strong></td>
@@ -301,31 +303,35 @@
 <td style="text-align:center"><strong>15</strong></td>
 <td style="text-align:left"><strong>症状与病史</strong> (Symptoms &amp; Illness)</td>
 <td style="text-align:left"><code>15_Symptoms_Illness.csv</code></td>
-<td style="text-align:left">头痛、咳嗽、疲劳等手动打卡的各类症状记录</td>
+<td style="text-align:left">类型名含 <code>symptom</code> 的记录</td>
 </tr>
 </tbody>
 </table></div>
-<p>分类后的 CSV 可以用于 ChatGPT、Gemini 等工具的趋势整理，输入时应明确数据来源和时间范围。下面示例中的“体检级别”和强制健康分级要求，超出了格式转换工具能够验证的范围；模型生成的分析不能替代专业医学判断。Apple 对手表健康功能也有相应的<a target="_blank" rel="noopener" href="https://www.apple.com/legal/sla/docs/watchOS26.pdf">使用限制</a>。提示词示例如下：</p>
-<blockquote>
-<p><strong>[你是一名具备运动生理学、 心血管医学 和健康数据建模能力的专业分析师。我将提供Apple Health原始数据（CSV），请基于数据进行接近专业体检级别的分析，并严格按照以下结构输出：首先给出【一句话结论】，直接判断整体健康状态（健康 / 亚健康 / 风险状态），不得模糊；然后进行【生理系统拆解分析】，从心血管系统（心率、HRV、静息心率）、神经系统（基于HRV分析交感/副交感平衡）、睡眠恢复系统、代谢与活动水平四个层面分析，必须解释背后的生理机制而非表象；接着进行【趋势建模】，基于时间序列判断是否存在周期性波动、长期改善或恶化趋势]</strong></p>
-</blockquote>
-<p><img alt="" src="Apple-Health-Pro-20260405-1.png" decoding="async" loading="lazy" width="2442" height="1804"></p>
-<hr>
-<div style="margin:1.8rem 0;padding:1rem 1.1rem;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:14px">
-<svg viewBox="0 0 1000 360" role="img" aria-label="Apple Health Pro 数据处理管道"><defs><marker id="aA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker></defs><text x="25" y="38" font-size="11" fill="#7b8b99" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">APPLE HEALTH PRO · CLEANSTREAM</text><text x="25" y="62" font-size="11" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">从十几 GB 的 XML 到可分析的 15 类 CSV：每一步都避免把全量数据读进内存</text><ellipse cx="109" cy="250" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="25,146 185,146 167,128 7,128" fill="#7aa6c6"></polygon><polygon points="25,146 185,146 185,240 25,240" fill="#3f6f96"></polygon><polygon points="185,146 167,128 167,222 185,240" fill="#2b5578"></polygon><line x1="25" y1="146" x2="185" y2="146" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="45" cy="166" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="45" y="170" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">01</text><text x="105" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">iPhone 导出 ZIP</text><text x="105" y="209" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Health 全量数据</text><path d="M189,214 L211,214" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#aA)"></path><ellipse cx="299" cy="250" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="215,146 375,146 357,128 197,128" fill="#78b7ae"></polygon><polygon points="215,146 375,146 375,240 215,240" fill="#2f7f7a"></polygon><polygon points="375,146 357,128 357,222 375,240" fill="#1f5f5b"></polygon><line x1="215" y1="146" x2="375" y2="146" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="235" cy="166" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="235" y="170" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">02</text><text x="295" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">O(1) 流式清洗</text><text x="295" y="209" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">逐块读取 · 低内存</text><path d="M379,214 L401,214" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#aA)"></path><ellipse cx="489" cy="250" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="405,146 565,146 547,128 387,128" fill="#78b7ae"></polygon><polygon points="405,146 565,146 565,240 405,240" fill="#2f7f7a"></polygon><polygon points="565,146 547,128 547,222 565,240" fill="#1f5f5b"></polygon><line x1="405" y1="146" x2="565" y2="146" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="425" cy="166" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="425" y="170" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">03</text><text x="485" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">字符串去重</text><text x="485" y="209" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">sys.intern 共享地址</text><path d="M569,214 L591,214" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#aA)"></path><ellipse cx="679" cy="250" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="595,146 755,146 737,128 577,128" fill="#d2ad72"></polygon><polygon points="595,146 755,146 755,240 595,240" fill="#9a7434"></polygon><polygon points="755,146 737,128 737,222 755,240" fill="#77551f"></polygon><line x1="595" y1="146" x2="755" y2="146" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="615" cy="166" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="615" y="170" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">04</text><text x="675" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">智能分卷</text><text x="675" y="209" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">88 万行 / 约 90MB</text><path d="M759,214 L781,214" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#aA)"></path><ellipse cx="869" cy="250" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="785,146 945,146 927,128 767,128" fill="#8fc0a9"></polygon><polygon points="785,146 945,146 945,240 785,240" fill="#4f8a6f"></polygon><polygon points="945,146 927,128 927,222 945,240" fill="#356a51"></polygon><line x1="785" y1="146" x2="945" y2="146" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="805" cy="166" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="805" y="170" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">05</text><text x="865" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">15 类 CSV</text><text x="865" y="209" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">喂给 LLM 分析</text><text x="25" y="330" font-size="10" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">流式清洗把内存从 O(N) 降到 O(1)；去重和分卷保证大文件不会撑爆 Python 或 Excel。</text></svg>
-<p style="font-size:.78rem;line-height:1.7;color:var(--text-muted);text-align:center;margin:.55rem 0 0">图 1：Apple Health Pro 的 CleanStream 管道。流式清洗、去重和分卷是处理十几 GB XML 的关键。</p>
+<h2 id="十几-GB-的-XML-怎么读">十几 GB 的 XML 怎么读</h2>
+<p>直接写 <code>f.read().replace(b'\x0b', b'')</code>，Python 会先执行 <code>f.read()</code>，把解压后的整个 XML 读进内存，接着才开始替换。</p>
+<p>我在 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/Apple-Health-Pro/blob/v8.4.0/health_app.py">v8.4.0</a> 里给压缩包里的文件流套了一层 <code>CleanStream</code>。<code>iterparse</code> 要读多少，就清理多少。下面是它的 <code>read</code> 方法。</p>
+<figure class="highlight python"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">read</span>(<span class="params">self, size=-<span class="number">1</span></span>):</span><br><span class="line">    chunk = <span class="variable language_">self</span>.stream.read(size)</span><br><span class="line">    <span class="keyword">if</span> chunk:</span><br><span class="line">        <span class="keyword">return</span> chunk.replace(<span class="string">b'\x0b'</span>, <span class="string">b''</span>)</span><br><span class="line">    <span class="keyword">return</span> chunk</span><br></pre></td></tr></tbody></table></figure>
+<p>只要解析器每次要的块大小有上限，清洗这一步的额外空间就是 O(1)。直接调用无参数的 <code>read()</code> 还是会读到文件末尾。</p>
+
+<div class="v-figure v-chart-scroll">
+<div class="v-chart-viewport" tabindex="0" role="region" aria-label="Apple Health Pro 从 ZIP 到 CSV 的内存占用">
+<svg viewBox="0 0 740 202" role="img" aria-label="CleanStream 按块清洗 XML，解析出的记录积存在列表里，再转成 DataFrame，最后筛选来源、日期并分卷输出"><g fill="var(--chart-blue)" fill-opacity=".09" stroke="var(--chart-blue)"><rect x="12" y="42" width="196" height="102" rx="9"></rect><rect x="532" y="42" width="196" height="102" rx="9"></rect></g><rect x="255" y="42" width="230" height="102" rx="9" stroke="var(--chart-amber)" fill="var(--chart-amber)" fill-opacity=".1"></rect><g stroke="var(--text-secondary)" stroke-width="2" fill="none"><path d="M213 93H248l-9 -8m9 8-9 8M490 93H525l-9 -8m9 8-9 8"></path></g><g text-anchor="middle" class="v-ink" font-size="18"><text x="110" y="82">CleanStream</text><text x="110" y="114">逐块清洗 XML</text><text x="370" y="82">记录列表 → DataFrame</text><text x="370" y="114">保留各条记录的字段</text><text x="630" y="82">筛选、分类</text><text x="630" y="114">分卷写 CSV</text></g><g text-anchor="middle" class="v-sub" font-size="16"><text x="110" y="176">缓冲区随块大小变化</text><text x="370" y="176">内存随记录数增长</text><text x="630" y="176">每卷最多 88 万条</text></g></svg>
 </div>
-<h2 id="03-15GB-XML-的流式处理与内存控制">03. 15GB+ XML 的流式处理与内存控制</h2>
-<p>部分用户的 <code>导出.xml</code> 超过 13GB，全量读取会产生较高内存占用。v8.4.0 的解析引擎重构围绕三个对象展开：异常字符清洗、重复字符串存储与导出文件规模。</p>
-<p><img alt="697" src="Apple-Health-Pro-20260407.png" decoding="async" loading="lazy" width="1124" height="298"></p>
-<p><img alt="" src="Apple-Health-Pro-20260407-1.png" decoding="async" loading="lazy" width="1596" height="378"></p>
-<p>XML 偶尔包含 <code>\x0b</code> 等异常字符。全量 <code>f.read().replace()</code> 需要先载入完整内容，因此清洗内存随文件规模增长。CleanStream 改为按块读取，使这一清洗环节的空间消耗由 O(N) 转为 O(1)；该复杂度描述限于流式清洗，不代表整个应用的全部内存占用。</p>
-<p>3000 万条记录中的 <code>type</code> 与 <code>unit</code> 存在大量重复。<code>sys.intern()</code> 使相同字符串共享存储，再结合 <code>gc.collect()</code> 回收对象，以减少记录结构的重复分配。该策略针对字符串占用，不改变原始记录的含义。</p>
-<p>为控制 CSV 的加载规模，导出采用自动分卷。压力测试后设定阈值为 88 万行，单文件约 90MB，使文件规模与常用表格软件的加载稳定性相适应；这是一项实现参数选择，并非所有环境通用的最优阈值。</p>
+<p class="v-caption">图 1｜在界面上选日期的时候，程序已经把 XML 读过一遍了。只导出最近一个月，也得先给前几年的记录留出内存。</p>
+</div>
+
+<h2 id="内存还花在哪儿了">内存还花在哪儿了</h2>
+<p>每读完一条有来源的 <code>Record</code> 或 <code>Workout</code>，程序都会往 <code>attribute_list</code> 里添一个字典。等解析结束，再把这份列表转成 pandas 的 DataFrame。</p>
+<p>三千万条记录里，心率的值会变，<code>type</code>、<code>unit</code> 和来源名却有大量重复。我用 <code>sys.intern()</code> 让相同的字符串共用一份。</p>
+<p>解析完我还调了一次 <code>gc.collect()</code>。这时 <code>attribute_list</code> 仍然引用着每一条记录的字典，垃圾回收释放不了它们。构造 DataFrame 时，新表和旧列表会同时占用内存。</p>
+<p><img alt="活动监视器里 HealthPro 占用 6.33 GB 内存" src="Apple-Health-Pro-20260407.png" decoding="async" loading="lazy" width="1124" height="298"></p>
+<p><img alt="另一次截图中 HealthPro 占用 2.26 GB 内存" src="Apple-Health-Pro-20260407-1.png" decoding="async" loading="lazy" width="1596" height="378"></p>
+<p>这是当时留下的两张内存截图，分别是 6.33 GB 和 2.26 GB。截图里看不到读到了第几条，拿它们相减算不出峰值省了多少。</p>
+<p>最后还有 Excel 打不开大文件的问题。做过压力测试后，我把分卷阈值定在了 88 万条记录。当时一卷大约 90 MB，换一批数据，光是来源名的长短就会影响文件大小。</p>
 <hr>
-<h2 id="04-开源与后续计划">04. 开源与后续计划</h2>
-<p>项目已在 GitHub 开源。后续计划包括扩展运动指标提取，并以图表展示数据。</p>
-<p>源码：<a href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" class="glass-pill"><i class="fab fa-github"></i> leecdiang/Apple-Health-Pro</a></p>
+<h2 id="源码">源码</h2>
+<p>接下来还想多提取一些运动指标，直接在程序里画图。</p>
+<p><a href="https://github.com/leecdiang/Apple-Health-Pro" target="_blank" rel="noopener" class="glass-pill"><i class="fab fa-github" aria-hidden="true"></i> leecdiang/Apple-Health-Pro</a></p>
 
     </div>
 

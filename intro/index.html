@@ -38,7 +38,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -154,7 +154,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>做 FPGA 网卡时，我常开着三个 Agent 会话。这里写写它们怎么分工，哪些事值得单独写成一个 Skill。</p>
+          <p>做 FPGA 网卡时，我常开着三个 Agent 会话。测试端最早能帮上忙的时候，连 RTL 接口都还没定下来。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/12/27/fpga-multi-agent-workflow/">
@@ -229,7 +229,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>翻译模型早就会逐词生成。为什么今天同一套权重还能写代码、答应用题？从一笔跳过的订单讲起，拆开预训练的续写目标、Transformer 的训练并行和推理时的逐步作答。</p>
+          <p>把一半文本换成代码，和保留全部文本再添等量的代码，都能让代码占训练语料的一半。这两种练法，考出来的成绩会一样吗？</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/27/code-training-and-reasoning/">
@@ -285,7 +285,7 @@
       <header class="post-header">
         
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/11/25/rdma-four-operations/" class="post-title-link" itemprop="url">通信原语背后的 RDMA ——理解四种 RDMA 操作</a>
+          <a href="/2026/11/25/rdma-four-operations/" class="post-title-link" itemprop="url">通信原语背后的 RDMA——理解四种 RDMA 操作</a>
         </h2>
 
         
@@ -454,7 +454,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>从一次请求的 prefill 和 decode 出发，解释稠密与 MoE 模型、KV Cache、量化、并发、推理框架、投机解码，以及从 Mac 到多机 GPU 集群的性能差异。</p>
+          <p>一条请求要等多久，八条一起跑能快多少，32k 上下文又要搬多少数据？用同一组假设算一遍解码、KV Cache 和跨机传输的开销。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/08/llm-inference-from-token-to-cluster/">
@@ -529,7 +529,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>分析 Roofline、Amdahl、CPU 时间方程、AMAT 与 Little 定律的参数口径和适用假设，并将性能约束对应到 CPU、GPU、存储层次及并发资源。</p>
+          <p>算力翻倍，程序能快多少？内存带宽没用满，加深队列有用吗？可以在文中的五个交互图里改参数试试。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/06/architecture-performance-equations/">
@@ -604,7 +604,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>有限缓冲与反馈延迟决定流控的作用边界。本文比较 PAUSE、PFC、ECN/DCQCN、credit、ready/valid、TCP 接收窗口与流量整形的控制对象和生效范围。</p>
+          <p>同样是发不出去，有时是上游收到了暂停帧，有时是额度没回来，有时只是下一级这一拍接不住。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/05/flow-control-from-pfc-to-backpressure/">
@@ -660,7 +660,7 @@
       <header class="post-header">
         
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/11/04/why-x86-is-a-mess/" class="post-title-link" itemprop="url">为什么我觉得 X86 指令集 就是一坨狗屎</a>
+          <a href="/2026/11/04/why-x86-is-a-mess/" class="post-title-link" itemprop="url">为什么我觉得 x86 指令集就是一坨狗屎</a>
         </h2>
 
         
@@ -679,7 +679,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>不规则编码与历史兼容性增加了 x86 前端实现的复杂度。结合 x86S 提案的搁置，讨论这些工程代价及多架构发展的条件。</p>
+          <p>一条 ADD 里，立即数到底藏在第几个字节？再看一眼 x86S，连复位以后先跑什么模式，Intel 想改都没改成。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/04/why-x86-is-a-mess/">
@@ -735,7 +735,7 @@
       <header class="post-header">
         
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/11/03/gemm-languages-to-architecture/" class="post-title-link" itemprop="url">同样的矩阵乘法，为什么能差几个数量级？</a>
+          <a href="/2026/11/03/gemm-languages-to-architecture/" class="post-title-link" itemprop="url">同样的矩阵乘法，交换两层循环会怎样？</a>
         </h2>
 
         
@@ -754,7 +754,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>矩阵乘法的性能差异来自语言执行开销、循环顺序、缓存复用与硬件映射。结合分块、Roofline 和 FMA，分析同一计算如何受到不同资源约束。</p>
+          <p>同一个 C 文件里，Clang 把两个 j 循环向量化了，跳过了 k 循环。换成 NumPy 的一行 A @ B，乘加又交给了谁？</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/03/gemm-languages-to-architecture/">
@@ -829,7 +829,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>比较 Gloam、Dazz、No Fusion、Indigo 与 SpektraLab 的胶片模拟链路，区分输入处理、显影、光谱建模和空间效果，并讨论模型复杂度与成片偏好的关系。</p>
+          <p>从手机拍下的 RAW 到放大机下的相纸，选一卷 Portra 400，中间还有多少步可以换？</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/01/film-emulation-pipelines/">

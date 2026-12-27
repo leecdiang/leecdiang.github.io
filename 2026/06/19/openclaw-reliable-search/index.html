@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -48,12 +48,12 @@
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
   <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
-    <meta name="description" content="OpenClaw 搜索治理演进为 reliable-web-search 的实现记录，涵盖失败分类、参数治理、取消、熔断、多 Provider 与凭据路由，以及 CLI、MCP 的执行契约验证。">
+    <meta name="description" content="我给 OpenClaw 的搜索工具加了一层检查，先弄清楚请求在哪儿失败，再决定要不要重试、换凭据，或干脆换个搜索服务。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="reliable-web-search：Agent 搜索调用的可靠性设计">
 <meta property="og:url" content="https://leecdiang.com/2026/06/19/openclaw-reliable-search/">
 <meta property="og:site_name" content="Beyond the Clock">
-<meta property="og:description" content="OpenClaw 搜索治理演进为 reliable-web-search 的实现记录，涵盖失败分类、参数治理、取消、熔断、多 Provider 与凭据路由，以及 CLI、MCP 的执行契约验证。">
+<meta property="og:description" content="我给 OpenClaw 的搜索工具加了一层检查，先弄清楚请求在哪儿失败，再决定要不要重试、换凭据，或干脆换个搜索服务。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://leecdiang.com/2026/06/19/openclaw-reliable-search/openclaw-reliable-search-20260619-115308.png">
 <meta property="article:published_time" content="2026-06-18T16:05:00.000Z">
@@ -87,7 +87,7 @@
 
   
   
-  
+  <script defer="" src="/js/visual-diagrams.js"></script>
   <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
   
   
@@ -122,7 +122,7 @@
   <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
     
 
-  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%90%9C%E7%B4%A2%E8%B0%83%E7%94%A8%E7%9A%84%E6%95%85%E9%9A%9C%E5%88%86%E5%B1%82%E4%B8%8E%E7%BB%93%E6%9E%9C%E8%AF%AD%E4%B9%89"><span class="toc-text">1. 搜索调用的故障分层与结果语义</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E5%8C%BA%E5%88%86%E5%8F%82%E6%95%B0%E6%8B%92%E7%BB%9D%E3%80%81%E6%9C%8D%E5%8A%A1%E6%95%85%E9%9A%9C%E4%B8%8E%E7%A9%BA%E7%BB%93%E6%9E%9C"><span class="toc-text">1.1 区分参数拒绝、服务故障与空结果</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%B0%86%E5%A4%B1%E8%B4%A5%E5%88%86%E7%B1%BB%E6%98%A0%E5%B0%84%E4%B8%BA%E6%81%A2%E5%A4%8D%E5%86%B3%E7%AD%96"><span class="toc-text">1.2 将失败分类映射为恢复决策</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Runtime-Gate-%E7%9A%84%E5%B7%A5%E5%85%B7%E5%85%A5%E5%8F%A3%E4%B8%8E%E6%9D%83%E9%99%90%E9%85%8D%E7%BD%AE"><span class="toc-text">2. Runtime Gate 的工具入口与权限配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E9%9A%94%E7%A6%BB%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%B7%A5%E5%85%B7%E6%9D%83%E9%99%90%E9%AA%8C%E8%AF%81"><span class="toc-text">2.1 隔离测试与工具权限验证</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E5%AE%BF%E4%B8%BB%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E7%9A%84%E5%A4%8D%E7%94%A8"><span class="toc-text">2.2 宿主基础设施的复用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E5%8F%82%E6%95%B0%E6%B2%BB%E7%90%86%E4%B8%8E-Provider-%E8%83%BD%E5%8A%9B%E6%A3%80%E6%9F%A5"><span class="toc-text">2.3 参数治理与 Provider 能力检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E5%A4%B1%E8%B4%A5%E8%AF%AD%E4%B9%89%E3%80%81%E6%9C%89%E9%99%90%E9%87%8D%E8%AF%95%E5%92%8C%E5%81%9C%E6%AD%A2%E6%9D%A1%E4%BB%B6"><span class="toc-text">2.4 失败语义、有限重试和停止条件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E5%93%8D%E5%BA%94%E5%B0%81%E8%A3%85%E5%B1%82%E7%BA%A7%E9%94%99%E8%AF%AF%E4%B8%8E%E7%A9%BA%E7%BB%93%E6%9E%9C%E8%AF%AF%E5%88%A4"><span class="toc-text">2.5 响应封装层级错误与空结果误判</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-%E4%BB%A3%E7%90%86%E4%BE%9D%E8%B5%96%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E6%95%85%E9%9A%9C"><span class="toc-text">2.6 代理依赖与基础设施故障</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-JSONL-%E8%B0%83%E7%94%A8%E5%AE%A1%E8%AE%A1"><span class="toc-text">2.7 JSONL 调用审计</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E4%BB%8E-OpenClaw-%E6%8F%92%E4%BB%B6%E5%88%B0%E9%80%9A%E7%94%A8%E6%90%9C%E7%B4%A2%E8%BF%90%E8%A1%8C%E6%97%B6"><span class="toc-text">3. 从 OpenClaw 插件到通用搜索运行时</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-Provider-registry%EF%BC%9A%E4%BC%98%E5%85%88%E7%BA%A7%E3%80%81%E8%83%BD%E5%8A%9B%E4%B8%8E%E9%85%8D%E7%BD%AE%E6%A3%80%E6%9F%A5"><span class="toc-text">3.1 Provider registry：优先级、能力与配置检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E4%B8%89%E7%A7%8D%E6%89%A7%E8%A1%8C%E7%AD%96%E7%95%A5-fallback%E3%80%81race%E3%80%81aggregate"><span class="toc-text">3.2 三种执行策略:fallback、race、aggregate</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%B6%85%E6%97%B6%E4%B8%8E%E5%BA%95%E5%B1%82%E8%AF%B7%E6%B1%82%E5%8F%96%E6%B6%88%E7%9A%84%E4%BC%A0%E6%92%AD"><span class="toc-text">3.3 超时与底层请求取消的传播</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E7%BB%93%E6%9E%84%E5%8C%96-ProviderError-%E4%B8%8E-Circuit-Breaker"><span class="toc-text">3.4 结构化 ProviderError 与 Circuit Breaker</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-%E7%BB%93%E6%9E%9C%E5%A5%91%E7%BA%A6%E4%B8%8E-AttemptRecord"><span class="toc-text">3.5 结果契约与 AttemptRecord</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-%E5%8F%91%E5%B8%83%E5%8C%85%E5%85%A5%E5%8F%A3%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%A5%91%E7%BA%A6%E9%AA%8C%E8%AF%81"><span class="toc-text">3.6 发布包入口与执行契约验证</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-v0-4-0%EF%BC%9A%E5%A4%9A%E5%87%AD%E6%8D%AE%E8%B7%AF%E7%94%B1%E3%80%81CLI-%E4%B8%8E-MCP"><span class="toc-text">4. v0.4.0：多凭据路由、CLI 与 MCP</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E4%B8%A4%E5%B1%82%E6%95%85%E9%9A%9C%E5%86%B3%E7%AD%96-credential-failover-%E4%B8%8E-provider-fallback"><span class="toc-text">4.1 两层故障决策:credential failover 与 provider fallback</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%BE%AA%E7%8E%AF%E5%BC%8F-Setup-Wizard"><span class="toc-text">4.2 循环式 Setup Wizard</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-CLI-%E7%AE%A1%E7%90%86%E8%83%BD%E5%8A%9B"><span class="toc-text">4.3 CLI 管理能力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%B4%E6%97%B6%E8%B7%AF%E7%94%B1"><span class="toc-text">4.4 环境变量临时路由</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-%E5%87%AD%E6%8D%AE%E4%B8%8E%E9%85%8D%E7%BD%AE%E5%88%86%E7%A6%BB"><span class="toc-text">4.5 凭据与配置分离</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-MCP-%E5%B7%A5%E5%85%B7%E7%9A%84%E5%A4%9A%E5%AE%BF%E4%B8%BB%E6%8E%A5%E5%85%A5"><span class="toc-text">4.6 MCP 工具的多宿主接入</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E5%BD%93%E5%89%8D%E8%8C%83%E5%9B%B4%E4%B8%8E%E4%BB%8D%E5%BE%85%E5%A4%84%E7%90%86%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">5. 当前范围与仍待处理的问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E5%9E%8B%E4%B9%8B%E5%89%8D"><span class="toc-text">原型之前</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OpenClaw-Runtime-Gate"><span class="toc-text">OpenClaw Runtime Gate</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BD%93%E5%89%8D%E9%80%9A%E7%94%A8%E8%BF%90%E8%A1%8C%E6%97%B6"><span class="toc-text">当前通用运行时</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E5%B1%82%E8%AF%8A%E6%96%AD%E4%B8%AD%E7%9A%84%E5%87%A0%E7%B1%BB%E5%AE%9E%E9%99%85%E8%AF%AF%E5%88%A4"><span class="toc-text">分层诊断中的几类实际误判</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AF%E9%9D%A0%E6%80%A7%E7%9A%84%E8%8C%83%E5%9B%B4%EF%BC%9A%E5%8F%AF%E8%AF%8A%E6%96%AD%E3%80%81%E5%8F%AF%E6%81%A2%E5%A4%8D%E4%B8%8E%E6%98%8E%E7%A1%AE%E5%81%9C%E6%AD%A2"><span class="toc-text">可靠性的范围：可诊断、可恢复与明确停止</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%B0%91%E8%AF%BB%E4%BA%86%E4%B8%80%E5%B1%82-JSON"><span class="toc-text">1. 少读了一层 JSON</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E5%A4%B1%E8%B4%A5%E5%80%BC%E5%BE%97%E5%86%8D%E8%AF%95%E4%B8%80%E6%AC%A1"><span class="toc-text">哪些失败值得再试一次</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E8%AE%A9-OpenClaw-%E5%8F%AA%E8%B5%B0%E4%B8%80%E4%B8%AA%E6%90%9C%E7%B4%A2%E5%85%A5%E5%8F%A3"><span class="toc-text">2. 让 OpenClaw 只走一个搜索入口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E5%85%88%E8%AF%95%E7%9D%80%E8%B0%83%E7%94%A8%E4%B8%80%E4%B8%AA%E8%A2%AB%E7%A6%81%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="toc-text">2.1 先试着调用一个被禁的工具</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E6%8F%92%E4%BB%B6%E4%BB%8D%E7%84%B6%E8%B0%83%E7%94%A8%E5%AE%BF%E4%B8%BB%E7%9A%84%E6%90%9C%E7%B4%A2%E6%8E%A5%E5%8F%A3"><span class="toc-text">2.2 插件仍然调用宿主的搜索接口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E5%8F%82%E6%95%B0%E5%8F%91%E5%87%BA%E5%8E%BB%E4%BB%A5%E5%89%8D"><span class="toc-text">2.3 参数发出去以前</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E4%B8%A4%E6%AC%A1%E8%B0%83%E7%94%A8%EF%BC%8C%E4%B8%80%E6%AC%A1%E9%87%8D%E8%AF%95"><span class="toc-text">2.4 两次调用，一次重试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E5%85%B3%E7%AA%97%E5%8F%A3%E6%8A%8A%E4%BB%A3%E7%90%86%E4%B9%9F%E9%80%80%E4%BA%86"><span class="toc-text">2.5 关窗口把代理也退了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-%E4%B8%A4%E8%A1%8C%E6%97%A5%E5%BF%97"><span class="toc-text">2.6 两行日志</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E4%BB%8E-OpenClaw-%E6%8F%92%E4%BB%B6%E5%88%B0%E9%80%9A%E7%94%A8%E6%90%9C%E7%B4%A2%E8%BF%90%E8%A1%8C%E6%97%B6"><span class="toc-text">3. 从 OpenClaw 插件到通用搜索运行时</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-Provider-registry%EF%BC%9A%E4%BC%98%E5%85%88%E7%BA%A7%E3%80%81%E8%83%BD%E5%8A%9B%E4%B8%8E%E9%85%8D%E7%BD%AE%E6%A3%80%E6%9F%A5"><span class="toc-text">3.1 Provider registry：优先级、能力与配置检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-fallback%E3%80%81race-%E5%92%8C-aggregate"><span class="toc-text">3.2 fallback、race 和 aggregate</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%B6%85%E6%97%B6%E4%B8%8E%E5%BA%95%E5%B1%82%E8%AF%B7%E6%B1%82%E5%8F%96%E6%B6%88%E7%9A%84%E4%BC%A0%E6%92%AD"><span class="toc-text">3.3 超时与底层请求取消的传播</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E7%BB%93%E6%9E%84%E5%8C%96-ProviderError-%E4%B8%8E-Circuit-Breaker"><span class="toc-text">3.4 结构化 ProviderError 与 Circuit Breaker</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-%E7%BB%93%E6%9E%9C%E5%A5%91%E7%BA%A6%E4%B8%8E-AttemptRecord"><span class="toc-text">3.5 结果契约与 AttemptRecord</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-%E6%8A%8A%E5%8F%91%E5%B8%83%E5%8C%85%E4%B9%9F%E8%B7%91%E4%B8%80%E9%81%8D"><span class="toc-text">3.6 把发布包也跑一遍</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%90%8C%E4%B8%80%E5%AE%B6%E6%9C%8D%E5%8A%A1%E9%85%8D%E4%B8%A4%E4%BB%BD%E5%87%AD%E6%8D%AE"><span class="toc-text">4. 同一家服务配两份凭据</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E6%8D%A2%E5%87%AD%E6%8D%AE%EF%BC%8C%E8%BF%98%E6%98%AF%E6%8D%A2%E6%9C%8D%E5%8A%A1"><span class="toc-text">4.1 换凭据，还是换服务</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE%E5%A4%87%E6%9F%A5"><span class="toc-text">4.2 安装与配置备查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%87%AD%E6%8D%AE%E3%80%81%E8%B7%AF%E7%94%B1%E4%B8%8E%E8%AF%8A%E6%96%AD"><span class="toc-text">4.3 凭据、路由与诊断</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%B4%E6%97%B6%E8%B7%AF%E7%94%B1"><span class="toc-text">4.4 环境变量临时路由</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-%E5%87%AD%E6%8D%AE%E4%B8%8E%E9%85%8D%E7%BD%AE%E5%88%86%E7%A6%BB"><span class="toc-text">4.5 凭据与配置分离</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-MCP-%E5%B7%A5%E5%85%B7%E7%9A%84%E5%A4%9A%E5%AE%BF%E4%B8%BB%E6%8E%A5%E5%85%A5"><span class="toc-text">4.6 MCP 工具的多宿主接入</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E5%90%8C%E5%90%8D%E7%9A%84%E4%B8%A4%E4%B8%AA-reliable-web-search"><span class="toc-text">5. 同名的两个 reliable_web_search</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
   
 
 
@@ -162,7 +162,7 @@
   
 </div>
 
-            <div class="post-description">OpenClaw 搜索治理演进为 reliable-web-search 的实现记录，涵盖失败分类、参数治理、取消、熔断、多 Provider 与凭据路由，以及 CLI、MCP 的执行契约验证。</div>
+            <div class="post-description">我给 OpenClaw 的搜索工具加了一层检查，先弄清楚请求在哪儿失败，再决定要不要重试、换凭据，或干脆换个搜索服务。</div>
           
         </div>
         
@@ -176,36 +176,26 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><img alt="" src="openclaw-reliable-search-20260619-115308.png" decoding="async" loading="lazy" width="1122" height="300"></p>
-<blockquote>
-<p><strong>Abstract</strong></p>
-<p>Intermittent failures in OpenClaw’s Gemini-backed search exposed an ambiguity between transport errors, invalid parameters, response parsing failures, and empty results. I first implemented a runtime gate for parameter validation, failure classification, bounded retries, response normalization, and JSONL audit records, then extracted these controls into <code>reliable-web-search</code>. The resulting multi-provider runtime supports cancellation, circuit breaking, fallback/race/aggregate execution, credential routing, a CLI, and a stdio MCP server. This post examines the implementation through observed failures, including proxy outages, response-envelope mismatches, and tool-policy bypasses. Its scope is execution reliability and diagnostic evidence; assessing whether retrieved material supports a factual claim remains the caller’s responsibility.</p>
-</blockquote>
-<blockquote>
-<p><strong>2026-06-26 更新</strong></p>
-<p>本文最初记录的是一个运行在 OpenClaw 内部的本地插件原型。随后,我将其中可复用的参数治理、搜索路由、错误语义、取消、熔断和诊断能力抽象为独立开源项目 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search"><code>reliable-web-search</code></a>,并发布到 npm。当前公开版本为 <code>v0.4.0</code>,已支持统一 CLI、stdio MCP、多 Provider、多凭据 profile、环境变量临时路由,以及 OpenClaw 等 Agent Host 的自动接入。文中的本地插件与当前 npm 包不是同一套代码:前者解释项目为什么出现,后者则是这套思路经过重构后的通用实现。</p>
-<p><a href="https://github.com/leecdiang/reliable-web-search/tree/main" target="_blank" class="glass-pill"><i class="fab fa-github"></i> leecdiang/reliable-web-search</a></p>
-</blockquote>
-<p>这次改造源于 OpenClaw 联网搜索的间歇性失败。表面上是同一个工具有时返回、有时失败，排查后却发现，这些现象分属不同的执行层级。</p>
-<p>最初，我主要检查 API Key、本地代理和 Gateway 配置。配置问题确实存在，但调用链缺少明确的失败语义，使得修复某一处配置后，仍难以判断下一次失败是否出于同一原因。</p>
-<p>网络连接失败、服务过载、配额耗尽、鉴权异常、解析错误与空结果，都可能被压缩成“搜索失败”。Agent 甚至会将调用失败解释为“没有相关资料”。与此同时，重试预算、超时取消、Provider 顺序、结果可用性和执行记录也缺少统一约定。</p>
-<p>因此，需要在运行时明确描述调用状态，并将允许采取的后续动作与状态绑定。</p>
-<p>本文围绕这一目标展开：使请求过程可测试、可取消、可审计，并在失败后保留足以判断执行进展与证据可用性的记录。</p>
-<hr>
-<h2 id="1-搜索调用的故障分层与结果语义">1. 搜索调用的故障分层与结果语义</h2>
-<p>OpenClaw 已有通过 Gemini 搜索的 <code>web_search</code>，调用路径如下：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Agent</span><br><span class="line">→ web_search</span><br><span class="line">→ Gemini</span><br><span class="line">→ 搜索结果</span><br></pre></td></tr></tbody></table></figure>
-<p>返回内容本身未必提供足够的诊断信息，Agent 因而难以区分故障发生在请求构造、传输、服务端执行还是响应解析阶段。</p>
-<p>排查时遇到的状态包括：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">unsupported_language</span><br><span class="line">503 UNAVAILABLE / high demand</span><br><span class="line">429 rate limited</span><br><span class="line">fetch failed</span><br><span class="line">ECONNREFUSED</span><br><span class="line">no_results</span><br><span class="line">response_parse_failure</span><br><span class="line">401 authentication failure</span><br></pre></td></tr></tbody></table></figure>
-<p>这些状态对应不同的恢复条件，不能共享同一种重试与终止策略。</p>
-<h3 id="1-1-区分参数拒绝、服务故障与空结果">1.1 区分参数拒绝、服务故障与空结果</h3>
-<p>Gemini、Brave、Tavily 与 SearXNG 在语言、国家、时间范围、结果数量和索引能力上存在差异。上层工具接口统一，只能统一请求表达，不能推定每个底层服务接受相同字段。</p>
-<p>早期 OpenClaw 调用中,Gemini 不接受部分通用字段:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">language</span><br><span class="line">search_lang</span><br><span class="line">country</span><br><span class="line">ui_lang</span><br></pre></td></tr></tbody></table></figure>
-<p>此时 Provider 拒绝的是请求参数，尚未进入检索结果是否存在的判断阶段：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">调用参数</span><br><span class="line">≠</span><br><span class="line">Provider 能力</span><br></pre></td></tr></tbody></table></figure>
-<p>其他故障也要分开处理:</p>
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>6 月 26 日更新。前两节写的是在 OpenClaw 里跑的本地插件。从第 3 节开始，代码对应独立发布的 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/tree/v0.4.0">reliable-web-search v0.4.0</a>。</p>
+</div>
+<span id="more"></span>
+
+<details><summary>English abstract</summary>
+<p lang="en">My OpenClaw plugin once reported an empty search because it looked for the response body in the wrong JSON field. Other failures came from unsupported parameters, a local proxy, and two tools registered under the same name. Sections 1 and 2 cover the local prototype. The rest of the article describes how v0.4.0 of the standalone npm package handles retries, timeouts, and credential selection.</p>
+</details>
+
+<h2 id="1-少读了一层-JSON">1. 少读了一层 JSON</h2>
+<p>OpenClaw 的 Gemini 搜索时好时坏。最初我挨个查 API Key、本地代理和 Gateway 配置，确实查出了问题。但有一次，插件报 <code>no_results</code>，我把 OpenClaw Runtime 交给它的响应翻出来一看，正文就在里面。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"result"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">    <span class="attr">"content"</span><span class="punctuation">:</span> <span class="string">"..."</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">"citations"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">}</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
+<p>wrapper 读的是 <code>rawRecord.content</code>，正文却在 <code>rawRecord.result.content</code>。重试多少次也补不上漏掉的这一层。</p>
+<p>后来我先把 Runtime 返回的这层包装拆开。</p>
+<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> rawData =</span><br><span class="line">  rawRecord &amp;&amp;</span><br><span class="line">  <span class="keyword">typeof</span> rawRecord === <span class="string">"object"</span> &amp;&amp;</span><br><span class="line">  <span class="string">"result"</span> <span class="keyword">in</span> rawRecord &amp;&amp;</span><br><span class="line">  <span class="keyword">typeof</span> rawRecord.<span class="property">result</span> === <span class="string">"object"</span></span><br><span class="line">    ? rawRecord.<span class="property">result</span></span><br><span class="line">    : rawRecord;</span><br></pre></td></tr></tbody></table></figure>
+<p>接下来才从 <code>rawData</code> 里检查正文、提取引用、整理结果。这一步省不掉。比如 <code>typeof null</code> 也是 <code>"object"</code>，刚才那段代码碰到 <code>result: null</code> 就会把 <code>null</code> 交下来。</p>
+<p>修复后还发生过一次回归。清理调试代码时，正则写得太宽，连刚补的解包逻辑也给删了。之后改插件多了三条规矩。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">不使用宽泛正则批量改源码。</span><br><span class="line">修复必须落在 src。</span><br><span class="line">每次修改后重新 build 并跑回归测试。</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="哪些失败值得再试一次">哪些失败值得再试一次</h3>
+<p>解析器碰到不认识的结构，应该报 <code>response_parse_failure</code>。服务正常返回、结构也读懂了，整理完一条可用结果都没有，才轮到 <code>no_results</code>。我还碰到过 <code>unsupported_language</code>，那次连参数都没过，Agent 却可能拿“没搜到”来回答我。</p>
+<p>原型里我把重试和换服务分开。retry 是把请求再发给原来的 Provider，fallback 则换一家。比如空结果，原样再发一遍希望不大，换个索引倒值得试试。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
@@ -217,201 +207,113 @@
 <tbody>
 <tr>
 <td style="text-align:left"><code>provider_overloaded</code></td>
-<td style="text-align:left">Provider 暂时过载</td>
-<td style="text-align:left">有限重试,或切换 Provider</td>
+<td style="text-align:left">服务暂时过载，如 503</td>
+<td style="text-align:left">有限重试，或换服务</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>rate_limited</code></td>
-<td style="text-align:left">触发速率或配额限制</td>
-<td style="text-align:left">尊重 <code>Retry-After</code>,或切换凭据/Provider</td>
+<td style="text-align:left">速率或配额受限，如 429</td>
+<td style="text-align:left">参考 <code>Retry-After</code>，或换凭据、换服务</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>transport_failure</code></td>
-<td style="text-align:left">DNS、代理、连接或网络路径失败</td>
-<td style="text-align:left">短重试,之后切换故障域</td>
+<td style="text-align:left">DNS、代理或连接失败</td>
+<td style="text-align:left">短暂等待后重试，检查网络路径</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>authentication_failure</code></td>
-<td style="text-align:left">Key 缺失、失效或权限不足</td>
-<td style="text-align:left">不原样重试;可换凭据</td>
+<td style="text-align:left">Key 缺失、失效或权限不足，如 401</td>
+<td style="text-align:left">检查或更换凭据</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>response_parse_failure</code></td>
-<td style="text-align:left">Provider 有响应,但适配器无法理解</td>
-<td style="text-align:left">记录兼容性错误并 fallback</td>
+<td style="text-align:left">收到了响应，适配器读不懂</td>
+<td style="text-align:left">记录解析错误，换服务</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>no_results</code></td>
-<td style="text-align:left">Provider 成功响应,但没有可用结果</td>
-<td style="text-align:left">不原样重试;可换索引或 Provider</td>
+<td style="text-align:left">解析后没有可用结果</td>
+<td style="text-align:left">换索引或服务</td>
 </tr>
 </tbody>
 </table></div>
-<p>只有 Provider 成功响应、响应结构正确解析，且未得到可用检索内容时，才应归类为 <code>no_results</code>。</p>
-<p>请求未能发出、响应无法解析与检索结果为空，必须作为不同状态记录。</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">不应原样重试同一个 Provider</span><br><span class="line">≠</span><br><span class="line">不应 fallback 到其他 Provider</span><br></pre></td></tr></tbody></table></figure>
-<p>某个 Provider 未返回结果，可能受索引范围、查询理解或服务类型限制。这个结论只描述本次调用，不能外推为互联网上不存在相关资料。</p>
-<h3 id="1-2-将失败分类映射为恢复决策">1.2 将失败分类映射为恢复决策</h3>
-<p>运行时需要明确这些决定：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">这次请求发出去了没有?</span><br><span class="line">发给了哪个 Provider?</span><br><span class="line">系统读懂响应了吗?</span><br><span class="line">错误值得重试吗?</span><br><span class="line">应该换凭据,还是换 Provider?</span><br><span class="line">超时后底层请求真的停了吗?</span><br><span class="line">当前结果能进入证据审查吗?</span><br><span class="line">什么时候必须停止?</span><br></pre></td></tr></tbody></table></figure>
-<p>若这些规则没有进入运行时，Agent 就需要在每次错误后重新推断处理方式，行为也难以稳定复现。</p>
-<p>据此，我将可靠性要求归纳为以下执行规则：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">"让搜索成功"</span><br><span class="line">→</span><br><span class="line">"让每一种失败都有明确的类型、边界和后续动作"</span><br></pre></td></tr></tbody></table></figure>
-<hr>
-<h2 id="2-Runtime-Gate-的工具入口与权限配置">2. Runtime Gate 的工具入口与权限配置</h2>
-<p>最直接的做法,是在 Prompt 或 Skill 中加规则:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">如果搜索失败,不要编造答案。</span><br><span class="line">遇到 503 时有限重试。</span><br><span class="line">网络错误不能解释成没有结果。</span><br></pre></td></tr></tbody></table></figure>
-<p>这类规则能够引导模型选择，却无法约束运行时实际暴露的调用能力。</p>
-<p>随着上下文和工具数量增加，模型仍可能偏离规则。若同时暴露 <code>web_search</code> 与 <code>reliable_web_search</code>，仅在提示中要求优先使用后者，不能阻止原始入口被直接调用。</p>
-<p>治理入口因此需要在工具层统一：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Agent</span><br><span class="line">→ 受控搜索入口</span><br><span class="line">→ 参数治理</span><br><span class="line">→ Provider 路由</span><br><span class="line">→ 错误分类</span><br><span class="line">→ 有限重试</span><br><span class="line">→ 结果标准化</span><br><span class="line">→ 状态判断</span><br><span class="line">→ 审计记录</span><br></pre></td></tr></tbody></table></figure>
-<p>再由权限配置关闭未经治理的原始路径：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">web_search = denied</span><br></pre></td></tr></tbody></table></figure>
-<p>入口统一与权限限制共同生效后，模型即使选择原始工具，也无法绕过治理流程。</p>
-<h3 id="2-1-隔离测试与工具权限验证">2.1 隔离测试与工具权限验证</h3>
-<p>我先建立隔离的临时 <code>test</code> Agent，在不改动 Main Agent 和 Code Lab 的条件下验证三项行为：</p>
-<ol>
-<li>插件是否被 OpenClaw Runtime 正确加载;</li>
-<li>新工具是否真的可调用;</li>
-<li>被禁止的工具是否在 Runtime 层不可调用。</li>
-</ol>
-<p>当时的工具策略大致如下:</p>
+<p>原型里，过载时可以按 2、5、12 秒退避。限流但没给出等待时间，或者连接失败，短暂等待后最多再试一次。</p>
+<h2 id="2-让-OpenClaw-只走一个搜索入口">2. 让 OpenClaw 只走一个搜索入口</h2>
+<p>最直接的做法，是在 Prompt 或 Skill 中加规则。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">如果搜索失败，不要编造答案。</span><br><span class="line">遇到 503 时有限重试。</span><br><span class="line">网络错误不能解释成没有结果。</span><br></pre></td></tr></tbody></table></figure>
+<p>可只要工具列表里还留着原来的 <code>web_search</code>，Agent 就能绕开 <code>reliable_web_search</code> 直接调，前面那张表一行也用不上。</p>
+<h3 id="2-1-先试着调用一个被禁的工具">2.1 先试着调用一个被禁的工具</h3>
+<p>我先建立隔离的临时 <code>test</code> Agent，在不改动 Main Agent 和 Code Lab 的条件下，检查插件有没有加载、新工具能不能调，再试试被禁的工具。下面是当时的工具策略。</p>
 <figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"id"</span><span class="punctuation">:</span> <span class="string">"test"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"tools"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">    <span class="attr">"profile"</span><span class="punctuation">:</span> <span class="string">"full"</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">"allow"</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">      <span class="string">"reliable_web_search"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="string">"read"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="string">"session_status"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="string">"memory_get"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="string">"memory_search"</span></span><br><span class="line">    <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">"deny"</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">      <span class="string">"web_search"</span></span><br><span class="line">    <span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">}</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>使用 <code>full</code> profile 是因为 OpenClaw 的处理顺序是：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">profile</span><br><span class="line">→ allow</span><br><span class="line">→ deny</span><br></pre></td></tr></tbody></table></figure>
-<p>之前用 <code>minimal</code> 时，插件工具在 profile 阶段就被过滤掉，allowlist 无法把它加回来。最后采用：</p>
+<p>之前用 <code>minimal</code> 时，插件工具在 profile 阶段就被过滤掉，allowlist 无法把它加回来。最后采用的顺序是这样。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">full profile</span><br><span class="line">→ 让插件工具进入候选集合</span><br><span class="line">→ allowlist 严格收窄</span><br><span class="line">→ deny 明确移除原始 web_search</span><br></pre></td></tr></tbody></table></figure>
-<p>最终 Runtime 中确认:</p>
+<p>再到 Runtime 里看，剩下的工具里有 <code>reliable_web_search</code>，没有 <code>web_search</code>。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">reliable_web_search = present</span><br><span class="line">web_search = absent</span><br><span class="line">write = absent</span><br><span class="line">apply_patch = absent</span><br></pre></td></tr></tbody></table></figure>
-<p>随后实际请求调用 <code>write</code>，Runtime 返回“工具未注册”。这一结果验证了权限在执行层生效，比依赖 Agent 自述遵守限制更有说服力。</p>
-<p>这里的 Tool Policy 定义了运行时可执行的能力范围。</p>
-<h3 id="2-2-宿主基础设施的复用">2.2 宿主基础设施的复用</h3>
-<p>第一版插件注册了一个新的工具:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reliable_web_search</span><br></pre></td></tr></tbody></table></figure>
-<p>它没有重新实现 Gemini API,而是调用 OpenClaw 自己的搜索 Runtime:</p>
+<p>我又实际调了一次 <code>write</code>，Runtime 返回“工具未注册”。</p>
+<p><img alt="在 OpenClaw 里调用 reliable_web_search 查询成都天气" src="openclaw-reliable-search-20260619-115308.png" decoding="async" loading="lazy" width="1122" height="300"></p>
+<h3 id="2-2-插件仍然调用宿主的搜索接口">2.2 插件仍然调用宿主的搜索接口</h3>
+<p>禁掉的是 Agent 能直接调用的工具。我的插件内部仍然调 OpenClaw 的搜索 Runtime。</p>
 <figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">api.<span class="property">runtime</span>.<span class="property">webSearch</span>.<span class="title function_">search</span>({</span><br><span class="line">  <span class="attr">config</span>: api.<span class="property">config</span>,</span><br><span class="line">  args</span><br><span class="line">})</span><br></pre></td></tr></tbody></table></figure>
-<p>这样做是因为 OpenClaw 已经负责:</p>
-<ul>
-<li>API Key 管理;</li>
-<li>代理设置;</li>
-<li>Provider 适配;</li>
-<li>网络与安全约束;</li>
-<li>引用包装;</li>
-<li>Runtime 返回结构;</li>
-<li>基础日志。</li>
-</ul>
-<p>直接向 Gemini 发起 <code>fetch</code> 会绕过这些已有管理能力。因此，wrapper 继续调用宿主 Runtime，将自身职责限定为参数与执行治理。</p>
-<p>原型被拆成几个部分:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">src/index.ts</span><br><span class="line">    插件入口、调用流程和路由</span><br><span class="line"></span><br><span class="line">src/pure.ts</span><br><span class="line">    参数清洗、响应标准化和错误分类</span><br><span class="line"></span><br><span class="line">src/retry.ts</span><br><span class="line">    重试计划、退避和 jitter</span><br><span class="line"></span><br><span class="line">src/search-run-log.ts</span><br><span class="line">    JSONL 审计记录</span><br><span class="line"></span><br><span class="line">src/index.test.ts</span><br><span class="line">    回归测试</span><br></pre></td></tr></tbody></table></figure>
-<p>标准输出被设计为:</p>
-<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"ok"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"status"</span><span class="punctuation">:</span> <span class="string">"success"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"attempts"</span><span class="punctuation">:</span> <span class="number">1</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"results"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"error"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">null</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"removed_parameters"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"retrieval_succeeded"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"usable_for_review"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>结果契约中没有加入 <code>usable_for_claim</code> 字段。</p>
-<p>原因如下：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">retrieval_succeeded</span><br><span class="line">= 检索成功并得到可解析内容</span><br><span class="line"></span><br><span class="line">usable_for_review</span><br><span class="line">= 内容可以进入后续来源审查</span><br><span class="line"></span><br><span class="line">usable_for_claim</span><br><span class="line">= 不应由搜索层决定,而应由 Evidence Layer 判断</span><br></pre></td></tr></tbody></table></figure>
-<p>搜索层负责报告取得的内容及其执行状态；这些内容是否足以支持具体事实主张，仍需后续步骤结合来源与语境判断。</p>
-<h3 id="2-3-参数治理与-Provider-能力检查">2.3 参数治理与 Provider 能力检查</h3>
-<p>OpenClaw 原型中,调用前先经过:</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">sanitizeSearchArgs</span>(provider, args)</span><br></pre></td></tr></tbody></table></figure>
-<p>输入:</p>
-<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"query"</span><span class="punctuation">:</span> <span class="string">"ASIC design flow"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"count"</span><span class="punctuation">:</span> <span class="number">10</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"country"</span><span class="punctuation">:</span> <span class="string">"US"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"language"</span><span class="punctuation">:</span> <span class="string">"zh"</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>如果当前 Provider 不支持 <code>country</code> 和 <code>language</code>,发送前变成:</p>
-<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"query"</span><span class="punctuation">:</span> <span class="string">"ASIC design flow"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"count"</span><span class="punctuation">:</span> <span class="number">10</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>同时记录:</p>
-<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"removed_parameters"</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="string">"country"</span><span class="punctuation">,</span></span><br><span class="line">    <span class="string">"language"</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>参数转换本身也是执行过程的一部分，需要显式记录：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">用户意图</span><br><span class="line">→ 统一搜索请求</span><br><span class="line">→ Provider capability check</span><br><span class="line">→ Provider-specific request</span><br></pre></td></tr></tbody></table></figure>
-<p>独立项目保留了这一能力检查。各 Provider 通过 <code>capabilities</code> 声明其提供完整网页搜索、AI Search 或 Instant Answer 的类型，以及 freshness 支持和结果数量上限。</p>
-<h3 id="2-4-失败语义、有限重试和停止条件">2.4 失败语义、有限重试和停止条件</h3>
-<p>原型阶段,我将错误归纳为:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">provider_overloaded</span><br><span class="line">rate_limited</span><br><span class="line">transport_failure</span><br><span class="line">authentication_failure</span><br><span class="line">no_results</span><br><span class="line">response_parse_failure</span><br></pre></td></tr></tbody></table></figure>
-<p>然后把这两个动作分开：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">retry</span><br><span class="line">= 再次调用同一个 Provider</span><br><span class="line"></span><br><span class="line">fallback</span><br><span class="line">= 换一个 Provider 继续执行</span><br></pre></td></tr></tbody></table></figure>
-<p>合理策略大致如下:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">provider_overloaded</span><br><span class="line">→ 2s → 5s → 12s</span><br><span class="line">→ 有限尝试</span><br><span class="line"></span><br><span class="line">rate_limited</span><br><span class="line">→ 优先读取 Retry-After</span><br><span class="line">→ 否则最多短暂重试一次</span><br><span class="line"></span><br><span class="line">transport_failure</span><br><span class="line">→ 短等待</span><br><span class="line">→ 最多重试一次</span><br><span class="line"></span><br><span class="line">authentication_failure</span><br><span class="line">→ 不重试当前凭据</span><br><span class="line"></span><br><span class="line">no_results</span><br><span class="line">→ 不对同一 Provider 原样重试</span><br><span class="line">→ 可以换 Provider</span><br></pre></td></tr></tbody></table></figure>
-<p><code>attempts</code> 曾出现计数错误，修复后采用以下统一统计口径：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">attempts</span><br><span class="line">= 包含首次调用在内的总调用次数</span><br><span class="line"></span><br><span class="line">retryIndex</span><br><span class="line">= 已完成的重试次数</span><br></pre></td></tr></tbody></table></figure>
-<p>真实网络失败时,结果类似:</p>
-<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"ok"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"status"</span><span class="punctuation">:</span> <span class="string">"transport_failure"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"attempts"</span><span class="punctuation">:</span> <span class="number">2</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"results"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"error"</span><span class="punctuation">:</span> <span class="string">"fetch failed"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"retrieval_succeeded"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"usable_for_review"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>它表达的是:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">首次调用失败</span><br><span class="line">→ 有限等待</span><br><span class="line">→ 重试一次</span><br><span class="line">→ 仍然失败</span><br><span class="line">→ 明确停止</span><br></pre></td></tr></tbody></table></figure>
-<p>重试、切换服务与停止分别由错误类型及剩余预算决定，避免将失败恢复交给无界循环。</p>
-<h3 id="2-5-响应封装层级错误与空结果误判">2.5 响应封装层级错误与空结果误判</h3>
-<p>响应封装层曾导致一次误判：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">网络失败</span><br><span class="line">Provider 返回空结果</span><br><span class="line">wrapper 解析失败</span><br></pre></td></tr></tbody></table></figure>
-<p>一开始 Gemini Runtime 返回:</p>
-<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"result"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">    <span class="attr">"content"</span><span class="punctuation">:</span> <span class="string">"..."</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">"citations"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">}</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>wrapper 检查的却是:</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rawRecord.<span class="property">content</span></span><br></pre></td></tr></tbody></table></figure>
-<p>真正内容在:</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rawRecord.<span class="property">result</span>.<span class="property">content</span></span><br></pre></td></tr></tbody></table></figure>
-<p>wrapper 在错误的封装层级查找正文，因而将实际包含内容的成功响应误判为 <code>no_results</code>。</p>
-<p>内容检测之前，必须先解开 Runtime envelope：</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> rawData =</span><br><span class="line">  rawRecord &amp;&amp;</span><br><span class="line">  <span class="keyword">typeof</span> rawRecord === <span class="string">"object"</span> &amp;&amp;</span><br><span class="line">  <span class="string">"result"</span> <span class="keyword">in</span> rawRecord &amp;&amp;</span><br><span class="line">  <span class="keyword">typeof</span> rawRecord.<span class="property">result</span> === <span class="string">"object"</span></span><br><span class="line">    ? rawRecord.<span class="property">result</span></span><br><span class="line">    : rawRecord;</span><br></pre></td></tr></tbody></table></figure>
-<p>之后所有内容检测、引用读取和标准化都基于 <code>rawData</code>。</p>
-<p>适配器无法解析响应时，应返回 parse failure。解析实现的错误不能被解释为检索没有结果。</p>
-<p>修复后还发生过一次回归：清理调试代码时使用的宽泛正则，同时删除了解包逻辑。此后增加了以下约束：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">不使用宽泛正则批量改源码;</span><br><span class="line">修复必须落在 src;</span><br><span class="line">每次修改后重新 build 并跑回归测试。</span><br></pre></td></tr></tbody></table></figure>
-<p>最终,真实调用链闭环为:</p>
+<p>直接向 Gemini 发起 <code>fetch</code> 会绕过宿主对 API Key、代理、Provider 适配、网络与安全约束、引用包装和基础日志的管理。复用这个接口，实际走的是下面这条路径。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Agent</span><br><span class="line">→ reliable_web_search</span><br><span class="line">→ OpenClaw Web Search Runtime</span><br><span class="line">→ Gemini</span><br><span class="line">→ Runtime envelope</span><br><span class="line">→ normalize</span><br><span class="line">→ Agent</span><br></pre></td></tr></tbody></table></figure>
-<h3 id="2-6-代理依赖与基础设施故障">2.6 代理依赖与基础设施故障</h3>
-<p>当时另一个反复出现的变量,是本地代理:</p>
+<p>第一版插件拆成了这几个文件。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">src/index.ts</span><br><span class="line">    插件入口、调用流程和路由</span><br><span class="line"></span><br><span class="line">src/pure.ts</span><br><span class="line">    参数清洗、响应标准化和错误分类</span><br><span class="line"></span><br><span class="line">src/retry.ts</span><br><span class="line">    重试计划、退避和 jitter</span><br><span class="line"></span><br><span class="line">src/search-run-log.ts</span><br><span class="line">    JSONL 审计记录</span><br><span class="line"></span><br><span class="line">src/index.test.ts</span><br><span class="line">    回归测试</span><br></pre></td></tr></tbody></table></figure>
+<p>这是原型一次成功返回的结构，<code>results</code> 里的具体内容省略了。</p>
+<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> response = {</span><br><span class="line">  <span class="attr">ok</span>: <span class="literal">true</span>,</span><br><span class="line">  <span class="attr">status</span>: <span class="string">"success"</span>,</span><br><span class="line">  <span class="attr">provider</span>: <span class="string">"gemini"</span>,</span><br><span class="line">  <span class="attr">attempts</span>: <span class="number">1</span>,</span><br><span class="line">  results,</span><br><span class="line">  <span class="attr">error</span>: <span class="literal">null</span>,</span><br><span class="line">  <span class="attr">removed_parameters</span>: [],</span><br><span class="line">  <span class="attr">retrieval_succeeded</span>: <span class="literal">true</span>,</span><br><span class="line">  <span class="attr">usable_for_review</span>: <span class="literal">true</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p><code>retrieval_succeeded</code> 记有没有取回可解析的内容，<code>usable_for_review</code> 记这些内容能不能交给下一步审查。结果契约中没有加入 <code>usable_for_claim</code> 字段。</p>
+<p>比如搜学校的 GRE 政策，找到了官网还得看是不是同一个项目、同一个申请季。能不能拿来支持某条判断，要留给审查来源的人。</p>
+<h3 id="2-3-参数发出去以前">2.3 参数发出去以前</h3>
+<p>当时的 Gemini 搜索入口不接受 <code>language</code>、<code>search_lang</code>、<code>country</code> 和 <code>ui_lang</code> 这些通用字段。原型在调用前先跑 <code>sanitizeSearchArgs(provider, args)</code>。拿这条查 ASIC 设计流程的请求试试。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"query"</span><span class="punctuation">:</span> <span class="string">"ASIC design flow"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"count"</span><span class="punctuation">:</span> <span class="number">10</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"country"</span><span class="punctuation">:</span> <span class="string">"US"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"language"</span><span class="punctuation">:</span> <span class="string">"zh"</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
+<p>如果服务不支持国家和语言过滤，实际发出去的就只剩下两项。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"query"</span><span class="punctuation">:</span> <span class="string">"ASIC design flow"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"count"</span><span class="punctuation">:</span> <span class="number">10</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
+<p>删掉的两个字段也要记下来。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"removed_parameters"</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="string">"country"</span><span class="punctuation">,</span></span><br><span class="line">    <span class="string">"language"</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
+<p>即使输入里有 <code>language: "zh"</code>，这次也没按中文过滤。Gemini、Brave、Tavily 与 SearXNG 在语言、国家、时间范围、结果数量和索引能力上都有差异。回头看日志，得能分清我要求了什么，实际又发了什么。</p>
+<h3 id="2-4-两次调用，一次重试">2.4 两次调用，一次重试</h3>
+<p>原型里 <code>attempts</code> 的计数曾经出过错。修好以后，<code>attempts</code> 从第一次调用就开始数，<code>retryIndex</code> 只数重试。遇上真实的网络故障，返回值大致是这样。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"ok"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"status"</span><span class="punctuation">:</span> <span class="string">"transport_failure"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"attempts"</span><span class="punctuation">:</span> <span class="number">2</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"results"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"error"</span><span class="punctuation">:</span> <span class="string">"fetch failed"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"retrieval_succeeded"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"usable_for_review"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
+<p>这里的 <code>attempts: 2</code> 是第一次失败后重试了一次，第二次还是 <code>fetch failed</code>。结果数组也是空的，和开头那次却是两回事。</p>
+<h3 id="2-5-关窗口把代理也退了">2.5 关窗口把代理也退了</h3>
+<p>有一阵子，Gateway 连的始终是这个本地地址。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">127.0.0.1:17891</span><br></pre></td></tr></tbody></table></figure>
-<p>只要代理进程退出,Gateway 仍然尝试连接原端口,最终得到:</p>
+<p>代理进程一退，Gateway 还去连原来的端口，报错一路传到插件。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ECONNREFUSED</span><br><span class="line">fetch failed</span><br><span class="line">transport_failure</span><br></pre></td></tr></tbody></table></figure>
-<p>这使相同代码随代理进程存活状态表现出不同结果，单独检查业务实现无法解释这种变化。</p>
-<p>最终确认的代理配置是:</p>
+<p>问题出在关窗口时，代理进程也跟着退出了。最后把退出行为改成最小化。下面是当时这台机器上的设置。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">代理模式:规则</span><br><span class="line">HTTP/SOCKS 端口:17891</span><br><span class="line"></span><br><span class="line">服务模式 TUN:关闭</span><br><span class="line">DNS 防污染:关闭</span><br><span class="line">局域网代理:关闭</span><br><span class="line"></span><br><span class="line">自启动:开启</span><br><span class="line">关闭时询问:关闭</span><br><span class="line">退出时最小化:开启</span><br></pre></td></tr></tbody></table></figure>
-<p>排查时需要区分代码行为与基础设施状态：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">关闭窗口</span><br><span class="line">≠</span><br><span class="line">退出代理进程</span><br></pre></td></tr></tbody></table></figure>
-<p><code>reliable_web_search</code> 可以正确识别代理故障,却不能自动恢复一个已经退出的代理服务。</p>
-<p>搜索层能够识别依赖故障、隔离影响并选择后续路径；恢复已经退出的代理服务，则属于另一层运维职责。</p>
-<h3 id="2-7-JSONL-调用审计">2.7 JSONL 调用审计</h3>
-<p>原型会把每次搜索追加到:</p>
+<p>如果几个 Provider 都走这个代理，换哪一家，第一跳还是 <code>127.0.0.1:17891</code>。</p>
+<h3 id="2-6-两行日志">2.6 两行日志</h3>
+<p>有一次用 <code>tail</code> 看日志，旧的 <code>transport_failure</code> 和新成功的记录在同一屏里。不对一下时间和查询词，很容易把上一次的错算在这一次头上。原型把每次搜索追加到这个文件里。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">~/.openclaw/workspace/90_system/search/search_runs.jsonl</span><br></pre></td></tr></tbody></table></figure>
-<p>成功记录类似:</p>
+<p>这是一次成功的调用。</p>
 <figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"search_run_id"</span><span class="punctuation">:</span> <span class="string">"SEARCH-2bb117-372755"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"query"</span><span class="punctuation">:</span> <span class="string">"latest OpenClaw version 2026"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"attempts"</span><span class="punctuation">:</span> <span class="number">1</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"status"</span><span class="punctuation">:</span> <span class="string">"success"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"error_code"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">null</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"latency_ms"</span><span class="punctuation">:</span> <span class="number">7758</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"result_count"</span><span class="punctuation">:</span> <span class="number">1</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"removed_parameters"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"retrieval_succeeded"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"usable_for_review"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"started_at"</span><span class="punctuation">:</span> <span class="string">"2026-06-18T13:42:26.336Z"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"finished_at"</span><span class="punctuation">:</span> <span class="string">"2026-06-18T13:42:34.094Z"</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>网络失败也会留下记录:</p>
+<p>再看这条网络失败的记录，节选几个字段。</p>
 <figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"query"</span><span class="punctuation">:</span> <span class="string">"OpenClaw official documentation"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"provider"</span><span class="punctuation">:</span> <span class="string">"gemini"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"attempts"</span><span class="punctuation">:</span> <span class="number">2</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"status"</span><span class="punctuation">:</span> <span class="string">"transport_failure"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"error_code"</span><span class="punctuation">:</span> <span class="string">"fetch failed"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"result_count"</span><span class="punctuation">:</span> <span class="number">0</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"retrieval_succeeded"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"usable_for_review"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>单一失败消息无法说明实际调用的 Provider、尝试次数、参数删减、错误类型、耗时和是否取得可用内容。</p>
-<p>结构化记录将这些信息关联到同一次调用，使排查能够依据执行过程进行。</p>
+<p>第一条花了 7758 ms，拿到一条结果，可以审查。第二条试了两次都没拿到正文，不能拿它来判断资料存不存在。</p>
 <p>日志中刻意不保存 API Key、Authorization Header、完整 Provider 原始响应和完整搜索正文。</p>
-<p>不过 query 本身也可能包含姓名、文件路径、项目代号等敏感信息。正式部署时,日志系统仍应支持关闭 query 日志、对 query 脱敏、只保存 query hash、设置日志保留期限。</p>
-<p>因此，审计范围既要满足故障定位，也需要受隐私要求和日志保留期限约束。</p>
-<hr>
-<div class="v-figure">
-<svg viewBox="0 0 1000 420" role="img" aria-label="可靠搜索 Runtime Gate"><defs><marker id="gA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker><marker id="gR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#a34a4a"></path></marker></defs><text x="25" y="38" font-size="11" fill="#7b8b99" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">RELIABLE WEB SEARCH · RUNTIME GATE</text><text x="25" y="62" font-size="11" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent 不能绕过 Gate；每一种失败都有类型、边界和下一步</text><ellipse cx="109" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="25,154 185,154 167,136 7,136" fill="#7aa6c6"></polygon><polygon points="25,154 185,154 185,250 25,250" fill="#3f6f96"></polygon><polygon points="185,154 167,136 167,232 185,250" fill="#2b5578"></polygon><circle cx="45" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="45" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">01</text><text x="105" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent 查询</text><text x="105" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">原始请求</text><path d="M189,224 L211,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="299" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="215,154 375,154 357,136 197,136" fill="#78b7ae"></polygon><polygon points="215,154 375,154 375,250 215,250" fill="#2f7f7a"></polygon><polygon points="375,154 357,136 357,232 375,250" fill="#1f5f5b"></polygon><circle cx="235" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="235" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">02</text><text x="295" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Runtime Gate</text><text x="295" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">参数治理 · 权限</text><path d="M379,224 L401,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="489" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="405,154 565,154 547,136 387,136" fill="#d2ad72"></polygon><polygon points="405,154 565,154 565,250 405,250" fill="#9a7434"></polygon><polygon points="565,154 547,136 547,232 565,250" fill="#77551f"></polygon><circle cx="425" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="425" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">03</text><text x="485" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Provider 路由</text><text x="485" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">多凭据 · 优先级</text><path d="M569,224 L591,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="679" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="595,154 755,154 737,136 577,136" fill="#8fa7b6"></polygon><polygon points="595,154 755,154 755,250 595,250" fill="#5c7383"></polygon><polygon points="755,154 737,136 737,232 755,250" fill="#455c6c"></polygon><circle cx="615" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="615" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">04</text><text x="675" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">响应解析</text><text x="675" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">结构化错误</text><path d="M759,224 L781,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="869" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="785,154 945,154 927,136 767,136" fill="#8fc0a9"></polygon><polygon points="785,154 945,154 945,250 785,250" fill="#4f8a6f"></polygon><polygon points="945,154 927,136 927,232 945,250" fill="#356a51"></polygon><circle cx="805" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="805" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">05</text><text x="865" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">证据可用</text><text x="865" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">JSONL 审计</text><rect x="25" y="330" width="950" height="52" rx="10" fill="rgba(163,74,74,.08)" stroke="rgba(163,74,74,.30)" stroke-dasharray="4 4"></rect><text x="45" y="352" font-size="10.5" fill="#8a4a4a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">失败分类：503 / 429 → 有限重试或切换；auth → 换凭据；parse → fallback；no_results → 换索引或 Provider；全部失败 → 明确停止</text><text x="45" y="370" font-size="9.5" fill="#7b8b99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">网络没连上、响应解析不了、Provider 真的返回空结果，是三种不同状态。</text></svg>
-<p class="v-caption">图 1：可靠搜索的 Runtime Gate。Agent 不能绕过入口，失败类型决定下一步动作。</p>
+<p>光是 query 就可能带出姓名、文件路径或项目代号。正式部署时我会先考虑要不要记查询词，能不能脱敏或只存哈希，以及多久清理一回。</p>
+<div class="v-figure v-chart-scroll">
+<div class="v-chart-viewport" tabindex="0" role="region" aria-label="OpenClaw 搜索原型的执行流程">
+<svg viewBox="0 0 1000 420" role="img" aria-label="可靠搜索 Runtime Gate"><defs><marker id="gA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker><marker id="gR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#a34a4a"></path></marker></defs><text x="25" y="38" font-size="11" fill="var(--muted)" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">RELIABLE WEB SEARCH · RUNTIME GATE</text><text x="25" y="62" font-size="11" fill="var(--muted)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">原型的搜索入口与错误处理</text><ellipse cx="109" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="25,154 185,154 167,136 7,136" fill="#7aa6c6"></polygon><polygon points="25,154 185,154 185,250 25,250" fill="#3f6f96"></polygon><polygon points="185,154 167,136 167,232 185,250" fill="#2b5578"></polygon><circle cx="45" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="45" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">01</text><text x="105" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent 查询</text><text x="105" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">原始请求</text><path d="M189,224 L211,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="299" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="215,154 375,154 357,136 197,136" fill="#78b7ae"></polygon><polygon points="215,154 375,154 375,250 215,250" fill="#2f7f7a"></polygon><polygon points="375,154 357,136 357,232 375,250" fill="#1f5f5b"></polygon><circle cx="235" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="235" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">02</text><text x="295" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Runtime Gate</text><text x="295" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">参数治理 · 权限</text><path d="M379,224 L401,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="489" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="405,154 565,154 547,136 387,136" fill="#d2ad72"></polygon><polygon points="405,154 565,154 565,250 405,250" fill="#9a7434"></polygon><polygon points="565,154 547,136 547,232 565,250" fill="#77551f"></polygon><circle cx="425" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="425" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">03</text><text x="485" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Provider 路由</text><text x="485" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gemini · Tavily</text><path d="M569,224 L591,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="679" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="595,154 755,154 737,136 577,136" fill="#8fa7b6"></polygon><polygon points="595,154 755,154 755,250 595,250" fill="#5c7383"></polygon><polygon points="755,154 737,136 737,232 755,250" fill="#455c6c"></polygon><circle cx="615" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="615" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">04</text><text x="675" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">响应解析</text><text x="675" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">结构化错误</text><path d="M759,224 L781,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="869" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="785,154 945,154 927,136 767,136" fill="#8fc0a9"></polygon><polygon points="785,154 945,154 945,250 785,250" fill="#4f8a6f"></polygon><polygon points="945,154 927,136 927,232 945,250" fill="#356a51"></polygon><circle cx="805" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="805" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">05</text><text x="865" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">记录结果</text><text x="865" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">JSONL 审计</text><rect x="25" y="330" width="950" height="52" rx="10" fill="rgba(163,74,74,.08)" stroke="rgba(163,74,74,.30)" stroke-dasharray="4 4"></rect><text x="45" y="352" font-size="10.5" fill="var(--chart-red)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">代理连接失败 → transport_failure　　　无法解析 → response_parse_failure　　　解析后结果为空 → no_results</text><text x="45" y="370" font-size="9.5" fill="var(--muted)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">三种情况都可能拿到空数组。看 status，才能知道这次请求走到了哪一步。</text></svg>
+</div>
+<p class="v-caption">图 1｜从 Agent 到 JSONL。工具权限由 OpenClaw 控制，插件检查参数，按检索结果或错误类型决定下一步。</p>
 </div>
 <h2 id="3-从-OpenClaw-插件到通用搜索运行时">3. 从 OpenClaw 插件到通用搜索运行时</h2>
-<p>原型解决了当时的调用问题，但其可复用部分仍与本地 OpenClaw 环境紧密耦合：</p>
-<ul>
-<li>依赖 OpenClaw Runtime;</li>
-<li>Provider 路由写在插件内部;</li>
-<li>JSONL 路径固定在 workspace;</li>
-<li>错误类型和返回结构服务于特定 Agent;</li>
-<li>其他 Node.js 应用无法直接复用。</li>
-</ul>
-<p>其中可独立抽取的共性包括：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">如何选择 Provider?</span><br><span class="line">什么状态触发 retry?</span><br><span class="line">什么状态触发 fallback?</span><br><span class="line">超时后请求是否真的停止?</span><br><span class="line">多个 Provider 并发时如何结束?</span><br><span class="line">Provider 连续故障时如何隔离?</span><br><span class="line">如何判断结果是否满足最低质量门?</span><br><span class="line">如何记录每一次尝试?</span><br></pre></td></tr></tbody></table></figure>
-<p>于是这部分能力被抽象成独立项目:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reliable-web-search</span><br></pre></td></tr></tbody></table></figure>
-<p>独立运行时位于应用与多个搜索 API 之间，集中管理调用策略：</p>
+<p>原型里我主要用 Gemini，Tavily 兜底。路由写在插件里，日志写到固定的工作区，连发请求都得调 OpenClaw 的 Runtime。换个 Node.js 项目，想单独用里面那套重试和切换逻辑就很麻烦。</p>
+<p>我把这部分拆出来发到了 npm，可以直接当 Node.js SDK 调，也可以走命令行或 MCP。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">Application / Agent</span><br><span class="line">        │</span><br><span class="line">        ▼</span><br><span class="line">reliable-web-search</span><br><span class="line">        │</span><br><span class="line">        ├─ Provider registry</span><br><span class="line">        ├─ Priority routing</span><br><span class="line">        ├─ Capability and configuration checks</span><br><span class="line">        ├─ Retry and fallback policy</span><br><span class="line">        ├─ Timeout cancellation</span><br><span class="line">        ├─ Circuit breaker</span><br><span class="line">        ├─ Result status and quality gate</span><br><span class="line">        └─ Attempt diagnostics</span><br><span class="line">        │</span><br><span class="line">        ▼</span><br><span class="line">Search Providers</span><br></pre></td></tr></tbody></table></figure>
 <h3 id="3-1-Provider-registry：优先级、能力与配置检查">3.1 Provider registry：优先级、能力与配置检查</h3>
-<p>最初，服务选择依赖注册顺序，导致无需密钥但能力有限的 Provider 有时排在更合适的服务之前。</p>
-<p>现在每个 Provider 都具有:</p>
+<p>最初，服务选择依赖注册顺序，导致无需密钥但能力有限的 Provider 有时排在更合适的服务之前。后来给每个 Provider 加了这三项。</p>
 <figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">priority</span><br><span class="line">capabilities</span><br><span class="line"><span class="title function_">isConfigured</span>()</span><br></pre></td></tr></tbody></table></figure>
-<p>registry 只加入真实配置完成的 Provider,并按优先级路由。SearXNG 只有显式配置 Base URL 才算可用,不再默认向本机 <code>localhost</code> 发请求。</p>
-<p>如果用户写错 Provider 名称:</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">providers</span>: [<span class="string">"brvae"</span>, <span class="string">"tavily"</span>]</span><br></pre></td></tr></tbody></table></figure>
-<p>对未知名称给出相近候选，使配置错误能够被及时识别，避免静默忽略后继续使用非预期路由。</p>
-<p>当前内置八个 Provider:</p>
+<p>自动探测时按 <code>priority</code> 排序，<code>isConfigured()</code> 检查能不能用。例如 SearXNG 要显式配置 Base URL，不能擅自往我的 <code>localhost</code> 发请求。<code>capabilities</code> 里还写着能否做完整网页搜索、能否按时间过滤、最多返回多少条。</p>
+<p>同样是把 <code>brave</code> 拼成 <code>brvae</code>，用 CLI 加凭据时，<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/config/management.ts">注册表会给出相近的名字</a>。但给 SDK 传 <code>providers: ["brvae", "tavily"]</code>，<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/config/route-resolver.ts">路由解析器</a>会跳过不认识的名字。配置里明明有两家，实际可能只试了一家。</p>
+<p>v0.4.0 内置八个 Provider。下表沿用<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/README.zh-CN.md">这一版 README</a> 的验证状态。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
 <th style="text-align:left">Provider</th>
 <th style="text-align:left">类型</th>
-<th style="text-align:left">当前定位</th>
+<th style="text-align:left">v0.4.0 中的定位</th>
 </tr>
 </thead>
 <tbody>
@@ -452,184 +354,126 @@
 </tr>
 <tr>
 <td style="text-align:left">DuckDuckGo</td>
-<td style="text-align:left">Instant Answer</td>
-<td style="text-align:left">零配置兜底</td>
+<td style="text-align:left">Instant Answer，零配置兜底</td>
+<td style="text-align:left">Verified</td>
 </tr>
 </tbody>
 </table></div>
-<p>DuckDuckGo 使用 Instant Answer API,不是完整网页搜索,更适合百科式主题摘要,因此被放在低优先级兜底位置。</p>
-<h3 id="3-2-三种执行策略-fallback、race、aggregate">3.2 三种执行策略:fallback、race、aggregate</h3>
-<p>三种模式:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">fallback</span><br><span class="line">race</span><br><span class="line">aggregate</span><br></pre></td></tr></tbody></table></figure>
+<p>DuckDuckGo 走 Instant Answer，适合查百科式的主题摘要，排在最后给零配置的情况兜底。</p>
+<h3 id="3-2-fallback、race-和-aggregate">3.2 fallback、race 和 aggregate</h3>
+<p>下面把一个服务和它用的一份凭据合起来叫作一条路由。三种策略共用<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/resilience/fallback-chain.ts">同一个单次调用函数</a>。只有顺序模式会在同一条路由上重试，两个并发模式每条路由都只试一次。</p>
 <h4 id="fallback"><code>fallback</code></h4>
-<p>按优先级顺序调用 Provider:</p>
+<p>按顺序试。默认拿到一条可用结果就停。提高 <code>minResults</code> 后，数量不足但非空会记为 <code>partial</code>，要继续往后找还得在 <code>fallbackOn</code> 里选中它。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Provider A</span><br><span class="line">→ 失败或空结果</span><br><span class="line">→ Provider B</span><br><span class="line">→ 成功后停止</span><br></pre></td></tr></tbody></table></figure>
 <h4 id="race"><code>race</code></h4>
-<p>同时启动多个 Provider,第一个获得可用结果的请求成为 winner:</p>
+<p>同时发出请求，第一条给出可接受结果的路由会触发取消。假设 B 先成功，A 和 C 还没回来。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">A ───────────────</span><br><span class="line">B ───── success</span><br><span class="line">C ─────────</span><br><span class="line"></span><br><span class="line">B wins</span><br><span class="line">→ abort A</span><br><span class="line">→ abort C</span><br></pre></td></tr></tbody></table></figure>
-<p>winner 确认后，运行时立即触发其余 Provider 各自的 <code>AbortController</code>，取消尚未完成的请求，以减少继续占用连接与消耗额度。<code>Promise.all()</code> 本身不提供这种取消传播。</p>
+<p>每条路由有自己的 <code>AbortController</code>，都监听同一个 <code>winnerController</code>。B 的结果一达标，就通过它通知各路取消。可这时调用方还拿不到 B 的结果。v0.4.0 要等 <code>Promise.allSettled()</code> 收齐各条路由的状态才返回。如果 A 不理取消信号，B 再快也得等它。</p>
 <h4 id="aggregate"><code>aggregate</code></h4>
-<p>aggregate 并发收集各 Provider 的成功结果。当前版本实现了统一执行和状态诊断；URL canonicalization、跨 Provider 去重、融合排序与域名多样性控制仍未实现，因此不能将结果汇集等同于完成检索融合。</p>
+<p>同时请求，按路由顺序把各家的 <code>success</code> 和 <code>partial</code> 结果拼起来，再按 <code>count</code> 截断。排在最前面的服务如果已经给够了条数，后面的结果就算先到，也一条都看不到。两个 Provider 都给了同一篇文章，它也可能占掉两个名额。这个版本还没做 URL 归一化、跨服务去重、重排和域名多样性控制。</p>
 <h3 id="3-3-超时与底层请求取消的传播">3.3 超时与底层请求取消的传播</h3>
-<p>早期实现使用:</p>
+<p>早期只用了一行 <code>Promise.race</code> 来处理超时。</p>
 <figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Promise</span>.<span class="title function_">race</span>([providerPromise, timeoutPromise])</span><br></pre></td></tr></tbody></table></figure>
-<p>这种写法只终止上层等待，底层 <code>fetch</code> 仍可能继续执行。</p>
-<p>当前实现通过 <code>AbortController</code> 将 timeout 传入实际请求:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">达到超时</span><br><span class="line">→ signal.abort()</span><br><span class="line">→ Provider fetch 终止</span><br><span class="line">→ 记录 timeout</span><br><span class="line">→ 根据策略 retry 或 fallback</span><br></pre></td></tr></tbody></table></figure>
-<p>测试会直接验证 Provider 能观察到:</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">signal.<span class="property">aborted</span> === <span class="literal">true</span></span><br></pre></td></tr></tbody></table></figure>
-<p>取消需要传播至实际请求，否则仍会出现以下资源状态：</p>
-<blockquote>
-<p>表面已经超时,后台请求还在继续消耗额度。</p>
-</blockquote>
+<p>定时器先到，调用方就不等了。可这行代码没告诉 <code>fetch</code>，请求还在跑。</p>
+<p>v0.4.0 给每次尝试单独建控制器，把它的 <code>signal</code> 交给 Provider。超时发生时，调的是 <a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort"><code>controller.abort()</code></a>。下面是 <code>timeoutMs &gt; 0</code> 时的简写，省略外部取消、凭据和错误分类。</p>
+<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> controller = <span class="keyword">new</span> <span class="title class_">AbortController</span>();</span><br><span class="line"><span class="keyword">const</span> timer = <span class="built_in">setTimeout</span>(<span class="function">() =&gt;</span> controller.<span class="title function_">abort</span>(<span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">"Search timed out"</span>)), timeoutMs);</span><br><span class="line"><span class="keyword">try</span> {</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">await</span> provider.<span class="title function_">search</span>({ ...params, <span class="attr">signal</span>: controller.<span class="property">signal</span> });</span><br><span class="line">} <span class="keyword">finally</span> {</span><br><span class="line">  <span class="built_in">clearTimeout</span>(timer);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/tests/p0_5-behavioral.test.ts">回归测试</a>用一个要等 5 秒的模拟 Provider，把超时设成 100 ms，重试次数设成 0。</p>
+<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> abortedAtEnd = <span class="literal">false</span>;</span><br><span class="line"><span class="keyword">const</span> slow = <span class="title function_">makeProvider</span>(<span class="string">'slow'</span>, {</span><br><span class="line">  <span class="attr">delayMs</span>: <span class="number">5000</span>,</span><br><span class="line">  <span class="title function_">onSignal</span>(<span class="params">s</span>) { s.<span class="title function_">addEventListener</span>(<span class="string">'abort'</span>, <span class="function">() =&gt;</span> { abortedAtEnd = <span class="literal">true</span>; }); },</span><br><span class="line">});</span><br><span class="line"><span class="keyword">const</span> fallback = <span class="title function_">makeProvider</span>(<span class="string">'fallback'</span>, { <span class="attr">behavior</span>: <span class="string">'success'</span> });</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> result = <span class="keyword">await</span> <span class="title function_">executeWithFallback</span>([slow, fallback], { <span class="attr">query</span>: <span class="string">'test'</span>, <span class="attr">count</span>: <span class="number">5</span> }, {</span><br><span class="line">  <span class="attr">timeout</span>: <span class="number">100</span>,</span><br><span class="line">  <span class="attr">fallback</span>: { <span class="attr">maxRetries</span>: <span class="number">0</span> },</span><br><span class="line">});</span><br><span class="line"></span><br><span class="line">assert.<span class="title function_">equal</span>(result.<span class="property">provider</span>, <span class="string">'fallback'</span>);</span><br><span class="line">assert.<span class="title function_">ok</span>(abortedAtEnd, <span class="string">'slow provider signal should be aborted after timeout'</span>);</span><br></pre></td></tr></tbody></table></figure>
+<p>只写第一条断言，老办法也能过。第二条才检查慢的那个有没有收到 <code>abort</code> 事件。收到时，对应的 <code>signal.aborted</code> 已经是 <code>true</code>。</p>
+<p>适配器还得把信号传给底层请求。服务端已经处理了多少、会不会计费，光看客户端的取消通知可看不出来。</p>
 <h3 id="3-4-结构化-ProviderError-与-Circuit-Breaker">3.4 结构化 <code>ProviderError</code> 与 Circuit Breaker</h3>
-<p>Provider 不再只抛一个字符串,而是返回结构化错误:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">providerId</span><br><span class="line">error code</span><br><span class="line">HTTP status</span><br><span class="line">retryable</span><br><span class="line">shouldBreakerTrip</span><br><span class="line">Retry-After</span><br></pre></td></tr></tbody></table></figure>
-<p>系统据此区分:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">401 auth_failed</span><br><span class="line">429 rate_limited</span><br><span class="line">500 server_error</span><br><span class="line">timeout</span><br><span class="line">aborted</span><br><span class="line">no_results</span><br><span class="line">parse_error</span><br></pre></td></tr></tbody></table></figure>
-<p>这些字段为重试、凭据切换、fallback、熔断计数与等待提供决策依据，并共同决定最终返回状态。</p>
-<p>鉴权错误说明凭据存在问题，不应作为瞬态服务故障计入熔断器。网络错误、超时和 5xx 才用于反映此处的 Provider 健康状态。</p>
-<p>熔断器有 closed、open、half-open 三种状态。失败达到阈值后:closed → open → 暂时跳过该 Provider → recovery timeout → half-open 试探 → 成功后 closed。</p>
-<p>当前实现还验证了调用级配置确实进入 breaker，包括 <code>failureThreshold = 1</code>、<code>recoveryTimeout = 100ms</code>，避免配置仅存在于类型定义而未参与执行。</p>
+<p>这里有两个要分开判断的问题。这次失败要不要再试？下次别的查询过来，还要不要找这家？</p>
+<p><code>ProviderError</code> 里有 <code>providerId</code>、错误码、HTTP 状态、<code>retryable</code>、<code>shouldBreakerTrip</code> 和 <code>retryAfter</code>。前一个布尔值决定这次能不能重试，后一个决定这次错误要不要计入熔断器。比如 401 先查凭据，500 才值得怀疑服务本身。</p>
+<p>v0.4.0 的<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/resilience/error-classify.ts">分类器</a>优先取结构化错误里的标志。普通异常靠状态码和消息分类，网络错误、超时、5xx 以及 429 都可能计入熔断。熔断器按 Provider 共享，检查和计数放在每条路由第一次尝试时。</p>
+<p>还有个版本差异。前面原型的策略是限流时优先看 <code>Retry-After</code>。v0.4.0 虽然定义了 <code>retryAfter</code> 字段，顺序模式里实际用的<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/resilience/fallback-chain.ts">退避时间</a>却是 <code>Math.min(2 ** attempt * 200, 5000)</code> 毫秒。首次调用失败，若还要重试，就等 400 毫秒。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/tests/p0_5-behavioral.test.ts#L78-L128">熔断测试</a>把 <code>failureThreshold</code> 设成 1。模拟服务报一次 500，熔断器就从 <code>closed</code> 变成 <code>open</code>。另一条测试把 <code>recoveryTimeout</code> 设成 100 ms，等 150 ms 再问能不能发请求，状态就该是 <code>half_open</code>，允许试探。成功后才回到 <code>closed</code>。</p>
+<p>这里得看测试是怎么问的。它用 <code>breakerRegistry.get('recover')</code> 取回刚才那个熔断器。给下一次搜索也传同一份非空的自定义配置，<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/resilience/circuit-breaker.ts#L118-L130">v0.4.0 的注册表</a>反而会新建一个，之前累计的失败次数也就丢了。</p>
 <h3 id="3-5-结果契约与-AttemptRecord">3.5 结果契约与 AttemptRecord</h3>
-<p>最终返回值不只包含结果,还包含完整的执行元数据:</p>
+<p>看 SDK 的返回值，我会先翻 <code>attempts</code>。下面把 <code>ResultStatus</code> 的取值展开了。</p>
 <figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">interface</span> <span class="title class_">ReliableSearchResult</span> {</span><br><span class="line">  <span class="attr">results</span>: <span class="title class_">UnifiedSearchResult</span>[];</span><br><span class="line">  <span class="attr">provider</span>: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">providerPath</span>: <span class="built_in">string</span>[];</span><br><span class="line">  <span class="attr">fallbackReason</span>?: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">attempts</span>: <span class="title class_">AttemptRecord</span>[];</span><br><span class="line">  <span class="attr">elapsedMs</span>: <span class="built_in">number</span>;</span><br><span class="line">  <span class="attr">retrievalSucceeded</span>: <span class="built_in">boolean</span>;</span><br><span class="line">  <span class="attr">usableForReview</span>: <span class="built_in">boolean</span>;</span><br><span class="line">  <span class="attr">resultStatus</span>:</span><br><span class="line">    | <span class="string">"success"</span></span><br><span class="line">    | <span class="string">"partial"</span></span><br><span class="line">    | <span class="string">"no_results"</span></span><br><span class="line">    | <span class="string">"failed"</span></span><br><span class="line">    | <span class="string">"aborted"</span>;</span><br><span class="line">  <span class="attr">cacheHit</span>: <span class="built_in">boolean</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<p>每次尝试都会记录:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Provider</span><br><span class="line">Route</span><br><span class="line">凭据 profile</span><br><span class="line">状态</span><br><span class="line">耗时</span><br><span class="line">错误分类</span><br><span class="line">HTTP 状态</span><br><span class="line">结果数量</span><br></pre></td></tr></tbody></table></figure>
-<p>例如:</p>
+<p>单次尝试对应一个 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/types.ts"><code>AttemptRecord</code></a>。<code>attempt</code> 从 1 起算，在同一条路由上重试就加 1。除了耗时和条数，失败时还可查 <code>errorCode</code> 和 <code>httpStatus</code>。例如下面截取了一次成功返回的部分字段。</p>
 <figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"providerPath"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">"tavily.default"</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"attempts"</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">{</span></span><br><span class="line">      <span class="attr">"providerId"</span><span class="punctuation">:</span> <span class="string">"tavily"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"routeId"</span><span class="punctuation">:</span> <span class="string">"tavily.default"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"credentialProfile"</span><span class="punctuation">:</span> <span class="string">"default"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"status"</span><span class="punctuation">:</span> <span class="string">"success"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"resultCount"</span><span class="punctuation">:</span> <span class="number">5</span></span><br><span class="line">    <span class="punctuation">}</span></span><br><span class="line">  <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"resultStatus"</span><span class="punctuation">:</span> <span class="string">"success"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"retrievalSucceeded"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"usableForReview"</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>最终结果的来源与中间尝试路径因而可以分别追溯，避免只保留成功 Provider 而丢失恢复过程。</p>
-<p>缓存命中也会明确返回:</p>
-<figure class="highlight ts"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">cacheHit</span>: <span class="literal">true</span></span><br></pre></td></tr></tbody></table></figure>
-<p>缓存命中保留与实时调用一致的主要字段，调用者可以按同一结果契约处理两种路径。</p>
-<h3 id="3-6-发布包入口与执行契约验证">3.6 发布包入口与执行契约验证</h3>
-<p>项目通过 <code>tsup</code> 同时输出:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ESM</span><br><span class="line">CommonJS</span><br><span class="line">TypeScript declarations</span><br></pre></td></tr></tbody></table></figure>
-<p>除了源码测试，发布前也检查：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">ESM import</span><br><span class="line">CJS require</span><br><span class="line">typecheck</span><br><span class="line">build</span><br><span class="line">npm pack</span><br><span class="line">packaged CLI</span><br><span class="line">MCP handshake</span><br></pre></td></tr></tbody></table></figure>
-<p>v0.4.0 发布前完成:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">196 tests</span><br><span class="line">8 packaged smoke tests</span><br><span class="line">0 failures</span><br></pre></td></tr></tbody></table></figure>
-<p>覆盖的行为包括：</p>
+<p>这次走的是 Tavily，用了 <code>default</code> 这份凭据，拿回 5 条。要是之前换过服务，可以顺着 <code>providerPath</code> 看路由，再去 <code>attempts</code> 数每条路由试了几次。<code>race</code> 下这些记录按路由顺序排，不能拿数组下标当完成时间。</p>
+<p>有两处特别容易读错。</p>
 <ul>
-<li>空结果会继续 fallback；</li>
-<li>timeout 会真正 abort；</li>
-<li>race winner 会取消 loser；</li>
-<li>attempts 顺序稳定；</li>
-<li>breaker 自定义配置真实生效；</li>
-<li>cache hit 返回完整结构；</li>
-<li>ESM/CJS 包可以真实加载；</li>
-<li>打包后的 CLI 和 MCP Server 可以启动；</li>
-<li>多凭据 route 能被 MCP 正确读取。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/reliable-search.ts#L17-L40">缓存命中</a>时 <code>cacheHit: true</code>，耗时写 0，<code>attempts</code> 复用上一次的记录。这次没再发请求。缓存键里没有 <code>minResults</code>，也没有执行策略。拿同一句话对比三种策略时，记得给 SDK 传 <code>cache: { enabled: false }</code>。</li>
+<li>所有路由都用完时，SDK 抛出 <code>all_exhausted</code>。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/mcp/server.ts">MCP 服务</a>把异常转成 <code>failed</code>，返回的 <code>providerPath</code> 和 <code>attempts</code> 都是空数组。所以看到 <code>attempts: []</code>，还得查错误消息，不能就此认定一次也没试。</li>
 </ul>
+<h3 id="3-6-把发布包也跑一遍">3.6 把发布包也跑一遍</h3>
+<p>项目通过 <code>tsup</code> 同时输出 ESM、CommonJS 和 TypeScript 声明。除了源码测试，发布前还要检查这些入口。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">ESM import</span><br><span class="line">CJS require</span><br><span class="line">typecheck</span><br><span class="line">build</span><br><span class="line">npm pack</span><br><span class="line">packaged CLI</span><br><span class="line">MCP handshake</span><br></pre></td></tr></tbody></table></figure>
+<p>v0.4.0 发布前的记录是 196 项测试、8 项打包后的冒烟测试，失败数为 0。空结果继续 fallback、超时取消、<code>race</code> 的取消与记录顺序、熔断配置和缓存命中都有相应的用例。最后用 <code>npm pack</code> 打出来的包启动 CLI 和 MCP Server，检查多凭据路由能不能被 MCP 读到。</p>
 <hr>
-<h2 id="4-v0-4-0：多凭据路由、CLI-与-MCP">4. v0.4.0：多凭据路由、CLI 与 MCP</h2>
-<p>v0.4.0 将路由问题进一步扩展到凭据层：同一个 Provider 可能配置多个凭据，需要明确它们的接替顺序与失败隔离方式。</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">同一个 Provider 可能有多个合法凭据；</span><br><span class="line">多个 Agent Host 需要共享同一个搜索入口；</span><br><span class="line">用户不应该手工修改 JSON 才能配置；</span><br><span class="line">环境变量、文件凭据和无 Key Provider 应该共存。</span><br></pre></td></tr></tbody></table></figure>
-<p>因此,配置模型从:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Provider</span><br></pre></td></tr></tbody></table></figure>
-<p>升级为:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Provider Definition</span><br><span class="line">→ Credential Profile</span><br><span class="line">→ Provider Route</span><br></pre></td></tr></tbody></table></figure>
-<p>例如:</p>
+<h2 id="4-同一家服务配两份凭据">4. 同一家服务配两份凭据</h2>
+<p>假设我给 Tavily 配了一个常用 Key 和一个备用 Key，后面才是 Gemini 和 DuckDuckGo。v0.4.0 把 Provider 和凭据组合成路由，顺序可以这样排。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">tavily.default</span><br><span class="line">tavily.backup-2</span><br><span class="line">gemini.default</span><br><span class="line">duckduckgo</span><br></pre></td></tr></tbody></table></figure>
-<h3 id="4-1-两层故障决策-credential-failover-与-provider-fallback">4.1 两层故障决策:credential failover 与 provider fallback</h3>
-<p>v0.4.0 明确区分两层切换。</p>
-<p>第一层是同一 Provider 内的凭据切换:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">tavily.default</span><br><span class="line">→ tavily.backup-2</span><br></pre></td></tr></tbody></table></figure>
-<p>第二层是 Provider 级 fallback:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">tavily.*</span><br><span class="line">→ gemini.*</span><br><span class="line">→ duckduckgo</span><br></pre></td></tr></tbody></table></figure>
-<p>规则如下:</p>
+<h3 id="4-1-换凭据，还是换服务">4.1 换凭据，还是换服务</h3>
+<p>如果 <code>tavily.default</code> 限流，下一条恰好还是 Tavily，<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/resilience/fallback-chain.ts#L290-L305">顺序执行的代码</a>会跳过当前凭据剩下的重试，走到 <code>tavily.backup-2</code>。等走到 <code>gemini.default</code>，才算换了搜索服务。</p>
+<p>走到备用路由，未必就发出了第二个请求。按默认配置，两把 Key 共用 Tavily 的熔断器。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/providers/tavily.ts#L69-L76">Tavily 报的 429</a> 也记一次失败。要是这次刚好碰到熔断阈值，下一条路由会被拦下来，<code>attempts</code> 里记的是 <code>circuit_open</code>。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
-<th style="text-align:left">错误类型</th>
-<th style="text-align:left">后续动作</th>
+<th style="text-align:left">本次尝试</th>
+<th style="text-align:left">v0.4.0 顺序模式的处理</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><code>rate_limited</code></td>
-<td style="text-align:left">尝试同 Provider 的下一个 credential</td>
+<td style="text-align:left">下一条路由属于同一家时，直接换凭据。否则按错误标志和剩余次数判断是否重试</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>quota_exhausted</code></td>
-<td style="text-align:left">尝试同 Provider 的下一个 credential</td>
+<td style="text-align:left"><code>auth_failed</code></td>
+<td style="text-align:left">不可重试时走下一条路由</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>authentication_failure</code></td>
-<td style="text-align:left">当前 credential 标记失败,尝试同 Provider 其他凭据</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>network_error</code></td>
-<td style="text-align:left">按 retry/breaker 处理后切换 Provider</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>timeout</code></td>
-<td style="text-align:left">按 retry/breaker 处理后切换 Provider</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>server_error</code></td>
-<td style="text-align:left">按 retry/breaker 处理后切换 Provider</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>provider_overloaded</code></td>
-<td style="text-align:left">按 retry/breaker 处理后切换 Provider</td>
+<td style="text-align:left">网络错误、服务端错误或超时</td>
+<td style="text-align:left">可重试且还有次数时先退避，否则继续下一条。收到 <code>AbortError</code> 的尝试记作 <code>aborted</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>no_results</code></td>
-<td style="text-align:left">直接切换 Provider</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>unusable_results</code></td>
-<td style="text-align:left">直接切换 Provider</td>
+<td style="text-align:left">不在原路由重试，继续下一条</td>
 </tr>
 <tr>
 <td style="text-align:left">用户取消</td>
-<td style="text-align:left">立即停止</td>
+<td style="text-align:left">把取消信号传给请求和退避计时器</td>
 </tr>
 </tbody>
 </table></div>
-<p>这里默认只做 failover：</p>
-<blockquote>
-<p>默认实现 failover,不做 round-robin。</p>
-</blockquote>
-<p>多凭据用于备用、团队 workspace、Key rotation 和故障隔离。默认策略是故障接替，没有实现跨账号轮询消耗额度。</p>
-<h3 id="4-2-循环式-Setup-Wizard">4.2 循环式 Setup Wizard</h3>
-<p>v0.3.0 的 <code>rws setup</code> 只能选择一个 Provider、输入一个 Key,然后结束。v0.4.0 改成循环式流程:</p>
+<p>这里“下一条”很重要。按上面的顺序，第一条路由即使返回空结果，第二条也还是 Tavily。备用凭据按顺序接替，平时不轮询分摊请求。团队共用工作区、换 Key，也可以单独启停某一条路由。</p>
+<p>v0.4.0 没做按健康度加权、完整的用量与成本统计，也没有云端凭据管理、Web UI 和通用的 telemetry hooks。哪些值得做，我打算先用一阵子再说。</p>
+<h3 id="4-2-安装与配置备查">4.2 安装与配置备查</h3>
+<p>v0.3.0 的 <code>rws setup</code> 选完一家、填完一个 Key 就结束了。v0.4.0 可以接着加。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">添加 Provider</span><br><span class="line">→ 添加凭据</span><br><span class="line">→ 继续添加同 Provider 凭据</span><br><span class="line">→ 添加其他 Provider</span><br><span class="line">→ 查看和调整路由</span><br><span class="line">→ 完成配置</span><br><span class="line">→ 检测 Agent Host</span><br></pre></td></tr></tbody></table></figure>
-<p>使用方式:</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm install --global reliable-web-search</span><br><span class="line">rws setup</span><br></pre></td></tr></tbody></table></figure>
-<p>在 macOS 或 Linux 上,如果系统全局目录无写权限,可以安装到用户目录:</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npm install --global \</span><br><span class="line">  --prefix <span class="string">"<span class="variable">$HOME</span>/.local"</span> \</span><br><span class="line">  reliable-web-search</span><br></pre></td></tr></tbody></table></figure>
-<p>再把下面路径加入 <code>PATH</code>:</p>
+<p>要试文中这版，可以指定版本号。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm install --global reliable-web-search@0.4.0</span><br><span class="line">rws setup</span><br></pre></td></tr></tbody></table></figure>
+<p>macOS 或 Linux 的全局目录如果没写权限，可以装到自己的目录。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npm install --global \</span><br><span class="line">  --prefix <span class="string">"<span class="variable">$HOME</span>/.local"</span> \</span><br><span class="line">  reliable-web-search@0.4.0</span><br></pre></td></tr></tbody></table></figure>
+<p>再把这个目录下的 <code>bin</code> 加到 <code>PATH</code>。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> PATH=<span class="string">"<span class="variable">$HOME</span>/.local/bin:<span class="variable">$PATH</span>"</span></span><br></pre></td></tr></tbody></table></figure>
-<p>不需要使用:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo npm install -g</span><br></pre></td></tr></tbody></table></figure>
-<p>向导能够连续添加:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">tavily.default</span><br><span class="line">tavily.backup-2</span><br><span class="line">gemini.default</span><br><span class="line">duckduckgo</span><br></pre></td></tr></tbody></table></figure>
-<p>并在最终确认路由后,检测 OpenClaw、Codex、Claude Code 或 Generic MCP 环境。</p>
-<h3 id="4-3-CLI-管理能力">4.3 CLI 管理能力</h3>
-<p>除了 setup,v0.4.0 还提供独立管理命令:</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">rws credentials list</span><br><span class="line">rws credentials add tavily --label backup</span><br><span class="line">rws credentials remove tavily.backup</span><br><span class="line">rws credentials <span class="built_in">enable</span> tavily.backup</span><br><span class="line">rws credentials <span class="built_in">disable</span> tavily.backup</span><br></pre></td></tr></tbody></table></figure>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">rws routes list</span><br><span class="line">rws routes move tavily.backup --before gemini.default</span><br><span class="line">rws routes <span class="built_in">enable</span> tavily.backup</span><br><span class="line">rws routes <span class="built_in">disable</span> tavily.backup</span><br></pre></td></tr></tbody></table></figure>
-<p>诊断命令:</p>
+<p>最后确认路由顺序，向导会检测 OpenClaw、Codex 和 Claude Code。通用 MCP 客户端手动配置。</p>
+<h3 id="4-3-凭据、路由与诊断">4.3 凭据、路由与诊断</h3>
+<p>下面是单条命令的例子，按需选用。确认删除凭据时，关联路由也会一起移除。v0.4.0 的 <a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/cli.ts">CLI</a> 读 <code>--label</code> 和 <code>--before</code> 时要拿到字符串，这里用等号传值。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">rws credentials list</span><br><span class="line">rws credentials add tavily --label=backup</span><br><span class="line">rws credentials <span class="built_in">disable</span> tavily.backup</span><br><span class="line">rws credentials <span class="built_in">enable</span> tavily.backup</span><br><span class="line">rws credentials remove tavily.backup</span><br></pre></td></tr></tbody></table></figure>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/config/management.ts#L50-L96"><code>credentials add</code></a> 只保存凭据，不会在 <code>config.json</code> 里建一条同名路由。移动路由得用已经配好的路由 ID，比如前面的 <code>tavily.backup-2</code>。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">rws routes list</span><br><span class="line">rws routes move tavily.backup-2 --before=gemini.default</span><br><span class="line">rws routes <span class="built_in">disable</span> tavily.backup-2</span><br><span class="line">rws routes <span class="built_in">enable</span> tavily.backup-2</span><br></pre></td></tr></tbody></table></figure>
+<p>不带 <code>--live</code> 的 <code>doctor</code> 检查配置、凭据引用、路由和宿主。下面后两条会发真实请求，可能消耗额度。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">rws doctor</span><br><span class="line">rws doctor --live</span><br><span class="line">rws doctor --live --all-credentials</span><br></pre></td></tr></tbody></table></figure>
-<p>其中:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">doctor</span><br><span class="line">= 检查配置、凭据引用、路由完整性和宿主环境</span><br><span class="line"></span><br><span class="line">doctor --live</span><br><span class="line">= 验证每个 Provider 的首选 credential</span><br><span class="line"></span><br><span class="line">doctor --live --all-credentials</span><br><span class="line">= 明确警告后逐个发起真实请求</span><br></pre></td></tr></tbody></table></figure>
-<p>最后一个命令会消耗每个凭据的真实额度,因此不应作为日常检查默认执行。</p>
+<p><code>doctor --live</code> 先跑一次 <code>test</code> 查询。加上 <code>--all-credentials</code> 会警告用量，再遍历启用的路由，逐条发起 <code>health</code> 查询。这里有个容易漏看的细节。<a target="_blank" rel="noopener" href="https://github.com/leecdiang/reliable-web-search/blob/v0.4.0/src/cli.ts">诊断代码</a>把结果标成 <code>Live: 路由名</code>，调用时传给 SDK 的却是 <code>providers: [route.providerId]</code>。</p>
+<p>拿上面两条 Tavily 路由来说，两次传进去的都是 <code>tavily</code>。它们可能用到同一份凭据，甚至第二次直接命中缓存。光看两个绿勾，还不知道备用 Key 能不能用。</p>
 <h3 id="4-4-环境变量临时路由">4.4 环境变量临时路由</h3>
-<p>如果环境中存在:</p>
+<p>在 CI 或临时环境里可以直接传环境变量。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> TAVILY_API_KEY=<span class="string">"..."</span></span><br></pre></td></tr></tbody></table></figure>
-<p>系统将其构造成高优先级的临时 <code>tavily.env</code> 路由，不写入 <code>config.json</code> 或 <code>credentials.json</code>，并与本地相同 Key 去重。该路由在 <code>routes list</code> 中标为 <code>[env]</code>，不能由 <code>credentials remove</code> 删除；移除环境变量后，路由随之消失。</p>
-<p>CI、服务器和临时开发环境可以直接注入 Key,无需改写本地凭据文件。</p>
+<p>解析路由时，环境变量可以生成临时的 <code>tavily.env</code>，排在文件配置前面。与启用的本地凭据同 Key 时会去重。<code>rws routes list</code> 用 <code>[env]</code> 标记临时路由，它不写入 <code>config.json</code> 或 <code>credentials.json</code>。要去掉它，取消环境变量，别用 <code>credentials remove</code>。</p>
 <h3 id="4-5-凭据与配置分离">4.5 凭据与配置分离</h3>
-<p>v0.4.0 将数据分开保存:<code>config.json</code> 放 routes、优先级、启停状态等非敏感配置;<code>credentials.json</code> 放 credential profiles 和 API Key。</p>
-<p>安全约束包括:Unix 下 <code>credentials.json</code> 权限为 <code>0600</code>;API Key 不进入 Host MCP 配置、<code>AttemptRecord</code>、stdout、日志或诊断输出;setup 和 doctor 只显示 label 或掩码;v1 → v2 迁移会创建备份;损坏文件不会被自动覆盖。</p>
+<p>路由、优先级和启停状态放在 <code>config.json</code>，凭据和 API Key 放在 <code>credentials.json</code>。Unix 下凭据文件权限是 <code>0600</code>。v1 升到 v2 会先备份，损坏的文件不会自动覆盖。</p>
+<p>宿主的 MCP 配置只需写启动命令，<code>AttemptRecord</code> 只记凭据标签。setup、doctor 和列表里显示标签或掩码，日志和诊断输出也得避免带出原始 Key。</p>
 <h3 id="4-6-MCP-工具的多宿主接入">4.6 MCP 工具的多宿主接入</h3>
-<p>v0.3.0 开始,项目提供 stdio MCP Server:</p>
+<p>从 v0.3.0 起，可以通过标准输入输出启动 MCP 服务。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rws mcp</span><br></pre></td></tr></tbody></table></figure>
-<p>Agent Host 只需要注册:</p>
+<p>在宿主里注册以下命令，把路径换成实际的 <code>rws</code> 路径。</p>
 <figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"command"</span><span class="punctuation">:</span> <span class="string">"/path/to/rws"</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">"args"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">"mcp"</span><span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
-<p>当前支持状态为:</p>
+<p>v0.4.0 发布时，各个宿主的接入情况如下。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
@@ -656,94 +500,13 @@
 </tr>
 </tbody>
 </table></div>
-<p>对 Agent 来说,始终只看到一个搜索工具:</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reliable_web_search</span><br></pre></td></tr></tbody></table></figure>
-<p>Agent 始终调用同一个工具并读取结构化结果，Provider 选择、凭据接替与 fallback 则由下层运行时统一处理。</p>
-<p>在 OpenClaw 实机验证中,新版 MCP 工具最终返回:</p>
+<h2 id="5-同名的两个-reliable-web-search">5. 同名的两个 <code>reliable_web_search</code></h2>
+<p>新 MCP 服务单独跑通了，装回 OpenClaw，模型却先走了一遍旧的 Gemini 路径，才调到新版。</p>
+<p>旧的 <code>0.1.0</code> 插件还在，也注册了一个 <code>reliable_web_search</code>。光看工具名，根本分不出这次调用落在哪一版。</p>
+<p>禁用旧插件，只保留 <code>rws mcp</code>，再从 OpenClaw 里查一次，拿到了这几个字段。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">providerPath: ["tavily.default"]</span><br><span class="line">routeId: tavily.default</span><br><span class="line">status: success</span><br><span class="line">credentialProfile: default</span><br></pre></td></tr></tbody></table></figure>
-<p>迁移时，旧 <code>0.1.0</code> 插件仍注册了同名工具，导致模型先调用旧 Gemini 路径，再调用新版 MCP。禁用旧插件、仅保留 <code>rws mcp</code> 后，搜索入口才真正统一。</p>
-<p>这一问题说明，接入验证还需检查工具名称及其注册所有权；新工具单独运行正常，并不足以证明宿主实际调用了它。</p>
-<hr>
-<h2 id="5-当前范围与仍待处理的问题">5. 当前范围与仍待处理的问题</h2>
-<p>从本地原型到通用运行时，执行行为经历了以下三个阶段。</p>
-<h3 id="原型之前">原型之前</h3>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">搜索成功</span><br><span class="line">→ 返回结果</span><br><span class="line"></span><br><span class="line">搜索失败</span><br><span class="line">→ 原因不清楚</span><br><span class="line">→ Agent 自己推断</span><br><span class="line">→ 可能重试</span><br><span class="line">→ 可能直接回答</span><br></pre></td></tr></tbody></table></figure>
-<h3 id="OpenClaw-Runtime-Gate">OpenClaw Runtime Gate</h3>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Agent</span><br><span class="line">→ 参数清洗</span><br><span class="line">→ Gemini / Tavily</span><br><span class="line">→ 错误分类</span><br><span class="line">→ 有限重试与 fallback</span><br><span class="line">→ 标准化输出</span><br><span class="line">→ JSONL</span><br><span class="line">→ Evidence Review</span><br></pre></td></tr></tbody></table></figure>
-<h3 id="当前通用运行时">当前通用运行时</h3>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Application / Agent</span><br><span class="line">→ Provider detection and priority</span><br><span class="line">→ Credential-aware routes</span><br><span class="line">→ Abortable timeout</span><br><span class="line">→ Retry / credential failover / provider fallback</span><br><span class="line">→ Race / aggregate</span><br><span class="line">→ Circuit breaker</span><br><span class="line">→ Result quality gate</span><br><span class="line">→ Stable attempt diagnostics</span><br><span class="line">→ CLI / MCP / SDK</span><br></pre></td></tr></tbody></table></figure>
-<p>对照如下：</p>
-<div class="table-container"><table>
-<thead>
-<tr>
-<th style="text-align:left">第一阶段</th>
-<th style="text-align:left">当前阶段</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">搜索工具 wrapper</td>
-<td style="text-align:left">搜索可靠性运行时</td>
-</tr>
-<tr>
-<td style="text-align:left">单一 OpenClaw 环境</td>
-<td style="text-align:left">通用 Node.js SDK + CLI + MCP</td>
-</tr>
-<tr>
-<td style="text-align:left">Gemini 为主、Tavily 兜底</td>
-<td style="text-align:left">八个 Provider 的统一 registry</td>
-</tr>
-<tr>
-<td style="text-align:left">单 Provider 单 Key</td>
-<td style="text-align:left">多 Provider、多 credential profile</td>
-</tr>
-<tr>
-<td style="text-align:left">普通错误分类</td>
-<td style="text-align:left">结构化 <code>ProviderError</code></td>
-</tr>
-<tr>
-<td style="text-align:left">上层 timeout</td>
-<td style="text-align:left">底层真实取消</td>
-</tr>
-<tr>
-<td style="text-align:left">简单 fallback</td>
-<td style="text-align:left">fallback / race / aggregate</td>
-</tr>
-<tr>
-<td style="text-align:left">JSONL 本地审计</td>
-<td style="text-align:left">标准化 <code>AttemptRecord[]</code></td>
-</tr>
-<tr>
-<td style="text-align:left">工具权限治理</td>
-<td style="text-align:left">Provider、凭据与 Host 三层治理</td>
-</tr>
-<tr>
-<td style="text-align:left">能搜索吗</td>
-<td style="text-align:left">是否值得继续、切换或停止</td>
-</tr>
-</tbody>
-</table></div>
-<p>当前实现的能力边界仍然明确。</p>
-<p>当前版本还没有跨 Provider URL canonicalization、复杂重复结果融合、相关性重排序、域名多样性控制、round-robin 或健康权重、完整用量统计与成本预算、云端凭据管理、Web UI、通用 telemetry hooks。</p>
-<p>后续扩展顺序将依据实际使用中暴露的故障确定。现阶段先发布并持续使用，以观察哪些问题足以要求新的机制。</p>
-<p>例如，重复链接需要结果融合，实例间状态污染需要更强隔离，费用难以控制时需要预算；Web UI 则应由具体交互需求驱动。</p>
-<p>在扩展这些能力之前，首先保证现有契约能够通过测试复核。</p>
-<h3 id="分层诊断中的几类实际误判">分层诊断中的几类实际误判</h3>
-<p>排障中耗时较多的部分，是确定相似表象对应的实际故障层级：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">代码错误?</span><br><span class="line">配置错误?</span><br><span class="line">Provider API 变化?</span><br><span class="line">Runtime 没有加载新构建?</span><br><span class="line">本地代理退出?</span><br><span class="line">请求被限流?</span><br><span class="line">响应 envelope 改变?</span><br><span class="line">旧插件和新 MCP 同时存在?</span><br><span class="line">旧日志和新日志混在一起?</span><br></pre></td></tr></tbody></table></figure>
-<p><code>tail</code> 曾同时展示旧 <code>transport_failure</code> 与新的成功记录；wrapper 曾读取错误的响应层级；关闭代理窗口也曾使后台进程退出。新版 MCP 正常运行后，旧插件仍可能抢占同名工具。这些现象都表现为搜索异常，却需要在不同位置修复。</p>
-<p>因此，系统需要报告具体执行状态。仅有“成功/失败”两种描述，无法区分这些原因。</p>
-<p>一次调用的结果至少应支持回答以下问题：</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">请求到底发出去了没有?</span><br><span class="line">发给了谁?</span><br><span class="line">使用了哪个 route 和 credential profile?</span><br><span class="line">响应结构是什么?</span><br><span class="line">系统是否读懂了响应?</span><br><span class="line">失败发生在哪一层?</span><br><span class="line">这个错误是否值得重试?</span><br><span class="line">要不要换凭据?</span><br><span class="line">要不要换 Provider?</span><br><span class="line">底层请求到底停了没有?</span><br><span class="line">当前结果能不能进入证据审查?</span><br><span class="line">整个过程是否留下了可追踪记录?</span><br></pre></td></tr></tbody></table></figure>
-<p>记录覆盖这些问题后，后续故障才有可追溯的定位依据。</p>
-<hr>
-<h2 id="可靠性的范围：可诊断、可恢复与明确停止">可靠性的范围：可诊断、可恢复与明确停止</h2>
-<p>从 OpenClaw 插件到 <code>reliable-web-search</code>，参数治理、权限、代理依赖、响应封装、取消、路由与工具注册逐步形成了统一的执行契约。CLI 与 MCP 则将这套能力暴露给其他宿主。</p>
-<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">一个 Agent 绕不过去的治理入口</span><br><span class="line">一套能准确描述故障的状态语义</span><br><span class="line">一个超时后不会偷跑资源的执行层</span><br><span class="line">一条能根据错误选择 retry、credential failover、provider fallback 或停止的路由</span><br><span class="line">一份能回溯每次 Provider 尝试的诊断记录</span><br><span class="line">一个可以通过 CLI、MCP 和 SDK 复用的统一接口</span><br></pre></td></tr></tbody></table></figure>
-<p>这套运行时仍不能保证每次取得资料，但可以保留失败类型、执行边界和已有证据，再依据预算选择重试、切换或停止。调用未完成时，结果也应准确保留失败状态，避免被后续流程当作检索成功。</p>
-<p>当单个 Provider、Key 或网络路径故障时，其他可用路线为恢复提供了条件；是否继续执行，仍受配置和调用预算约束。</p>
-<hr>
-<p><a href="https://github.com/leecdiang/reliable-web-search/tree/main" target="_blank" class="glass-pill"><i class="fab fa-github"></i> leecdiang/reliable-web-search</a></p>
+<p>工具名跟原来一模一样。看到 <code>routeId: tavily.default</code>，我才知道这次走对了。</p>
+<p><a href="https://github.com/leecdiang/reliable-web-search/tree/main" target="_blank" class="glass-pill" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> leecdiang/reliable-web-search</a></p>
 
     </div>
 
@@ -786,8 +549,8 @@
 </div>
 
           <div class="post-tags">
-              <a href="/tags/OpenClaw/" rel="tag"># OpenClaw</a>
               <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/OpenClaw/" rel="tag"># OpenClaw</a>
               <a href="/tags/%E6%9E%B6%E6%9E%84/" rel="tag"># 架构</a>
               <a href="/tags/%E5%8F%AF%E9%9D%A0%E6%80%A7/" rel="tag"># 可靠性</a>
               <a href="/tags/%E5%AE%B9%E9%94%99/" rel="tag"># 容错</a>

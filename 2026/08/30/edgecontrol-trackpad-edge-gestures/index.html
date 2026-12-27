@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.c6edc417702d.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
   
   
   
@@ -48,16 +48,16 @@
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
   <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
-    <meta name="description" content="EdgeControl 从原型到 v1.7.3 的开发记录：私有触控接口解析、边缘手势状态机、触觉反馈、误触防御与分发维护，并说明验证机结果的适用范围。">
+    <meta name="description" content="我在 MacBook Air 上做了个菜单栏小工具。两条边可以各管一件事，从机身滑进去，沿着边调音量或亮度。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EdgeControl：我把 Windows 笔记本的触控板边缘手势，搬到了 macOS 上">
 <meta property="og:url" content="https://leecdiang.com/2026/08/30/edgecontrol-trackpad-edge-gestures/">
 <meta property="og:site_name" content="Beyond the Clock">
-<meta property="og:description" content="EdgeControl 从原型到 v1.7.3 的开发记录：私有触控接口解析、边缘手势状态机、触觉反馈、误触防御与分发维护，并说明验证机结果的适用范围。">
+<meta property="og:description" content="我在 MacBook Air 上做了个菜单栏小工具。两条边可以各管一件事，从机身滑进去，沿着边调音量或亮度。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://leecdiang.com/images/social/908ca7d74c2d.png">
 <meta property="article:published_time" content="2026-08-30T04:54:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T10:03:52.866Z">
+<meta property="article:modified_time" content="2026-12-27T11:49:30.000Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="Swift">
 <meta property="article:tag" content="macOS">
@@ -86,7 +86,7 @@
 
   
   
-  
+  <script defer="" src="/js/visual-diagrams.js"></script>
   <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
   
   
@@ -121,7 +121,7 @@
   <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
     
 
-  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%80%E5%8F%91%E5%8A%A8%E6%9C%BA%EF%BC%9A%E8%BE%B9%E7%BC%98%E8%BE%93%E5%85%A5%E4%B8%8E%E8%A7%A6%E8%A7%89%E5%8F%8D%E9%A6%88"><span class="toc-text">开发动机：边缘输入与触觉反馈</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%9F%E8%83%BD%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%89%8B%E5%8A%BF%E5%87%86%E5%85%A5%E6%9D%A1%E4%BB%B6"><span class="toc-text">功能范围与手势准入条件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E5%91%A8%E5%8D%81%E4%BA%94%E4%B8%AA%E7%89%88%E6%9C%AC"><span class="toc-text">两周十五个版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A7%81%E6%9C%89-ABI%E3%80%81%E7%8A%B6%E6%80%81%E6%9C%BA%E5%8F%82%E6%95%B0%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%8F%A3"><span class="toc-text">私有 ABI、状态机参数与系统接口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%86%E5%85%A5%E4%BF%9D%E6%8A%A4%E4%B8%8E%E6%BF%80%E6%B4%BB%E7%8A%B6%E6%80%81%E7%9A%84%E5%88%86%E7%A6%BB"><span class="toc-text">准入保护与激活状态的分离</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A8%A1%E5%9D%97%E8%81%8C%E8%B4%A3%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E5%88%86%E5%8F%91"><span class="toc-text">模块职责、验证与分发</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#v1-7-3-%E7%9A%84%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%AA%E8%A7%A3%E5%86%B3%E9%97%AE%E9%A2%98"><span class="toc-text">v1.7.3 的验证范围与未解决问题</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E8%83%A1%E7%9A%84%E8%A7%A6%E6%8E%A7%E6%9D%BF"><span class="toc-text">小胡的触控板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E4%B8%80%E4%B8%AA%E8%A7%A6%E7%82%B9%E5%B7%AE%E4%BA%86-16-%E5%AD%97%E8%8A%82"><span class="toc-text">下一个触点差了 16 字节</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%9C%8B%E6%89%8B%E6%8C%87%E4%BB%8E%E5%93%AA%E5%84%BF%E6%9D%A5"><span class="toc-text">先看手指从哪儿来</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BB%91%E8%BF%9B%E6%9D%A5%E5%88%B0%E5%BA%95%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C"><span class="toc-text">滑进来到底能走多远</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%93%E5%AD%97%E5%90%8E%E7%9A%84-350-ms-%E6%98%AF%E5%8F%A6%E4%B8%80%E5%9B%9E%E4%BA%8B"><span class="toc-text">打字后的 350 ms 是另一回事</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BF%80%E6%B4%BB%E4%B9%8B%E5%90%8E"><span class="toc-text">激活之后</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E8%AE%A9%E6%89%8B%E6%8C%87%E6%84%9F%E5%88%B0%E4%B8%80%E6%A0%BC%E4%B8%80%E6%A0%BC"><span class="toc-text">怎么让手指感到一格一格</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BB%91%E5%88%B0%E4%B8%80%E5%8D%8A%EF%BC%8C%E8%AE%BE%E5%A4%87%E5%8F%98%E4%BA%86"><span class="toc-text">滑到一半，设备变了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E5%91%A8%E5%8D%81%E4%BA%94%E4%B8%AA%E7%89%88%E6%9C%AC"><span class="toc-text">两周十五个版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A8%A1%E5%9D%97%E8%81%8C%E8%B4%A3%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E5%88%86%E5%8F%91"><span class="toc-text">模块职责、验证与分发</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#v1-7-3-%E5%9C%A8%E8%BF%99%E5%8F%B0-Air-%E4%B8%8A%E9%AA%8C%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-text">v1.7.3 在这台 Air 上验了什么</span></a></li></ol></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
   
 
 
@@ -130,7 +130,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/908ca7d74c2d.png"><meta itemprop="dateModified" content="2026-12-10T10:03:52.866Z"><meta itemprop="datePublished" content="2026-08-30T04:54:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/908ca7d74c2d.png"><meta itemprop="dateModified" content="2026-12-27T11:49:30.000Z"><meta itemprop="datePublished" content="2026-08-30T04:54:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/08/30/edgecontrol-trackpad-edge-gestures/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -161,7 +161,7 @@
   
 </div>
 
-            <div class="post-description">EdgeControl 从原型到 v1.7.3 的开发记录：私有触控接口解析、边缘手势状态机、触觉反馈、误触防御与分发维护，并说明验证机结果的适用范围。</div>
+            <div class="post-description">我在 MacBook Air 上做了个菜单栏小工具。两条边可以各管一件事，从机身滑进去，沿着边调音量或亮度。</div>
           
         </div>
         
@@ -176,12 +176,8 @@
     
     
     <div class="post-body" itemprop="articleBody"><style>
-.v-arch{--a-front:#ffffff;--a-top:#f5f5f7;--a-side:#e8e8ed;--a-border:rgba(0,0,0,.08);--a-title:#1d1d1f;--a-sub:#6e6e73;--a-accent:#0071e3;--a-chip:rgba(0,0,0,.045);--a-shadow:rgba(0,0,0,.10)}
-@media (prefers-color-scheme: dark){.v-arch{--a-front:#1c1c1e;--a-top:#2c2c2e;--a-side:#141416;--a-border:rgba(255,255,255,.12);--a-title:#f5f5f7;--a-sub:#a1a1a6;--a-accent:#0a84ff;--a-chip:rgba(255,255,255,.08);--a-shadow:rgba(0,0,0,.45)}}
+.v-arch{--a-front:var(--paper);--a-border:var(--line);--a-title:var(--ink);--a-sub:var(--muted);--a-accent:var(--chart-blue);--a-chip:var(--surface)}
 .v-arch .a-front{fill:var(--a-front);stroke:var(--a-border);stroke-width:1}
-.v-arch .a-top{fill:var(--a-top)}
-.v-arch .a-side{fill:var(--a-side)}
-.v-arch .a-shadow{fill:var(--a-shadow);opacity:.18}
 .v-arch .a-title{fill:var(--a-title)}
 .v-arch .a-sub{fill:var(--a-sub)}
 .v-arch .a-chip{fill:var(--a-chip)}
@@ -191,37 +187,83 @@
 .v-arch .a-dot{fill:var(--a-accent)}
 .v-figure{padding:.6rem .7rem .45rem}
 </style>
-<h2 id="开发动机：边缘输入与触觉反馈">开发动机：边缘输入与触觉反馈</h2>
-<p>小胡的小米 Book Pro14 提供触控板边缘音量、亮度控制。第一次使用时，我注意到每次刻度变化都伴随清晰振动，手指从机身滑入后，上下移动与数值变化形成稳定对应。这种反馈接近实体控件，也是我希望移植到 Mac 的部分。</p>
-<p>对这个功能，我更看重触觉与控制之间的联系：只有数值变化，边缘手势只是另一种输入入口；刻度脉冲则提供了指尖可感知的状态反馈。因此，我不认为缺少振动反馈时仍有相同的设计价值。</p>
-<p>原型阶段同时验证手势和触觉：边缘进入建立候选，数值变化触发脉冲，反馈再帮助判断是否继续移动。单独确认音量可以修改，还不足以验证这套交互。</p>
-<p>MacBook Air 缺少相同功能。检索到的方案在收费、闭源或功能范围上不符合我的需求，免费、开源、轻量和离线成为这个实现的边界。</p>
-<p>我因此开始实现 EdgeControl。项目仓库：<a href="https://github.com/leecdiang/EdgeControl" target="_blank" class="glass-pill"><i class="fab fa-github"></i> leecdiang/EdgeControl</a></p>
-<h2 id="功能范围与手势准入条件">功能范围与手势准入条件</h2>
-<p>项目 README 的第一行：</p>
+<div class="note primary"><p>从第一版原型到 v1.7.3，一共两周。最费事的是弄清楚手指从哪儿进来，什么时候该把滑动当成调音量，什么时候该让人好好移光标。<br>
+<a href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener" class="glass-pill"><i class="fab fa-github" aria-hidden="true"></i> leecdiang/EdgeControl</a></p>
+</div>
+<span id="more"></span>
+<h2 id="小胡的触控板">小胡的触控板</h2>
+<p>第一次用小胡的小米 Book Pro 14，手指从机身滑进触控板，沿着边往上推，音量每走一格，指尖就振一下。光看屏幕上的音量条往上走，我大概不会想把这功能搬到 Mac 上。我看中的是指尖这一格一格的手感。</p>
+<p>我的 MacBook Air 没这功能。搜了一圈，有的收费，有的闭源，还有的功能跟我想要的对不上。索性自己写一个，免费、开源、轻量，离线也能用。项目 README 的第一行就这么写的。</p>
 <blockquote>
 <p>Two edges. Two controls. Nothing else.</p>
 </blockquote>
-<p>功能限定为两条边缘的独立控制，并据此确定以下约束：</p>
-<ul>
-<li>左边缘、右边缘各自独立指派：音量 / 亮度 / 关闭</li>
-<li>手势必须诞生在边缘：手指先落在触控板内部、再滑到边缘的，永不触发</li>
-<li>无账号、无遥测、没有自建后端；更新功能只会从 GitHub Releases 托管的签名 appcast 检查新版本，默认自动检查，也可手动触发</li>
-<li>菜单栏常驻（<code>LSUIElement</code>），没有 Dock 图标，不打扰</li>
-</ul>
-<p>仅根据最终位置判定，会将光标移动、拖拽和手掌接触混入手势。识别器需要记录接触起点、运动方向和纵向意图，再决定是否接管输入。</p>
-<p>因此，接触的完整生命周期是识别单位，边缘位置只是准入条件之一。</p>
-<p>有效接触必须由单指在对应边缘开始，并在判定窗口内形成明确上下意图。内部起手后到达边缘仍保持拒绝；多指、手掌和近期打字后的接触也需经过独立限制。</p>
-<p>误触会改变用户并未打算调整的系统状态，漏识别通常只要求重新操作一次。因此，我将准入阶段设为保守判定，优先保护普通触控板操作。</p>
+<p>左右两边可以分别指派音量、亮度，或者关掉。EdgeControl 常驻菜单栏（<code>LSUIElement</code>），没有 Dock 图标，不用账号，不发遥测，也没搭后端。默认会去 GitHub Releases 检查签过名的更新清单，也可以手动查。</p>
+<h2 id="下一个触点差了-16-字节">下一个触点差了 16 字节</h2>
+<p>第一晚大半时间都花在读触点和调边缘手势上了。MultitouchSupport 是私有框架，没有公开的触点结构体布局。起初按 80 字节去找下一个 contact，读出来的坐标对不上。把回调给的缓冲区逐字节打出来，跟手指的位置对照，才看清这台 Air 的步长是 96 字节。</p>
+<p>按<a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/EdgeControl/PrivateFrameworks/ECPrivateAPIBridge.c#L31-L52">C bridge 里记录的布局</a>，前 80 字节跟原来的结构体一致，后面还有 16 字节全是 0。按原来的写法，第二条早读 16 字节，第三条就早了 32 字节。</p>
+<p>这份缓冲区是 8 月 16 日在 macOS 26.5、arm64 上读出来的。换系统或者换架构，步长得重新核。C bridge 负责动态加载和解析，把触点交给 Swift。用 <code>dlopen</code>、<code>dlsym</code> 找不到框架或符号，或者初始化失败，就停用对应功能。</p>
+<p>看日志也踩了个坑。stdout 重定向以后，半天不见输出，看起来像是触点回调根本没来。把 stdout 设成无缓冲，或者在关键位置加个 <code>fflush</code>，才能看见积在缓冲区里的日志。</p>
+<p>接上音量后还得改一次方向。这台 Mac 的触点坐标原点在下边，手指往上走，y 也跟着增大。按直觉翻了一次，音量反倒走反了。</p>
+<h2 id="先看手指从哪儿来">先看手指从哪儿来</h2>
+<p>从触控板中间一路滑到右边，和从机身滑进右边，最后报上来的 x 可以一样。前一种一律放行给原来的光标移动或拖拽，这根手指抬起来以前，贴着边怎么划都不调音量。漏认一次，大不了再划一下。我更不想移着光标，音量突然上去了。</p>
+<h3 id="滑进来到底能走多远">滑进来到底能走多远</h3>
+<p>原型要求手指往里走够触控板宽度的 0.8%。可看<a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/Docs/GestureTuning.md">这台 Air 上录到的轨迹</a>，手指贴着边滑时，x 会钉在 0 或 1，测到最大的向内位移也只有 0.11%。真从机身滑进来的手指，反而全等到了超时。</p>
+<p>后来把最小向内位移降到 0。既然 x 看不出手指是不是真从机身滑进来的，我就先看第一帧落在哪儿。单指落在很窄的入口条里，打字后的等待时间也过了，才算候选。之后得留在靠边 3% 的范围内。要是往外退，越过起点超过触控板宽度的 0.4%，也会被排除。</p>
+<p>最早的 <code>entryTimeout</code> 是 250 ms，有几次手指滑进来，过了 256 到 331 ms 才开始往上推。原型先放宽到 350 ms，后来试过 600 和 800 ms。到 800 ms，连停了约 620 ms 再推的那次也能认出来。可我想要的是滑进来就往上或往下推，最后选了 450 ms，停太久的那次就让它认不出来。</p>
+<p>从第一帧起算，450 ms 内纵向净位移至少要有触控板高度的 1.5%。手掌在边缘抖几下也可能凑够位移，所以<a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/EdgeControl/Gesture/GestureEngine.swift#L207-L249">状态机</a>还要看这段路是怎么走的。</p>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> pathTotal <span class="operator">=</span> candidate.totalUp <span class="operator">+</span> candidate.totalDown</span><br><span class="line"><span class="keyword">let</span> directionality <span class="operator">=</span> pathTotal <span class="operator">&gt;</span> <span class="number">0</span> <span class="operator">?</span> <span class="built_in">max</span>(candidate.totalUp, candidate.totalDown) <span class="operator">/</span> pathTotal : <span class="number">0</span></span><br></pre></td></tr></tbody></table></figure>
+<p>这里 <code>totalUp</code> 和 <code>totalDown</code> 分别累加向上和向下的路程。方向一致性在手掌抖动时大约是 0.5 到 0.6，有意滑动通常在 0.9 以上，我把门槛设成 0.80。原型的 A–K 轨迹矩阵里，边缘起手、上下移动是正例，内部起手、多指、手掌是负例。</p>
+<h3 id="打字后的-350-ms-是另一回事">打字后的 350 ms 是另一回事</h3>
+<p>误触保护有 Light、Standard、Strong 三档。它们只改两项，刚按过键要等多久，以及手指第一次落下时要离边缘多近。这里的 350 ms 从上次按键算，跟原型里从触点出现开始算的那个 350 ms 没关系。</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:left">档位</th>
+<th style="text-align:right">打字后的抑制窗口</th>
+<th style="text-align:right">左侧入口条</th>
+<th style="text-align:right">右侧入口条</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Strong</td>
+<td style="text-align:right">600 ms</td>
+<td style="text-align:right">0.6%</td>
+<td style="text-align:right">1.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">Standard</td>
+<td style="text-align:right">350 ms</td>
+<td style="text-align:right">0.8%</td>
+<td style="text-align:right">1.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">Light</td>
+<td style="text-align:right">200 ms</td>
+<td style="text-align:right">1.0%</td>
+<td style="text-align:right">1.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>右边入口放宽些，是因为这台机器从右边滑进来，最初的 x 分布在 0.985 到 1.0。左右入口宽度虽不同，后面的候选范围、450 ms 期限和方向判据完全一样。</p>
+<p>判断刚才有没有打字，我只用 Quartz 查距上次 key-down 过了多久，不装 event tap，也不读按键值或输入内容。已经激活的手势不会被打字打断，多指则一出现就取消。</p>
+<p>候选接触一旦被拒绝，得等所有手指抬起才能再试。中途改保护档位或切换下半区启动模式，程序会结束这次手势，等抬手再按新设置识别。否则，重建状态机时，贴着边没抬起来的那根手指就成了一次新的起手。</p>
+<h3 id="激活之后">激活之后</h3>
+<p>激活后指针才冻结，手指可以在靠边 8% 的范围内调节。音量或亮度以激活那一刻的值为准，叠加相对激活点的纵向位移乘以基础增益和速度倍率，再限到 0–1。下半区启动模式也一样，落点再低都不会把音量一下拉到底。这次手势的速度和触觉档位在激活时就定了。</p>
+<p>往上调多了，往回退一点仍然能微调。要是退过激活点，反方向又超过触控板高度的 0.5%，才取消。拿上一帧作比较就会漏掉那种每一帧都只退一点、慢慢越过零点的动作。</p>
+<h2 id="怎么让手指感到一格一格">怎么让手指感到一格一格</h2>
+<p>我原先想用私有的 MTActuator，在这台 macOS 26.5 的 Air 上没找到要用的符号，最后用的是 AppKit 的公共触觉接口。手势激活时先振一下，随后才按刻度给反馈。触觉后端不可用，音量和亮度仍然能调。</p>
+<p>Light 每 4% 一格，Standard 和 Strong 每 2% 一格。为了让手指停在分界线上不至于反复振，我给刻度留了 0.008 的回差，相邻刻度脉冲至少间隔 30 ms。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/EdgeControl/Feedback/HapticEngine.swift#L119-L151">Strong 档</a>有个小细节。公共接口没有调振幅的参数，我用 <code>.generic</code> 振一下，隔 12 ms 再补一下。手势结束或睡眠唤醒时，要把还没发出去的第二下取消掉。</p>
+<h2 id="滑到一半，设备变了">滑到一半，设备变了</h2>
+<p>内置屏幕优先，外接屏幕亮度走 DDC/CI VCP <code>0x10</code>，默认关闭，仍是实验功能。接着多台显示器时，刚才从哪条连接读的初值，就得从哪条连接写回去。显示器配置一变，先结束这次亮度手势，再重新找屏幕。</p>
+<p>v1.6.1 还修过一个读回复时的错位。拿<a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/EdgeControlTests/SettingsTests.swift#L442-L470">回归测试的样例</a>来说，最大值 100，当前值 50，四个字节连起来是 <code>00 64 00 32</code>。旧代码晚读了一个字节，拿 <code>64 00</code> 当最大值，100 就变成了 25600。再往后读当前值，连校验字节也算进去了。</p>
+<p>调音量也有同样的问题。假设刚根据耳机音量算好下一格，耳机就断开了，默认输出切回扬声器，这一格该写给谁？v1.7.3 把音频目标固定在手势开始时选中的设备上。它要是消失了，这次操作就结束。</p>
+<p>1.7.x 还处理了设置窗口材质透底、HUD 连续更新跳色和多实例争用。v1.7.3 让连续更新复用同一个 HUD，用用户级 <code>flock</code> 锁挡住重复启动的实例。</p>
+<p>指针在抬手、取消、后端报错和睡眠唤醒时都得恢复。触控板可以选自动、内置或外接 Magic Trackpad，连接有变化可以用 Rescan 重新扫描。唤醒时还会刷新亮度后端并重启输入。</p>
+<p>蓝牙断开，可能连最后那一帧“手指抬起”都收不到。程序每 250 ms 检查一次，连续 750 ms 没收到回调就结束会话，取消待发脉冲，重置状态。即便旧触点又出现，也要等到真正抬手才重新识别。</p>
 <h2 id="两周十五个版本">两周十五个版本</h2>
-<p>从第一次提交到 v1.7.3，一共两周：</p>
-<ul>
-<li>8 月 16 日晚：第一次提交，P1-P8 原型期开始</li>
-<li>8 月 17 日凌晨：v1.0.0 发布，一个晚上</li>
-<li>8 月 30 日：v1.7.3 发布，前后十五个版本，两周</li>
-</ul>
-<p>P1-P8 先后验证原始触点、坐标方向、连续音量亮度控制和触觉反馈，设置窗口随后加入。验证顺序对应各层输入与输出的依赖。</p>
-<p>步长和坐标是状态机的前提，激活与取消规则又是映射的前提；音量、亮度和 HUD 只有在这些条件稳定后才有解释意义。逐层验证可以避免上层完整掩盖底层输入错误。</p>
+<p>8 月 16 日晚上第一次提交，17 日凌晨发了 v1.0.0。下面是那一晚的原型记录，和后来发布版的参数有些不同。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
@@ -232,11 +274,11 @@
 <tbody>
 <tr>
 <td style="text-align:left">P1/P2</td>
-<td style="text-align:left">修复 MT contact ABI 结构体步长 80→96；边缘接触调参</td>
+<td style="text-align:left">修复 MT contact ABI 结构体步长 80→96 字节；边缘接触调参</td>
 </tr>
 <tr>
 <td style="text-align:left">P2</td>
-<td style="text-align:left">entryTimeout 250→350ms；A-K 手势矩阵全量验证</td>
+<td style="text-align:left">entryTimeout 250→350 ms；A-K 手势矩阵全量验证</td>
 </tr>
 <tr>
 <td style="text-align:left">P3</td>
@@ -248,7 +290,7 @@
 </tr>
 <tr>
 <td style="text-align:left">P5</td>
-<td style="text-align:left">触觉验证；确认 MTActuator 在 macOS 26.5 不存在，退回公共后端</td>
+<td style="text-align:left">触觉验证；这台机器上没找到需要的 MTActuator 符号，退回公共后端</td>
 </tr>
 <tr>
 <td style="text-align:left">P8</td>
@@ -256,8 +298,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>P1/P2 占用了当晚多数调试时间，原始触点的正确解析限制了后续验证进度。</p>
-<p>首发之后的节奏也很明确：每个版本只处理一类问题，不趁机大改结构。</p>
+<p>算上首发，8 月 30 日的 v1.7.3 已经是第十五个版本。</p>
 <div class="table-container"><table>
 <thead>
 <tr>
@@ -272,11 +313,11 @@
 </tr>
 <tr>
 <td style="text-align:left">1.2.0</td>
-<td style="text-align:left">下半屏启动模式、中性 HUD、更严格的手势准入</td>
+<td style="text-align:left">触控板下半区启动模式、中性 HUD、更严格的手势准入</td>
 </tr>
 <tr>
 <td style="text-align:left">1.2.1</td>
-<td style="text-align:left">下半屏模式相对映射，进入高度不再造成跳变</td>
+<td style="text-align:left">下半区模式相对映射，进入高度不再造成跳变</td>
 </tr>
 <tr>
 <td style="text-align:left">1.3.0</td>
@@ -284,7 +325,7 @@
 </tr>
 <tr>
 <td style="text-align:left">1.3.1</td>
-<td style="text-align:left">亮度后端可靠性：只走内置，杜绝 DDC 误路由</td>
+<td style="text-align:left">修复内屏枚举失败时误用 DDC 的问题，手势期间固定亮度后端</td>
 </tr>
 <tr>
 <td style="text-align:left">1.4.0</td>
@@ -324,80 +365,20 @@
 </tr>
 </tbody>
 </table></div>
-<p>多数后续版本处理误触和边界条件。菜单栏常驻工具需要在普通移动、拖拽和输入期间保持不干预，识别稳定性因而比扩张手势数量更重要。</p>
-<p>1.1.0 到 1.3.1 主要收紧识别：方向判断挡住手掌抖动，过零取消处理反向滑动，下半区模式避免入口位置导致跳值。1.4.0 后才补速度、触觉、HUD 与分发。每轮只改一类，回归与真机轨迹才容易对应到实际变化。</p>
-<h2 id="私有-ABI、状态机参数与系统接口">私有 ABI、状态机参数与系统接口</h2>
-<p>原始输入首先遇到 contact 结构体的 96 字节步长问题。</p>
-<p>MultitouchSupport 缺少公开布局文档。初始按 80 字节遍历 contact，无法得到一致坐标；随后逐字节输出缓冲，并与已知触点位置对照，才确认验证机的实际步长为 96 字节。</p>
-<p>这一 96 字节结果只对应当前验证机 ABI，不能作为全部 Mac 的稳定常量。C bridge 仅负责动态加载和最小解析，Swift 使用独立数据契约；框架、符号或初始化失败时，将能力置为不可用，避免继续解释未知布局。</p>
-<p>探针输出还受 stdout 缓冲影响。重定向后未见输出，不能直接判断没有触点回调；设为无缓冲或在关键位置 <code>fflush</code> 后，才能区分输入缺失与日志尚未刷新。</p>
-<p><code>dlopen</code> / <code>dlsym</code> 用于运行时发现符号，失败则终止对应路径。私有接口的可用性因而作为运行条件处理。</p>
-<p>输入稳定后，边缘宽度、entryTimeout、候选走廊和方向阈值还需依据轨迹确定。原型建立 A-K 矩阵，覆盖边缘起手和上下移动的正例，以及内部起手、多指和手掌负例。改变识别语义前先补回归，使调参始终受到明确样本约束。</p>
-<p>验证机参数为：左入口 0.008、右入口 0.015，候选走廊 3%、激活后 8%；450ms 内至少完成 1.5% 纵向移动，方向一致性不低于 0.80。右入口较宽来自该机有效接触的分布，意在补回自然滑入样本，而不扩大候选走廊。参数只对应已测正负轨迹，不能视为跨设备通用值。</p>
-<p>激活后采用相对映射，以起始音量或亮度叠加累计纵向位移、基础增益与速度倍率，再限制到 0–1。下半区使用相同语义，避免入口高度改变初值；主要识别难点仍在激活前的意图判断。</p>
-<p>候选阶段在 450ms 内未形成意图即结束；Active 阶段使用 8% 走廊并固定速度倍率，保证连续映射。反向移动越过 0.5% 死区则取消会话，避免已确认方向被缓慢回拉改变。</p>
-<h3 id="准入保护与激活状态的分离">准入保护与激活状态的分离</h3>
-<p>设置里的误触保护有 Light、Standard、Strong 三档。它们不去改 450ms 的判定期限、3% 的候选走廊、8% 的活动走廊、1.5% 的纵向意图和 0.80 的方向一致性；这些是所有档位共享的底线。三档只控制两件更贴近日常使用的事：刚按过键之后暂缓多长时间接管触控板，以及手指必须离边缘多近才算“从边缘出生”。</p>
-<div class="table-container"><table>
-<thead>
-<tr>
-<th style="text-align:left">档位</th>
-<th style="text-align:right">打字后的抑制窗口</th>
-<th style="text-align:right">左侧入口条</th>
-<th style="text-align:right">右侧入口条</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Strong</td>
-<td style="text-align:right">600ms</td>
-<td style="text-align:right">0.6%</td>
-<td style="text-align:right">1.2%</td>
-</tr>
-<tr>
-<td style="text-align:left">Standard</td>
-<td style="text-align:right">350ms</td>
-<td style="text-align:right">0.8%</td>
-<td style="text-align:right">1.5%</td>
-</tr>
-<tr>
-<td style="text-align:left">Light</td>
-<td style="text-align:right">200ms</td>
-<td style="text-align:right">1.0%</td>
-<td style="text-align:right">1.9%</td>
-</tr>
-</tbody>
-</table></div>
-<p>左右宽度不对称来自验证机的接触分布。Strong 缩窄入口，Light 保留较多滑入余量，但不改变已激活手势。接触期间修改保护档位或下半区限制，会丢弃当前接触并等待抬手；速度与触觉参数则在激活时固定。</p>
-<p>近期打字只通过 Quartz 查询距上次 key-down 的时间，不安装 event tap，也不读取按键值或输入内容。因近期打字、内部起手、越出候选走廊或多指被拒绝的接触，保持拒绝直到全部抬手；激活后出现多指也立即取消。该锁定避免同一次无效接触因停留位置改变而重新准入。</p>
-<p>其他系统接口问题包括：</p>
-<ul>
-<li><code>LSUIElement</code> 应用没有常规主菜单，SwiftUI 的 Settings scene 无法正常唤起，最后改成手动托管 <code>NSWindow</code></li>
-<li>这台 Mac 上的 MT y 轴是上大下小，向上滑时 y 值增加；按常见直觉反转一次，音量方向反而会错</li>
-<li>原先设想的私有 MTActuator 在 macOS 26.5 上不存在。验证机最终使用 AppKit 公共触觉后端：激活时给一个提示，滑动过程中按刻度反馈；触觉后端不可用时，数值控制仍会继续，只是不提供振动</li>
-</ul>
-<p>外接亮度采用 DDC/CI VCP <code>0x10</code>。1.6.1 修复回复字段偏移，一字节错误即可使当前值和最大值出现数量级偏差。多显示器写入还必须复用成功读取初值的连接，保证目标一致。显示器、转接器和扩展坞差异尚未充分覆盖，因此 DDC 默认关闭并标为实验功能。</p>
-<p>1.7.x 处理了设置材质透底、HUD 连续更新跳色和多实例争用。1.7.3 增加 HUD 复用、用户级 <code>flock</code> 锁与音频目标固定；会话中输出设备消失即结束操作，避免旧设备计算结果写入新设备。</p>
-<p>指针仅在控制激活后冻结，正常抬手、取消、后端错误、睡眠和唤醒均进入结束与恢复流程。设备可选自动、内置或外接 Magic Trackpad，并支持连接变化后的 Rescan；外接选项仍属于实验路径，不构成已验证兼容声明。</p>
-<p>蓝牙中断可能缺少最终抬手帧，因此以 750ms 回调静默作为结束条件，同时取消待发强脉冲并重置状态。旧触点恢复后仍需等待实际抬手。唤醒时刷新亮度后端并重启输入；内置亮度优先，外接后端仅在用户启用实验 DDC 后参与选择。</p>
-<p>Light 每 4% 给一次刻度反馈，Standard 和 Strong 为 2%；0.008 回差抑制边界抖动，30ms 限速控制触觉频率。Strong 在公共系统模式后延迟 12ms 补脉冲，会话结束或睡眠恢复时取消待发脉冲。一次会话的参数固定，避免设置变化改变中途反馈。</p>
-<p>这些修复分别保护窗口、进程和目标设备的一致性，处理的是控制已建立后的生命周期，而非新增识别功能。</p>
 <h2 id="模块职责、验证与分发">模块职责、验证与分发</h2>
-<p>从原始触点到 HUD，接口关系如下。</p>
-<div class="v-figure">
-<svg class="v-arch" viewBox="0 0 880 500" role="img" aria-label="EDGECONTROL · LAYERED ARCHITECTURE"><text x="40" y="34" font-size="10.5" font-weight="600" fill="var(--a-sub)" letter-spacing="1.6" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">EDGECONTROL · LAYERED ARCHITECTURE</text><text x="40" y="56" font-size="11" fill="var(--a-sub)" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">从私有触点回调到 HUD：每一层只暴露稳定的数据契约</text><line class="a-spine" x1="48" y1="84" x2="48" y2="466"></line><rect class="a-front" x="80" y="84" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="98" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="115" r="4"></circle><circle class="a-chip" cx="110" cy="115" r="14"></circle><text class="a-title" x="110" y="119" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">01</text><text class="a-title" x="136" y="110" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">UI 层</text><text class="a-sub" x="136" y="129" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">菜单栏 · 设置窗口 · HUD</text><rect class="a-chip" x="670" y="102" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="119" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">SwiftUI + AppKit</text><rect class="a-front" x="80" y="164" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="178" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="195" r="4"></circle><circle class="a-chip" cx="110" cy="195" r="14"></circle><text class="a-title" x="110" y="199" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">02</text><text class="a-title" x="136" y="190" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">手势层</text><text class="a-sub" x="136" y="209" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">MultitouchSupport · 状态机</text><rect class="a-chip" x="670" y="182" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="199" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">私有 API 隔离</text><rect class="a-front" x="80" y="244" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="258" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="275" r="4"></circle><circle class="a-chip" cx="110" cy="275" r="14"></circle><text class="a-title" x="110" y="279" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">03</text><text class="a-title" x="136" y="270" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">控制层</text><text class="a-sub" x="136" y="289" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">CoreAudio · DisplayServices · DDC</text><rect class="a-chip" x="670" y="262" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="279" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">音量 / 亮度</text><rect class="a-front" x="80" y="324" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="338" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="355" r="4"></circle><circle class="a-chip" cx="110" cy="355" r="14"></circle><text class="a-title" x="110" y="359" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">04</text><text class="a-title" x="136" y="350" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">反馈层</text><text class="a-sub" x="136" y="369" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">AppKit 触觉 · OSLog</text><rect class="a-chip" x="670" y="342" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="359" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">触觉与日志</text><rect class="a-front" x="80" y="404" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="418" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="435" r="4"></circle><circle class="a-chip" cx="110" cy="435" r="14"></circle><text class="a-title" x="110" y="439" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">05</text><text class="a-title" x="136" y="430" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">基础设施</text><text class="a-sub" x="136" y="449" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">launchd · Sparkle · Homebrew</text><rect class="a-chip" x="670" y="422" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="439" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">分发与更新</text><text x="40" y="486" font-size="9.5" fill="var(--a-sub)" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">2D 分层：层级只由顺序和缩进表达，不用透视和阴影。</text></svg>
-<p class="v-caption">图 1：EdgeControl 的分层架构。私有 API 只出现在手势层，UI 与控制层使用稳定契约。</p>
+<div class="v-figure v-chart-scroll">
+<div class="v-chart-viewport" tabindex="0" role="region" aria-label="EdgeControl 模块分工">
+<svg class="v-arch" viewBox="0 0 880 500" role="img" aria-label="EdgeControl 的界面、手势、控制、反馈和分发模块"><text x="40" y="34" font-size="10.5" font-weight="600" fill="var(--a-sub)" letter-spacing="1.6" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">EDGECONTROL · LAYERED ARCHITECTURE</text><text x="40" y="56" font-size="11" fill="var(--a-sub)" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">MultitouchSupport 读取触点，DisplayServices 调节内置屏亮度</text><line class="a-spine" x1="48" y1="84" x2="48" y2="466"></line><rect class="a-front" x="80" y="84" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="98" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="115" r="4"></circle><circle class="a-chip" cx="110" cy="115" r="14"></circle><text class="a-title" x="110" y="119" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">01</text><text class="a-title" x="136" y="110" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">UI 层</text><text class="a-sub" x="136" y="129" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">菜单栏 · 设置窗口 · HUD</text><rect class="a-chip" x="670" y="102" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="119" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">SwiftUI + AppKit</text><rect class="a-front" x="80" y="164" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="178" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="195" r="4"></circle><circle class="a-chip" cx="110" cy="195" r="14"></circle><text class="a-title" x="110" y="199" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">02</text><text class="a-title" x="136" y="190" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">手势层</text><text class="a-sub" x="136" y="209" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">MultitouchSupport · 状态机</text><rect class="a-chip" x="670" y="182" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="199" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">触点识别</text><rect class="a-front" x="80" y="244" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="258" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="275" r="4"></circle><circle class="a-chip" cx="110" cy="275" r="14"></circle><text class="a-title" x="110" y="279" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">03</text><text class="a-title" x="136" y="270" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">控制层</text><text class="a-sub" x="136" y="289" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">CoreAudio · DisplayServices · DDC</text><rect class="a-chip" x="670" y="262" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="279" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">音量 / 亮度</text><rect class="a-front" x="80" y="324" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="338" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="355" r="4"></circle><circle class="a-chip" cx="110" cy="355" r="14"></circle><text class="a-title" x="110" y="359" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">04</text><text class="a-title" x="136" y="350" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">反馈层</text><text class="a-sub" x="136" y="369" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">AppKit 触觉 · OSLog</text><rect class="a-chip" x="670" y="342" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="359" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">触觉与日志</text><rect class="a-front" x="80" y="404" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="418" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="435" r="4"></circle><circle class="a-chip" cx="110" cy="435" r="14"></circle><text class="a-title" x="110" y="439" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">05</text><text class="a-title" x="136" y="430" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">基础设施</text><text class="a-sub" x="136" y="449" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">flock · Sparkle · Homebrew</text><rect class="a-chip" x="670" y="422" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="439" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">单实例与更新</text></svg>
 </div>
-<p>SwiftUI 负责页面内容，AppKit 处理窗口、触觉与 <code>LSUIElement</code> 应用中的设置窗口。触点由 MultitouchSupport 经 C bridge 进入 Swift 状态机；CoreAudio 承担音量，DisplayServices 承担内置亮度，DDC/CI 仅在实验选项开启后处理外接显示器，日志使用 OSLog。</p>
-<p>Popover、设置内容和状态由 SwiftUI 维护，窗口创建、屏幕位置及材质层级由 AppKit 管理。<code>LSUIElement</code> 缺少常规主菜单，手动托管窗口用于补足默认 Settings scene 在这一应用形态下的限制。</p>
-<p>基础设施包括 <code>flock</code>、Sparkle 与 76 个 XCTest 方法。合成触点验证状态机规则，触觉、睡眠、设备切换和私有 API 仍需真机检验，不能由合成测试推断硬件行为。</p>
-<p>分发链路比写完 app 多了不少步骤。当前版本没有 Developer ID 证书，只做完整的 ad-hoc bundle 签名，也不宣称公证；首次启动仍可能遇到 Gatekeeper，需要右键打开，或者通过 Homebrew 的 <code>--no-quarantine</code> 安装。Release 同时构建 arm64 和 x86_64，打包 DMG、ZIP 与签名 appcast，再同步 GitHub Releases 和 Homebrew cask。现在一条命令就能装好：</p>
+<p class="v-caption">图 1｜触点经 C bridge 进入 Swift 状态机。除 MultitouchSupport 外，内置亮度用的 DisplayServices 也是动态加载的私有框架。</p>
+</div>
+<p>Popover 和设置内容用 SwiftUI，AppKit 管窗口、屏幕位置及材质层级。菜单栏应用没有常规主菜单，SwiftUI 的 Settings scene 唤不起来，最后我自己托管了一个 <code>NSWindow</code>。</p>
+<p>分发比写完 app 多了不少步骤。v1.7.3 做了完整的 ad-hoc bundle 签名，没有 Developer ID 证书，也没做公证，首次打开仍可能遇到 Gatekeeper。发布时打包 DMG、ZIP 和签名的 Sparkle appcast，再同步 GitHub Releases 和 Homebrew cask。用 Homebrew 安装可以直接跑这条。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install --cask leecdiang/edgecontrol/edgecontrol</span><br></pre></td></tr></tbody></table></figure>
-<h2 id="v1-7-3-的验证范围与未解决问题">v1.7.3 的验证范围与未解决问题</h2>
-<p>当前版本是 v1.7.3，验证机上 76/76 个 XCTest 方法通过，仓库检查、Universal 2 Release 构建和完整 ad-hoc 签名校验也都通过。这里的 Universal 2 只表示构建产物包含 arm64 与 x86_64，不等于已经在 Intel 真机上验证。</p>
-<p>DDC 仍为实验功能；物理音频切换、登录项并发、Sparkle 重启和睡眠唤醒还需扩展验证。外接触控板、Intel、其他 macOS 与全新机器上的 Gatekeeper 行为，也缺少充分硬件证据。构建成功和合成测试通过，只支持各自覆盖的条件。</p>
-<p>当前验证机为 Apple Silicon MacBook Air，76/76 主要覆盖状态机及边界。触觉、触控板和外设行为仍依赖具体硬件与系统组合，不能据此扩展到全部平台。</p>
-<p>这两周的实现使问题逐步从手势映射转向 ABI、状态所有权和系统集成。对私有布局，保留字节与轨迹对照；对识别参数，保留正负例矩阵，是后续继续修改时可以复用的验证依据。</p>
+<h3 id="v1-7-3-在这台-Air-上验了什么">v1.7.3 在这台 Air 上验了什么</h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/BUILD_REPORT.md">8 月 30 日的构建记录</a>里，这台 Apple Silicon MacBook Air 上的 76 个 XCTest 方法全部通过，仓库检查、Universal 2 Release 构建和完整的 ad-hoc 签名校验也通过了。安装包有 arm64 和 x86_64 两份代码，Intel Mac 和外接 Magic Trackpad 都还缺真机验证。</p>
+<p>手势规则用合成触点回归，音量会话里切换和拔掉设备用的是模拟后端。物理音频切换、不同显示器和扩展坞、登录项并发、Sparkle 重启、睡眠唤醒，以及其他系统版本和新机器上的首次启动，后面还要接着试。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/leecdiang/EdgeControl/blob/v1.7.3/Docs/GestureTuning.md#L85-L87">调参记录</a>里还有句我的原话，“滑到最低后不是 0”。当时增益是 1.15，在触控板侧边的中点激活手势，往下划到底也就能调半程。改到 2.0 以后，试着往下划了一次，亮度到了 0，屏幕黑了。</p>
 <p>项目开源，有问题提 issue，想改代码直接 PR。最新版本：<a href="https://github.com/leecdiang/EdgeControl/releases/latest" target="_blank" class="glass-pill"><i class="fab fa-apple"></i> EdgeControl 最新 Release</a></p>
 
     </div>
