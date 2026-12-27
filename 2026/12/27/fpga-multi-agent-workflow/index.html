@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-H3XqxO8lY++OlEYwS43hbdLeCq/KdGf0pWjPDzTONWI=' 'sha256-IsKcuovXXqr2Y4EDwO0JYisA4ujM4LbyDvyU5wzM44M=' 'sha256-VW98zXsdGSnbYOPdRQmqwhNuWy9e8BalAosTb+QiVyE=' 'sha256-g1Hc5H1uG05h0BSgGFBbw/EywKLqp7LjYuSlS0mAoTU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://leecdiang.com https://media.overclock3d.net; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
+  <meta name="color-scheme" content="light dark">
+  <script>(()=>{const e="studio-theme-visit",t=document.documentElement,a=matchMedia("(prefers-color-scheme: dark)"),r=e=>["system","light","dark"].includes(e);let n="system";function s(s){n=r(s)?s:"system",t.dataset.themePreference=n,t.dataset.color="system"===n?a.matches?"dark":"light":n;try{sessionStorage.setItem(e,JSON.stringify({preference:n,systemDark:a.matches}))}catch{}}function i(){const t=function(){try{const t=JSON.parse(sessionStorage.getItem(e));if(t&&r(t.preference)&&"boolean"==typeof t.systemDark)return t}catch{}return null}();s(t&&t.systemDark===a.matches?t.preference:"system")}const o=performance.getEntriesByType("navigation")[0]?.type;let c=!1;try{c=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}"reload"===o||"back_forward"!==o&&!c?s("system"):i(),window.StudioThemeState={get preference(){return n},select:s,sync:i}})(),(e=>{const t=document.documentElement,a=matchMedia("(orientation: portrait)"),r=matchMedia("(max-width: 700px) and (orientation: landscape)"),n=document.currentScript.hasAttribute("data-studio-home"),s=new Set;function i(){if(n&&r.matches)return;const i=("dark"===t.dataset.color?"dark":"light")+"-"+(a.matches?"portrait":"landscape");if(s.has(i)||!e[i])return;s.add(i),t.dataset.ambientSeen=[...s].join(" ");const o=document.createElement("link");o.rel="preload",o.as="image",o.type="image/webp",o.href=e[i],o.dataset.studioAmbient=i,document.head.append(o)}i(),new MutationObserver(i).observe(t,{attributes:!0,attributeFilter:["data-color"]}),a.addEventListener("change",i),r.addEventListener("change",i),window.addEventListener("pageshow",i)})({"light-landscape":"/assets/studio/ambient-light-landscape.6735f2562b95.webp","dark-landscape":"/assets/studio/ambient-dark-landscape.9a2f760e2c34.webp","light-portrait":"/assets/studio/ambient-light-portrait.3127d2495faf.webp","dark-portrait":"/assets/studio/ambient-dark-portrait.b9ea8155fec9.webp"});</script>
+  <script>
+  (() => {
+    const key = 'leecdiang-language';
+    function read() {
+      let value;
+      try {
+        value = localStorage.getItem(key);
+        const oldKey = 'leecdiang-photography-language';
+        const oldValue = localStorage.getItem(oldKey);
+        if (oldValue !== null) {
+          if (value !== 'en' && value !== 'zh' && (oldValue === 'en' || oldValue === 'zh')) {
+            value = oldValue;
+            localStorage.setItem(key, value);
+          }
+          localStorage.removeItem(oldKey);
+        }
+      } catch {}
+      return value === 'en' ? 'en' : 'zh';
+    }
+    window.StudioLanguagePreference = {key, read};
+    const language = read();
+    document.documentElement.dataset.language = language;
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+  })();
+  </script>
+  <script>try{if(localStorage.getItem('studio-reading-width')==='wide')document.documentElement.setAttribute('data-reading-wide','')}catch(e){}</script>
+
+  <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter=(v.edge==='forward'||v.edge==='back')?v.edge:'';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=20261227-d">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=20261227-d">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=20261227-d">
+  <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
+  
+  
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.19c3afb243df.css">
+  
+  
+  
+  
+  
+  <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
+  <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
+  
+    <meta name="description" content="这半年做网卡时用到的几个 Agent，附开发流程图和分工表。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我的 FPGA 开发工作流">
+<meta property="og:url" content="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/">
+<meta property="og:site_name" content="Beyond the Clock">
+<meta property="og:description" content="这半年做网卡时用到的几个 Agent，附开发流程图和分工表。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://leecdiang.com/images/social/4a44d20a4747.png">
+<meta property="article:published_time" content="2026-12-27T04:35:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T04:49:42.910Z">
+<meta property="article:author" content="LEEcDiang">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="EDA">
+<meta property="article:tag" content="FPGA">
+<meta property="article:tag" content="RTL">
+<meta property="article:tag" content="工作流">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://leecdiang.com/images/social/4a44d20a4747.png">
+
+
+<link rel="canonical" href="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/","path":"2026/12/27/fpga-multi-agent-workflow/","title":"我的 FPGA 开发工作流"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>我的 FPGA 开发工作流 | Beyond the Clock</title>
+  
+
+
+
+
+
+
+
+
+  
+  
+  
+  <script defer="" src="/assets/studio/core.7b79af23e5fe.js"></script>
+  
+  
+  
+  
+  
+
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Beyond the Clock" type="application/atom+xml">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="security-policy-version" content="2026-11-07"></head>
+<body class="studio-site studio-halo studio-reading">
+  <div class="ambient-halo" aria-hidden="true"><div class="ambient-art ambient-art--light is-ready"></div><div class="ambient-art ambient-art--dark is-ready"></div></div>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="studio-header">
+    
+    <a class="studio-brand" href="/" translate="no" aria-label="LEEcDiang 首页">LEEcDiang<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="/photography/" data-copy-en="Photos">摄影</a>
+      <a href="/archives/" data-copy-en="Posts" aria-current="page">文章</a>
+      <a href="/about/">关于</a>
+      <i aria-hidden="true"></i>
+    </nav>
+    
+    <div class="header-controls">
+      <button type="button" id="language-mode" class="language-toggle studio-utility" lang="en" aria-label="Switch to English" title="Switch to English"><svg class="studio-glyph studio-glyph--language" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span class="language-code" translate="no">EN</span></button>
+      <button type="button" class="reading-width-toggle studio-utility" aria-pressed="false" hidden=""><svg class="studio-glyph studio-glyph--width" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14M21 5v14M7 12h10M10 9l-3 3 3 3m4-6 3 3-3 3"></path></svg><span class="reading-width-label">宽版阅读</span></button>
+      <button type="button" id="color-mode" class="theme-toggle studio-utility" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="studio-glyph studio-glyph--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5 8.6 8.6 0 1 0 20.5 13.1Z"></path></svg>
+        <svg class="studio-glyph studio-glyph--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
+    
+
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B3%E6%97%B6%E5%BC%80%E7%9D%80%E7%9A%84%E4%B8%89%E4%B8%AA%E4%BC%9A%E8%AF%9D"><span class="toc-text">平时开着的三个会话</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E8%AE%BE%E8%AE%A1%E5%88%B0%E4%B8%8A%E6%9D%BF"><span class="toc-text">从设计到上板</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  
+
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/4a44d20a4747.png"><meta itemprop="dateModified" content="2026-12-27T04:49:42.910Z"><meta itemprop="datePublished" content="2026-12-27T04:35:00.000Z">
+    <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/">
+
+    <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar-snow.jpg">
+      <meta itemprop="name" content="LEEcDiang">
+    <link itemprop="url" href="https://leecdiang.com/about/"></span>
+
+    <span hidden="" itemprop="publisher" itemscope="" itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Beyond the Clock">
+      <meta itemprop="description" content="Beyond the Clock — LEEcDiang personal archive on microelectronics, digital IC, computer architecture, AI infrastructure, tools, and visual narratives.">
+    </span>
+
+    
+      <header class="post-header">
+        
+        <nav class="reading-breadcrumb" aria-label="文章导航"><a href="/archives/">← 文章</a><span>/</span><a href="/categories/Silicon-Circuits/">Silicon &amp; Circuits</a></nav>
+        
+        <h1 class="post-title" itemprop="name headline">
+          我的 FPGA 开发工作流
+        </h1>
+
+        
+        
+        
+        <div class="post-meta-container">
+          <div class="post-meta">
+
+  
+</div>
+
+            <div class="post-description">这半年做网卡时用到的几个 Agent，附开发流程图和分工表。</div>
+          
+        </div>
+        
+        <div class="reading-byline">
+          <a class="reading-author" href="/about/"><img src="/images/avatar-snow.jpg" width="44" height="44" alt="LEEcDiang 的头像"><span><strong>LEEcDiang</strong><span>Chengzhan Li</span></span></a>
+          <time datetime="2026-12-27T12:35:00+08:00">2026.12.27 发布</time>
+        </div>
+        
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>十月写过一篇<a href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/">数字芯片开发中的 AI Agent 与 MCP 适配</a>，花了不少篇幅介绍各家厂商的工具。轮到写自己的用法，两张图差不多就讲完了。</p>
+</div>
+<span id="more"></span>
+<h2 id="平时开着的三个会话">平时开着的三个会话</h2>
+<p>我的 FPGA（现场可编程门阵列）工程放在 EDA（电子设计自动化）服务器上，网卡插在另一台机器里。我在两边各开一个 Agent 会话。写 RTL（寄存器传输级）代码、搭仿真环境、跑编译，都在工程那边做。另一个会话连着测试机，可以直接读板卡状态、跑测试。</p>
+<p>第三个会话是我用来讨论设计的，图里叫它主 Agent。</p>
+<p>加一项新功能，我一般先在这里和它商量软硬件怎么分工，哪些模块能接着用，接口要不要改。同样的功能往往有好几种做法，选哪一种，还得看这块 FPGA 剩多少资源，时序有多紧。我定下方案和验收条件，再和主 Agent 一起把工作分给两边。</p>
+
+<div class="v-figure"><a href="/images/fpga-multi-agent-workflow/workflow.zh-CN.png" target="_blank" rel="noopener"><img alt="工程师确定需求和验收条件，主 Agent 协调设计和测试两端。RTL 实现经仿真、回归、编译和时序检查后交付上板，工程师分项验收并归档。" loading="lazy" src="/images/fpga-multi-agent-workflow/workflow.zh-CN.png" decoding="async" width="2520" height="3292"></a><p class="v-caption">图 1｜<a href="https://leecdiang.com/fpga-multi-agent-workflow/#workflow-zh">FPGA 研发的三方协作流程</a>。点击图片查看原图。</p></div>
+<details><summary>三个 Agent 的分工表</summary>
+<div class="v-figure"><a href="/images/fpga-multi-agent-workflow/roles.zh-CN.png" target="_blank" rel="noopener"><img alt="主 Agent 组织实验，EDA 端负责设计、验证和编译，测试端负责板上功能、性能和稳定性测试。每项工作都附有相应的记录要求。" loading="lazy" src="/images/fpga-multi-agent-workflow/roles.zh-CN.png" decoding="async" width="2520" height="3292"></a><p class="v-caption">图 2｜<a href="https://leecdiang.com/fpga-multi-agent-workflow/#roles-zh">三个 Agent 的分工</a>。中间是给各个会话的问题，右边是要带回来的记录。</p></div>
+</details>
+
+<h2 id="从设计到上板">从设计到上板</h2>
+<p>图里快到最后才轮到上板。其实我觉得，定接口的时候就可以让测试端先写一版板测方案了。</p>
+<p>仿真里能逐拍看到的内部状态，到了板上，软件未必读得到。顺着测试程序的读写顺序走一遍，哪些状态要引出来，哪里得留个计数器，往往就清楚了。等拿到镜像再想起这些，哪怕只补一个寄存器，也可能得重新编译一版。</p>
+<p>EDA 这边，接口定好就可以分头写 RTL 和 testbench（测试平台）了。我更愿意让写 testbench 的 Agent 直接照着接口约定，独立写一份参考模型。要是看着 RTL 把里面的判断条件再抄一遍，连错都可能错得一模一样。</p>
+<p>定向仿真和全量回归通过后，EDA 端再跑完整编译。等资源利用率和时序报告出来，我会翻回去看看，当初选方案时估得准不准。确认好板卡、镜像和回退办法，我再授权测试端上板，按最初的要求逐项验收功能、性能和稳定性。</p>
+<p>交付时，我希望从一份板测结果就能找到当时用的镜像，再顺着找到编译报告和对应的工程版本。过几个月自己再回来接着改，也省得把三个会话的聊天记录从头翻一遍。</p>
+<p>两张图和中文协作手册都放在了 GitHub 的 FPGA Multi-Agent Workflow 仓库里。手册里有三份任务单，换成自己工程的版本和验收条件就能用。</p>
+
+<a class="glass-pill" href="https://github.com/leecdiang/fpga-multi-agent-workflow" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+<a class="glass-pill" href="https://github.com/leecdiang/fpga-multi-agent-workflow/blob/main/playbook.zh-CN.md" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> 中文手册</a>
+<a class="glass-pill" href="https://leecdiang.com/fpga-multi-agent-workflow/#workflow-zh" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> 项目页</a>
+
+
+    </div>
+
+    
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+<nav class="post-exit-nav" aria-label="Article navigation">
+  <a class="post-exit-nav__item post-exit-nav__home" href="/">
+    <span aria-hidden="true">←</span>
+    <span>Back Home</span>
+  </a>
+  <a class="post-exit-nav__item post-exit-nav__category" href="/categories/Silicon-Circuits/">
+    <span>More in Silicon &amp; Circuits</span>
+    <span aria-hidden="true">→</span>
+  </a>
+</nav>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者: </strong>LEEcDiang
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接:</strong>
+      <a href="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/" title="我的 FPGA 开发工作流">https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明: </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/FPGA/" rel="tag"># FPGA</a>
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="tag"># 工作流</a>
+              <a href="/tags/EDA/" rel="tag"># EDA</a>
+              <a href="/tags/RTL/" rel="tag"># RTL</a>
+          </div>
+
+        
+
+    </footer>
+  </article>
+</div>
+
+
+
+
+  </div></div>
+
+
+    
+</main>
+  <footer class="studio-footer">
+    
+    <span class="credit">© 2026 LEEcDiang</span><div class="contact"><a href="/links/">链接</a><a href="mailto:simonlee820@gmail.com">邮箱</a><a class="studio-reference" href="https://github.com/leecdiang" target="_blank" rel="noopener">GitHub <svg class="studio-glyph studio-glyph--external" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11"></path></svg></a></div></footer>
+
+</body></html>
