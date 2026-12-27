@@ -14,6 +14,28 @@
   let closing = false;
   let request = 0;
 
+  // Albums reuse the same prints in both layouts. Photo essays keep their own flow.
+  const toggle = document.querySelector('.album-count');
+  if (toggle && prints.length > 1) {
+    const wall = document.getElementById('album-prints');
+    const thumbnails = prints.map(print => print.querySelector('img'));
+    const sizes = thumbnails.map(img => img.sizes);
+    toggle.disabled = false;
+    toggle.querySelector('.album-total').textContent = prints.length;
+    prints[0].setAttribute('aria-current', 'true');
+    toggle.addEventListener('click', () => {
+      const compact = wall.classList.toggle('is-sheet');
+      toggle.setAttribute('aria-pressed', String(compact));
+      thumbnails.forEach((img, i) => {
+        img.sizes = compact ? '160px' : sizes[i];
+      });
+      if (!compact && index > 0) {
+        prints[index].scrollIntoView({block: 'center', behavior: 'instant'});
+        prints[index].focus({preventScroll: true});
+      }
+    });
+  }
+
   function reveal(keep = false) {
     clearTimeout(idle);
     viewer.classList.remove('quiet');
@@ -26,6 +48,10 @@
     const caption = prints[i].closest('.photo-work')?.querySelector('figcaption');
     const title = caption ? caption.querySelector('h2:not(.untitled)')?.textContent || '' : thumb.alt;
     image.alt = thumb.alt || title;
+    if (toggle) {
+      viewer.parentElement.querySelector('.photo-print[aria-current]')?.removeAttribute('aria-current');
+      prints[i].setAttribute('aria-current', 'true');
+    }
     viewer.style.setProperty('--frame', i);
     viewer.querySelector('.viewer-count').textContent = (i + 1) + ' / ' + prints.length;
     const label = viewer.querySelector('p');

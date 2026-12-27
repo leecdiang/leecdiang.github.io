@@ -634,7 +634,73 @@ body .btc-orrery-modal :is(button,input,select):focus-visible{outline:2px solid 
 .post-body #ml-plot .ml-dot.ml-l1{stroke:var(--chart-blue)}.post-body #ml-plot .ml-dot.ml-l2{stroke:var(--chart-teal)}.post-body #ml-plot .ml-dot.ml-llc{stroke:var(--chart-amber)}.post-body #ml-plot .ml-dot.ml-hbm{stroke:var(--chart-red)}
 .photo-original{display:block;width:fit-content;max-width:100%;margin:24px auto;color:var(--muted);font-size:12px;text-align:center}
 .post-body .photo-original img{margin:0 auto 8px}.photo-original-label{display:block;padding:4px}
-.error-page{max-width:700px;margin:var(--chapter-gap) auto var(--section-gap);font-size:var(--type-body);line-height:var(--line-body)}.error-code{font:14px/var(--line-label) var(--font-ui);color:var(--muted)}.error-page h1{font-size:var(--type-page);line-height:var(--line-page);margin:12px 0 16px}.error-page nav{display:flex;flex-wrap:wrap;gap:24px;margin-top:28px}
+.error-page {
+  max-width:620px;
+  margin:clamp(44px,10svh,104px) auto var(--section-gap);
+  font-size:15px;
+  line-height:24px;
+  color:var(--muted);
+}
+.error-code {
+  position:relative;
+  width:max-content;
+  margin:0 0 24px -.015em;
+  font:400 min(34vw,172px)/1 var(--font-figures);
+  color:var(--heading);
+}
+/* The original skateboard cat fits inside the counter of the zero. */
+.error-code::after {
+  content:"";
+  position:absolute;
+  width:.295em;
+  height:.295em;
+  left:50%;
+  top:49%;
+  transform:translate(-50%,-50%);
+  mask:url(/images/skateboard-cat-mask.png) center/contain no-repeat;
+  background:var(--candle);
+}
+.error-page h1 {font-size:var(--type-section);line-height:var(--line-section);margin:0 0 8px}
+.error-page nav {
+  display:inline-flex;
+  max-width:100%;
+  margin-top:24px;
+  padding:4px;
+  border-radius:48px;
+  background:var(--glass);
+  box-shadow:var(--rim);
+}
+.error-page .btn {
+  background:none;
+  box-shadow:none;
+  border:0;
+  min-height:44px;
+  padding:0 20px;
+  color:var(--heading);
+  font-size:14px;
+  line-height:20px;
+  text-align:center;
+  justify-content:center;
+  border-radius:40px;
+}
+.error-page .btn:is(:hover,:focus-visible) {background:var(--tint);text-decoration:none}
+.error-page .btn:first-child {position:relative}
+.error-page .btn:first-child::before {content:'←'}
+.error-page .btn:last-child::after {content:'→'}
+.error-page .btn:first-child::after {
+  content:"";
+  width:1px;
+  height:16px;
+  background:var(--line);
+  position:absolute;
+  right:0;
+}
+@media(max-width:400px) {
+  .error-page:lang(en) .btn {padding:0 12px}
+}
+@media(max-width:350px) {
+  .error-page:lang(en) .btn {padding:0 8px;gap:4px;font-size:13px}
+}
 
 body.studio-reading .post-copyright a{overflow-wrap:anywhere;word-break:break-word}
 @media(min-width:701px) and (max-width:1099px){.archive-reading-plane::before{left:-24px;right:-24px}}
@@ -912,7 +978,7 @@ body.studio-reading .post-copyright a{overflow-wrap:anywhere;word-break:break-wo
   src: url("/fonts/leecdiang.woff") format("woff");
   font-display: swap;
 }
-/* The clock and frame counter share ten fixed-width numerals. */
+/* Fixed-width numerals for time, frame numbers and the 404 display. */
 @font-face {
   font-family: "Beyond Figures";
   src: url("/fonts/beyond-figures.woff") format("woff");

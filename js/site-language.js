@@ -3,6 +3,7 @@
   const pairs = [
     ['时钟眼图','Clock eye diagram'],['切换眼图（仅显示跳变）与方波','Switch between the eye diagram (transitions only) and square waves'],
     ['查看完整童年照','View full childhood photograph'],['童年照','Childhood photograph'],['关闭照片','Close photo'],
+    ['接触印样','Contact sheet'],
     ['上一张','Previous photograph'],['下一张','Next photograph'],['查看大图','View photograph'],
     ['取消','Cancel'],['目录','Contents'],
     ['技术','Technology'],['实践','Practice'],['影像','Photography'],

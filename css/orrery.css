@@ -332,8 +332,13 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   column-gap:14px;
 }
 #btc-phase-disc { width:42px;height:42px;display:block; }
-.btc-orrery-date { line-height:1.7;font-weight:500;font-size:15px;white-space:nowrap; }
-#btc-orrery-clock-full { margin-left:5px; }
+.btc-orrery-date { display:flex; align-items:baseline; gap:8px; line-height:1.7;font-weight:500;font-size:15px;white-space:nowrap; }
+#btc-orrery-clock-full {
+  font:400 16px/20px var(--font-figures);
+  letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+  color:var(--type);
+}
 #btc-orrery-sub { margin-top:2px;font-size:12px;color:var(--quiet); }
 .orbit-ruler { margin:0 clamp(12px,3.8vw,65px);height:46px;position:relative; }
 .orbit-ticks {

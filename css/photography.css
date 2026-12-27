@@ -30,7 +30,8 @@
 .photo-prologue figcaption { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; font-size: 14px; }
 .photo-prologue figcaption > :first-child { margin-right: auto; }
 .photo-prologue time { color: var(--muted); font-size: var(--type-control); line-height:var(--line-label); }
-.photo-prologue p { max-width: 12em; font: 400 var(--type-body)/var(--line-body) var(--font-ui); text-wrap: balance; }
+.photo-prologue p { max-width: 12em; font: 400 var(--type-body)/var(--line-body) var(--font-ui); }
+.photo-prologue p:lang(en) { text-wrap: balance; }
 .photo-prologue .photo-series {
   display: block;
   gap: 0;
@@ -102,9 +103,9 @@
 .album-reading a { display: inline-block; padding: 8px 0; color: var(--ink); font-size: .875rem; }
 .album-heading a { font: inherit; font-size: 14px; color: var(--ink); }
 .album-reading a, .album-heading a { text-decoration: underline; text-underline-offset: .32em; }
-.album-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; }
+.album-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .album-heading p { flex-basis: 100%; color: var(--muted); text-wrap: balance; line-height: 1.75; }
-.album-heading h1 { color: var(--heading); font: 600 var(--type-page)/var(--line-page) var(--font-ui); }
+.album-heading h1 { flex: 1; min-width: 0; overflow-wrap:anywhere; text-wrap:balance; color: var(--heading); font: 600 var(--type-page)/var(--line-page) var(--font-ui); }
 .album-heading h1:lang(en) { letter-spacing: -.035em; }
 .photo-work {
   display: grid;
@@ -234,7 +235,83 @@
 }
 .gallery-page .album-heading a {flex-basis:100%;min-height:44px;display:flex;align-items:center;gap:4px;text-decoration:none;color:var(--muted)}
 .gallery-page .album-heading a::before {content:"←"}
-.album-heading .album-count {color:var(--muted);font:var(--type-control)/var(--line-label) var(--font-ui);font-variant-numeric:tabular-nums}
+.album-count {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:0 16px;
+  border:0;
+  border-radius:24px;
+  color:var(--heading);
+  background:var(--tint);
+  font:400 15px/20px var(--font-figures);
+  cursor:pointer;
+}
+.album-count:disabled {padding:0;background:none;color:var(--muted);font:var(--type-control)/var(--line-label) var(--font-ui);cursor:auto}
+.album-count:enabled:is(:hover,:focus-visible) {color:var(--candle)}
+.album-count:disabled :is(svg,.sr-only),
+.album-count[aria-pressed=false] .studio-glyph--single-frame,
+.album-count[aria-pressed=true] .studio-glyph--contact-sheet,
+.viewer-close .studio-glyph--contact-sheet,
+.is-sheet ~ .photo-viewer .viewer-close .studio-glyph--close {display:none}
+.is-sheet ~ .photo-viewer .viewer-close .studio-glyph--contact-sheet {display:block}
+
+/* Keep each frame uncropped. The number lives in the margin under the print. */
+.photo-wall.is-sheet {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:20px 12px;
+  margin-top:24px;
+  counter-reset:frame;
+}
+.is-sheet .photo-work {
+  display:block;
+  width:100%;
+  margin:0;
+  padding:0;
+  counter-increment:frame;
+}
+.is-sheet .photo-work figcaption {display:none}
+.photo-wall.is-sheet .photo-work .photo-print {
+  position:relative;
+  display:block;
+  width:100%;
+  padding-top:calc(100% * 2 / 3);
+  animation:none;
+}
+.is-sheet .photo-print img {
+  position:absolute;
+  inset:0 0 20px;
+  margin:auto;
+  width:auto;
+  max-width:100%;
+  max-height:calc(100% - 20px);
+  border-radius:0;
+}
+.is-sheet .photo-print::after {
+  display:block;
+  content:counter(frame,decimal-leading-zero);
+  margin-top:4px;
+  font:400 12px/16px var(--font-figures);
+  letter-spacing:.04em;
+  color:var(--muted);
+}
+.is-sheet .photo-print:is(:hover,:focus-visible,[aria-current])::after {color:var(--candle)}
+.is-sheet .photo-print[aria-current]::before {
+  content:"";
+  position:absolute;
+  bottom:7px;
+  left:24px;
+  height:2px;
+  width:12px;
+  background:var(--candle);
+}
+.is-sheet .photo-print:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:700px) {
+  .photo-wall.is-sheet {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin-top:16px}
+  .is-sheet .photo-print::after {font-size:11px}
+}
 .album-cover:is(:hover,:focus-visible) .album-caption > :first-child {color:var(--blue);text-decoration:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .album-cover img {transition:transform 240ms cubic-bezier(.25,.75,.24,1)}

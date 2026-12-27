@@ -32,17 +32,18 @@
 
   <script>(function(){try{var r=document.documentElement,k='studio-route-entry',v=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(v&&Date.now()-v.at<8000&&v.path===location.pathname+location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.routeEnter=(v.edge==='forward'||v.edge==='back')?v.edge:'';var e=Number(sessionStorage.getItem('studio-halo-epoch'))||Date.now();sessionStorage.setItem('studio-halo-epoch',e);r.style.setProperty('--halo-phase',-((Date.now()-e)%48000)+'ms')}catch(e){}})();</script>
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=20261227-d">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=20261227-d">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=20261227-d">
+  <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8b66cb93ae34.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.19c3afb243df.css">
   
   
   
-  <link rel="stylesheet" href="/assets/studio/photography.0b01a472f57d.css">
-  <script defer="" src="/assets/studio/photo-viewer.bd752706f7c2.js"></script>
+  <link rel="stylesheet" href="/assets/studio/photography.0cd199849b22.css">
+  <script defer="" src="/assets/studio/photo-viewer.c602c9bbd537.js"></script>
   
   
   
@@ -79,7 +80,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.5bea935bb20f.js"></script>
+  <script defer="" src="/assets/studio/core.7b79af23e5fe.js"></script>
   
   
   
@@ -113,8 +114,17 @@
     
 
 
-<header class="album-heading"><a href="/photography/">摄影主页</a><h1 data-photo-en="">北回归线-南澳</h1><span class="album-count">7 幅</span></header>
-<div class="photo-wall">
+
+<header class="album-heading">
+  <a href="/photography/">摄影主页</a>
+  <h1 data-photo-en="">北回归线-南澳</h1>
+  <button type="button" class="album-count" aria-controls="album-prints" aria-pressed="false" title="接触印样" disabled="">
+    <svg class="studio-glyph studio-glyph--contact-sheet" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="8" height="6" rx="1"></rect><rect x="13.5" y="4" width="8" height="6" rx="1"></rect><rect x="2.5" y="14" width="8" height="6" rx="1"></rect><rect x="13.5" y="14" width="8" height="6" rx="1"></rect></svg><svg class="studio-glyph studio-glyph--single-frame" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="1.5"></rect><path stroke="var(--candle)" d="M6 8h3"></path></svg>
+    <span class="sr-only">接触印样</span><span class="album-total">7 幅</span>
+  </button>
+  
+</header>
+<div class="photo-wall" id="album-prints">
   
   
   <figure class="photo-work">
@@ -242,7 +252,7 @@
 
     
     <dialog class="photo-viewer" aria-label="查看大图">
-      <form method="dialog"><button class="viewer-close studio-utility" aria-label="关闭照片" autofocus=""><svg class="studio-glyph studio-glyph--close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12 M18 6 6 18"></path></svg></button></form>
+      <form method="dialog"><button class="viewer-close studio-utility" aria-label="关闭照片" autofocus=""><svg class="studio-glyph studio-glyph--close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12 M18 6 6 18"></path></svg><svg class="studio-glyph studio-glyph--contact-sheet" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="8" height="6" rx="1"></rect><rect x="13.5" y="4" width="8" height="6" rx="1"></rect><rect x="2.5" y="14" width="8" height="6" rx="1"></rect><rect x="13.5" y="14" width="8" height="6" rx="1"></rect></svg></button></form>
       <div class="viewer-stage"><img alt=""></div>
       <div class="viewer-strip">
         <button class="viewer-previous" type="button" aria-label="上一张"><svg class="studio-glyph studio-glyph--arrow-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 m-6-6 6 6-6 6"></path></svg></button>

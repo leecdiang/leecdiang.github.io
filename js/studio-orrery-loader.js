@@ -57,7 +57,7 @@
       render();
       try {
         await Promise.all([
-          loadAsset('link', '/css/orrery.css?v=20261227-controls'),
+          loadAsset('link', '/css/orrery.css?v=20261227-figures'),
           loadAsset('script', '/js/orrery-sky.js')
         ]);
         await window.StudioTheme.refreshOrreryStyles();
