@@ -11,7 +11,7 @@
   <rights>All rights reserved 2026, LEEcDiang</rights>
   <subtitle>Tracing systems inside and beyond the clock.</subtitle>
   <title>Beyond the Clock</title>
-  <updated>2026-12-27T04:49:42.910Z</updated>
+  <updated>2026-12-27T05:24:00.000Z</updated>
   <entry>
     <author>
       <name>LEEcDiang</name>
@@ -22,7 +22,7 @@
     <category term="&#x5de5;&#x4f5c;&#x6d41;" scheme="https://leecdiang.com/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
     <category term="EDA" scheme="https://leecdiang.com/tags/EDA/"/>
     <category term="RTL" scheme="https://leecdiang.com/tags/RTL/"/>
-    <content type="html">&lt;div class=&quot;note primary&quot;&gt;&lt;p&gt;&#x5341;&#x6708;&#x5199;&#x8fc7;&#x4e00;&#x7bc7;&lt;a href=&quot;https://leecdiang.com/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/&quot;&gt;&#x6570;&#x5b57;&#x82af;&#x7247;&#x5f00;&#x53d1;&#x4e2d;&#x7684; AI Agent &#x4e0e; MCP &#x9002;&#x914d;&lt;/a&gt;&#xff0c;&#x82b1;&#x4e86;&#x4e0d;&#x5c11;&#x7bc7;&#x5e45;&#x4ecb;&#x7ecd;&#x5404;&#x5bb6;&#x5382;&#x5546;&#x7684;&#x5de5;&#x5177;&#x3002;&#x8f6e;&#x5230;&#x5199;&#x81ea;&#x5df1;&#x7684;&#x7528;&#x6cd5;&#xff0c;&#x4e24;&#x5f20;&#x56fe;&#x5dee;&#x4e0d;&#x591a;&#x5c31;&#x8bb2;&#x5b8c;&#x4e86;&#x3002;&lt;/p&gt;
+    <content type="html">&lt;div class=&quot;note primary&quot;&gt;&lt;p&gt;&#x5341;&#x6708;&#x5199;&#x8fc7;&#x4e00;&#x7bc7;&lt;a href=&quot;https://leecdiang.com/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/&quot;&gt;&#x6570;&#x5b57;&#x82af;&#x7247;&#x5f00;&#x53d1;&#x4e2d;&#x7684; AI Agent &#x4e0e; MCP &#x9002;&#x914d;&lt;/a&gt;&#xff0c;&#x82b1;&#x4e86;&#x4e0d;&#x5c11;&#x7bc7;&#x5e45;&#x4ecb;&#x7ecd;&#x5404;&#x5bb6;&#x5382;&#x5546;&#x7684;&#x5de5;&#x5177;&#x3002;&#x8fd9;&#x7bc7;&#x5199;&#x5199;&#x6211;&#x81ea;&#x5df1;&#x7684;&#x7528;&#x6cd5;&#x3002;&#x6700;&#x8fd1;&#x6574;&#x7406;&#x4e86;&#x4e0b;&#x505a; FPGA &#x7f51;&#x5361;&#x7528;&#x5230;&#x7684; Skill&#xff0c;&#x4e09;&#x4e2a;&#x4f1a;&#x8bdd;&#x52a0;&#x8d77;&#x6765;&#xff0c;&#x4e00;&#x5171;&#x4e5d;&#x4e2a;&#x3002;&lt;/p&gt;
 &lt;/div&gt;
 &lt;span&gt;&lt;/span&gt;
 &lt;h2&gt;&#x5e73;&#x65f6;&#x5f00;&#x7740;&#x7684;&#x4e09;&#x4e2a;&#x4f1a;&#x8bdd;&lt;/h2&gt;
@@ -40,8 +40,62 @@
 &lt;p&gt;&#x4eff;&#x771f;&#x91cc;&#x80fd;&#x9010;&#x62cd;&#x770b;&#x5230;&#x7684;&#x5185;&#x90e8;&#x72b6;&#x6001;&#xff0c;&#x5230;&#x4e86;&#x677f;&#x4e0a;&#xff0c;&#x8f6f;&#x4ef6;&#x672a;&#x5fc5;&#x8bfb;&#x5f97;&#x5230;&#x3002;&#x987a;&#x7740;&#x6d4b;&#x8bd5;&#x7a0b;&#x5e8f;&#x7684;&#x8bfb;&#x5199;&#x987a;&#x5e8f;&#x8d70;&#x4e00;&#x904d;&#xff0c;&#x54ea;&#x4e9b;&#x72b6;&#x6001;&#x8981;&#x5f15;&#x51fa;&#x6765;&#xff0c;&#x54ea;&#x91cc;&#x5f97;&#x7559;&#x4e2a;&#x8ba1;&#x6570;&#x5668;&#xff0c;&#x5f80;&#x5f80;&#x5c31;&#x6e05;&#x695a;&#x4e86;&#x3002;&#x7b49;&#x62ff;&#x5230;&#x955c;&#x50cf;&#x518d;&#x60f3;&#x8d77;&#x8fd9;&#x4e9b;&#xff0c;&#x54ea;&#x6015;&#x53ea;&#x8865;&#x4e00;&#x4e2a;&#x5bc4;&#x5b58;&#x5668;&#xff0c;&#x4e5f;&#x53ef;&#x80fd;&#x5f97;&#x91cd;&#x65b0;&#x7f16;&#x8bd1;&#x4e00;&#x7248;&#x3002;&lt;/p&gt;
 &lt;p&gt;EDA &#x8fd9;&#x8fb9;&#xff0c;&#x63a5;&#x53e3;&#x5b9a;&#x597d;&#x5c31;&#x53ef;&#x4ee5;&#x5206;&#x5934;&#x5199; RTL &#x548c; testbench&#xff08;&#x6d4b;&#x8bd5;&#x5e73;&#x53f0;&#xff09;&#x4e86;&#x3002;&#x6211;&#x66f4;&#x613f;&#x610f;&#x8ba9;&#x5199; testbench &#x7684; Agent &#x76f4;&#x63a5;&#x7167;&#x7740;&#x63a5;&#x53e3;&#x7ea6;&#x5b9a;&#xff0c;&#x72ec;&#x7acb;&#x5199;&#x4e00;&#x4efd;&#x53c2;&#x8003;&#x6a21;&#x578b;&#x3002;&#x8981;&#x662f;&#x770b;&#x7740; RTL &#x628a;&#x91cc;&#x9762;&#x7684;&#x5224;&#x65ad;&#x6761;&#x4ef6;&#x518d;&#x6284;&#x4e00;&#x904d;&#xff0c;&#x8fde;&#x9519;&#x90fd;&#x53ef;&#x80fd;&#x9519;&#x5f97;&#x4e00;&#x6a21;&#x4e00;&#x6837;&#x3002;&lt;/p&gt;
 &lt;p&gt;&#x5b9a;&#x5411;&#x4eff;&#x771f;&#x548c;&#x5168;&#x91cf;&#x56de;&#x5f52;&#x901a;&#x8fc7;&#x540e;&#xff0c;EDA &#x7aef;&#x518d;&#x8dd1;&#x5b8c;&#x6574;&#x7f16;&#x8bd1;&#x3002;&#x7b49;&#x8d44;&#x6e90;&#x5229;&#x7528;&#x7387;&#x548c;&#x65f6;&#x5e8f;&#x62a5;&#x544a;&#x51fa;&#x6765;&#xff0c;&#x6211;&#x4f1a;&#x7ffb;&#x56de;&#x53bb;&#x770b;&#x770b;&#xff0c;&#x5f53;&#x521d;&#x9009;&#x65b9;&#x6848;&#x65f6;&#x4f30;&#x5f97;&#x51c6;&#x4e0d;&#x51c6;&#x3002;&#x786e;&#x8ba4;&#x597d;&#x677f;&#x5361;&#x3001;&#x955c;&#x50cf;&#x548c;&#x56de;&#x9000;&#x529e;&#x6cd5;&#xff0c;&#x6211;&#x518d;&#x6388;&#x6743;&#x6d4b;&#x8bd5;&#x7aef;&#x4e0a;&#x677f;&#xff0c;&#x6309;&#x6700;&#x521d;&#x7684;&#x8981;&#x6c42;&#x9010;&#x9879;&#x9a8c;&#x6536;&#x529f;&#x80fd;&#x3001;&#x6027;&#x80fd;&#x548c;&#x7a33;&#x5b9a;&#x6027;&#x3002;&lt;/p&gt;
-&lt;p&gt;&#x4ea4;&#x4ed8;&#x65f6;&#xff0c;&#x6211;&#x5e0c;&#x671b;&#x4ece;&#x4e00;&#x4efd;&#x677f;&#x6d4b;&#x7ed3;&#x679c;&#x5c31;&#x80fd;&#x627e;&#x5230;&#x5f53;&#x65f6;&#x7528;&#x7684;&#x955c;&#x50cf;&#xff0c;&#x518d;&#x987a;&#x7740;&#x627e;&#x5230;&#x7f16;&#x8bd1;&#x62a5;&#x544a;&#x548c;&#x5bf9;&#x5e94;&#x7684;&#x5de5;&#x7a0b;&#x7248;&#x672c;&#x3002;&#x8fc7;&#x51e0;&#x4e2a;&#x6708;&#x81ea;&#x5df1;&#x518d;&#x56de;&#x6765;&#x63a5;&#x7740;&#x6539;&#xff0c;&#x4e5f;&#x7701;&#x5f97;&#x628a;&#x4e09;&#x4e2a;&#x4f1a;&#x8bdd;&#x7684;&#x804a;&#x5929;&#x8bb0;&#x5f55;&#x4ece;&#x5934;&#x7ffb;&#x4e00;&#x904d;&#x3002;&lt;/p&gt;
-&lt;p&gt;&#x4e24;&#x5f20;&#x56fe;&#x548c;&#x4e2d;&#x6587;&#x534f;&#x4f5c;&#x624b;&#x518c;&#x90fd;&#x653e;&#x5728;&#x4e86; GitHub &#x7684; FPGA Multi-Agent Workflow &#x4ed3;&#x5e93;&#x91cc;&#x3002;&#x624b;&#x518c;&#x91cc;&#x6709;&#x4e09;&#x4efd;&#x4efb;&#x52a1;&#x5355;&#xff0c;&#x6362;&#x6210;&#x81ea;&#x5df1;&#x5de5;&#x7a0b;&#x7684;&#x7248;&#x672c;&#x548c;&#x9a8c;&#x6536;&#x6761;&#x4ef6;&#x5c31;&#x80fd;&#x7528;&#x3002;&lt;/p&gt;
+&lt;h2&gt;&#x54ea;&#x4e9b;&#x4e8b;&#x503c;&#x5f97;&#x5355;&#x72ec;&#x5199;&#x4e2a; Skill&lt;/h2&gt;
+&lt;p&gt;&#x201c;&#x8fd9;&#x6b21;&#x6539;&#x4e86;&#x63a5;&#x53e3;&#xff0c;&#x590d;&#x4f4d;&#x540e;&#x7684;&#x7b2c;&#x4e00;&#x7b14;&#x6570;&#x636e;&#x5f97;&#x5355;&#x72ec;&#x6d4b;&#x4e00;&#x4e0b;&#x3002;&#x201d;&#x8fd9;&#x53e5;&#x8bdd;&#x6211;&#x4f1a;&#x76f4;&#x63a5;&#x53d1;&#x5728;&#x4f1a;&#x8bdd;&#x91cc;&#x3002;&#x81f3;&#x4e8e;&#x53bb;&#x54ea;&#x91cc;&#x627e;&#x4eff;&#x771f;&#x73af;&#x5883;&#xff0c;&#x600e;&#x4e48;&#x786e;&#x8ba4;&#x68c0;&#x67e5;&#x5668;&#x771f;&#x7684;&#x68c0;&#x67e5;&#x8fc7;&#x6570;&#x636e;&#xff0c;&#x8dd1;&#x5b8c;&#x8981;&#x7559;&#x4e0b;&#x54ea;&#x4e9b;&#x8bb0;&#x5f55;&#xff0c;&#x6362;&#x4e2a;&#x6a21;&#x5757;&#x8fd8;&#x5f97;&#x518d;&#x4ea4;&#x4ee3;&#x4e00;&#x904d;&#x3002;&#x6211;&#x628a;&#x8fd9;&#x4e9b;&#x5199;&#x6210;&#x4e00;&#x4efd;&#x7ed9; Agent &#x770b;&#x7684;&#x64cd;&#x4f5c;&#x8bf4;&#x660e;&#xff0c;&#x914d;&#x4e0a;&#x5e38;&#x7528;&#x7684;&#x811a;&#x672c;&#x548c;&#x53c2;&#x8003;&#x8d44;&#x6599;&#xff0c;&#x5c31;&#x662f;&#x4e00;&#x4e2a; Skill&#x3002;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;munic400-coordinator&lt;/code&gt; &#x662f;&#x6211;&#x7ed9;&#x4e3b; Agent &#x914d;&#x7684;&#x90a3;&#x4e2a; Skill&#x3002;&#x6211;&#x4eec;&#x5b9a;&#x597d;&#x9a8c;&#x6536;&#x6761;&#x4ef6;&#xff0c;&#x5b83;&#x7ed9;&#x4e24;&#x8fb9;&#x5404;&#x5199;&#x4e00;&#x4efd;&#x4efb;&#x52a1;&#x5355;&#xff0c;&#x4ea4;&#x4ee3;&#x54ea;&#x4e9b;&#x4e8b;&#x53ef;&#x4ee5;&#x5e76;&#x884c;&#xff0c;&#x505a;&#x5230;&#x54ea;&#x4e00;&#x6b65;&#x5f97;&#x7b49;&#x53e6;&#x4e00;&#x8fb9;&#x7684;&#x7ed3;&#x679c;&#x3002;&#x7b49;&#x4e24;&#x8fb9;&#x90fd;&#x56de;&#x4e86;&#x6d88;&#x606f;&#xff0c;&#x8fd8;&#x5f97;&#x6838;&#x5bf9;&#x677f;&#x4e0a;&#x6d4b;&#x7684;&#x955c;&#x50cf;&#x662f;&#x4e0d;&#x662f;&#x7528;&#x8fd9;&#x6b21;&#x5ba1;&#x8fc7;&#x7684;&#x4ee3;&#x7801;&#x7f16;&#x51fa;&#x6765;&#x7684;&#x3002;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;EDA &#x7aef;&#x62c6;&#x6210;&#x4e86;&#x4e03;&#x4e2a;&lt;/strong&gt;&#xff0c;&#x6309;&#x5e73;&#x65f6;&#x505a;&#x5f00;&#x53d1;&#x7684;&#x5927;&#x81f4;&#x987a;&#x5e8f;&#x5217;&#x5728;&#x4e0b;&#x9762;&#x3002;&lt;/p&gt;
+
+
+&lt;div&gt;
+
+&lt;div class=&quot;table-container&quot;&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Skill&lt;/th&gt;
+&lt;th&gt;&#x5177;&#x4f53;&#x505a;&#x4e9b;&#x4ec0;&#x4e48;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-task-split&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x62c6;&#x5206; RTL &#x548c;&#x9a8c;&#x8bc1;&#x4efb;&#x52a1;&#x3002;&#x78b0;&#x5230;&#x5171;&#x7528;&#x7684;&#x63a5;&#x53e3;&#x5b9a;&#x4e49;&#xff0c;&#x5148;&#x7ea6;&#x597d;&#x8c01;&#x6539;&#x3001;&#x8c01;&#x7b49;&#x5b83;&#x5408;&#x5165;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-review&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x5408;&#x8d77;&#x6765;&#x5ba1;&#x4e00;&#x904d;&#x4ee3;&#x7801;&#xff0c;&#x6838;&#x5bf9;&#x4f4d;&#x5bbd;&#x3001;&#x65f6;&#x949f;&#x548c;&#x590d;&#x4f4d;&#xff0c;&#x518d;&#x770b;&#x5de5;&#x7a0b;&#x5b9e;&#x9645;&#x7528;&#x4e86;&#x54ea;&#x4e9b;&#x6e90;&#x6587;&#x4ef6;&#x548c;&#x7ea6;&#x675f;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-verify&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x9488;&#x5bf9;&#x4e00;&#x4e2a;&#x8fb9;&#x754c;&#x6761;&#x4ef6;&#x505a;&#x5b9a;&#x5411;&#x9a8c;&#x8bc1;&#x3002;&#x6309;&#x63a5;&#x53e3;&#x7ea6;&#x5b9a;&#x5199;&#x51fa;&#x9884;&#x671f;&#x7ed3;&#x679c;&#xff0c;&#x8bbe;&#x8ba1;&#x6fc0;&#x52b1;&#xff0c;&#x8dd1;&#x5b8c;&#x6838;&#x5bf9;&#x6ce2;&#x5f62;&#x548c;&#x68c0;&#x67e5;&#x8bb0;&#x5f55;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-regression&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x8dd1;&#x5168;&#x91cf;&#x56de;&#x5f52;&#xff0c;&#x6309;&#x7528;&#x4f8b;&#x6e05;&#x5355;&#x6838;&#x5bf9;&#x7ed3;&#x679c;&#x3002;&#x5931;&#x8d25;&#x3001;&#x4e2d;&#x65ad;&#x3001;&#x6ca1;&#x8dd1;&#x7684;&#x5206;&#x5f00;&#x5217;&#xff0c;&#x4fdd;&#x7559;&#x968f;&#x673a;&#x79cd;&#x5b50;&#x3001;&#x65e5;&#x5fd7;&#x548c;&#x8986;&#x76d6;&#x7387;&#x62a5;&#x544a;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x8ddf;&#x8fdb;&#x7f16;&#x8bd1;&#xff0c;&#x8bfb;&#x8d44;&#x6e90;&#x548c;&#x65f6;&#x5e8f;&#x62a5;&#x544a;&#xff0c;&#x628a;&#x955c;&#x50cf;&#x8ddf;&#x5de5;&#x7a0b;&#x7248;&#x672c;&#x3001;&#x7ea6;&#x675f;&#x548c;&#x7f16;&#x8bd1;&#x79cd;&#x5b50;&#x8bb0;&#x5728;&#x4e00;&#x8d77;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-fault-capture&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x5bf9;&#x7167; RTL &#x8bfb;&#x9996;&#x9519;&#x5feb;&#x7167;&#xff0c;&#x67e5;&#x6e05;&#x6545;&#x969c;&#x5bc4;&#x5b58;&#x5668;&#x5728;&#x54ea;&#x4e00;&#x62cd;&#x9501;&#x5b58;&#x3001;&#x4f55;&#x65f6;&#x6e05;&#x9664;&#xff0c;&#x54ea;&#x4e9b;&#x5b57;&#x6bb5;&#x8bb0;&#x7684;&#x662f;&#x540c;&#x4e00;&#x6b21;&#x4e8b;&#x4ef6;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;eda-signaltap&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&#x73b0;&#x6709;&#x8bb0;&#x5f55;&#x5206;&#x4e0d;&#x6e05;&#x4fe1;&#x53f7;&#x5148;&#x540e;&#x65f6;&#xff0c;&#x518d;&#x7ed9;&#x51fa; Signal Tap &#x6293;&#x6ce2;&#x65b9;&#x6848;&#xff0c;&#x9009;&#x597d;&#x91c7;&#x6837;&#x65f6;&#x949f;&#x3001;&#x63a2;&#x9488;&#x3001;&#x89e6;&#x53d1;&#x6761;&#x4ef6;&#x548c;&#x91c7;&#x6837;&#x6df1;&#x5ea6;&#x3002;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;&#x5b9a;&#x5411;&#x9a8c;&#x8bc1;&#x548c;&#x5168;&#x91cf;&#x56de;&#x5f52;&#x7528;&#x7684;&#x53ef;&#x80fd;&#x662f;&#x540c;&#x4e00;&#x4e2a;&#x4eff;&#x771f;&#x5668;&#xff0c;&#x6211;&#x8fd8;&#x662f;&#x628a;&#x5b83;&#x4eec;&#x5206;&#x5f00;&#x4e86;&#x3002;&#x62ff;&#x524d;&#x9762;&#x90a3;&#x7b14;&#x6570;&#x636e;&#x6765;&#x8bf4;&#xff0c;&#x5b9a;&#x5411;&#x4eff;&#x771f;&#x901a;&#x8fc7;&#x4e86;&#xff0c;&#x6211;&#x60f3;&#x77e5;&#x9053;&#x68c0;&#x67e5;&#x5668;&#x6709;&#x6ca1;&#x6709;&#x5728;&#x590d;&#x4f4d;&#x89e3;&#x9664;&#x540e;&#x771f;&#x7684;&#x6bd4;&#x8fc7;&#x7b2c;&#x4e00;&#x7b14;&#x6570;&#x636e;&#x3002;&#x56de;&#x5f52;&#x5168;&#x8fc7;&#x4e86;&#xff0c;&#x6211;&#x4f1a;&#x5148;&#x53bb;&#x7ffb;&#x7528;&#x4f8b;&#x6e05;&#x5355;&#x3002;&#x8981;&#x662f;&#x65b0;&#x52a0;&#x7684;&#x90a3;&#x6761;&#x538b;&#x6839;&#x6ca1;&#x8fdb;&#x6e05;&#x5355;&#xff0c;&#x8dd1;&#x4e00;&#x665a;&#x4e0a;&#x4e5f;&#x80fd;&#x5168;&#x7eff;&#x3002;&lt;/p&gt;
+&lt;p&gt;&#x6d4b;&#x8bd5;&#x7aef;&#x53ea;&#x7528;&#x4e00;&#x4e2a; &lt;code&gt;munic400-test&lt;/code&gt;&#xff0c;&#x91cc;&#x9762;&#x5206;&#x4e86;&#x516d;&#x79cd;&#x7528;&#x6cd5;&#x3002;&#x65e0;&#x8bba;&#x6d4b;&#x4ec0;&#x4e48;&#xff0c;&#x5f00;&#x5934;&#x90fd;&#x5f97;&#x8ba4;&#x51c6;&#x673a;&#x5668;&#x3001;&#x677f;&#x5361;&#x3001;&#x955c;&#x50cf;&#x548c;&#x9a71;&#x52a8;&#xff0c;&#x6362;&#x4e00;&#x6b21;&#x73af;&#x5883;&#x5c31;&#x8981;&#x91cd;&#x65b0;&#x6838;&#x5bf9;&#x3002;&#x8fd9;&#x6bb5;&#x6211;&#x53ea;&#x60f3;&#x7ef4;&#x62a4;&#x4e00;&#x4efd;&#x3002;&lt;/p&gt;
+&lt;p&gt;&#x65b0;&#x955c;&#x50cf;&#x5148;&#x505a;&lt;strong&gt;&#x4e0a;&#x677f;&#x81ea;&#x68c0;&lt;/strong&gt;&#xff0c;&#x4ece;&#x4e3b;&#x673a;&#x80fd;&#x5426;&#x8bc6;&#x522b;&#x677f;&#x5361;&#xff0c;&#x4e00;&#x76f4;&#x8bd5;&#x5230;&#x57fa;&#x672c;&#x529f;&#x80fd;&#x8dd1;&#x901a;&#x3002;&#x6d4b;&#x6027;&#x80fd;&#x65f6;&#xff0c;&lt;strong&gt;&#x6807;&#x51c6;&#x6027;&#x80fd;&#x6d4b;&#x8bd5;&lt;/strong&gt;&#x6309;&#x540c;&#x4e00;&#x7ec4;&#x8d1f;&#x8f7d;&#x9010;&#x9879;&#x8dd1;&#xff0c;&lt;strong&gt;&#x8fd0;&#x884c;&#x72b6;&#x6001;&#x91c7;&#x6837;&lt;/strong&gt;&#x5219;&#x56fa;&#x5b9a;&#x8d1f;&#x8f7d;&#x591a;&#x8dd1;&#x51e0;&#x8f6e;&#xff0c;&#x770b;&#x770b;&#x677f;&#x5361;&#x81ea;&#x5df1;&#x4f1a;&#x843d;&#x5728;&#x54ea;&#x51e0;&#x79cd;&#x72b6;&#x6001;&#x3002;&lt;/p&gt;
+&lt;p&gt;&#x8981;&#x6bd4;&#x8f83;&#x4e24;&#x4e2a;&#x7248;&#x672c;&#xff0c;&#x6211;&#x4f1a;&#x505a;&lt;strong&gt;&#x540c;&#x72b6;&#x6001; A/B/A &#x5bf9;&#x7167;&lt;/strong&gt;&#xff0c;&#x5148;&#x6d4b;&#x65e7;&#x7248;&#xff0c;&#x6362;&#x65b0;&#x7248;&#xff0c;&#x518d;&#x6362;&#x56de;&#x65e7;&#x7248;&#x3002;&#x4e3a;&#x4ec0;&#x4e48;&#x8fd8;&#x8981;&#x6362;&#x56de;&#x53bb;&#xff1f;&#x6211;&#x60f3;&#x77e5;&#x9053;&#x9694;&#x4e86;&#x8fd9;&#x4e48;&#x4e45;&#xff0c;&#x540c;&#x4e00;&#x4e2a;&#x65e7;&#x7248;&#x8fd8;&#x80fd;&#x4e0d;&#x80fd;&#x6d4b;&#x51fa;&#x5dee;&#x4e0d;&#x591a;&#x7684;&#x6570;&#x3002;&#x4e09;&#x8f6e;&#x7684;&#x8fd0;&#x884c;&#x72b6;&#x6001;&#x5bf9;&#x4e0d;&#x4e0a;&#xff0c;&#x8fd9;&#x7ec4;&#x6570;&#x5c31;&#x5f97;&#x5206;&#x5f00;&#x770b;&#x3002;&lt;/p&gt;
+&lt;p&gt;&#x6000;&#x7591;&#x4e3b;&#x673a;&#x4f9b;&#x4e0d;&#x4e0a;&#x6570;&#x636e;&#x65f6;&#xff0c;&#x7528;&lt;strong&gt;&#x4e3b;&#x673a;&#x74f6;&#x9888;&#x6392;&#x67e5;&lt;/strong&gt;&#xff0c;&#x5206;&#x522b;&#x8c03;&#x6574; CPU &#x7ed1;&#x6838;&#x65b9;&#x5f0f;&#x548c;&#x6bcf;&#x6279;&#x63d0;&#x4ea4;&#x7684;&#x8bf7;&#x6c42;&#x6570;&#x3002;&#x53ea;&#x60f3;&#x5f04;&#x6e05;&#x67d0;&#x4e2a;&#x8ba1;&#x6570;&#x5668;&#x5728;&#x4ec0;&#x4e48;&#x6761;&#x4ef6;&#x4e0b;&#x4f1a;&#x52a0;&#x4e00;&#xff0c;&#x5c31;&#x5355;&#x72ec;&#x505a;&#x4e00;&#x6b21;&lt;strong&gt;&#x4e13;&#x9879;&#x8bca;&#x65ad;&lt;/strong&gt;&#x3002;&lt;/p&gt;
+&lt;p&gt;&#x8fc7;&#x51e0;&#x4e2a;&#x6708;&#x518d;&#x56de;&#x6765;&#x6539;&#x5de5;&#x7a0b;&#xff0c;&#x6211;&#x5e0c;&#x671b;&#x4ece;&#x4e00;&#x4efd;&#x677f;&#x6d4b;&#x7ed3;&#x679c;&#x5c31;&#x80fd;&#x627e;&#x5230;&#x5f53;&#x65f6;&#x7528;&#x7684;&#x955c;&#x50cf;&#xff0c;&#x518d;&#x987a;&#x7740;&#x627e;&#x5230;&#x7f16;&#x8bd1;&#x62a5;&#x544a;&#x548c;&#x5bf9;&#x5e94;&#x7684;&#x5de5;&#x7a0b;&#x7248;&#x672c;&#x3002;&#x603b;&#x6bd4;&#x7ffb;&#x4e09;&#x4e2a;&#x4f1a;&#x8bdd;&#x7684;&#x804a;&#x5929;&#x8bb0;&#x5f55;&#x7701;&#x4e8b;&#x3002;&lt;/p&gt;
+&lt;p&gt;&#x8fd9;&#x4e5d;&#x4e2a; Skill &#x91cc;&#x6709;&#x4e0d;&#x5c11;&#x8ddf;&#x5177;&#x4f53;&#x5de5;&#x7a0b;&#x548c;&#x673a;&#x5668;&#x6709;&#x5173;&#x7684;&#x4e1c;&#x897f;&#x3002;&#x516c;&#x5f00;&#x4ed3;&#x5e93;&#x91cc;&#x653e;&#x4e86;&#x4e24;&#x5f20;&#x56fe;&#x548c;&#x534f;&#x4f5c;&#x624b;&#x518c;&#xff0c;&#x60f3;&#x8bd5;&#x7684;&#x8bdd;&#x53ef;&#x4ee5;&#x76f4;&#x63a5;&#x4ece;&lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;https://github.com/leecdiang/fpga-multi-agent-workflow/blob/main/playbook.zh-CN.md#%E4%B8%89%E4%BB%BD%E4%BB%BB%E5%8A%A1%E5%8D%95&quot;&gt;&#x4e09;&#x4efd;&#x4efb;&#x52a1;&#x5355;&lt;/a&gt;&#x5f00;&#x59cb;&#xff0c;&#x628a;&#x7248;&#x672c;&#x548c;&#x9a8c;&#x6536;&#x6761;&#x4ef6;&#x6362;&#x6210;&#x81ea;&#x5df1;&#x7684;&#x5c31;&#x884c;&#xff0c;&#x4e0d;&#x7528;&#x5148;&#x88c5;&#x8fd9;&#x4e5d;&#x4e2a; Skill&#x3002;&lt;/p&gt;
 
 &lt;a class=&quot;glass-pill&quot; href=&quot;https://github.com/leecdiang/fpga-multi-agent-workflow&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;i class=&quot;fab fa-github&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; GitHub&lt;/a&gt;
 &lt;a class=&quot;glass-pill&quot; href=&quot;https://github.com/leecdiang/fpga-multi-agent-workflow/blob/main/playbook.zh-CN.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;i class=&quot;fas fa-file-alt&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; &#x4e2d;&#x6587;&#x624b;&#x518c;&lt;/a&gt;
@@ -52,9 +106,9 @@
     <id>https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/</id>
     <link href="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/"/>
     <published>2026-12-27T04:35:00.000Z</published>
-    <summary type="text">&#x8fd9;&#x534a;&#x5e74;&#x505a;&#x7f51;&#x5361;&#x65f6;&#x7528;&#x5230;&#x7684;&#x51e0;&#x4e2a; Agent&#xff0c;&#x9644;&#x5f00;&#x53d1;&#x6d41;&#x7a0b;&#x56fe;&#x548c;&#x5206;&#x5de5;&#x8868;&#x3002;</summary>
+    <summary type="text">&#x505a; FPGA &#x7f51;&#x5361;&#x65f6;&#xff0c;&#x6211;&#x5e38;&#x5f00;&#x7740;&#x4e09;&#x4e2a; Agent &#x4f1a;&#x8bdd;&#x3002;&#x8fd9;&#x91cc;&#x5199;&#x5199;&#x5b83;&#x4eec;&#x600e;&#x4e48;&#x5206;&#x5de5;&#xff0c;&#x54ea;&#x4e9b;&#x4e8b;&#x503c;&#x5f97;&#x5355;&#x72ec;&#x5199;&#x6210;&#x4e00;&#x4e2a; Skill&#x3002;</summary>
     <title>&#x6211;&#x7684; FPGA &#x5f00;&#x53d1;&#x5de5;&#x4f5c;&#x6d41;</title>
-    <updated>2026-12-27T04:49:42.910Z</updated>
+    <updated>2026-12-27T05:24:00.000Z</updated>
   </entry>
   <entry>
     <author>

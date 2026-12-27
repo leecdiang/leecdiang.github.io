@@ -48,16 +48,16 @@
   <script class="next-config" data-name="main" type="application/json">{"hostname":"leecdiang.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"Default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"waline","storage":true,"lazyload":false,"nav":{"waline":{"text":"评论","order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script>
   <script defer="" src="/assets/studio/content.cbe9064cd343.js"></script>
   
-    <meta name="description" content="这半年做网卡时用到的几个 Agent，附开发流程图和分工表。">
+    <meta name="description" content="做 FPGA 网卡时，我常开着三个 Agent 会话。这里写写它们怎么分工，哪些事值得单独写成一个 Skill。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="我的 FPGA 开发工作流">
 <meta property="og:url" content="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/">
 <meta property="og:site_name" content="Beyond the Clock">
-<meta property="og:description" content="这半年做网卡时用到的几个 Agent，附开发流程图和分工表。">
+<meta property="og:description" content="做 FPGA 网卡时，我常开着三个 Agent 会话。这里写写它们怎么分工，哪些事值得单独写成一个 Skill。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://leecdiang.com/images/social/4a44d20a4747.png">
 <meta property="article:published_time" content="2026-12-27T04:35:00.000Z">
-<meta property="article:modified_time" content="2026-12-27T04:49:42.910Z">
+<meta property="article:modified_time" content="2026-12-27T05:24:00.000Z">
 <meta property="article:author" content="LEEcDiang">
 <meta property="article:tag" content="Agent">
 <meta property="article:tag" content="EDA">
@@ -121,7 +121,7 @@
   <main id="main-content" tabindex="-1" class="studio-main main-inner studio-content-plane post posts-expand">
     
 
-  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B3%E6%97%B6%E5%BC%80%E7%9D%80%E7%9A%84%E4%B8%89%E4%B8%AA%E4%BC%9A%E8%AF%9D"><span class="toc-text">平时开着的三个会话</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E8%AE%BE%E8%AE%A1%E5%88%B0%E4%B8%8A%E6%9D%BF"><span class="toc-text">从设计到上板</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
+  <div class="reading-layout"><aside class="reading-toc" aria-label="文章目录"><details><summary>文章目录</summary><div class="toc-scroll" lang="zh-CN"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B3%E6%97%B6%E5%BC%80%E7%9D%80%E7%9A%84%E4%B8%89%E4%B8%AA%E4%BC%9A%E8%AF%9D"><span class="toc-text">平时开着的三个会话</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E8%AE%BE%E8%AE%A1%E5%88%B0%E4%B8%8A%E6%9D%BF"><span class="toc-text">从设计到上板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E4%BA%8B%E5%80%BC%E5%BE%97%E5%8D%95%E7%8B%AC%E5%86%99%E4%B8%AA-Skill"><span class="toc-text">哪些事值得单独写个 Skill</span></a></li></ol></div><a class="reading-top" href="#main-content">回到文章开头 ↑</a></details></aside><div class="reading-main">
   
 
 
@@ -130,7 +130,7 @@
   
   
 
-  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/4a44d20a4747.png"><meta itemprop="dateModified" content="2026-12-27T04:49:42.910Z"><meta itemprop="datePublished" content="2026-12-27T04:35:00.000Z">
+  <article itemscope="" itemtype="http://schema.org/Article" class="post-content" lang="zh-CN"><meta itemprop="image" content="https://leecdiang.com/images/social/4a44d20a4747.png"><meta itemprop="dateModified" content="2026-12-27T05:24:00.000Z"><meta itemprop="datePublished" content="2026-12-27T04:35:00.000Z">
     <link itemprop="mainEntityOfPage" href="https://leecdiang.com/2026/12/27/fpga-multi-agent-workflow/">
 
     <span hidden="" itemprop="author" itemscope="" itemtype="http://schema.org/Person">
@@ -161,7 +161,7 @@
   
 </div>
 
-            <div class="post-description">这半年做网卡时用到的几个 Agent，附开发流程图和分工表。</div>
+            <div class="post-description">做 FPGA 网卡时，我常开着三个 Agent 会话。这里写写它们怎么分工，哪些事值得单独写成一个 Skill。</div>
           
         </div>
         
@@ -175,7 +175,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>十月写过一篇<a href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/">数字芯片开发中的 AI Agent 与 MCP 适配</a>，花了不少篇幅介绍各家厂商的工具。轮到写自己的用法，两张图差不多就讲完了。</p>
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>十月写过一篇<a href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/">数字芯片开发中的 AI Agent 与 MCP 适配</a>，花了不少篇幅介绍各家厂商的工具。这篇写写我自己的用法。最近整理了下做 FPGA 网卡用到的 Skill，三个会话加起来，一共九个。</p>
 </div>
 <span id="more"></span>
 <h2 id="平时开着的三个会话">平时开着的三个会话</h2>
@@ -193,8 +193,70 @@
 <p>仿真里能逐拍看到的内部状态，到了板上，软件未必读得到。顺着测试程序的读写顺序走一遍，哪些状态要引出来，哪里得留个计数器，往往就清楚了。等拿到镜像再想起这些，哪怕只补一个寄存器，也可能得重新编译一版。</p>
 <p>EDA 这边，接口定好就可以分头写 RTL 和 testbench（测试平台）了。我更愿意让写 testbench 的 Agent 直接照着接口约定，独立写一份参考模型。要是看着 RTL 把里面的判断条件再抄一遍，连错都可能错得一模一样。</p>
 <p>定向仿真和全量回归通过后，EDA 端再跑完整编译。等资源利用率和时序报告出来，我会翻回去看看，当初选方案时估得准不准。确认好板卡、镜像和回退办法，我再授权测试端上板，按最初的要求逐项验收功能、性能和稳定性。</p>
-<p>交付时，我希望从一份板测结果就能找到当时用的镜像，再顺着找到编译报告和对应的工程版本。过几个月自己再回来接着改，也省得把三个会话的聊天记录从头翻一遍。</p>
-<p>两张图和中文协作手册都放在了 GitHub 的 FPGA Multi-Agent Workflow 仓库里。手册里有三份任务单，换成自己工程的版本和验收条件就能用。</p>
+<h2 id="哪些事值得单独写个-Skill">哪些事值得单独写个 Skill</h2>
+<p>“这次改了接口，复位后的第一笔数据得单独测一下。”这句话我会直接发在会话里。至于去哪里找仿真环境，怎么确认检查器真的检查过数据，跑完要留下哪些记录，换个模块还得再交代一遍。我把这些写成一份给 Agent 看的操作说明，配上常用的脚本和参考资料，就是一个 Skill。</p>
+<p><code>munic400-coordinator</code> 是我给主 Agent 配的那个 Skill。我们定好验收条件，它给两边各写一份任务单，交代哪些事可以并行，做到哪一步得等另一边的结果。等两边都回了消息，还得核对板上测的镜像是不是用这次审过的代码编出来的。</p>
+<p><strong>EDA 端拆成了七个</strong>，按平时做开发的大致顺序列在下面。</p>
+
+<style>
+.post-body:has(#fpga-skills) code { white-space: nowrap; }
+@media (max-width: 540px) {
+  #fpga-skills thead { display: none; }
+  #fpga-skills tr, #fpga-skills td { display: block; }
+  #fpga-skills td { border: 0; padding: 0 0 .8em; }
+  #fpga-skills td:first-child { border-top: 1px solid var(--line); padding: .8em 0 .25em; }
+}
+</style>
+<div id="fpga-skills">
+
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>具体做些什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eda-task-split</code></td>
+<td>拆分 RTL 和验证任务。碰到共用的接口定义，先约好谁改、谁等它合入。</td>
+</tr>
+<tr>
+<td><code>eda-review</code></td>
+<td>合起来审一遍代码，核对位宽、时钟和复位，再看工程实际用了哪些源文件和约束。</td>
+</tr>
+<tr>
+<td><code>eda-verify</code></td>
+<td>针对一个边界条件做定向验证。按接口约定写出预期结果，设计激励，跑完核对波形和检查记录。</td>
+</tr>
+<tr>
+<td><code>eda-regression</code></td>
+<td>跑全量回归，按用例清单核对结果。失败、中断、没跑的分开列，保留随机种子、日志和覆盖率报告。</td>
+</tr>
+<tr>
+<td><code>eda-build</code></td>
+<td>跟进编译，读资源和时序报告，把镜像跟工程版本、约束和编译种子记在一起。</td>
+</tr>
+<tr>
+<td><code>eda-fault-capture</code></td>
+<td>对照 RTL 读首错快照，查清故障寄存器在哪一拍锁存、何时清除，哪些字段记的是同一次事件。</td>
+</tr>
+<tr>
+<td><code>eda-signaltap</code></td>
+<td>现有记录分不清信号先后时，再给出 Signal Tap 抓波方案，选好采样时钟、探针、触发条件和采样深度。</td>
+</tr>
+</tbody>
+</table></div>
+
+</div>
+
+<p>定向验证和全量回归用的可能是同一个仿真器，我还是把它们分开了。拿前面那笔数据来说，定向仿真通过了，我想知道检查器有没有在复位解除后真的比过第一笔数据。回归全过了，我会先去翻用例清单。要是新加的那条压根没进清单，跑一晚上也能全绿。</p>
+<p>测试端只用一个 <code>munic400-test</code>，里面分了六种用法。无论测什么，开头都得认准机器、板卡、镜像和驱动，换一次环境就要重新核对。这段我只想维护一份。</p>
+<p>新镜像先做<strong>上板自检</strong>，从主机能否识别板卡，一直试到基本功能跑通。测性能时，<strong>标准性能测试</strong>按同一组负载逐项跑，<strong>运行状态采样</strong>则固定负载多跑几轮，看看板卡自己会落在哪几种状态。</p>
+<p>要比较两个版本，我会做<strong>同状态 A/B/A 对照</strong>，先测旧版，换新版，再换回旧版。为什么还要换回去？我想知道隔了这么久，同一个旧版还能不能测出差不多的数。三轮的运行状态对不上，这组数就得分开看。</p>
+<p>怀疑主机供不上数据时，用<strong>主机瓶颈排查</strong>，分别调整 CPU 绑核方式和每批提交的请求数。只想弄清某个计数器在什么条件下会加一，就单独做一次<strong>专项诊断</strong>。</p>
+<p>过几个月再回来改工程，我希望从一份板测结果就能找到当时用的镜像，再顺着找到编译报告和对应的工程版本。总比翻三个会话的聊天记录省事。</p>
+<p>这九个 Skill 里有不少跟具体工程和机器有关的东西。公开仓库里放了两张图和协作手册，想试的话可以直接从<a target="_blank" rel="noopener" href="https://github.com/leecdiang/fpga-multi-agent-workflow/blob/main/playbook.zh-CN.md#%E4%B8%89%E4%BB%BD%E4%BB%BB%E5%8A%A1%E5%8D%95">三份任务单</a>开始，把版本和验收条件换成自己的就行，不用先装这九个 Skill。</p>
 
 <a class="glass-pill" href="https://github.com/leecdiang/fpga-multi-agent-workflow" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
 <a class="glass-pill" href="https://github.com/leecdiang/fpga-multi-agent-workflow/blob/main/playbook.zh-CN.md" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> 中文手册</a>
