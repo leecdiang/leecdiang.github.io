@@ -48,7 +48,8 @@
 .record-toggle { position: absolute; right: 3px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); color: var(--ink); }
 .record-toggle::before, .record-toggle::after { position:absolute; content: ""; top: 50%; left: 0; width: 100%; height: 1px; background: currentColor; }
 .record-toggle::after { transform: rotate(90deg); }
-.record-detail[open] .record-toggle::after { display: none; }
+.record-detail[open] .record-toggle::after { transform: rotate(0); }
+:root[data-input=pointer] .record-toggle::after { transition: transform var(--motion-medium) var(--motion-ease); }
 .about-register .about-assist { margin: 4px 0 0; color: var(--muted); font-size: var(--type-control); line-height: var(--line-label); }
 :root[data-language=en] .about-register .about-assist { display: none; }
 .project-rows {
@@ -437,6 +438,7 @@ a.project-name { text-decoration: underline; text-decoration-color: var(--contro
   .research-study .study-note { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  :root[data-input=pointer] .record-toggle::after { transition: none; }
   .research-phases > span, .research-axis--right > span, .research-clock, .research-clock-value { transition: none; }
 }
 @container about-intro (max-width: 20rem) {

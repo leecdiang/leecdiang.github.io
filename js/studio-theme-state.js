@@ -30,3 +30,20 @@
   else select('system');
   window.StudioThemeState = {get preference() { return preference; }, select, sync};
 })();
+
+// Set the direction before the browser captures the new document. Long posts
+// can paint before the deferred navigation bundle has run.
+if ('onpagereveal' in window) {
+  window.addEventListener('pagereveal', event => {
+    const types = event.viewTransition?.types;
+    const previous = window.navigation?.activation?.from?.url;
+    if (!types || !previous) return;
+    const from = new URL(previous).pathname;
+    const to = location.pathname;
+    const detail = (list, page) =>
+      (list === '/photography/' && page.startsWith(list) && page !== list) ||
+      (list === '/archives/' && /^\/\d{4}\/\d{2}\//.test(page));
+    if (detail(from, to)) types.add('open-detail');
+    if (detail(to, from)) types.add('close-detail');
+  });
+}

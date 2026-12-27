@@ -57,11 +57,11 @@
       render();
       try {
         await Promise.all([
-          loadAsset('link', '/css/orrery.css?v=20261227-figures'),
+          loadAsset('link', '/css/orrery.css?v=20261227-motion'),
           loadAsset('script', '/js/orrery-sky.js')
         ]);
         await window.StudioTheme.refreshOrreryStyles();
-        await loadAsset('script', '/js/orrery.js?v=20261212-earth');
+        await loadAsset('script', '/js/orrery.js?v=20261227-motion');
 
         // The engine now handles clicks on this same button and returns focus to it.
         launch.removeEventListener('click', load);

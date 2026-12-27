@@ -1797,7 +1797,7 @@
       modal, canvas:get('#btc-orrery-canvas'),viewport:get('.btc-orrery-viewport'),rows:get('#btc-orrery-tbody'),
       select:get('#btc-orrery-select'),focus:get('#btc-orrery-focus'),moon:get('#btc-phase-disc'),
       menuBtn:get('.btc-orrery-menu-btn'),pop:get('.btc-orrery-menu-pop'),enlarge:get('[data-action=enlarge]'),
-      live:get('#btc-orrery-live'),slider:get('#btc-orrery-slider'),offset:get('#btc-orrery-offset'),now:get('.btc-orrery-now')
+      live:get('#btc-orrery-live'),slider:get('#btc-orrery-slider'),ticks:get('.orbit-ticks'),offset:get('#btc-orrery-offset'),now:get('.btc-orrery-now')
     };
     applyLang();
     els.cancelGesture = attach3DControls(els.canvas);
@@ -1842,10 +1842,9 @@
         get('.btc-orrery-body').scrollTop=0;
         renderAll();
         if (map) start3dLoop(); else stop3dLoop();
-        if (!REDUCED_MOTION && !window.StudioMotion?.instant()) {
-          els.canvas.animate([{opacity:0.28,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],
-            {duration:280,easing:'cubic-bezier(.18,.75,.25,1)'});
-        }
+        window.StudioMotion?.respond(els.canvas, [
+          {opacity:.55,transform:'translateX('+(map?-8:8)+'px)'}, {opacity:1,transform:'none'}
+        ], {duration:260});
       });
     }
     for (const input of modal.querySelectorAll('[data-layer]')) {
@@ -1855,25 +1854,43 @@
         redraw();
       });
     }
-    els.slider.addEventListener('input',()=>{
-      state.offset=els.slider.valueAsNumber;
+    // The range owns input, including keyboard and assistive technology.
+    // Only a deliberate reset glides. Scrubbing must track the finger directly.
+    let pendingFrame;
+    function seek(reset) {
+      const {slider,ticks}=els;
+      state.offset=slider.valueAsNumber;
       state.live=state.offset===0;
+      ticks.classList.toggle('is-snapping',reset);
+      ticks.style.setProperty('--position',(state.offset-slider.min)/(slider.max-slider.min)*100+'%');
       deferRotation();
-      renderAll();
-    });
+      if (!pendingFrame) pendingFrame=requestAnimationFrame(()=>{
+        pendingFrame=null;
+        if (state.open) renderAll();
+      });
+    }
+    els.slider.addEventListener('pointerdown',()=>els.ticks.classList.remove('is-snapping'));
+    els.slider.addEventListener('input',()=>seek(false));
     els.live.addEventListener('click',()=>{
       els.slider.value=0;
-      els.slider.dispatchEvent(new Event('input'));
+      seek(true);
     });
     if (window.ResizeObserver) {
       new ResizeObserver(redraw).observe(els.canvas);
     }
   }
 
-  function openModal() {
+  function openModal(event) {
     if (state.open) return;
     ensureModal();
     returnFocus = document.activeElement;
+    const origin = event?.currentTarget?.getBoundingClientRect();
+    if (origin) {
+      const panel=els.modal.querySelector('.btc-orrery-panel');
+      const x=origin.left+origin.width/2-panel.offsetLeft;
+      const y=origin.top+origin.height/2-panel.offsetTop;
+      panel.style.setProperty('--launch-origin',x+'px '+y+'px');
+    }
     inertBackground = Array.from(document.body.children).filter(el=>el!==els.modal && !el.inert);
     inertBackground.forEach(el=>{ el.inert=true; });
     state.open=true;

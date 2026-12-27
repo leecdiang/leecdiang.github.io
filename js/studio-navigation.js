@@ -5,11 +5,17 @@
   // Let the browser composite the two documents without delaying the link.
   const crossDocument = 'onpagereveal' in window && 'onpageswap' in window;
   if (crossDocument) {
+    function skipTransition(transition) {
+      if (!transition) return;
+      // A deliberate skip (e.g. Back after Escape) rejects the ready promise.
+      transition.ready.catch(() => {});
+      transition.skipTransition();
+    }
     window.addEventListener('pageswap', event => {
-      if (instant() || root.hasAttribute('data-edge-about')) event.viewTransition?.skipTransition();
+      if (instant() || root.hasAttribute('data-edge-about')) skipTransition(event.viewTransition);
     });
     window.addEventListener('pagereveal', event => {
-      if (reduced.matches || root.dataset.routeEnter) event.viewTransition?.skipTransition();
+      if (reduced.matches || root.dataset.routeEnter) skipTransition(event.viewTransition);
     });
   }
   const documents = new Map();
@@ -35,6 +41,32 @@
     if (!url.pathname.endsWith('/') && !url.pathname.endsWith('.html')) return;
     return url;
   }
+  const galleryPath = '/photography/';
+  function previousIsGallery() {
+    const nav = window.navigation;
+    const previous = nav?.currentEntry
+      ? nav.entries()[nav.currentEntry.index - 1]?.url
+      : !location.hash && window.history.length > 1 && document.referrer;
+    return previous && previous.split(/[?#]/, 1)[0] === location.origin + galleryPath;
+  }
+
+  // Store the cover's position on this history entry only. Rotation can change
+  // both the number of columns and the height of the preceding photographs.
+  if (location.pathname === galleryPath) {
+    window.addEventListener('pageshow', () => {
+      const {studioCover, ...state} = window.history.state || {};
+      if (!studioCover) return;
+      window.history.replaceState(state, '');
+      const cover = [...document.querySelectorAll('.album-list .album-cover')]
+        .find(link => link.pathname === studioCover.path);
+      if (!cover) return;
+      requestAnimationFrame(() => {
+        const delta = cover.getBoundingClientRect().top - studioCover.top * innerHeight;
+        if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: 'instant'});
+      });
+    });
+  }
+
   function prefetchStyle(href) {
     if (!href || resources.size >= 8) return;
     const url = new URL(href, location.href);
@@ -146,8 +178,19 @@
   }
   document.addEventListener('click', async event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const url = destination(event.target.closest?.('a[href]'));
+    const anchor = event.target.closest?.('a[href]');
+    const url = destination(anchor);
     if (!url) return;
+    if (url.pathname === galleryPath && !url.search && !url.hash &&
+        document.querySelector('.album-heading') && previousIsGallery()) {
+      event.preventDefault();
+      window.history.back();
+      return;
+    }
+    if (location.pathname === galleryPath && anchor.matches('.album-list .album-cover')) {
+      const studioCover = {path: url.pathname, top: anchor.getBoundingClientRect().top / innerHeight};
+      try { window.history.replaceState({...window.history.state, studioCover}, ''); } catch {}
+    }
     const about = url.pathname === '/about/';
     const edgeAbout = about && root.hasAttribute('data-edge-about');
     function rememberAboutEntry() {

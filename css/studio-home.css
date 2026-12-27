@@ -112,8 +112,8 @@
  #landing .entries:has(a:hover)::before { opacity:1 }
 }
 @media(prefers-reduced-motion:no-preference){
- #landing .entries::before{transition:transform .24s cubic-bezier(.22,.77,.19,1),opacity .14s ease-out}
- #landing .notes a,#landing .tools button{transition:color .18s}
+ :root[data-input=pointer] #landing .entries::before{transition:transform var(--motion-medium) var(--motion-ease),opacity var(--motion-fast) ease-out}
+ #landing .notes a{transition:color .18s}
 }
 @media (min-width:701px) and (max-width:980px){
  #landing {grid-template-rows:76px 1fr auto}
@@ -279,6 +279,4 @@ html:has(.full-photo[open]) { overflow:hidden; }
 }
 @media(prefers-reduced-motion:no-preference) {
   #landing .enlarge svg { transition:opacity .16s; }
-  #landing .full-photo[open] img { animation:photo-open .24s cubic-bezier(.22,.76,.22,1); }
-  @keyframes photo-open { from { opacity:0; transform:scale(.985); } }
 }

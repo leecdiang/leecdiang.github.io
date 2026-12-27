@@ -1,7 +1,7 @@
 (() => {
   const viewer = document.querySelector('.photo-viewer');
   const stage = viewer.querySelector('.viewer-stage');
-  const image = stage.querySelector('img');
+  let image = stage.querySelector('img');
   const prints = [...viewer.parentElement.querySelectorAll('a.photo-print, a.photo-original')];
   viewer.style.setProperty('--frames', prints.length);
   const form = viewer.querySelector('form');
@@ -10,7 +10,7 @@
   const themeButton = document.getElementById('color-mode');
   const controls = themeButton.parentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let index, requested, idle, motion, touch;
+  let index, requested, idle, touch, neighbor, slide;
   let closing = false;
   let request = 0;
 
@@ -24,6 +24,8 @@
     toggle.querySelector('.album-total').textContent = prints.length;
     prints[0].setAttribute('aria-current', 'true');
     toggle.addEventListener('click', () => {
+      const selected = thumbnails[index || 0];
+      const from = selected.getBoundingClientRect();
       const compact = wall.classList.toggle('is-sheet');
       toggle.setAttribute('aria-pressed', String(compact));
       thumbnails.forEach((img, i) => {
@@ -33,6 +35,7 @@
         prints[index].scrollIntoView({block: 'center', behavior: 'instant'});
         prints[index].focus({preventScroll: true});
       }
+      if (from.bottom > 0 && from.top < innerHeight) window.StudioMotion.zoomPhoto(selected, from);
     });
   }
 
@@ -63,20 +66,24 @@
     next.setAttribute('aria-disabled', String(i === prints.length - 1));
   }
 
-  function movePhoto(out) {
-    const current = getComputedStyle(image).transform;
-    motion?.cancel();
-    if (reduced.matches || !image.animate) return;
-    const thumb = prints[index].querySelector('img').getBoundingClientRect();
-    const box = image.getBoundingClientRect();
-    if (!thumb.width || !box.width || !box.height) return;
-    const scale = Math.max(thumb.width / box.width, thumb.height / box.height);
-    const x = thumb.left + thumb.width / 2 - box.left - box.width / 2;
-    const y = thumb.top + thumb.height / 2 - box.top - box.height / 2;
-    const start = 'translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')';
-    motion = image.animate({transform: out ? [current, start] : [start, 'none']},
-      {duration: out ? 190 : 245, easing: 'cubic-bezier(.2,.7,.2,1)'});
-    return motion;
+  function clearSlide() {
+    if (slide) slide.onfinish = null;
+    slide?.cancel();
+    slide = null;
+    stage.style.transform = '';
+    neighbor?.remove();
+    neighbor = null;
+    touch = null;
+  }
+
+  function adjacent(src, distance) {
+    const frame = new Image();
+    frame.alt = '';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.src = src;
+    frame.style.left = distance + 'px';
+    stage.append(frame);
+    return frame;
   }
 
   // Decode before changing the caption. A fast series of gestures can finish out of order.
@@ -98,16 +105,16 @@
     }
     if (id !== request || !viewer.open) return;
     const direction = Math.sign(i - index);
-    if (direction && !reduced.matches && image.animate) {
-      motion?.cancel();
-      const prior = image.cloneNode();
-      prior.alt = '';
-      prior.setAttribute('aria-hidden', 'true');
-      stage.append(prior);
-      const timing = {duration: 205, easing: 'cubic-bezier(.25,.7,.25,1)'};
-      const fade = prior.animate({opacity: [1, 0], transform: ['none','translateX(' + -14 * direction + 'px)']}, timing);
-      fade.onfinish = () => prior.remove();
-      motion = image.animate({opacity: [0, 1], transform: ['translateX(' + 14 * direction + 'px)','none']}, timing);
+    if (direction) {
+      clearSlide();
+      if (!window.StudioMotion.instant()) {
+        neighbor = adjacent(image.src, 0);
+        const travel = direction * 18;
+        slide = window.StudioMotion.respond(neighbor, {opacity:[1,0], transform:['none','translateX(' + -travel + 'px)']});
+        if (slide) slide.onfinish = clearSlide;
+        else clearSlide();
+        window.StudioMotion.respond(image, {opacity:[0,1], transform:['translateX(' + travel + 'px)','none']});
+      }
     }
     image.src = full.src;
     index = i;
@@ -119,13 +126,14 @@
     if (!print || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     closing = false;
+    viewer.classList.remove('closing');
     const thumb = print.querySelector('img');
     image.src = thumb.currentSrc || thumb.src;
     index = requested = prints.indexOf(print);
     describe(index);
     form.prepend(themeButton);
     viewer.showModal();
-    movePhoto(false);
+    window.StudioMotion.zoomPhoto(image, thumb.getBoundingClientRect());
     reveal(event.detail === 0);
     if (image.src !== print.href) show(index);
   });
@@ -141,31 +149,90 @@
     if (viewer.classList.contains('quiet')) reveal();
     else if (!reduced.matches && stage.contains(event.target)) viewer.classList.add('quiet');
   });
+  // Preview only the adjacent thumbnail under the finger. A committed swipe
+  // promotes that same node, then show() replaces its pixels after decoding.
   stage.addEventListener('touchstart', event => {
-    touch = event.touches.length === 1 ? event.touches[0] : null;
-  }, {passive: true});
-  stage.addEventListener('touchend', event => {
-    if (!touch || window.visualViewport?.scale > 1) return;
-    const end = event.changedTouches[0];
-    const dx = end.clientX - touch.clientX;
-    const dy = end.clientY - touch.clientY;
-    touch = null;
-    if (Math.abs(dx) > 42 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
-      reveal();
-      show(requested - Math.sign(dx));
+    if (closing || event.touches.length !== 1 || window.visualViewport?.scale > 1) return clearSlide();
+    // A new drag can catch the previous one before it settles.
+    let start = 0;
+    if (slide?.effect.target === stage && slide.playState === 'running') {
+      const transform = getComputedStyle(stage).transform;
+      if (transform !== 'none') start = new DOMMatrixReadOnly(transform).m41;
+      slide.onfinish = null;
+      slide.cancel();
+      slide = null;
+      stage.style.transform = 'translateX(' + start + 'px)';
+    } else clearSlide();
+    const point = event.touches[0];
+    touch = {x:point.clientX, y:point.clientY, time:event.timeStamp, stride:stage.clientWidth + 16, start, offset:start};
+  }, {passive:true});
+  stage.addEventListener('touchmove', event => {
+    if (!touch || reduced.matches) return;
+    const point = event.touches[0];
+    const dx = point.clientX - touch.x;
+    const dy = point.clientY - touch.y;
+    if (!touch.direction) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 6) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.5) return clearSlide();
+      if (requested !== index) { request++; requested = index; }
     }
-  }, {passive: true});
+    const distance = touch.start + dx;
+    const direction = -Math.sign(distance);
+    if (direction !== touch.direction) {
+      neighbor?.remove();
+      const thumb = direction && prints[index + direction]?.querySelector('img');
+      neighbor = thumb ? adjacent(thumb.currentSrc || thumb.src, direction * touch.stride) : null;
+      touch.direction = direction;
+    }
+    touch.offset = neighbor ? distance : distance * .18;
+    stage.style.transform = 'translateX(' + touch.offset + 'px)';
+  }, {passive:true});
+  stage.addEventListener('touchcancel', clearSlide, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (!touch || window.visualViewport?.scale > 1) return clearSlide();
+    const point = event.changedTouches[0];
+    const dx = point.clientX - touch.x;
+    const speed = Math.abs(dx) / Math.max(1, event.timeStamp - touch.time);
+    const commit = Math.abs(dx) > 1.5 * Math.abs(point.clientY - touch.y) &&
+      (Math.abs(dx) > Math.min(80,touch.stride * .16) || (Math.abs(dx) > 18 && speed > .45));
+    const target = index - Math.sign(dx);
+    const {offset, direction, stride} = touch;
+    touch = null;
+    if (commit) reveal();
+    if (!offset) {
+      if (commit) show(target);
+      return;
+    }
+    let start = offset;
+    if (commit && index + direction === target && neighbor?.naturalWidth) {
+      [image, neighbor] = [neighbor, image];
+      image.style.left = '';
+      image.removeAttribute('aria-hidden');
+      neighbor.setAttribute('aria-hidden', 'true');
+      neighbor.style.left = -direction * stride + 'px';
+      start += direction * stride;
+      index = target;
+      describe(index);
+      show(index);
+    } else if (commit) show(target);
+    stage.style.transform = '';
+    slide = window.StudioMotion.respond(stage, {transform:['translateX(' + start + 'px)','none']}, {duration:260});
+    if (slide) slide.onfinish = clearSlide;
+    else clearSlide();
+  }, {passive:true});
 
   function close(event) {
     event.preventDefault();
     if (closing) return;
     closing = true;
     request++;
+    clearSlide();
     clearTimeout(idle);
     const rect = prints[index].getBoundingClientRect();
     if (rect.bottom < 32 || rect.top > innerHeight - 32)
       prints[index].scrollIntoView({block: 'center', behavior: 'instant'});
-    const exit = movePhoto(true);
+    viewer.classList.add('closing');
+    const exit = window.StudioMotion.zoomPhoto(image, prints[index].querySelector('img').getBoundingClientRect(), true);
     if (exit) exit.onfinish = () => viewer.close();
     else viewer.close();
   }
@@ -180,14 +247,14 @@
     }
   });
   reduced.addEventListener('change', () => {
-    if (reduced.matches) motion?.finish();
+    if (reduced.matches) clearSlide();
     reveal();
   });
   viewer.addEventListener('cancel', close);
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
     request++;
-    motion?.cancel();
+    clearSlide();
     controls.append(themeButton);
     prints[index].focus({preventScroll:true});
   });

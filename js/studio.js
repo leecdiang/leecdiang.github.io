@@ -118,21 +118,35 @@
   const fullPhoto = document.querySelector('.full-photo');
   if (fullPhoto) {
     const expand = document.querySelector('.enlarge');
+    const source = document.querySelector('.print img');
     expand.addEventListener('click', event => {
       if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       let img = fullPhoto.querySelector('img');
       if (!img) {
         img = new Image();
+        img.width = 1920;
+        img.height = 1275;
         img.src = expand.href;
         fullPhoto.append(img);
       }
-      img.alt = document.querySelector('.print img').alt;
+      img.alt = source.alt;
       // Safari can focus the enclosing main on click. Give the dialog its actual return target.
       expand.focus({preventScroll: true});
+      fullPhoto.classList.remove('closing');
       fullPhoto.showModal();
+      window.StudioMotion.zoomPhoto(img, source.getBoundingClientRect());
     });
-    fullPhoto.addEventListener('click', () => fullPhoto.close());
+    function dismiss(event) {
+      event.preventDefault();
+      if (fullPhoto.classList.contains('closing')) return;
+      fullPhoto.classList.add('closing');
+      const zoom = window.StudioMotion.zoomPhoto(fullPhoto.querySelector('img'), source.getBoundingClientRect(), true);
+      if (zoom) zoom.onfinish = () => fullPhoto.close();
+      else fullPhoto.close();
+    }
+    fullPhoto.addEventListener('click', dismiss);
+    fullPhoto.addEventListener('cancel', dismiss);
   }
   const portrait = document.querySelector('.about-terminal');
   const paperFigures = document.querySelectorAll('.paper-study .study-print, .paper-study [data-research-figure]');

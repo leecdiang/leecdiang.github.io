@@ -79,7 +79,7 @@
 .links-page .monet-plaque .monet-credit {z-index:3}
 @media(prefers-reduced-motion:no-preference) {
   .links-page .monet-pin::after {transition:opacity .18s,box-shadow .2s}
-  .links-page .monet-credit {animation:studio-content-enter .2s ease-out}
-  .links-page .monet-room:not(.is-painting-only) :is(.monet-lines,.monet-index) {animation:pin-return .24s ease-out}
-  @keyframes pin-return {from{opacity:0}}
+  :root[data-input=pointer] .links-page .monet-credit {transform-origin:88% 0;animation:credit-open .22s var(--motion-ease)}
+  @keyframes credit-open {from{opacity:0;transform:translateY(-4px) scale(.97)}}
+  :root[data-input=pointer] .links-page .monet-room:not(.is-painting-only) :is(.monet-lines,.monet-index) {animation:studio-dissolve .2s ease-out}
 }

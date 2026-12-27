@@ -73,9 +73,8 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   border-radius:50%;
   background:none;
   box-shadow:none;
-  transition:background .2s,color .2s,transform .18s;
+  transition:background var(--motion-fast),color var(--motion-fast),scale 210ms var(--motion-ease);
 }
-#btc-orrery-modal button:active:not(:disabled) { transform:scale(.955); }
 #btc-orrery-modal button:disabled { opacity:.35;cursor:default; }
 #btc-orrery-modal :is(button,select,input,summary,[tabindex]):focus-visible {
   outline:2px solid var(--metal);outline-offset:2px;
@@ -122,7 +121,7 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   background:var(--raised);
   border-radius:40px;
   box-shadow:0 1px 4px rgba(13,20,33,.1);
-  transition:transform .34s cubic-bezier(.16,.87,.29,1.05);
+  transition:transform var(--motion-medium) var(--motion-ease);
 }
 #btc-orrery-modal[data-view=chart] .btc-orrery-seg::before { transform:translateX(100%); }
 #btc-orrery-modal .btc-orrery-seg button {
@@ -161,6 +160,7 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
 .btc-orrery-scale { gap:8px;cursor:pointer; }
 .btc-orrery-scale input {
   appearance:none;
+  transition:background-color var(--motion-fast);
   margin:0;
   width:36px;
   height:22px;
@@ -177,7 +177,7 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   width:16px;height:16px;
   border-radius:50%;
   background:white;
-  transition:transform .24s;
+  transition:transform var(--motion-medium) var(--motion-ease);
 }
 .btc-orrery-scale input:checked::before { transform:translateX(14px); }
 
@@ -374,21 +374,39 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   outline-offset:-5px;
   border-radius:12px;
 }
+/* Match the native thumb's 7px inset. The only animated trip is back to Now. */
+.orbit-ticks::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:var(--position,50%);
+  top:-4px;
+  width:4px;
+  height:28px;
+  background:var(--metal);
+  border-radius:4px;
+  box-shadow:0 0 0 4px var(--sky);
+  transform:translateX(-50%);
+  pointer-events:none;
+  transition:transform 170ms var(--motion-ease);
+}
+:root[data-input=pointer] .orbit-ticks.is-snapping::before {
+  transition:left 320ms var(--motion-ease),transform 170ms var(--motion-ease);
+}
+.orbit-ruler:has(input:active) .orbit-ticks::before { transform:translateX(-50%) scale(1.22,1.12); }
 #btc-orrery-slider::-webkit-slider-thumb {
   appearance:none;
   width:14px;height:28px;
-  border:4px solid var(--sky);
-  border-width:0 5px;
-  border-radius:10px;
-  background:var(--metal);
+  background:transparent;
 }
 #btc-orrery-slider::-moz-range-thumb {
   box-sizing:border-box;
   width:14px;height:28px;
-  border:solid var(--sky);
-  border-width:0 5px;
-  border-radius:10px;
-  background:var(--metal);
+  border:0;
+  background:transparent;
+}
+@media (forced-colors:active) {
+  .orbit-ticks::before {background:Highlight;forced-color-adjust:none}
 }
 .orbit-scale {
   position:absolute;
@@ -509,7 +527,7 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   .btc-orrery-stage:not(.is-orrery) { height:355px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  #btc-orrery-modal *,#btc-orrery-modal *::before { transition:none;animation:none; }
+  #btc-orrery-modal *,#btc-orrery-modal *::before { transition:none!important;animation:none!important; }
 }
 .btc-orrery-card,.btc-orrery-entry { display:inline-flex;gap:10px;align-items:center;cursor:pointer; }
 #btc-orrery-mini { width:52px;height:52px;display:block; }
