@@ -47,11 +47,14 @@
   .links-page .monet-tools .monet-tool:hover { color: var(--heading); background: var(--state-hover); text-decoration: none; }
 }
 @media (max-width: 860px) {
-  .links-page .monet-plaque { margin-top: 4px; }
-  .links-page .monet-scene, .links-page .monet-room:has(.monet-view input:checked) .monet-scene { padding-block: 72px; }
+  .links-page .monet-plaque { margin-top: 12px; }
+  .links-page .monet-name a { font-size: clamp(13px, 3.5vw, 16px); line-height: 20px; }
+  /* The longest English names use three lines. Keep the frame still in painting-only mode. */
+  .links-page:lang(en) { --name-space: 84px; }
+  .links-page .monet-scene, .links-page .monet-room:has(.monet-view input:checked) .monet-scene { padding-block: var(--name-space, 72px); }
 }
 @media (max-width: 560px) {
-  .links-page .monet-plaque .monet-description { height: 3.5em; font-size: 12px; }
+  .links-page .monet-plaque .monet-description { height: 40px; font-size: 12px; }
   .links-page .monet-tools .monet-tool { width: 60px; min-height: 52px; }
   .links-page .monet-credit { top: 58px; }
 }

@@ -37,7 +37,7 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8da5276f7a62.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8b66cb93ae34.css">
   
   
   
@@ -74,7 +74,7 @@
   
   
   
-  <script defer="" src="/assets/studio/core.95a18f3324bb.js"></script>
+  <script defer="" src="/assets/studio/core.5bea935bb20f.js"></script>
   
   
   
@@ -115,56 +115,76 @@
 
       <div class="cat-list">
         
-  <a class="cat-list-item" href="/2026/11/27/code-training-and-reasoning/" itemprop="url">
-    <span class="cat-list-date">2026-11-27</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">读代码能让大模型更会做推理题吗？</span>
+  
+    <a class="register-row cat-list-item" href="/2026/11/27/code-training-and-reasoning/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">读代码能让大模型更会做推理题吗？</span>
+    <time datetime="2026-11-27T20:20:00+08:00" aria-label="2026年11月27日">2026.11.27</time>
     <span class="cat-list-desc" lang="zh-CN">翻译模型早就会逐词生成。为什么今天同一套权重还能写代码、答应用题？从一笔跳过的订单讲起，拆开预训练的续写目标、Transformer 的训练并行和推理时的逐步作答。</span>
   </a>
-  <a class="cat-list-item" href="/2026/11/25/rdma-four-operations/" itemprop="url">
-    <span class="cat-list-date">2026-11-25</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">通信原语背后的 RDMA ——理解四种 RDMA 操作</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/11/25/rdma-four-operations/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">通信原语背后的 RDMA ——理解四种 RDMA 操作</span>
+    <time datetime="2026-11-25T18:00:00+08:00" aria-label="2026年11月25日">2026.11.25</time>
     <span class="cat-list-desc" lang="zh-CN">跟踪一条 4 KiB 消息的队列项、PCIe 事务和网络包，对照 SEND、WRITE、READ 和 Atomic，再从 RecoNIC 和 NCCL 源码看接收地址与完成通知怎样传递。</span>
   </a>
-  <a class="cat-list-item" href="/2026/11/25/llm-training-inference-communication/" itemprop="url">
-    <span class="cat-list-date">2026-11-25</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">大模型训练和推理中的通信</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/11/25/llm-training-inference-communication/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">大模型训练和推理中的通信</span>
+    <time datetime="2026-11-25T13:00:00+08:00" aria-label="2026年11月25日">2026.11.25</time>
     <span class="cat-list-desc" lang="zh-CN">两张 GPU 各算一批样本，怎么用梯度更新同一个模型？用同一组梯度对照 DDP 和 FSDP，再看张量并行和 MoE 分别要传什么，以及生成一个 token 要等哪些通信。</span>
   </a>
-  <a class="cat-list-item" href="/2026/11/08/llm-inference-from-token-to-cluster/" itemprop="url">
-    <span class="cat-list-date">2026-11-08</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">大模型推理的执行机制与性能约束</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/11/08/llm-inference-from-token-to-cluster/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">大模型推理的执行机制与性能约束</span>
+    <time datetime="2026-11-08T13:00:00+08:00" aria-label="2026年11月08日">2026.11.08</time>
     <span class="cat-list-desc" lang="zh-CN">从一次请求的 prefill 和 decode 出发，解释稠密与 MoE 模型、KV Cache、量化、并发、推理框架、投机解码，以及从 Mac 到多机 GPU 集群的性能差异。</span>
   </a>
-  <a class="cat-list-item" href="/2026/11/06/architecture-performance-equations/" itemprop="url">
-    <span class="cat-list-date">2026-11-06</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">性能模型的形式与硬件落点：Roofline、Amdahl、CPI 与存储层次</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/11/06/architecture-performance-equations/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">性能模型的形式与硬件落点：Roofline、Amdahl、CPI 与存储层次</span>
+    <time datetime="2026-11-06T17:30:00+08:00" aria-label="2026年11月06日">2026.11.06</time>
     <span class="cat-list-desc" lang="zh-CN">分析 Roofline、Amdahl、CPU 时间方程、AMAT 与 Little 定律的参数口径和适用假设，并将性能约束对应到 CPU、GPU、存储层次及并发资源。</span>
   </a>
-  <a class="cat-list-item" href="/2026/11/05/flow-control-from-pfc-to-backpressure/" itemprop="url">
-    <span class="cat-list-date">2026-11-05</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">PFC、Credit 与 ready/valid：流控机制比较</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/11/05/flow-control-from-pfc-to-backpressure/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">PFC、Credit 与 ready/valid：流控机制比较</span>
+    <time datetime="2026-11-05T17:30:00+08:00" aria-label="2026年11月05日">2026.11.05</time>
     <span class="cat-list-desc" lang="zh-CN">有限缓冲与反馈延迟决定流控的作用边界。本文比较 PAUSE、PFC、ECN/DCQCN、credit、ready/valid、TCP 接收窗口与流量整形的控制对象和生效范围。</span>
   </a>
-  <a class="cat-list-item" href="/2026/11/03/gemm-languages-to-architecture/" itemprop="url">
-    <span class="cat-list-date">2026-11-03</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">同样的矩阵乘法，为什么能差几个数量级？</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/11/03/gemm-languages-to-architecture/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">同样的矩阵乘法，为什么能差几个数量级？</span>
+    <time datetime="2026-11-03T17:22:56+08:00" aria-label="2026年11月03日">2026.11.03</time>
     <span class="cat-list-desc" lang="zh-CN">矩阵乘法的性能差异来自语言执行开销、循环顺序、缓存复用与硬件映射。结合分块、Roofline 和 FMA，分析同一计算如何受到不同资源约束。</span>
   </a>
-  <a class="cat-list-item" href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/" itemprop="url">
-    <span class="cat-list-date">2026-10-18</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">数字芯片开发中的 AI Agent 与 MCP 适配</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/10/18/rtl-to-gdsii-digital-ic-mcp-20261018/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">数字芯片开发中的 AI Agent 与 MCP 适配</span>
+    <time datetime="2026-10-18T21:00:00+08:00" aria-label="2026年10月18日">2026.10.18</time>
     <span class="cat-list-desc" lang="zh-CN">梳理数字芯片研发中的 AI Agent 与 MCP 适配，比较 Cadence、Synopsys、Siemens、AMD Ross 和 OpenROAD 的公开能力，并区分工具调用、流程编排与工程验收。</span>
   </a>
-  <a class="cat-list-item" href="/2026/10/14/agent-step-value/" itemprop="url">
-    <span class="cat-list-date">2026-10-14</span>
-    <span class="cat-list-link" lang="en" itemprop="name">Agent Step Value: When the evaluator changes the value of a step</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/10/14/agent-step-value/" itemprop="url">
+    <span class="archive-copy" lang="en" itemprop="name">Agent Step Value: When the evaluator changes the value of a step</span>
+    <time datetime="2026-10-14T15:26:00+08:00" aria-label="2026年10月14日">2026.10.14</time>
     <span class="cat-list-desc" lang="en">A matched audit of how evaluation channels assign value to the same frozen agent step, separating channel sensitivity from causal effects of changing the step.</span>
   </a>
-  <a class="cat-list-item" href="/2026/06/28/ai-compute-interconnect-part1-communication-wall/" itemprop="url">
-    <span class="cat-list-date">2026-06-28</span>
-    <span class="cat-list-link" lang="zh-CN" itemprop="name">智算互联（上）：训练吞吐与通信瓶颈</span>
+  
+  
+    <a class="register-row cat-list-item" href="/2026/06/28/ai-compute-interconnect-part1-communication-wall/" itemprop="url">
+    <span class="archive-copy" lang="zh-CN" itemprop="name">智算互联（上）：训练吞吐与通信瓶颈</span>
+    <time datetime="2026-06-28T22:39:30+08:00" aria-label="2026年06月28日">2026.06.28</time>
     <span class="cat-list-desc" lang="zh-CN">多维并行改变消息尺寸、同步频率与依赖关系。本文联系 MFU、集合通信、网络拓扑和尾延迟，分析理论算力为何未必转化为有效训练吞吐。</span>
   </a>
+  
 
       </div>
     </div>

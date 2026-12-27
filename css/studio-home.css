@@ -132,7 +132,15 @@
 @media (max-width:700px){
  #landing{--width:min(100% - 2 * var(--page-gutter),492px);--footer-space:calc(8px + env(safe-area-inset-bottom));grid-template-rows:60px 1fr auto}
  #landing .tools{gap:0;margin-right:-8px}
- #landing .tools .studio-glyph--language {display:none}
+ #landing .tools .studio-glyph--language,:lang(en)#landing .entries svg {display:none}
+ #landing .notes{grid-template-columns:minmax(0,1fr) auto;gap:12px 8px;margin-top:20px;font-size:var(--type-meta)}
+ #landing .recent a{font-size:15px}
+ #landing .places{grid-area:2/2/4/3;margin-right:-8px}
+ #landing .places img{width:132px}
+ #landing .contact {margin:0 0 0 -8px;gap:4px;grid-area:2/1}
+ #landing .credit{grid-area:3/1}
+}
+@media (max-width:700px) and (min-height:501px), (max-width:519px){
  #landing .feature{display:grid;position:relative;grid-template-columns:100%;gap:0;padding:0;isolation:isolate}
  #landing .print,#landing .identity{grid-area:1/1}
  #landing .print {width:100%;height:100%;border-radius:0}
@@ -146,13 +154,6 @@
  #landing .wave-clock{width:100%;margin-top:16px;gap:16px}
  #landing .wave-clock time{font-size:18px}
  #landing .traces svg{height:44px}
- #landing .notes{grid-template-columns:minmax(0,1fr) auto;gap:12px 8px;margin-top:20px;font-size:var(--type-meta)}
- #landing .recent a{font-size:15px}
- #landing .places{grid-area:2/2/4/3;margin-right:-8px}
- #landing .places img{width:132px}
- #landing .contact {margin:0 0 0 -8px;gap:4px;grid-area:2/1}
- #landing .credit{grid-area:3/1}
- :lang(en)#landing .entries svg{display:none}
  :lang(en)#landing .bio span{white-space:normal;display:block}
 }
 @media (max-width:365px){
@@ -204,7 +205,7 @@
 @media(hover:hover) and (pointer:fine) and (min-width:701px) {
   #landing .enlarge:not(:hover,:focus-visible) svg { opacity:0; }
 }
-@media(max-width:700px) {
+@media (max-width:700px) and (min-height:501px), (max-width:519px) {
   /* Fit the portrait to the space above the actual first line of type. */
   #landing .feature {
     --overlap:clamp(104px,30svh - 83px,180px);
@@ -226,6 +227,24 @@
     height:calc(var(--overlap) + 52px);
   }
   #landing .identity { grid-row:2; --candle:#ffda9f; }
+}
+/* Short landscape screens keep the photograph beside the navigation and clock. */
+@media (min-width:520px) and (max-height:500px) {
+  #landing {
+    --width:min(1092px,100% - 2 * max(var(--page-gutter),env(safe-area-inset-left),env(safe-area-inset-right)));
+    grid-template-rows:56px 1fr auto;
+  }
+  #landing .feature {grid-template-columns:minmax(0,1fr) 49%;gap:20px;padding-block:8px 16px}
+  #landing .print img {height:clamp(240px,100svh - 80px,380px)}
+  #landing h1 {font-size:clamp(32px,5.4vw,48px);margin-bottom:8px}
+  #landing .bio {font-size:14px;line-height:24px}
+  #landing .bio span {display:block}
+  #landing .entries,#landing .wave-clock {margin-top:16px}
+  #landing .entries a {padding:0 4px;font-size:13px;gap:4px}
+  #landing .wave-clock {gap:12px}
+  #landing .wave-clock time {font-size:18px}
+  #landing .traces svg {height:44px}
+  #landing .notes {margin-top:12px}
 }
 @media(max-width:360px) {
   #landing .contact {gap:0;}

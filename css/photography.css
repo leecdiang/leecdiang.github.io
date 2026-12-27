@@ -145,7 +145,7 @@
 .photo-viewer form { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .photo-viewer img { width: 100%; height: 100%; object-fit: contain; }
 .photo-viewer p { text-align: center; font-size: 14px; }
-.viewer-close { min-height: var(--utility-target); padding: 0 8px; font-size: var(--type-control); border: 0; background: none; color: var(--ink); cursor: pointer; }
+.photo-viewer .viewer-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
 @supports (animation-timeline: view()) {
   @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
     .photo-work--small .photo-print {
@@ -232,8 +232,8 @@
   .gallery-page .album-spread {column-gap:var(--section-gap)}
   .gallery-page .album-list .album-spread:first-child a:nth-child(2) {margin-top:128px}
 }
-.gallery-page .album-heading a {flex-basis:100%;width:fit-content;text-decoration:none;color:var(--muted)}
-.gallery-page .album-heading a::before {content:"←  "}
+.gallery-page .album-heading a {flex-basis:100%;min-height:44px;display:flex;align-items:center;gap:4px;text-decoration:none;color:var(--muted)}
+.gallery-page .album-heading a::before {content:"←"}
 .album-heading .album-count {color:var(--muted);font:var(--type-control)/var(--line-label) var(--font-ui);font-variant-numeric:tabular-nums}
 .album-cover:is(:hover,:focus-visible) .album-caption > :first-child {color:var(--blue);text-decoration:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
@@ -243,7 +243,7 @@
 
 .photo-viewer[open] {
   display:grid;
-  grid-template-rows:44px minmax(0,1fr) 58px;
+  grid-template-rows:44px minmax(0,1fr) auto;
   padding: max(12px,env(safe-area-inset-top)) var(--page-gutter) max(12px,env(safe-area-inset-bottom));
   gap:12px;
 }
@@ -251,9 +251,13 @@ html:has(.photo-viewer[open]) {overflow:hidden}
 .album-cover img,.photo-print img {border-radius:2px}
 .viewer-stage {position:relative;width:100%;height:100%;min-height:0;touch-action:pan-y pinch-zoom;cursor:pointer}
 .viewer-stage img {position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;margin:0;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.viewer-strip {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-self:center;gap:var(--block-gap);width:min(100%,604px)}
+.viewer-strip {display:grid;min-height:60px;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-self:center;gap:var(--block-gap);width:min(100%,604px)}
 .viewer-strip button {display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--glass);box-shadow:var(--rim);color:var(--heading);cursor:pointer}
-.viewer-strip button[aria-disabled=false]:hover {background:var(--picked)}
+.photo-viewer button {-webkit-tap-highlight-color:transparent}
+.photo-viewer button:active {background:var(--state-hover)}
+@media (hover:hover) {
+  .viewer-strip button[aria-disabled=false]:hover {background:var(--picked)}
+}
 .viewer-strip button[aria-disabled=true] {opacity:.32;cursor:default}
 .viewer-strip button:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
 .viewer-strip button svg {width:19px;height:19px}
@@ -280,12 +284,25 @@ html:has(.photo-viewer[open]) {overflow:hidden}
 }
 .viewer-count {font:400 14px/1.6 var(--font-figures);color:var(--heading);white-space:nowrap}
 .viewer-caption time {color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.photo-viewer .viewer-caption p {margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-viewer .viewer-caption p {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:baseline;
+  column-gap:12px;
+  min-width:0;
+  margin:0;
+  line-height:20px;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
 .photo-viewer.quiet :is(.viewer-strip,form) {opacity:0;pointer-events:none}
 @media(max-width:700px) {
+  /* Keep the navigation and film strip still across one- and two-line captions. */
+  .viewer-strip {gap:12px}
   .viewer-caption {flex-direction:column;gap:0;align-items:center}
-  .viewer-caption p {max-width:100%}
-  .viewer-count {font-size:13px}
+  .viewer-caption p {max-width:100%;min-height:40px;align-content:center}
+  .viewer-count {font-size:13px;line-height:20px}
   .viewer-caption time {font-size:12px}
 }
 @media(max-height:540px) and (orientation:landscape) {
@@ -294,8 +311,7 @@ html:has(.photo-viewer[open]) {overflow:hidden}
   .viewer-stage {grid-area:1/2}
   .photo-viewer :where(.viewer-close,#color-mode,.viewer-previous,.viewer-next,.viewer-caption) {place-self:center;grid-area:1/1}
   .photo-viewer .viewer-close,.photo-viewer #color-mode {align-self:start}
-  .photo-viewer #color-mode,.photo-viewer .viewer-next {grid-column:3}
-  .photo-viewer .viewer-close {width:44px;font-size:0;gap:0;justify-content:center}
+  .photo-viewer .viewer-close,.photo-viewer .viewer-next {grid-column:3}
   .photo-viewer .viewer-caption {align-self:end;padding-bottom:0}
   .viewer-caption::before,.viewer-caption::after {display:none}
   .photo-viewer .viewer-caption p {display:none}

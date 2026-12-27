@@ -31,7 +31,7 @@
     const label = viewer.querySelector('p');
     label.replaceChildren(title);
     const date = caption?.querySelector('time');
-    if (date) label.append('　', date.cloneNode(true));
+    if (date) label.append(date.cloneNode(true));
     // Keep focus inside the dialog when the active arrow reaches the end.
     previous.setAttribute('aria-disabled', String(i === 0));
     next.setAttribute('aria-disabled', String(i === prints.length - 1));
@@ -97,7 +97,7 @@
     image.src = thumb.currentSrc || thumb.src;
     index = requested = prints.indexOf(print);
     describe(index);
-    form.append(themeButton);
+    form.prepend(themeButton);
     viewer.showModal();
     movePhoto(false);
     reveal(event.detail === 0);

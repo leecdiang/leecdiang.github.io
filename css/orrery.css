@@ -134,7 +134,7 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
 }
 #btc-orrery-modal .btc-orrery-seg .is-active { color:var(--type);font-weight:600; }
 .btc-orrery-actions { gap:10px;justify-self:end; }
-#btc-orrery-modal :is(.btc-orrery-close,.btc-orrery-menu-btn) { background:var(--soft); }
+#btc-orrery-modal :is(.btc-orrery-close,.btc-orrery-menu-btn) { width:44px;height:44px;background:var(--soft); }
 .btc-orrery-menu { position:relative; }
 #btc-orrery-modal .btc-orrery-menu-pop {
   position:absolute;
@@ -439,7 +439,6 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   #btc-orrery-modal h2 { font-size:16px; }
   #btc-orrery-modal .btc-orrery-seg button { width:63px;font-size:13px; }
   .btc-orrery-actions { gap:6px; }
-  #btc-orrery-modal :is(.btc-orrery-close,.btc-orrery-menu-btn) { width:38px;height:38px; }
   #btc-orrery-modal .btc-orrery-timebar { padding-block:13px 16px; }
   .btc-orrery-toolbar,.btc-orrery-layers { padding-bottom:10px; }
   .btc-orrery-info { margin-right:10px; }
@@ -477,7 +476,8 @@ html.btc-orrery-locked,html.btc-orrery-locked body { overflow:hidden; }
   #btc-orrery-modal h2 { font-size:14px; }
   .btc-orrery-heading svg { display:none; }
   #btc-orrery-modal .btc-orrery-seg button { width:52px; }
-  .btc-orrery-actions { gap:1px; }
+  .btc-orrery-actions { gap:0; }
+  #btc-orrery-modal :is(.btc-orrery-close,.btc-orrery-menu-btn) { border:4px solid transparent;background-clip:padding-box; }
   #btc-orrery-modal .btc-orrery-layers { gap:0 7px;padding-inline:1px; }
   #btc-orrery-modal .btc-orrery-layers label { font-size:11px;gap:3px; }
   .btc-orrery-date { font-size:12px; }

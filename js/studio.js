@@ -240,7 +240,15 @@
       if(window.CONFIG?.exturl)NexT.utils.registerExtURL();
     }
     document.querySelectorAll('.post-body .arch-plot-wrap,.post-body .table-container,.post-body mjx-container[display="true"]').forEach(view=>{
-      const update=()=>{const scrollable=view.scrollWidth>view.clientWidth+1;view.tabIndex=scrollable?0:-1;if(view.classList.contains('arch-plot-wrap'))view.closest('.v-figure').dataset.scrollable=String(scrollable);};
+      const table = view.matches('.table-container') && !view.closest('.highlight');
+      const edge = () => view.classList.toggle('more-columns', view.scrollWidth - view.clientWidth - view.scrollLeft > 1);
+      const update = () => {
+        const scrollable = view.scrollWidth > view.clientWidth + 1;
+        view.tabIndex = scrollable ? 0 : -1;
+        if (view.classList.contains('arch-plot-wrap')) view.closest('.v-figure').dataset.scrollable = String(scrollable);
+        if (table) edge();
+      };
+      if (table) view.addEventListener('scroll', edge, {passive:true});
       update();
       if(window.ResizeObserver)new ResizeObserver(update).observe(view);
     });
