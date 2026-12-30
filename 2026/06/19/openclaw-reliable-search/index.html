@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f06ea49329a7.css">
   
   
   
@@ -87,8 +87,8 @@
 
   
   
-  <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
+  <script defer="" src="/js/visual-diagrams.js?v=20261229-figures"></script>
+  <script defer="" src="/assets/studio/core.ab099b5ff648.js"></script>
   
   
   
@@ -292,12 +292,38 @@
 <p>第一条花了 7758 ms，拿到一条结果，可以审查。第二条试了两次都没拿到正文，不能拿它来判断资料存不存在。</p>
 <p>日志中刻意不保存 API Key、Authorization Header、完整 Provider 原始响应和完整搜索正文。</p>
 <p>光是 query 就可能带出姓名、文件路径或项目代号。正式部署时我会先考虑要不要记查询词，能不能脱敏或只存哈希，以及多久清理一回。</p>
-<div class="v-figure v-chart-scroll">
-<div class="v-chart-viewport" tabindex="0" role="region" aria-label="OpenClaw 搜索原型的执行流程">
-<svg viewBox="0 0 1000 420" role="img" aria-label="可靠搜索 Runtime Gate"><defs><marker id="gA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker><marker id="gR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#a34a4a"></path></marker></defs><text x="25" y="38" font-size="11" fill="var(--muted)" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">RELIABLE WEB SEARCH · RUNTIME GATE</text><text x="25" y="62" font-size="11" fill="var(--muted)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">原型的搜索入口与错误处理</text><ellipse cx="109" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="25,154 185,154 167,136 7,136" fill="#7aa6c6"></polygon><polygon points="25,154 185,154 185,250 25,250" fill="#3f6f96"></polygon><polygon points="185,154 167,136 167,232 185,250" fill="#2b5578"></polygon><circle cx="45" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="45" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">01</text><text x="105" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent 查询</text><text x="105" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">原始请求</text><path d="M189,224 L211,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="299" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="215,154 375,154 357,136 197,136" fill="#78b7ae"></polygon><polygon points="215,154 375,154 375,250 215,250" fill="#2f7f7a"></polygon><polygon points="375,154 357,136 357,232 375,250" fill="#1f5f5b"></polygon><circle cx="235" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="235" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">02</text><text x="295" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Runtime Gate</text><text x="295" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">参数治理 · 权限</text><path d="M379,224 L401,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="489" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="405,154 565,154 547,136 387,136" fill="#d2ad72"></polygon><polygon points="405,154 565,154 565,250 405,250" fill="#9a7434"></polygon><polygon points="565,154 547,136 547,232 565,250" fill="#77551f"></polygon><circle cx="425" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="425" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">03</text><text x="485" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Provider 路由</text><text x="485" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gemini · Tavily</text><path d="M569,224 L591,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="679" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="595,154 755,154 737,136 577,136" fill="#8fa7b6"></polygon><polygon points="595,154 755,154 755,250 595,250" fill="#5c7383"></polygon><polygon points="755,154 737,136 737,232 755,250" fill="#455c6c"></polygon><circle cx="615" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="615" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">04</text><text x="675" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">响应解析</text><text x="675" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">结构化错误</text><path d="M759,224 L781,224" fill="none" stroke="#5d7f96" stroke-width="2" marker-end="url(#gA)"></path><ellipse cx="869" cy="260" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="785,154 945,154 927,136 767,136" fill="#8fc0a9"></polygon><polygon points="785,154 945,154 945,250 785,250" fill="#4f8a6f"></polygon><polygon points="945,154 927,136 927,232 945,250" fill="#356a51"></polygon><circle cx="805" cy="174" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="805" y="178" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">05</text><text x="865" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">记录结果</text><text x="865" y="217" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">JSONL 审计</text><rect x="25" y="330" width="950" height="52" rx="10" fill="rgba(163,74,74,.08)" stroke="rgba(163,74,74,.30)" stroke-dasharray="4 4"></rect><text x="45" y="352" font-size="10.5" fill="var(--chart-red)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">代理连接失败 → transport_failure　　　无法解析 → response_parse_failure　　　解析后结果为空 → no_results</text><text x="45" y="370" font-size="9.5" fill="var(--muted)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">三种情况都可能拿到空数组。看 status，才能知道这次请求走到了哪一步。</text></svg>
-</div>
-<p class="v-caption">图 1｜从 Agent 到 JSONL。工具权限由 OpenClaw 控制，插件检查参数，按检索结果或错误类型决定下一步。</p>
-</div>
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="同样拿到空数组，连接失败、响应解析失败和检索无结果对应三种不同的状态。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" role="img" aria-label="同样拿到空数组，连接失败、响应解析失败和检索无结果对应三种不同的状态。" font-size="16" fill="var(--text-primary)">
+  <desc>Agent 发出查询，OpenClaw 控制权限，插件检查参数并路由给 Gemini 或 Tavily。记录 JSONL 时保留 status，只有响应解析成功才能按条数判断是否有结果。</desc>
+  <text x="12" y="29" font-size="21" font-weight="650">空数组是在哪一步出现的？</text>
+  <g font-size="17" font-weight="600">
+    <text x="16" y="81">Agent 查询</text>
+    <text x="192" y="81">Runtime Gate</text>
+    <text x="390" y="81">Provider 路由</text>
+    <text x="597" y="81">响应解析</text>
+  </g>
+  <path d="M121 75H175m-7-6 7 6-7 6M318 75H369m-7-6 7 6-7 6M516 75H578m-7-6 7 6-7 6" fill="none" stroke="var(--chart-blue)" stroke-width="2"></path>
+  <g fill="var(--text-secondary)">
+    <text x="16" y="109">原始请求</text><text x="192" y="109">权限与参数</text><text x="390" y="109">Gemini / Tavily</text><text x="597" y="109">正文或错误</text>
+  </g>
+  <path d="M16 139H724M16 313H724" stroke="var(--text-primary)" stroke-width="1.5"></path>
+  <path d="M16 181H724" stroke="var(--v-axis)"></path>
+  <g font-weight="600">
+    <text x="16" y="167">请求停在哪一步</text><text x="242" y="167">JSONL 中的 status</text><text x="515" y="167">能判断没有结果吗？</text>
+  </g>
+  <g>
+    <text x="16" y="215">代理连接失败</text><text x="16" y="253">响应无法解析</text><text x="16" y="291">解析成功，结果为空</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15">
+    <text x="242" y="215">transport_failure</text>
+    <text x="242" y="253">response_parse_failure</text>
+    <text x="242" y="291">no_results</text>
+  </g>
+  <g fill="var(--chart-amber)">
+    <text x="515" y="215">不能，未取得响应</text><text x="515" y="253">不能，未读出内容</text>
+  </g>
+  <text x="515" y="291" fill="var(--chart-teal)" font-weight="600">本次检索返回 0 条</text>
+  <text x="16" y="345" fill="var(--text-secondary)">即便返回 0 条，也无法仅凭一次查询断定资料不存在。</text>
+</svg></div><figcaption class="v-caption">图 1｜从 Agent 到 JSONL。工具权限由 OpenClaw 控制，插件检查参数，按检索结果或错误类型决定下一步。</figcaption></figure>
 <h2 id="3-从-OpenClaw-插件到通用搜索运行时">3. 从 OpenClaw 插件到通用搜索运行时</h2>
 <p>原型里我主要用 Gemini，Tavily 兜底。路由写在插件里，日志写到固定的工作区，连发请求都得调 OpenClaw 的 Runtime。换个 Node.js 项目，想单独用里面那套重试和切换逻辑就很麻烦。</p>
 <p>我把这部分拆出来发到了 npm，可以直接当 Node.js SDK 调，也可以走命令行或 MCP。</p>

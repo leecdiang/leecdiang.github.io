@@ -57,7 +57,7 @@ def line(x1, y1, x2, y2, *, stroke=DIVIDER, width=1, dash=""):
     )
 
 
-def rect(x, y, width, height, *, fill=PAPER, stroke=DIVIDER, radius=5,
+def rect(x, y, width, height, *, fill=PAPER, stroke=DIVIDER, radius=2,
          opacity=1):
     return (
         f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" '
@@ -79,17 +79,17 @@ def collective_layout():
     heads = tuple(row[0] for row in matrix)
     assert reduced == (28, 32, 36, 40) and transpose[2] == (3, 7, 11, 15)
     panels = (
-        ("A   AllGather", "Rank-ordered copies", [(v,) for v in heads], [heads] * 4, BLUE),
-        ("B   ReduceScatter", "Column sums, one per rank", matrix, [(v,) for v in reduced], TEAL),
-        ("C   All-to-All", "Each column goes to its destination", matrix, transpose, AMBER),
-        ("D   AllReduce", "Column sums on every rank", matrix, [reduced] * 4, TEAL),
+        ("(a)  AllGather", "Rank-ordered copies", [(v,) for v in heads], [heads] * 4, BLUE),
+        ("(b)  ReduceScatter", "Column sums, one per rank", matrix, [(v,) for v in reduced], TEAL),
+        ("(c)  All-to-All", "Each column goes to its destination", matrix, transpose, AMBER),
+        ("(d)  AllReduce", "Column sums on every rank", matrix, [reduced] * 4, TEAL),
     )
     body = []
     for index, (name, summary, inputs, outputs, color) in enumerate(panels):
         x = 15 + (index % 2) * 389
         y = 15 + (index // 2) * 244
         body.extend((
-            rect(x, y, 373, 229, radius=9),
+            rect(x, y, 373, 229, radius=2),
             label(x + 15, y + 30, name, size=21, weight=650),
             label(x + 15, y + 55, summary, size=16, css="v-sub"),
             label(x + 64, y + 90, "Input", size=15, css="v-sub"),
@@ -142,7 +142,7 @@ def ring_chart():
     body = [
         label(22, 29, "Ring AllReduce latency", size=23, weight=650),
         label(22, 54, "8 ranks  /  2 µs per round  /  50 GB/s one-way", size=16, css="v-sub"),
-        label(x_left, 91, "Time (µs)", size=15, css="v-sub"),
+        label(x_left, 91, "Time (µs, log scale)", size=15, css="v-sub"),
     ]
     for value, text in ((.1, "0.1"), (1, "1"), (10, "10"), (100, "100"),
                         (1000, "1,000"), (10000, "10,000")):
@@ -152,7 +152,7 @@ def ring_chart():
         ))
     for size, text in zip(sizes[::3], ("8 KiB", "64 KiB", "512 KiB", "4 MiB", "32 MiB", "256 MiB")):
         body.extend((
-            line(x(size), y_top, x(size), y_bottom),
+            line(x(size), y_bottom - 6, x(size), y_bottom, stroke="var(--muted)"),
             label(x(size), y_bottom + 23, text, anchor="middle", size=15, css="v-sub"),
         ))
     body.extend((
@@ -177,9 +177,11 @@ def ring_chart():
         ))
     cross_x, cross_y = x(crossover_bytes), y(28)
     body.extend((
-        line(cross_x, cross_y + 8, cross_x, 280, stroke="var(--muted)", dash="3 4"),
+        line(cross_x, cross_y + 8, cross_x, 287, stroke="var(--muted)", dash="3 4"),
         dot(cross_x, cross_y, radius=4, color="var(--ink)"),
-        label(cross_x + 10, 280, "800 kB · both 28 µs", size=15, css="v-sub"),
+        label(cross_x + 12, 285, "800 kB per rank", size=16, weight=600),
+        label(cross_x + 12, 307, "28 µs + 28 µs = 56 µs", size=16, css="v-sub"),
+        dot(cross_x, y(56), radius=4, color=BLUE),
     ))
     return svg(
         792, 450, "Modeled latency of ring AllReduce with eight ranks",
@@ -196,39 +198,44 @@ def tp_payload(token_rows):
 def tp_chart():
     decode, prefill = tp_payload(16), tp_payload(2048)
     assert (decode, prefill) == (128 * KIB, 16 * MIB)
-    x_left, x_right, y_top, y_bottom = 233, 733, 98, 252
+    x_left, x_right, y_top, y_bottom = 212, 734, 90, 243
 
     def x(size):
         return x_left + (log2(size) - 15) / 10 * (x_right - x_left)
 
     body = [
         label(22, 31, "TP input per rank for one AllReduce", size=23, weight=650),
-        label(22, 56, "32 layers  /  hidden size 4,096  /  BF16 activations", size=16, css="v-sub"),
+        label(22, 59, f"{LAYERS} layers, hidden size {HIDDEN:,}, BF16. Both forwards call {2 * LAYERS} layer collectives.",
+              size=17, css="v-sub"),
     ]
-    for size, text in (
+    for size, tick in (
         (32*KIB, "32 KiB"), (128*KIB, "128 KiB"), (512*KIB, "512 KiB"),
         (2*MIB, "2 MiB"), (8*MIB, "8 MiB"), (32*MIB, "32 MiB")
     ):
         body.extend((
             line(x(size), y_top, x(size), y_bottom),
-            label(x(size), y_bottom + 24, text, anchor="middle", size=15, css="v-sub"),
+            label(x(size), y_bottom + 25, tick, anchor="middle", size=16, css="v-sub"),
         ))
-    for title, subtitle, size, y0, color, value in (
-        ("Prefill", "2,048 token rows", prefill, 139, BLUE, "16 MiB"),
-        ("Decode", "16 token rows", decode, 209, TEAL, "128 KiB"),
+    for title, rows, size, y0, color, value in (
+        ("Prefill", 2048, prefill, 120, BLUE, f"{prefill // MIB} MiB"),
+        ("Decode", 16, decode, 211, TEAL, f"{decode // KIB} KiB"),
     ):
         body.extend((
-            label(23, y0 - 11, title, size=20, weight=650),
-            label(23, y0 + 12, subtitle, size=16, css="v-sub"),
-            line(x_left, y0, x(size), y0, stroke=color, width=3),
-            dot(x(size), y0, radius=7, color=color),
-            label(x(size) + 12, y0 - 12, value, size=17, weight=650),
-            label(x(size) - 12, y0 + 19, "64 calls per forward", anchor="end", size=15, css="v-sub"),
+            label(22, y0 - 4, title, size=20, weight=650),
+            label(22, y0 + 18, f"{rows:,} token rows", size=16, css="v-sub"),
+            dot(x(size), y0, radius=6.5, color=color),
+            label(x(size) - 15 if size == prefill else x(size) + 15, y0 + 6, value,
+                  anchor="end" if size == prefill else "start", size=18, weight=600),
         ))
     body.extend((
+        line(x(decode), 203, x(decode), 166, stroke=TEAL, dash="4 4"),
+        line(x(prefill), 128, x(prefill), 166, stroke=BLUE, dash="4 4"),
+        line(x(decode), 166, x(prefill), 166, stroke="var(--muted)", width=1.4),
+        label((x(decode) + x(prefill)) / 2, 155, f"{prefill // decode}×",
+              anchor="middle", size=20, weight=650),
         line(x_left, y_bottom, x_right, y_bottom, stroke="var(--muted)"),
-        label((x_left+x_right) / 2, 309, "One AllReduce input per rank (log scale)",
-              anchor="middle", size=16, css="v-sub"),
+        label((x_left+x_right) / 2, 307, "One AllReduce input per rank (log₂ scale)",
+              anchor="middle", size=17, css="v-sub"),
     ))
     return svg(
         792, 331, "Tensor-parallel AllReduce sizes in prefill and decode",

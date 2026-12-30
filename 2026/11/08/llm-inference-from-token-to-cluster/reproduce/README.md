@@ -2,7 +2,17 @@
 
 这里的曲线全部来自公式；没有将厂商峰值规格转换成设备跑分，也没有硬件实测数据。
 
-## 生成图表
+## 只更新博客主题图
+
+在满足下方依赖版本的 Python 环境中，从博客源码根目录运行。这个选项只覆盖 `source/_visuals/inference/` 中的 11 幅图，保留 `images/` 的原图、`data/` 的 CSV 和清单。
+
+```bash
+python3 source/_posts/llm-inference-from-token-to-cluster/reproduce/make_figures.py --theme-only
+```
+
+## 完整复算
+
+下面的命令会另写两套静态图、CSV 和清单。需要比较数据时建议在独立副本中运行。不同平台上的浮点运算可能产生末位差异。
 
 从素材包根目录执行：
 

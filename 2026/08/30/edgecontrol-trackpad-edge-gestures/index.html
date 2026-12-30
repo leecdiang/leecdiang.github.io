@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f06ea49329a7.css">
   
   
   
@@ -86,8 +86,8 @@
 
   
   
-  <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
+  <script defer="" src="/js/visual-diagrams.js?v=20261229-figures"></script>
+  <script defer="" src="/assets/studio/core.ab099b5ff648.js"></script>
   
   
   
@@ -175,19 +175,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><style>
-.v-arch{--a-front:var(--paper);--a-border:var(--line);--a-title:var(--ink);--a-sub:var(--muted);--a-accent:var(--chart-blue);--a-chip:var(--surface)}
-.v-arch .a-front{fill:var(--a-front);stroke:var(--a-border);stroke-width:1}
-.v-arch .a-title{fill:var(--a-title)}
-.v-arch .a-sub{fill:var(--a-sub)}
-.v-arch .a-chip{fill:var(--a-chip)}
-.v-arch .a-chip-text{fill:var(--a-title)}
-.v-arch .a-accent{fill:var(--a-accent)}
-.v-arch .a-spine{stroke:var(--a-border);stroke-width:1;stroke-dasharray:4 5}
-.v-arch .a-dot{fill:var(--a-accent)}
-.v-figure{padding:.6rem .7rem .45rem}
-</style>
-<div class="note primary"><p>从第一版原型到 v1.7.3，一共两周。最费事的是弄清楚手指从哪儿进来，什么时候该把滑动当成调音量，什么时候该让人好好移光标。<br>
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>从第一版原型到 v1.7.3，一共两周。最费事的是弄清楚手指从哪儿进来，什么时候该把滑动当成调音量，什么时候该让人好好移光标。<br>
 <a href="https://github.com/leecdiang/EdgeControl" target="_blank" rel="noopener" class="glass-pill"><i class="fab fa-github" aria-hidden="true"></i> leecdiang/EdgeControl</a></p>
 </div>
 <span id="more"></span>
@@ -367,6 +355,7 @@
 </table></div>
 <h2 id="模块职责、验证与分发">模块职责、验证与分发</h2>
 <div class="v-figure v-chart-scroll">
+<p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p>
 <div class="v-chart-viewport" tabindex="0" role="region" aria-label="EdgeControl 模块分工">
 <svg class="v-arch" viewBox="0 0 880 500" role="img" aria-label="EdgeControl 的界面、手势、控制、反馈和分发模块"><text x="40" y="34" font-size="10.5" font-weight="600" fill="var(--a-sub)" letter-spacing="1.6" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">EDGECONTROL · LAYERED ARCHITECTURE</text><text x="40" y="56" font-size="11" fill="var(--a-sub)" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">MultitouchSupport 读取触点，DisplayServices 调节内置屏亮度</text><line class="a-spine" x1="48" y1="84" x2="48" y2="466"></line><rect class="a-front" x="80" y="84" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="98" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="115" r="4"></circle><circle class="a-chip" cx="110" cy="115" r="14"></circle><text class="a-title" x="110" y="119" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">01</text><text class="a-title" x="136" y="110" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">UI 层</text><text class="a-sub" x="136" y="129" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">菜单栏 · 设置窗口 · HUD</text><rect class="a-chip" x="670" y="102" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="119" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">SwiftUI + AppKit</text><rect class="a-front" x="80" y="164" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="178" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="195" r="4"></circle><circle class="a-chip" cx="110" cy="195" r="14"></circle><text class="a-title" x="110" y="199" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">02</text><text class="a-title" x="136" y="190" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">手势层</text><text class="a-sub" x="136" y="209" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">MultitouchSupport · 状态机</text><rect class="a-chip" x="670" y="182" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="199" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">触点识别</text><rect class="a-front" x="80" y="244" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="258" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="275" r="4"></circle><circle class="a-chip" cx="110" cy="275" r="14"></circle><text class="a-title" x="110" y="279" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">03</text><text class="a-title" x="136" y="270" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">控制层</text><text class="a-sub" x="136" y="289" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">CoreAudio · DisplayServices · DDC</text><rect class="a-chip" x="670" y="262" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="279" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">音量 / 亮度</text><rect class="a-front" x="80" y="324" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="338" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="355" r="4"></circle><circle class="a-chip" cx="110" cy="355" r="14"></circle><text class="a-title" x="110" y="359" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">04</text><text class="a-title" x="136" y="350" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">反馈层</text><text class="a-sub" x="136" y="369" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">AppKit 触觉 · OSLog</text><rect class="a-chip" x="670" y="342" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="359" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">触觉与日志</text><rect class="a-front" x="80" y="404" width="770" height="62" rx="14"></rect><rect class="a-accent" x="80" y="418" width="3" height="34" rx="1.5"></rect><circle class="a-dot" cx="48" cy="435" r="4"></circle><circle class="a-chip" cx="110" cy="435" r="14"></circle><text class="a-title" x="110" y="439" text-anchor="middle" font-size="9.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">05</text><text class="a-title" x="136" y="430" font-size="14.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">基础设施</text><text class="a-sub" x="136" y="449" font-size="10.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">flock · Sparkle · Homebrew</text><rect class="a-chip" x="670" y="422" width="160" height="26" rx="13"></rect><text class="a-chip-text" x="750" y="439" text-anchor="middle" font-size="9.5" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Segoe UI,sans-serif">单实例与更新</text></svg>
 </div>

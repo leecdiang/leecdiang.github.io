@@ -14,7 +14,7 @@ function renderFigure(data) {
   const unit = 30; // viewBox units per percentage point
   const zero = 139;
   const elements = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 351" role="img" aria-label="Changes at 50 percent code, compared with text only" style="min-width:0;max-width:560px;margin-inline:auto;font-variant-numeric:tabular-nums" font-family="system-ui, sans-serif">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 351" role="img" aria-label="Changes at 50 percent code, compared with text only" style="--v-min:320px;max-width:560px;font-variant-numeric:tabular-nums" font-family="system-ui, sans-serif">',
     '  <title>Changes at 50% code, compared with text only</title>',
     '  <desc>At 470M parameters and 400B total training tokens, replacing half the text with code changed NL reasoning by +2.8 percentage points, world knowledge by −1.4 and code by +8.6.</desc>',
     `  <!-- ${escape(data.location)} Source: ${data.source} -->`,

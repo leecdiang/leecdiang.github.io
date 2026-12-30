@@ -2,7 +2,7 @@
 (() => {
   const selector = 'pre > .mermaid';
   const engineURL = '/js/third-party/mermaid.min.js';
-  const bootstrapURL = '/js/third-party/tags/mermaid.js?v=20261106-performance';
+  const bootstrapURL = '/js/third-party/tags/mermaid.js?v=20261229-figures';
   let pending = null;
   let observer;
   let diagrams = [];

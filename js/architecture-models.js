@@ -11,11 +11,11 @@
     roof.setAttribute('d','M'+x(.25)+' '+y(Math.min(p,.25*b/1000))+' L'+x(knee)+' '+y(Math.min(p,knee*b/1000))+' L'+x(64)+' '+y(Math.min(p,64*b/1000)));
     band.setAttribute('d','M'+x(.25)+' 270 L'+x(.25)+' '+y(Math.min(p,.25*b/1000))+' L'+x(knee)+' '+y(Math.min(p,knee*b/1000))+' L'+x(knee)+' 270 Z');
     $('rf-ridge').style.display=ridge<.25||ridge>64?'none':'';$('rf-ridge').setAttribute('x1',x(knee));$('rf-ridge').setAttribute('x2',x(knee));
-    $('rf-ridge-label').setAttribute('x',Math.min(650,Math.max(110,x(knee))));$('rf-ridge-label').setAttribute('y',52);$('rf-ridge-label').textContent='ridge '+ridge.toFixed(1)+' FLOP/Byte'+(ridge<.25||ridge>64?'（图外）':'');
+    $('rf-ridge-label').setAttribute('x',Math.min(590,Math.max(145,x(knee))));$('rf-ridge-label').setAttribute('y',23);$('rf-ridge-label').textContent='ridge '+ridge.toFixed(1)+' FLOP/Byte'+(ridge<.25||ridge>64?'（图外）':'');
     var perf=Math.min(p,i*b/1000);dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(perf));
-    $('rf-point-label').setAttribute('x',Math.min(600,x(i)+10));$('rf-point-label').setAttribute('y',y(perf)-12);$('rf-point-label').textContent=perf.toPrecision(3)+' TFLOP/s 上界';
+    $('rf-point-label').setAttribute('x',Math.min(517,x(i)+10));$('rf-point-label').setAttribute('y',y(perf)-12);$('rf-point-label').textContent=perf.toPrecision(3)+' TFLOP/s 上界';
     $('rf-peak-out').textContent=p.toFixed(1)+' TFLOP/s';$('rf-bw-out').textContent=b+' GB/s';$('rf-int-out').textContent=i.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+' FLOP/Byte';
-    $('rf-result').textContent='当前工作负载的 Roofline 上界约为 '+perf.toPrecision(3)+' TFLOP/s，受'+(i<ridge?'带宽':'计算')+'屋顶限制。ridge point ≈ '+ridge.toFixed(1)+' FLOP/Byte。';
+    $('rf-result').textContent='当前工作负载的 Roofline 上界约为 '+perf.toPrecision(3)+' TFLOP/s，'+(Math.abs(i-ridge)<1e-10?'两项上界相等':i<ridge?'受带宽限制':'受计算峰值限制')+'。ridge point ≈ '+ridge.toFixed(1)+' FLOP/Byte。';
   }
   [peak,bw,intensity].forEach(function(el){el&&el.addEventListener('input',roof)});
   var ams=$('am-s'), amk=$('am-k');
@@ -68,13 +68,13 @@
       dot.setAttribute('r',k===mlActive?7:4);dot.setAttribute('aria-label',mlNames[k]+': I='+layerI+', 上界 '+perf.toPrecision(3)+' TFLOP/s');
       rows.push('<tr><th scope="row">'+mlNames[k]+'</th><td>'+(1000/layerI).toFixed(3)+'</td><td>'+layerI.toFixed(2)+'</td><td>'+perf.toPrecision(3)+'</td></tr>');
       if(k===mlActive){
-        var label=$('ml-point-label');label.setAttribute('x',Math.min(460,mlX(layerI)+10));label.setAttribute('y',mlY(perf)-12);label.textContent=mlNames[k]+' '+perf.toPrecision(3)+' TFLOP/s';
+        var label=$('ml-point-label');label.setAttribute('x',Math.min(460,mlX(layerI)+10));label.setAttribute('y',mlY(perf)+23);label.textContent=mlNames[k]+' '+perf.toPrecision(3)+' TFLOP/s';
       }
     });
     $('ml-flows').innerHTML=rows.join('');
     $('ml-peak-out').textContent=p.toFixed(1)+' TFLOP/s';$('ml-int-out').textContent=I.toFixed(2)+' FLOP/Byte';
     var bound=best===p?'计算峰值':limits.filter(function(l){return Math.abs(l.perf-best)<1e-10}).map(function(l){return mlNames[l.key]}).join(' / ');
-    $('ml-result').textContent='各层使用 I=W/Q，简化整体上界为 '+best.toPrecision(3)+' TFLOP/s，限制项：'+bound+'。'+(mlPreset.value==='stream'?'当前假设各层流量相同，适合比较带宽上界；不代表所有真实程序。':'缓存复用减少下层流量，因此四层工作点的横坐标不同。');
+    $('ml-result').textContent='各层使用 I=W/Q，简化整体上界为 '+best.toPrecision(3)+' TFLOP/s，由 '+bound+' 限制。'+(mlPreset.value==='stream'?'当前假设各层流量相同，便于比较带宽上界。':'缓存复用减少下层流量，因此四层工作点的横坐标不同。');
   }
   [mlPeak,mlInt,mlPreset].forEach(function(el){el&&el.addEventListener('input',mlRoof)});
   document.querySelectorAll('#multi-roofline-lab [data-level]').forEach(function(btn){btn.addEventListener('click',function(){mlActive=btn.dataset.level;document.querySelectorAll('#multi-roofline-lab [data-level]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn))});mlRoof()})});

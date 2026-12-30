@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f06ea49329a7.css">
   
   
   
@@ -86,8 +86,8 @@
 
   
   
-  <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
+  <script defer="" src="/js/visual-diagrams.js?v=20261229-figures"></script>
+  <script defer="" src="/assets/studio/core.ab099b5ff648.js"></script>
   
   
   
@@ -181,7 +181,7 @@
 <h2 id="一、先找出缓冲区，再看网卡">一、先找出缓冲区，再看网卡</h2>
 <span id="rdma-host-path"></span>
 <p>A、B 各有一张支持远程直接内存访问（RDMA）的网卡，简称 RNIC。两端已建好可靠连接（RC），用 RoCEv2 在以太网上收发数据，RDMA 传输包封装在 UDP/IP 中。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup>　<a href="#rdma-glossary">查缩写</a></p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="Two hosts, two PCIe links, one network connection（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" role="img" aria-label="Two hosts, two PCIe links, one network connection" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="Two hosts, two PCIe links, one network connection"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" role="img" aria-label="Two hosts, two PCIe links, one network connection" font-family="system-ui, sans-serif">
   <title>Two hosts, two PCIe links, one network connection</title>
   <desc>Each machine has a CPU, host DRAM and an RNIC attached to the host over its own PCIe link. Software posts work and polls completions in memory. A dotted arrow to the RNIC represents a doorbell register write. The two-ended solid arrow between the RNIC and DRAM represents device-initiated DMA reads and writes for host-backed queues and registered buffers. The RNICs exchange requests and responses over the network. Both endpoints can submit work.</desc>
   <defs>
@@ -246,13 +246,13 @@
   <polygon points="18.0,402.0 27.57,406.95 27.57,397.05" fill="var(--chart-teal, #226b63)"></polygon>
   <text x="85" y="407" fill="var(--text-primary, #233442)" text-anchor="start" font-size="16" font-weight="650" class="v-ink">DMA</text>
   <text x="168" y="407" fill="var(--text-secondary, #435669)" text-anchor="start" font-size="16" font-weight="450" class="v-sub">RNIC fetches work, moves data and writes completions.</text>
-</svg></div><p class="v-caption">图 1｜两台主机、一条网络和两段 PCIe。发一次普通的 4 KiB 消息，A 的 RNIC 从本地内存读出载荷，B 的 RNIC 把载荷写进自己的主机内存。图中选用主存队列、RNIC 主动取发送 WQE、载荷不内联的路径。</p></div>
+</svg></div><figcaption class="v-caption">图 1｜两台主机、一条网络和两段 PCIe。发一次普通的 4 KiB 消息，A 的 RNIC 从本地内存读出载荷，B 的 RNIC 把载荷写进自己的主机内存。图中选用主存队列、RNIC 主动取发送 WQE、载荷不内联的路径。</figcaption></figure>
 <p>图 1 里，A 的程序提交一条发送请求（SEND WR）。verbs provider 把它编码成工作队列项（WQE），放进发送队列（SQ）。CPU 随后通过 MMIO 写门铃，通知 A 的 RNIC 来取。RNIC 先用 DMA 从主存读出 WQE，再按里面的地址和长度取走要发的数据。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-13">[13]</a></sup></p>
 <p>B 的 RNIC 收到 SEND，先按包里的目的 QPN（队列对编号）找到对应的队列对（QP），再从接收队列（RQ）取出 B 预投的 WQE。接收地址就写在这里。写入完成后，B 的程序轮询完成队列（CQ），就能拿到这次接收的完成记录（WC）。图中的发送 WR 设置了 <code>IBV_SEND_SIGNALED</code>，所以 A 也能从自己的 CQ 得知这次发送是否成功。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-4">[4]</a></sup></p>
 <h3 id="一条-SEND-在主机里占几块内存">一条 SEND 在主机里占几块内存</h3>
 <p>应用先把一块内存注册为 MR，再用散布／聚集项（SGE）标出这次要用的部分。每条 SGE 里有起始地址、长度和本地访问键 <code>lkey</code>。<sup class="cite"><a href="#rd-ref-2">[2]</a></sup></p>
 <p>设 A 注册了 12 KiB，基址为 P。第一段从 P 起取 1024 B，第二段从 P + 8192 起取 3072 B，中间的空隙不用发送。A 用一条 SEND 引用两段内存，先列 1 KiB 的 SGE，再列 3 KiB 的 SGE。B 可以用一个连续的 4096 B 缓冲区接收，接到的字节顺序就是第一段接第二段。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-3">[3]</a></sup></p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="How one 4 KiB SEND uses a host-backed send queue, two local scatter-gather elements, PCIe DMA and a completion queue（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 630" role="img" aria-label="How one 4 KiB SEND uses a host-backed send queue, two local scatter-gather elements, PCIe DMA and a completion queue" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="How one 4 KiB SEND uses a host-backed send queue, two local scatter-gather elements, PCIe DMA and a completion queue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 630" role="img" aria-label="How one 4 KiB SEND uses a host-backed send queue, two local scatter-gather elements, PCIe DMA and a completion queue" font-family="system-ui, sans-serif">
 <title>One SEND, two local buffers, one completion</title>
 <desc>Host A posts one signaled, non-inline RC SEND. SGE zero describes one KiB at P; SGE one describes three KiB at P plus 8192. Both lie inside one registered twelve-KiB range and use local key K. On a host-backed queue fetch path, software publishes the work entry and rings a doorbell. The NIC uses QP state, fetches the WQE, checks the local key and ranges, gathers the two payload slices in order and sends one message to the peer. PCIe read requests point from NIC to host while returned bytes point from host to NIC. After the signaled send completes, the NIC writes a local completion entry. Logical accesses only. Descriptor encodings, caches, batching and physical transactions are implementation specific.</desc>
 <rect x="10" y="10" width="347" height="160" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--figure-line, #aebcc9)" stroke-width="1"></rect>
@@ -337,7 +337,7 @@
 <path d="M243 577 l8 -4.5 v9 z" fill="var(--chart-blue, #3c689a)"></path>
 <text x="506" y="565" font-size="17" font-weight="630" text-anchor="start" class="v-ink" fill="var(--text-primary, #253442)">Complete SEND</text>
 <text x="506" y="589" font-size="15" font-weight="430" text-anchor="start" class="v-sub" fill="var(--text-secondary, #495669)">Report local success</text>
-</svg></div><p class="v-caption">图 2｜A 端的 SQ 和载荷。上图按比例画出了两段源数据，中间空出的 7 KiB 不会上网。下图的读请求向左走，返回的数据向右走。最下面一行对应整条 SEND 的本地完成。</p></div>
+</svg></div><figcaption class="v-caption">图 2｜A 端的 SQ 和载荷。上图按比例画出了两段源数据，中间空出的 7 KiB 不会上网。下图的读请求向左走，返回的数据向右走。最下面一行对应整条 SEND 的本地完成。</figcaption></figure>
 <p>图 2 这条 SEND 没有把数据内联进 WQE。提交函数返回时，A 的 RNIC 可能还没读完第二段。如果程序这时覆写缓冲区，发出去的数据就可能变了。A 提交 WR 时可以给它一个 <code>wr_id</code>，等轮询 CQ 拿到这条 WR 的成功 WC，再复用两段内存。<code>wr_id</code> 留在本端。以 mlx5 为例，provider 会先把它存下来，轮询时再根据硬件返回的信息找回它。<sup class="cite"><a href="#rd-ref-3">[3]</a></sup><sup class="cite"><a href="#rd-ref-4">[4]</a></sup><sup class="cite"><a href="#rd-ref-13">[13]</a></sup></p>
 <h2 id="二、同一对网卡，四种操作">二、同一对网卡，四种操作</h2>
 <p>先播放 SEND，再切到 WRITE，看看 B 端的目的地址是从哪里来的。把「写入方式」改成 <code>WRITE_WITH_IMM</code>，数据仍写到同一个槽，留意 B 的 RQ 和 CQ 各有什么变化。动画把 A 要发的 4 KiB 统称为 TX，图 2 展示了它来自两个地址时的读法。</p>
@@ -505,7 +505,7 @@
 <p>B 先留出一块够大的缓冲区 <code>RX7</code>，调用 <code>ibv_post_recv</code> 向 RQ 提交一条指向它的 WR。比如 B 用一个数组管理接收缓冲区，<code>RX7</code> 是下标为 7 的那一块，就可以把这条 WR 的 <code>wr_id</code> 设为 7。A 在已连接的 QP 上提交 SEND，用本地 SGE 指出从哪儿取数，不必知道 <code>RX7</code> 在哪里。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-3">[3]</a></sup></p>
 <p>A 的 RNIC 从主存读出 4 KiB 发往 B。B 的 RNIC 从 RQ 取下一条 WQE，按里面的地址写入。B 轮询 CQ，看到成功 WC 里的 <code>wr_id = 7</code>，就能找到 <code>RX7</code>，从 <code>byte_len</code> 读出实际收到的长度。即使 A 已经收到 ACK，B 的程序也可能还没来得及轮询 CQ。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-4">[4]</a></sup></p>
 <p>把这条 SEND 的路径 MTU（PMTU）设为 1024 B，RNIC 在网络上依次发 First、Middle、Middle、Last 四个包。</p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="One four-kibibyte SEND with two different path MTUs（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img" aria-label="One four-kibibyte SEND with two different path MTUs" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="One four-kibibyte SEND with two different path MTUs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img" aria-label="One four-kibibyte SEND with two different path MTUs" font-family="system-ui, sans-serif">
   <title>One SEND, two packet layouts</title>
   <desc>A posts one signaled, non-inline 4096-byte SEND. With a path MTU of 4096 bytes, one SEND ONLY packet carries the message. With a path MTU of 1024 bytes, four packets cover four consecutive 1024-byte slices: FIRST, MIDDLE, MIDDLE, LAST. Under both configurations, B consumes one sufficiently large receive WQE. A gets one successful send completion and B gets one successful receive completion.</desc>
   <text x="16" y="29" class="v-ink" fill="var(--text-primary,#18212b)" font-weight="670" font-size="23">One 4 KiB SEND</text>
@@ -540,7 +540,7 @@
     <text x="16" y="302">1 SEND WR · 1 send CQE</text>
     <text x="339" y="302">1 receive WQE · 1 receive CQE</text>
   </g>
-</svg></div><p class="v-caption">图 4｜同一条 SEND 可以装进一个包，也可以拆成四个。横向长度代表应用载荷字节数。两行均假设传输成功、无重传，B 预投了足够大的接收缓冲区。图中不计报头和 ACK。</p></div>
+</svg></div><figcaption class="v-caption">图 4｜同一条 SEND 可以装进一个包，也可以拆成四个。横向长度代表应用载荷字节数。两行均假设传输成功、无重传，B 预投了足够大的接收缓冲区。图中不计报头和 ACK。</figcaption></figure>
 <p>四个包合起来才是一条消息，B 只消耗一条接收 WQE，轮询 CQ 也只拿到一条 WC。把 PMTU 改回 4096 B，网络上一个 Only 包就能发完，应用看到的完成数相同。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-9">[9]</a></sup></p>
 <details><summary>同一笔 4 KiB，换到 PCIe 上会看到多少个事务？</summary>
 <p>只数载荷的搬运。假设两段源缓冲区和连续的目的缓冲区都从 4 KiB 页边界开始，PCIe 最大读请求大小（MRRS）为 512 B，两端相关路径的最大载荷大小（MPS）都为 256 B。下表按每次都取到上限计算。<sup class="cite"><a href="#rd-ref-15">[15]</a></sup></p>
@@ -585,7 +585,7 @@
 <h3 id="WRITE-把数据放进约好的位置">WRITE 把数据放进约好的位置</h3>
 <p>这次 B 在 MR 里留出 <code>slot3</code>，开好远程写权限，把槽的地址和远程访问键 <code>rkey</code> 告诉 A。A 提交 RDMA WRITE 时，同时填写本地 4 KiB 的来源和 B 的目的地址。A 的 RNIC 照旧读本地内存，B 的 RNIC 检查权限和地址范围后，直接把数据写进 <code>slot3</code>。和刚才的 SEND 相比，两端 PCIe 上大块数据的方向完全一样，换掉的是 B 查找写入位置的方法。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-2">[2]</a></sup><sup class="cite"><a href="#rd-ref-3">[3]</a></sup></p>
 <p>普通 WRITE 不消耗 B 的接收 WQE，B 轮询 CQ 也收不到这笔写入的 WC。如果 B 还想知道哪一个槽可以读，可以约定用 <strong>WRITE_WITH_IMM</strong>。A 写入的目的地址仍是 <code>slot3</code>，同时附上一个 32 位立即数，比如槽号 3。B 为通知预投一条接收 WR，把它的 <code>wr_id</code> 设为 7。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup><sup class="cite"><a href="#rd-ref-3">[3]</a></sup><sup class="cite"><a href="#rd-ref-4">[4]</a></sup></p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="How SEND, WRITE and WRITE WITH IMMEDIATE place four kibibytes at receiver B（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 548" role="img" aria-label="How SEND, WRITE and WRITE WITH IMMEDIATE place four kibibytes at receiver B" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="How SEND, WRITE and WRITE WITH IMMEDIATE place four kibibytes at receiver B"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 548" role="img" aria-label="How SEND, WRITE and WRITE WITH IMMEDIATE place four kibibytes at receiver B" font-family="system-ui, sans-serif">
 <title>Payload placement and receive completion on B</title>
 <desc>Each case is a fresh successful RC transfer into host memory. Read across each panel. For SEND a receive WQE on the destination QP supplies an SGE into RX7 and B’s completion reports its locally assigned wr_id of 7. For ordinary WRITE, the address from A and its remote write key select slot3, no receive WQE is consumed and no receive completion is generated. For WRITE WITH IMMEDIATE the same address selects slot3. One locally posted receive is consumed for the notification. A receive completion returns B’s local wr_id of 7 and A’s 32-bit immediate value of 3. Solid arrows show the payload path into memory and dashed arrows denote the completion visible to software. The diagram does not specify how the provider recovers the local wr_id.</desc>
 <text x="26" y="28" fill="var(--text-primary,#233342)" font-size="20" font-weight="680" text-anchor="start">B RNIC</text>
@@ -648,7 +648,7 @@
 <text x="433" y="508" fill="var(--text-secondary,#495968)" font-size="15.3" font-weight="450" text-anchor="start">Poll: wr_id = 7 · imm = 3</text>
 <text x="11" y="540" fill="var(--text-secondary,#495968)" font-size="14.8" font-weight="500" text-anchor="start">Solid: payload to memory</text>
 <text x="322" y="540" fill="var(--text-secondary,#495968)" font-size="14.8" font-weight="500" text-anchor="start">Dashed: notification visible to B</text>
-</svg></div><p class="v-caption">图 5｜B 端的三种接收情况。实线是 4 KiB 载荷，虚线是接收通知。下面两行的数据都进了 slot3，普通 WRITE 没有接收通知，WRITE_WITH_IMM 有。</p></div>
+</svg></div><figcaption class="v-caption">图 5｜B 端的三种接收情况。实线是 4 KiB 载荷，虚线是接收通知。下面两行的数据都进了 slot3，普通 WRITE 没有接收通知，WRITE_WITH_IMM 有。</figcaption></figure>
 <p>看 B 轮询出来的这条 WC。<strong>7 是 B 自己填的，3 是 A 发过来的。</strong> B 用 <code>wr_id = 7</code> 认出刚才消耗了哪条接收 WR。至于去哪个槽取数据，得看 <code>imm_data</code>。假设双方约定按网络字节序传槽号，A 填 <code>htonl(3)</code>，B 确认 WC 成功且带有 <code>IBV_WC_WITH_IMM</code>，再用 <code>ntohl</code> 取回 3。<sup class="cite"><a href="#rd-ref-4">[4]</a></sup></p>
 <p>SEND 和 WRITE_WITH_IMM 都需要 RQ 里有可用的 WQE。缺了它，B 的 RNIC 可以回复 RNR，A 的 RNIC 按配置重试。普通 WRITE 不用等接收 WQE，但 A 拿到自己的写完成记录时，B 可能还没用完这个槽里的数据。什么时候可以复用 <code>slot3</code>，得由上层协议另行约定。<sup class="cite"><a href="#rd-ref-1">[1]</a></sup></p>
 <p>还有一个细节在抓包时能看见。如果 WRITE 跨越多个传输包，远端起始地址、rkey 和总长度在 First 包的 RETH 里。Middle 和普通 Last 不再重发这三个字段。若是带立即数的多包 WRITE，立即数跟在 Last 包里。单包操作则在 Only 包里一次给齐所需字段。<sup class="cite"><a href="#rd-ref-16">[16]</a></sup></p>
@@ -658,7 +658,7 @@
 <h3 id="Atomic-拿回计数器修改前的值">Atomic 拿回计数器修改前的值</h3>
 <p>把 4 KiB 的槽换成一个 8 字节对齐的 64 位计数器，初值为 41。B 为它所在的 MR 开启远程原子权限，并把地址和 rkey 交给请求方。两台请求方都想领一个编号。如果各自先 READ，再把旧值加一 WRITE 回去，它们可能同时读到 41，最后都写回 42。明明领了两次号，计数器只走了一步。</p>
 <p>支持远端原子的 RNIC 可以执行 <strong>FAA</strong>。A 给出远端地址、<code>rkey</code> 和加数 1，并留出本地的 8 字节结果缓冲区。B 对这个字做一次不可分割的读改写，计数器变为 42，返回 A 的是<strong>旧值 41</strong>。若两个请求都通过同一响应 RNIC 对这个字做 FAA，并且中间没有其他写入，它们会分别领到 41 和 42，最终计数为 43。谁先领到哪个号取决于操作的执行顺序。<sup class="cite"><a href="#rd-ref-3">[3]</a></sup><sup class="cite"><a href="#rd-ref-10">[10]</a></sup></p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="A lost increment versus two atomic fetch-and-add operations（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 377" role="img" aria-label="A lost increment versus two atomic fetch-and-add operations" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="A lost increment versus two atomic fetch-and-add operations"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 377" role="img" aria-label="A lost increment versus two atomic fetch-and-add operations" font-family="system-ui, sans-serif">
   <title>A lost increment versus two atomic fetch-and-add operations</title>
   <desc>Both clients update the same aligned 64-bit counter initialized to 41 through a single responding RNIC. On the left an admissible interleaving has A and C read 41, then both write 42, losing one increment. On the right the responder executes A and then C as indivisible fetch-and-add operations. Their returned old values are 41 and 42, and the final counter value is 43. The reverse serialization order exchanges the two return values.</desc>
   <defs>
@@ -712,7 +712,7 @@
   <text x="710" y="211" fill="var(--text-primary, #233442)" text-anchor="middle" font-size="17" font-weight="620" class="v-ink">43</text>
   <rect x="401" y="299" width="336" height="44" rx="7" fill="var(--surface-card, #ffffff)" stroke="var(--chart-teal, #226b63)" stroke-width="1.6"></rect>
   <text x="569" y="327" fill="var(--chart-teal, #226b63)" text-anchor="middle" font-size="18" font-weight="650">Final value  43</text>
-</svg></div><p class="v-caption">图 6｜A 和 C 通过 B 的同一张 RNIC 更新一个计数器。左边是先 READ 再 WRITE 的一种交错次序，右边让两个请求都执行 FAA。两次返回的旧值可以直接用作不同的编号。</p></div>
+</svg></div><figcaption class="v-caption">图 6｜A 和 C 通过 B 的同一张 RNIC 更新一个计数器。左边是先 READ 再 WRITE 的一种交错次序，右边让两个请求都执行 FAA。两次返回的旧值可以直接用作不同的编号。</figcaption></figure>
 <p>另一种经典操作是 <strong>CAS</strong>。演示里两次都从 41 开始。A 要求“若还是 41，就改成 99”，B 的计数器变为 99。换成“若为 40，就改成 99”，B 的值就保持在 41。</p>
 <p>两次 A 都能拿到成功的 WC，收到的 Atomic ACK 也都带着旧值 41。A 的 RNIC 把旧值写进结果缓冲区。程序先看 WC 确认操作正常完成，再把缓冲区里的旧值和自己提交的期望值比较，才知道这次有没有换成 99。<sup class="cite"><a href="#rd-ref-16">[16]</a></sup></p>
 <p>经典 RC 原子操作针对一个 64 位字。能否与 B 的 CPU 或另一张网卡并发地对同一字做原子访问，取决于设备报告的原子能力范围。远端 RNIC 怎样实现这次读改写，verbs 也没有规定必须用某一种 PCIe 事务。<sup class="cite"><a href="#rd-ref-3">[3]</a></sup><sup class="cite"><a href="#rd-ref-10">[10]</a></sup></p>
@@ -766,7 +766,7 @@
 </table></div>
 <h2 id="三、一条-WRITE-在-RecoNIC-里怎么走">三、一条 WRITE 在 RecoNIC 里怎么走</h2>
 <p>回到 WRITE 的例子。B 的 RNIC 收到了包，准备往主机内存里的 <code>slot3</code> 写 4 KiB。这次把图 1 中 B 的方框展开，换成 Alveo U250 上的 <strong>RecoNIC</strong>。它的板级设计和软件都可以查源码，负责处理 RoCEv2 的是 AMD 的许可 IP 核 ERNIC v3.1。<sup class="cite"><a href="#rd-ref-5">[5]</a></sup><sup class="cite"><a href="#rd-ref-6">[6]</a></sup></p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="RecoNIC on an Alveo U250: packet classification and the RDMA memory paths（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="RecoNIC on an Alveo U250: packet classification and the RDMA memory paths" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="RecoNIC on an Alveo U250: packet classification and the RDMA memory paths"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="RecoNIC on an Alveo U250: packet classification and the RDMA memory paths" font-family="system-ui, sans-serif">
   <title>RecoNIC on an Alveo U250: packet classification and the RDMA memory paths</title>
   <desc>The left panel follows incoming Ethernet frames through CMAC RX and the packet classifier. RoCEv2 packets go to the licensed ERNIC v3.1 engine. Ordinary frames take the QDMA receive stream. The right panel expands the memory interfaces of that same ERNIC. Its AXI memory-mapped ports connect to a system crossbar. The host path uses the QDMA AXI bridge and PCIe to host DRAM. The device path uses the device crossbar and DDR controller to on-card DDR; it does not need the host PCIe link for payload placement.</desc>
   <defs>
@@ -840,7 +840,7 @@
   <text x="449.0" y="451.5" fill="var(--text-primary, #233442)" text-anchor="middle" font-size="18" font-weight="620" class="v-ink">Host DRAM</text>
   <rect x="562" y="417" width="176" height="57" rx="7" fill="var(--surface-card, #ffffff)" stroke="var(--figure-line, #abb8c4)" stroke-width="1.6"></rect>
   <text x="650.0" y="451.5" fill="var(--text-primary, #233442)" text-anchor="middle" font-size="18" font-weight="620" class="v-ink">On-card DDR</text>
-</svg></div><p class="v-caption">图 7｜RecoNIC 的收包分流和内存访问。沿以太网入口看，普通包与 RoCEv2 包进不同模块。沿 ERNIC 的内存接口看，目标可以是主机内存，也可以是板载 DDR。两边的 ERNIC 是同一个硬件模块。<sup class="cite"><a href="#rd-ref-5">[5]</a></sup><sup class="cite"><a href="#rd-ref-6">[6]</a></sup></p></div>
+</svg></div><figcaption class="v-caption">图 7｜RecoNIC 的收包分流和内存访问。沿以太网入口看，普通包与 RoCEv2 包进不同模块。沿 ERNIC 的内存接口看，目标可以是主机内存，也可以是板载 DDR。两边的 ERNIC 是同一个硬件模块。<sup class="cite"><a href="#rd-ref-5">[5]</a></sup><sup class="cite"><a href="#rd-ref-6">[6]</a></sup></figcaption></figure>
 <p>从网线进来，帧先到 CMAC。分类器把 RoCEv2 流量送给 ERNIC，普通网络流量另走常规收包路径。这个 WRITE 会进 ERNIC。找到目标缓冲区后，引擎从片上的 AXI 内存接口发出写入，经交叉开关和 QDMA 的 PCIe 桥到达主机内存。如果目的缓冲区在板载 DDR，写入就在板上结束。图里 QDMA 出现了两次。左边处理普通包的接收，右边给 ERNIC 提供通往主机内存的桥。<sup class="cite"><a href="#rd-ref-5">[5]</a></sup><sup class="cite"><a href="#rd-ref-7">[7]</a></sup></p>
 <h3 id="网卡保存了什么，队列又放在哪里">网卡保存了什么，队列又放在哪里</h3>
 <p>选 RecoNIC 示例的 <code>host_mem</code> 配置，SQ、RQ 和 CQ 都放在主机内存里。建立 RC QP 时，软件把队列基地址和深度等参数交给硬件，同时配置远端 QPN、PSN、PMTU、重试参数及保护域（PD）。它们属于每条连接自己的状态。</p>
@@ -852,7 +852,7 @@
 <h2 id="四、NCCL-的一次发送为什么会用-WRITE">四、NCCL 的一次发送为什么会用 WRITE</h2>
 <p>跨机 AllGather 完成后，B 的结果缓冲区里应当有一段来自 A 的张量。假设其中一块由 A 直接发给 B。即使上层用的是成对的 <code>ncclSend</code> 和 <code>ncclRecv</code>，NCCL 的网络后端也可以让 RNIC 用 RDMA WRITE 搬这块数据。以 NCCL v2.26.5-1 内置的 IB 后端为例，先看接收端。<sup class="cite"><a href="#rd-ref-11">[11]</a></sup><sup class="cite"><a href="#rd-ref-12">[12]</a></sup></p>
 <p>B 先调用 <code>ncclIbIrecv()</code>，向 RQ 提交一条接收 WR。它有 <code>wr_id</code>，但 <code>sg_list = NULL</code>、<code>num_sge = 0</code>。这条 WR 留给写入通知使用，因此没有指定用来放张量的缓冲区。接下来，<code>ncclIbPostFifo()</code> 用一条控制 WRITE，把 B 端缓冲区的地址、容量和 <code>rkey</code> 写进 A 那边的 FIFO 槽。A 读到它们以后，才知道往哪里写。<sup class="cite"><a href="#rd-ref-12">[12]</a></sup><sup class="cite"><a href="#rd-ref-17">[17]</a></sup></p>
-<div class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表；键盘聚焦后可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="NCCL v2.26.5-1 sends 4 KiB as the payload of the write carrying immediate data, versus 16 KiB in a separate RDMA write（可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" role="img" aria-label="NCCL v2.26.5-1 sends 4 KiB as the payload of the write carrying immediate data, versus 16 KiB in a separate RDMA write" font-family="system-ui, sans-serif">
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="NCCL v2.26.5-1 sends 4 KiB as the payload of the write carrying immediate data, versus 16 KiB in a separate RDMA write"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" role="img" aria-label="NCCL v2.26.5-1 sends 4 KiB as the payload of the write carrying immediate data, versus 16 KiB in a separate RDMA write" font-family="system-ui, sans-serif">
 <title>One receive setup, two send paths in the NCCL IB backend</title>
 <desc>Single message, one data QP, adaptive routing enabled, default threshold 8192 bytes. At B, a receive request with zero scatter/gather entries and a local work request identifier is posted first. B then writes its advertised address, rkey and capacity into a FIFO at A. For a 4096-byte message, A posts a write with immediate that carries all 4096 payload bytes. For a 16384-byte message, A chains a normal payload write and a zero-payload write with immediate, submitting the chain once. In either case, B receives one receive completion and the immediate value is the message size in bytes. Arrows show work request direction, not individual transport packets.</desc>
 <text x="20" y="28" text-anchor="start" font-size="22" font-weight="670" class="v-ink" fill="var(--text-primary, #1d2b39)">NCCL IB transport</text>
@@ -896,7 +896,7 @@
 <path d="M406 450H730" fill="none" stroke="var(--figure-line, #a6b4c1)" stroke-width="1"></path>
 <text x="408" y="474" text-anchor="start" font-size="16" font-weight="600" class="v-ink" fill="var(--text-primary, #1d2b39)">B · 1 receive CQE</text>
 <text x="408" y="498" text-anchor="start" font-size="16" font-weight="450" class="v-sub" fill="var(--text-secondary, #49596a)">imm_data = 16384 B</text>
-</svg></div><p class="v-caption">图 8｜NCCL v2.26.5-1 内置 IB 后端。固定一条消息、一个 QP，开启自适应路由并保留默认阈值 8192 B。两种大小共用 B 发布缓冲区的步骤，区别从 A 提交数据 WR 时开始。图中省略传输层 ACK。<sup class="cite"><a href="#rd-ref-12">[12]</a></sup><sup class="cite"><a href="#rd-ref-17">[17]</a></sup></p></div>
+</svg></div><figcaption class="v-caption">图 8｜NCCL v2.26.5-1 内置 IB 后端。固定一条消息、一个 QP，开启自适应路由并保留默认阈值 8192 B。两种大小共用 B 发布缓冲区的步骤，区别从 A 提交数据 WR 时开始。图中省略传输层 ACK。<sup class="cite"><a href="#rd-ref-12">[12]</a></sup><sup class="cite"><a href="#rd-ref-17">[17]</a></sup></figcaption></figure>
 <p>图 5 里 A 传的立即数是槽号 3。图 8 里 A 用它传消息的字节数。要不要多接一条 WR，<code>ncclIbMultiSend()</code> 在 <a target="_blank" rel="noopener" href="https://github.com/NVIDIA/nccl/blob/3000e3c797b4b236221188c07aa09c1f3a0170d4/src/transport/net_ib.cc#L1936">net_ib.cc 第 1936 行</a>用了这个条件。</p>
 <figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nreqs &gt; <span class="number">1</span> || (comm-&gt;ar &amp;&amp; reqs[<span class="number">0</span>]-&gt;send.size &gt; <span class="built_in">ncclParamIbArThreshold</span>())</span><br></pre></td></tr></tbody></table></figure>
 <p>只发一条消息，左边不成立。打开自适应路由，右边就看消息大小是否<strong>严格大于</strong> <code>NCCL_IB_AR_THRESHOLD</code>，默认值是 8192 B。仍按一个数据 QP 来数。</p>

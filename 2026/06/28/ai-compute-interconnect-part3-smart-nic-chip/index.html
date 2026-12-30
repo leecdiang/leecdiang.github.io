@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css"><link rel="stylesheet" data-static-math-style="" href="/assets/studio/math.f7f25ce000d2.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f06ea49329a7.css"><link rel="stylesheet" data-static-math-style="" href="/assets/studio/math.f7f25ce000d2.css">
   
   
   
@@ -95,10 +95,10 @@
 
   
   <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":"/js/third-party/mermaid.min.js"}</script>
-  <script src="/js/studio-mermaid-loader.js?v=20261106-performance" defer=""></script>
+  <script src="/js/studio-mermaid-loader.js?v=20261229-figures" defer=""></script>
 
-  <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
+  <script defer="" src="/js/visual-diagrams.js?v=20261229-figures"></script>
+  <script defer="" src="/assets/studio/core.ab099b5ff648.js"></script>
   
   
   
@@ -235,15 +235,51 @@
 </table></div>
 <p>通常，频繁执行且时延敏感的热路径尽量由固定逻辑承担，复杂而低频的控制由嵌入式核处理，需要随协议演进调整的部分则交给微引擎或受限指令集。</p>
 <h3 id="3-典型数据路径">3. 典型数据路径</h3>
-
-<div class="v-figure v-chart-scroll">
-<p class="v-scroll-hint">可左右滑动看完整路径，聚焦后可用方向键。</p>
-<div class="v-chart-viewport" tabindex="0" role="region" aria-label="网卡发送路径（可横向滚动）">
-<svg style="min-width: 900px" viewBox="0 0 1000 480" role="img" aria-label="从主机或 GPU 内存发出一条 RDMA 消息的典型数据路径"><defs><marker id="pA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker></defs><text x="30" y="40" font-size="14" fill="var(--text-secondary)" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">SMARTNIC · DATA PATH</text><text x="30" y="64" font-size="14" fill="var(--text-secondary)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">发送方向示意 · 数据与描述符从主机侧进入网卡</text><ellipse cx="144" cy="230" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="40,128 240,128 222,110 22,110" fill="#8fa7b6"></polygon><polygon points="40,128 240,128 240,220 40,220" fill="#5c7383"></polygon><polygon points="240,128 222,110 222,202 240,220" fill="#455c6c"></polygon><line x1="40" y1="128" x2="240" y2="128" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="60" cy="148" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="60" y="152" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">01</text><text x="140" y="172" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Host / GPU 内存</text><text x="140" y="191" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">载荷缓冲区</text><ellipse cx="384" cy="230" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="280,128 480,128 462,110 262,110" fill="#7aa6c6"></polygon><polygon points="280,128 480,128 480,220 280,220" fill="#3f6f96"></polygon><polygon points="480,128 462,110 462,202 480,220" fill="#2b5578"></polygon><line x1="280" y1="128" x2="480" y2="128" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="300" cy="148" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="300" y="152" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">02</text><text x="380" y="172" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PCIe Controller</text><text x="380" y="191" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">ATS · PASID · SR-IOV</text><ellipse cx="624" cy="230" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="520,128 720,128 702,110 502,110" fill="#7aa6c6"></polygon><polygon points="520,128 720,128 720,220 520,220" fill="#3f6f96"></polygon><polygon points="720,128 702,110 702,202 720,220" fill="#2b5578"></polygon><line x1="520" y1="128" x2="720" y2="128" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="540" cy="148" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="540" y="152" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">03</text><text x="620" y="172" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">DMA + 地址转换</text><text x="620" y="191" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">取描述符与载荷</text><ellipse cx="864" cy="230" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="760,128 960,128 942,110 742,110" fill="#78b7ae"></polygon><polygon points="760,128 960,128 960,220 760,220" fill="#2f7f7a"></polygon><polygon points="960,128 942,110 942,202 960,220" fill="#1f5f5b"></polygon><line x1="760" y1="128" x2="960" y2="128" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="780" cy="148" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="780" y="152" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">04</text><text x="860" y="172" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">RDMA Transport</text><text x="860" y="191" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">QP · 重传 · 完成事件</text><ellipse cx="144" cy="450" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="40,348 240,348 222,330 22,330" fill="#78b7ae"></polygon><polygon points="40,348 240,348 240,440 40,440" fill="#2f7f7a"></polygon><polygon points="240,348 222,330 222,422 240,440" fill="#1f5f5b"></polygon><line x1="40" y1="348" x2="240" y2="348" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="60" cy="368" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="60" y="372" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">05</text><text x="140" y="392" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Packet Processing</text><text x="140" y="411" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Parser · Scheduler</text><ellipse cx="384" cy="450" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="280,348 480,348 462,330 262,330" fill="#d2ad72"></polygon><polygon points="280,348 480,348 480,440 280,440" fill="#9a7434"></polygon><polygon points="480,348 462,330 462,422 480,440" fill="#77551f"></polygon><line x1="280" y1="348" x2="480" y2="348" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="300" cy="368" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="300" y="372" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">06</text><text x="380" y="392" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">MAC / PCS / FEC</text><text x="380" y="411" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">线速与纠错</text><ellipse cx="624" cy="450" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="520,348 720,348 702,330 502,330" fill="#d2ad72"></polygon><polygon points="520,348 720,348 720,440 520,440" fill="#9a7434"></polygon><polygon points="720,348 702,330 702,422 720,440" fill="#77551f"></polygon><line x1="520" y1="348" x2="720" y2="348" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="540" cy="368" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="540" y="372" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">07</text><text x="620" y="392" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">SerDes / PMA</text><text x="620" y="411" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">112G / 224G</text><ellipse cx="864" cy="450" rx="106" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="760,348 960,348 942,330 742,330" fill="#c59a9a"></polygon><polygon points="760,348 960,348 960,440 760,440" fill="#8a4a4a"></polygon><polygon points="960,348 942,330 942,422 960,440" fill="#6a3434"></polygon><line x1="760" y1="348" x2="960" y2="348" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="780" cy="368" r="10" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="780" y="372" text-anchor="middle" font-size="9" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">08</text><text x="860" y="392" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">DAC / 光模块</text><text x="860" y="411" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">铜缆或光互连</text><path d="M244,194 Q260,184 276,194" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path><path d="M484,194 Q500,184 516,194" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path><path d="M724,194 Q740,184 756,194" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path><path d="M860,224V280H140V325" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path><path d="M244,414 Q260,404 276,414" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path><path d="M484,414 Q500,404 516,414" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path><path d="M724,414 Q740,404 756,414" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#pA)"></path></svg>
-</div>
-<p class="v-caption">图 1｜RDMA 网卡（RNIC）发送方向的典型数据路径。箭头跟着数据走。图中没有画出描述符、地址映射、队列上下文、重传状态和完成事件的多次访问，模块划分也不对应某一款芯片。</p>
-</div>
-
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="RDMA 发送路径。DMA 发起读取，载荷从主机经 PCIe 回到网卡，再由网卡发往链路。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 384" role="img" aria-label="RDMA 发送路径。DMA 发起读取，载荷从主机经 PCIe 回到网卡，再由网卡发往链路。" font-size="16" fill="var(--text-primary)">
+  <desc>虚线是方向相反的读请求。实线跟踪同一份载荷，先从左至右读上排，再沿下排读到物理链路。模块是职责示意，省略描述符和队列状态的额外读写。</desc>
+  <defs>
+    <marker id="nic-payload" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="var(--chart-blue)"></path></marker>
+    <marker id="nic-request" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="var(--chart-amber)"></path></marker>
+  </defs>
+  <text x="12" y="28" font-size="21" font-weight="650">一次 RDMA 发送，谁先发出请求？</text>
+  <path d="M229 51V219M12 235H728" fill="none" stroke="var(--divider)"></path>
+  <g font-weight="600" fill="var(--text-secondary)">
+    <text x="12" y="70">主机侧</text><text x="250" y="70">网卡侧</text>
+  </g>
+  <path d="M626 110H104" stroke="var(--chart-amber)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#nic-request)"></path>
+  <text x="390" y="96" fill="var(--chart-amber)" text-anchor="middle">① DMA 发起读请求</text>
+  <g text-anchor="middle">
+    <g font-size="18" font-weight="600">
+      <text x="104" y="152">Host / GPU 内存</text>
+      <text x="365" y="152">PCIe 控制器</text>
+      <text x="626" y="152">DMA 与地址转换</text>
+    </g>
+    <g fill="var(--text-secondary)">
+      <text x="104" y="178">载荷缓冲区</text>
+      <text x="365" y="178">ATS · PASID · SR-IOV</text>
+      <text x="626" y="178">取描述符与载荷</text>
+    </g>
+    <text x="365" y="219" fill="var(--chart-blue)" font-weight="600">② 载荷经 PCIe 返回网卡</text>
+  </g>
+  <g stroke="var(--chart-blue)" stroke-width="2.4" fill="none" marker-end="url(#nic-payload)">
+    <path d="M182 146H292"></path><path d="M436 146H541"></path>
+  </g>
+  <text x="12" y="267" fill="var(--chart-blue)" font-weight="600">③ 同一份载荷进入发送通路</text>
+  <g text-anchor="middle">
+    <g font-size="17" font-weight="600">
+      <text x="85" y="311">RDMA 传输层</text><text x="274" y="311">报文处理</text>
+      <text x="465" y="311">MAC / PCS / FEC</text><text x="653" y="311">SerDes / PMA</text>
+    </g>
+    <g font-size="15" fill="var(--text-secondary)">
+      <text x="85" y="340">QP · 重传 · 完成事件</text><text x="274" y="340">解析与调度</text>
+      <text x="465" y="340">组帧、编码与纠错</text><text x="653" y="340">112G / 224G</text>
+      <text x="653" y="368">至 DAC 或光模块</text>
+    </g>
+  </g>
+  <g stroke="var(--chart-blue)" stroke-width="2.4" marker-end="url(#nic-payload)">
+    <path d="M153 305H216"></path><path d="M331 305H384"></path><path d="M548 305H582"></path>
+  </g>
+</svg></div><figcaption class="v-caption">图 1｜RDMA 网卡（RNIC）发送方向的典型数据路径。虚线表示 DMA 读请求，实线跟着载荷走。图中没有画出描述符、地址映射、队列上下文、重传状态和完成事件的多次访问，模块划分也不对应某一款芯片。</figcaption></figure>
 <p>比如图里的 DMA 先发起读请求，主机内存里的载荷才会沿箭头方向回来。描述符不在片上时，可能还得更早发一笔读请求，先弄清楚去哪里取载荷。</p>
 <h2 id="二、PCIe-与主机侧吞吐上限">二、PCIe 与主机侧吞吐上限</h2>
 <h3 id="1-大块数据也走-PCIe">1. 大块数据也走 PCIe</h3>
@@ -306,7 +342,7 @@
 <pre><code class="mermaid">
 
 flowchart LR
-    D[Queue / Transport Engine] --&gt; A[Hot Context&lt;br/&gt;On-chip SRAM]
+    D[Queue /&lt;br/&gt;Transport Engine] --&gt; A[Hot Context&lt;br/&gt;On-chip SRAM]
     A -.miss.-&gt; B[Warm Context&lt;br/&gt;On-board DRAM]
     B -.miss.-&gt; C[Cold Context&lt;br/&gt;Host Memory]
 </code>

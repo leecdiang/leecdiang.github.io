@@ -15,12 +15,13 @@
       view.tabIndex = scrollable ? 0 : -1;
     }
   }
-  // One observer receives a batch for all diagrams resized in the same frame.
+  // Hint visibility changes the article height. Defer writes until after the
+  // current observer delivery so the table of contents can measure it safely.
   const observer = 'ResizeObserver' in window
-    ? new ResizeObserver(entries => update(entries.map(entry => entry.target))) : null;
+    ? new ResizeObserver(entries => requestAnimationFrame(() => update(entries.map(entry => entry.target)))) : null;
   function mount() {
     const added = [];
-    document.querySelectorAll('.v-chart-viewport').forEach(view => {
+    document.querySelectorAll('.v-chart-viewport, .arch-plot-wrap').forEach(view => {
       if (mounted.has(view)) return;
       mounted.add(view);
       added.push(view);

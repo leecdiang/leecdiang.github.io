@@ -1,5 +1,15 @@
 # 图表复算说明
 
+## 站点主题图
+
+从博客源码根目录运行以下命令。脚本只依赖 Python 标准库，读取本篇 `data/`，把六组内容生成为九个可在深浅主题间切换的 SVG。材料曲线占四个文件。正文通过 `visual_svg` 引用 `source/_visuals/film/` 下的文件。
+
+```sh
+python3 source/_posts/film-emulation-pipelines/reproduce/make_theme_figures.py
+```
+
+## 原资料包的静态图
+
 运行环境需要 Python 3、NumPy、Matplotlib；图中文字使用支持中文的字体。
 请在完整资料包目录结构下运行，脚本会读取 `../data` 并写入 `../assets`。
 

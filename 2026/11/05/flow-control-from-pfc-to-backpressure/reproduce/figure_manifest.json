@@ -55,8 +55,8 @@
   },
   {
     "file": "fig10_ready_valid.svg",
-    "title": "握手发生在同时为高的采样沿",
-    "viewBox": "0 0 900 540",
+    "title": "B 在第 4 个上升沿才被接收",
+    "viewBox": "0 0 900 500",
     "type": "schematic"
   },
   {

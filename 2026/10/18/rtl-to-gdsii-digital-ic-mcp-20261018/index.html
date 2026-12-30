@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f06ea49329a7.css">
   
   
   
@@ -88,8 +88,8 @@
 
   
   
-  <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
+  <script defer="" src="/js/visual-diagrams.js?v=20261229-figures"></script>
+  <script defer="" src="/assets/studio/core.ab099b5ff648.js"></script>
   
   
   
@@ -367,15 +367,40 @@
 <p>日志里是编译错误，就先看源码和编译选项。如果是仿真跑到一半断言失败，Agent 可以按报错时间去查波形。没录到那几个信号，就得改一下波形记录配置，带上原来的随机种子重跑。</p>
 <h3 id="MCP：工具接口的标准化与能力发现">MCP：工具接口的标准化与能力发现</h3>
 <p>Agent 怎么知道有哪些工具可用，调用时要填哪些参数？<a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">MCP</a> 给工具发现和调用规定了格式。已有的 Tcl 脚本可以包装成 MCP 工具，但脚本要读哪一版设计、怎样才算跑过，还是要在工程里定义。</p>
-
-<div class="v-figure v-chart-scroll">
-<p class="v-scroll-hint">左右滑动查看完整图表，键盘聚焦后可用方向键。</p>
-<div class="v-chart-viewport" tabindex="0" role="region" aria-label="从工程目标到验收">
-<svg style="min-width:910px" viewBox="0 0 1000 520" role="img" aria-label="Agentic EDA 控制层架构"><defs><marker id="mA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker></defs><text x="30" y="42" font-size="14" fill="currentColor" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">AGENTIC EDA · CONTROL PLANE</text><text x="30" y="66" font-size="14" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">一次工具调用在验证流程中的位置</text><ellipse cx="114" cy="310" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="30,188 190,188 170,168 10,168" fill="#8fa7b6"></polygon><polygon points="30,188 190,188 190,300 30,300" fill="#5c7383"></polygon><polygon points="190,188 170,168 170,280 190,300" fill="#455c6c"></polygon><line x1="30" y1="188" x2="190" y2="188" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="52" cy="210" r="11" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="52" y="214" text-anchor="middle" font-size="11" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">01</text><text x="110" y="234" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">工程目标</text><text x="110" y="254" text-anchor="middle" font-size="13" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">与设计约束</text><ellipse cx="304" cy="310" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="220,178 380,178 360,158 200,158" fill="#7aa6c6"></polygon><polygon points="220,178 380,178 380,300 220,300" fill="#3f6f96"></polygon><polygon points="380,178 360,158 360,280 380,300" fill="#2b5578"></polygon><line x1="220" y1="178" x2="380" y2="178" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="242" cy="200" r="11" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="242" y="204" text-anchor="middle" font-size="11" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">02</text><text x="300" y="224" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">AI Agent</text><text x="300" y="244" text-anchor="middle" font-size="13" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">规划 · 决策</text><ellipse cx="494" cy="310" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="410,196 570,196 550,176 390,176" fill="#78b7ae"></polygon><polygon points="410,196 570,196 570,300 410,300" fill="#2f7f7a"></polygon><polygon points="570,196 550,176 550,280 570,300" fill="#1f5f5b"></polygon><line x1="410" y1="196" x2="570" y2="196" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="432" cy="218" r="11" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="432" y="222" text-anchor="middle" font-size="11" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">03</text><text x="490" y="242" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">MCP / API</text><text x="490" y="262" text-anchor="middle" font-size="13" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">工具接口</text><ellipse cx="684" cy="310" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="600,178 760,178 740,158 580,158" fill="#d2ad72"></polygon><polygon points="600,178 760,178 760,300 600,300" fill="#9a7434"></polygon><polygon points="760,178 740,158 740,280 760,300" fill="#77551f"></polygon><line x1="600" y1="178" x2="760" y2="178" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="622" cy="200" r="11" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="622" y="204" text-anchor="middle" font-size="11" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">04</text><text x="680" y="224" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">EDA 引擎</text><text x="680" y="244" text-anchor="middle" font-size="13" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">仿真 · 综合 · 实现</text><ellipse cx="874" cy="310" rx="86" ry="12" fill="rgba(25,52,72,.10)"></ellipse><polygon points="790,188 950,188 930,168 770,168" fill="#c59a9a"></polygon><polygon points="790,188 950,188 950,300 790,300" fill="#8a4a4a"></polygon><polygon points="950,188 930,168 930,280 950,300" fill="#6a3434"></polygon><line x1="790" y1="188" x2="950" y2="188" stroke="rgba(255,255,255,.45)" stroke-width="1.2"></line><circle cx="812" cy="210" r="11" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)"></circle><text x="812" y="214" text-anchor="middle" font-size="11" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">05</text><text x="870" y="234" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">验收</text><text x="870" y="254" text-anchor="middle" font-size="13" fill="rgba(255,255,255,.80)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">报告 · 检查 · 复核</text><path d="M190,270 Q205,262 220,270" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#mA)"></path><path d="M380,270 Q395,262 410,270" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#mA)"></path><path d="M570,270 Q585,262 600,270" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#mA)"></path><path d="M760,270 Q775,262 790,270" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#mA)"></path><path d="M870,312 Q870,371 870,430" fill="none" stroke="#5d7f96" stroke-width="2" stroke-linecap="round" marker-end="url(#mA)"></path><path d="M870,430 L300,430 L300,312" fill="none" stroke="#5d7f96" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#mA)"></path><text x="585" y="452" text-anchor="middle" font-size="13" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">工程师审核 · CI 检查 · 报告归档</text><text x="30" y="492" font-size="14" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">MCP 传递请求，仿真和综合由 EDA 引擎执行。</text></svg>
-</div>
-<p class="v-caption">图 2 · 从工程目标到验收。即使工具成功返回，开头那份少了一个角的库也会在最后一步被拦下。</p>
-</div>
-
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="一次 EDA 调用。Agent 经 MCP 或 API 提交作业，工具返回报告，验收时还要核对工艺角。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 368" role="img" aria-label="一次 EDA 调用。Agent 经 MCP 或 API 提交作业，工具返回报告，验收时还要核对工艺角。" font-size="16" fill="var(--text-primary)">
+  <desc>自上而下表示顺序，不表示耗时。虚线传请求，实线返回作业状态和报告。库里缺少目标工艺角时，即使工具成功返回也不能通过验收。</desc>
+  <defs>
+    <marker id="eda-cmd" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="var(--chart-blue)"></path></marker>
+    <marker id="eda-result" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="var(--chart-teal)"></path></marker>
+  </defs>
+  <text x="12" y="28" font-size="21" font-weight="650">一次工具调用，验收要读哪份报告？</text>
+  <g text-anchor="middle">
+    <g font-size="18" font-weight="600">
+      <text x="90" y="77">工程师 / CI</text><text x="310" y="77">AI Agent</text><text x="480" y="77">MCP / API</text><text x="655" y="77">EDA 引擎</text>
+    </g>
+    <path d="M90 94V313M310 94V313M480 94V313M655 94V313" fill="none" stroke="var(--divider)" stroke-width="1.5"></path>
+    <g fill="var(--chart-blue)">
+      <text x="200" y="118">设计版本与目标工艺角</text>
+      <text x="395" y="155">规划并调用工具</text>
+      <text x="567" y="192">提交仿真或综合</text>
+    </g>
+    <g fill="var(--chart-teal)">
+      <text x="567" y="229">返回状态和报告</text>
+      <text x="395" y="266">取回作业证据</text>
+      <text x="200" y="303">提交验收并归档</text>
+    </g>
+  </g>
+  <g fill="none" stroke-width="2">
+    <g stroke="var(--chart-blue)" stroke-dasharray="7 4" marker-end="url(#eda-cmd)">
+      <path d="M90 128H309"></path><path d="M310 165H479"></path><path d="M480 202H654"></path>
+    </g>
+    <g stroke="var(--chart-teal)" marker-end="url(#eda-result)">
+      <path d="M655 239H481"></path><path d="M480 276H311"></path><path d="M310 313H91"></path>
+    </g>
+  </g>
+  <path d="M90 313V343H113" fill="none" stroke="var(--chart-amber)" stroke-width="2"></path>
+  <text x="123" y="349" fill="var(--chart-amber)" font-weight="600">库里少了一个目标工艺角。工具已退出，验收仍未通过。</text>
+</svg></div><figcaption class="v-caption">图 2 · 从工程目标到验收。即使工具成功返回，开头那份少了一个角的库也会在最后一步被拦下。</figcaption></figure>
 <h2 id="四、三大-EDA-厂商的-Agent-产品与-MCP-开放程度">四、三大 EDA 厂商的 Agent 产品与 MCP 开放程度</h2>
 <p>假如我想用自己的 Agent 查一次仿真失败，得先弄清楚它能向仿真器或调试器请求哪些服务。</p>
 <h3 id="Siemens：跨流程-MCP-架构">Siemens：跨流程 MCP 架构</h3>
@@ -670,15 +695,37 @@
 <p>两种做法可以一起用。比如让厂商的 Agent 追自家工具里的波形，跨厂商的回归任务和版本记录，仍归内部平台管。</p>
 <h3 id="4-前端改得好不好，要等布完线再看">4. 前端改得好不好，要等布完线再看</h3>
 <p>比如给一条长路径多加一级流水，综合报告里的组合逻辑延迟降了。布完线再看，要是模块之间的连线占去了大半延迟，我就得回头看流水线切在了哪儿、模块边界放得合不合适。多出来的寄存器还会增加时钟树的负载，布局布线时也得看局部有没有变得更拥挤。</p>
-
-<div class="v-figure v-chart-scroll">
-<p class="v-scroll-hint">左右滑动查看完整图表，键盘聚焦后可用方向键。</p>
-<div class="v-chart-viewport" tabindex="0" role="region" aria-label="芯片剖面示意">
-<svg style="min-width:900px" viewBox="0 0 1000 720" role="img" aria-label="硅衬底、晶体管和金属互连的剖面示意"><text x="36" y="44" font-size="15" fill="#5d7f96" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CHIP CROSS-SECTION</text><text x="36" y="70" font-size="14" fill="currentColor" opacity=".65" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">从硅衬底到钝化层</text><g opacity=".45" stroke="#7fa6bd" stroke-width="2" stroke-dasharray="4 6"><line x1="350" y1="600" x2="350" y2="300"></line><line x1="455" y1="600" x2="455" y2="300"></line><line x1="560" y1="600" x2="560" y2="300"></line></g><polygon points="200,600 660,600 730,570 270,570" fill="#8fa7b6"></polygon><rect x="200" y="600" width="460" height="42" fill="#5c7383"></rect><polygon points="660,600 730,570 730,612 660,642" fill="#455c6c"></polygon><polygon points="200,552 660,552 730,522 270,522" fill="#c9b894"></polygon><rect x="200" y="552" width="460" height="16" fill="#93805c"></rect><polygon points="660,552 730,522 730,538 660,568" fill="#756446"></polygon><polygon points="200,512 660,512 730,482 270,482" fill="#e0b57e"></polygon><rect x="200" y="512" width="460" height="14" fill="#b9854a"></rect><polygon points="660,512 730,482 730,496 660,526" fill="#91652f"></polygon><polygon points="200,476 660,476 730,446 270,446" fill="#d8a769"></polygon><rect x="200" y="476" width="460" height="14" fill="#ad7a3e"></rect><polygon points="660,476 730,446 730,460 660,490" fill="#855a27"></polygon><polygon points="200,440 660,440 730,410 270,410" fill="#cf995b"></polygon><rect x="200" y="440" width="460" height="14" fill="#a06c34"></rect><polygon points="660,440 730,410 730,424 660,454" fill="#7a4e1f"></polygon><polygon points="200,404 660,404 730,374 270,374" fill="#c58a4d"></polygon><rect x="200" y="404" width="460" height="14" fill="#95612c"></rect><polygon points="660,404 730,374 730,388 660,418" fill="#70451a"></polygon><polygon points="200,368 660,368 730,338 270,338" fill="#b97c40"></polygon><rect x="200" y="368" width="460" height="14" fill="#895725"></rect><polygon points="660,368 730,338 730,352 660,382" fill="#663d15"></polygon><polygon points="200,332 660,332 730,302 270,302" fill="#a96c34"></polygon><rect x="200" y="332" width="460" height="14" fill="#7b4c1f"></rect><polygon points="660,332 730,302 730,316 660,346" fill="#5a3512"></polygon><polygon points="200,296 660,296 730,266 270,266" fill="#bcd6e4"></polygon><rect x="200" y="296" width="460" height="10" fill="#8fb0c4"></rect><polygon points="660,296 730,266 730,276 660,306" fill="#6e8fa3"></polygon><line x1="170" y1="332" x2="170" y2="526" stroke="currentColor" opacity=".45" stroke-width="1" stroke-dasharray="3 4"></line><text x="156" y="430" font-size="14" fill="#5d7f96" text-anchor="middle" transform="rotate(-90 156 430)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">M1–M6 金属层</text><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><rect x="760" y="615" width="10" height="10" rx="2" fill="#5c7383"></rect><text x="778" y="624" font-size="15" fill="currentColor">硅衬底</text><text x="778" y="639" font-size="12" fill="currentColor" opacity=".65">Silicon substrate</text><rect x="760" y="555" width="10" height="10" rx="2" fill="#93805c"></rect><text x="778" y="564" font-size="15" fill="currentColor">晶体管层</text><text x="778" y="579" font-size="12" fill="currentColor" opacity=".65">Transistors</text><rect x="760" y="514" width="10" height="10" rx="2" fill="#b9854a"></rect><text x="778" y="523" font-size="15" fill="currentColor">M1</text><text x="778" y="538" font-size="12" fill="currentColor" opacity=".65">局部互连</text><rect x="760" y="478" width="10" height="10" rx="2" fill="#ad7a3e"></rect><text x="778" y="487" font-size="15" fill="currentColor">M2</text><rect x="760" y="442" width="10" height="10" rx="2" fill="#a06c34"></rect><text x="778" y="451" font-size="15" fill="currentColor">M3</text><rect x="760" y="406" width="10" height="10" rx="2" fill="#95612c"></rect><text x="778" y="415" font-size="15" fill="currentColor">M4</text><rect x="760" y="370" width="10" height="10" rx="2" fill="#895725"></rect><text x="778" y="379" font-size="15" fill="currentColor">M5</text><rect x="760" y="334" width="10" height="10" rx="2" fill="#7b4c1f"></rect><text x="778" y="343" font-size="15" fill="currentColor">M6</text><text x="778" y="358" font-size="12" fill="currentColor" opacity=".65">全局互连</text><rect x="760" y="298" width="10" height="10" rx="2" fill="#8fb0c4"></rect><text x="778" y="307" font-size="15" fill="currentColor">钝化层</text><text x="778" y="322" font-size="12" fill="currentColor" opacity=".65">Passivation</text></g><text x="36" y="696" font-size="14" fill="currentColor" opacity=".65" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">层数和厚度仅为示意。</text></svg>
-</div>
-<p class="v-caption">图 3 · 同一条逻辑路径，换个位置，连线的长度就可能变。分析时序时，互连的寄生电阻和电容也得算进去。</p>
-</div>
-
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="芯片剖面示意。器件在硅衬底上方，M1 到 M6 通过通孔相连，最上面是钝化层。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 418" role="img" aria-label="芯片剖面示意。器件在硅衬底上方，M1 到 M6 通过通孔相连，最上面是钝化层。" font-size="16" fill="var(--text-primary)">
+  <desc>深色折线路径沿 M1 局部互连进入上层金属，再回到另一端器件。层数、线宽、厚度及位置只为说明互连关系，不代表工艺参数。</desc>
+  <text x="12" y="29" font-size="21" font-weight="650">两个器件之间，信号要走多远？</text>
+  <g fill="var(--surface-soft)">
+    <rect x="75" y="66" width="443" height="233"></rect>
+    <rect x="75" y="325" width="443" height="48"></rect>
+  </g>
+  <rect x="75" y="58" width="443" height="18" fill="var(--v-soft-teal)" stroke="var(--chart-teal)"></rect>
+  <g fill="var(--v-soft-amber)" stroke="var(--chart-amber)" stroke-width="1.25">
+    <rect x="95" y="95" width="400" height="20"></rect>
+    <path d="M111 137h100v14H111zM244 137h89v14h-89zM401 137h72v14h-72z"></path>
+    <path d="M143 173h131v13H143zM317 173h125v13H317z"></path>
+    <path d="M99 208h60v12H99zM216 208h77v12h-77zM362 208h99v12h-99z"></path>
+    <path d="M134 240h87v11h-87zM246 240h34v11h-34zM304 240h62v11h-62zM421 240h64v11h-64z"></path>
+    <path d="M99 272h56v10H99zM187 272h40v10h-40zM260 272h103v10H260zM401 272h53v10h-53z"></path>
+  </g>
+  <path d="M163 115V137M426 115V137M163 151V173M426 151V173M151 186V208M426 186V208M151 220V240M434 220V240M143 251V272M434 251V272M117 282V303M444 282V303" stroke="var(--v-axis)" stroke-width="7" fill="none"></path>
+  <path d="M117 309V277H143V245H151V179H163V105H426V214H434V277H444V309" stroke="var(--chart-blue)" stroke-width="3.5" fill="none"></path>
+  <path d="M75 325H518" stroke="var(--v-axis)" stroke-width="1.5"></path>
+  <g fill="var(--v-soft-blue)" stroke="var(--chart-blue)" stroke-width="1.4">
+    <path d="M98 325v-22h38v22zM176 325v-22h38v22zM261 325v-22h38v22zM340 325v-22h38v22zM425 325v-22h38v22z"></path>
+  </g>
+  <g font-weight="600" text-anchor="end">
+    <text x="59" y="111">M6</text><text x="59" y="150">M5</text><text x="59" y="185">M4</text>
+    <text x="59" y="220">M3</text><text x="59" y="251">M2</text><text x="59" y="282">M1</text>
+  </g>
+  <path d="M518 67H546M495 105H546M432 162H546M454 277H546M463 314H546M518 349H546" stroke="var(--v-axis)" fill="none"></path>
+  <text x="557" y="73">钝化层</text><text x="557" y="111">全局互连</text><text x="557" y="168">层间通孔</text>
+  <text x="557" y="283">局部互连</text><text x="557" y="320">晶体管层</text><text x="557" y="355">硅衬底</text>
+  <text x="75" y="404" fill="var(--text-secondary)">粗线跟踪一条互连路径。层数、线宽和厚度仅为示意。</text>
+</svg></div><figcaption class="v-caption">图 3 · 同一条逻辑路径，换个位置，连线的长度就可能变。分析时序时，互连的寄生电阻和电容也得算进去。</figcaption></figure>
 <p>我会让 Agent 试着改流水线，时钟约束得锁住。拿同一时钟域内的单周期路径来说，其他条件不动，把时钟周期放宽 100 ps，建立时间裕量就多出 100 ps，电路一点都没变。回归也一样，删掉几项难测的检查，自然更容易过。</p>
 <h3 id="5-跑完这一轮花了多少">5. 跑完这一轮花了多少</h3>
 <p>拿现成脚本作对照，我会记下这些数和检查结果。</p>
@@ -745,15 +792,40 @@
 <h3 id="哪一份报告算数">哪一份报告算数</h3>
 <p>把验证任务和设计版本绑定后，还得看任务想改什么。功能验证要读仿真器或形式验证引擎的结果。等价改写 RTL，除了回归，还得查等价性和综合约束。如果本来就在修功能错误，就该拿出能复现错误的用例，验证修改前后究竟差在哪里。</p>
 <p>看 PPA 时，综合估算和布局布线后的数据分开记，比较时固定约束。到了签核，再查实际使用的工艺角、库文件、违规报告和 Waiver。</p>
-
-<div class="v-figure v-chart-scroll">
-<p class="v-scroll-hint">左右滑动查看完整图表，键盘聚焦后可用方向键。</p>
-<div class="v-chart-viewport" tabindex="0" role="region" aria-label="回归作业的提交、验收和复核">
-<svg style="min-width:720px" viewBox="0 0 760 620" role="img" aria-label="受控 EDA 验证闭环"><defs><marker id="lA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5d7f96"></path></marker><marker id="lR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--chart-red)"></path></marker></defs><text x="30" y="42" font-size="13" fill="currentColor" letter-spacing="2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CONTROLLED VALIDATION LOOP</text><text x="30" y="66" font-size="13" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">从指定版本出发，失败时回查设计和日志。</text><circle cx="380" cy="300" r="66" fill="rgba(41,100,143,.10)" stroke="rgba(41,100,143,.45)" stroke-dasharray="4 4"></circle><text x="380" y="292" text-anchor="middle" font-size="13" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">验收</text><text x="380" y="310" text-anchor="middle" font-size="13" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">条件</text><rect x="305" y="84" width="150" height="52" rx="12" fill="#3f6f96" stroke="rgba(255,255,255,.35)"></rect><text x="380" y="107" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">指定设计版本</text><text x="380" y="125" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">与目标</text><rect x="500.4578706170074" y="155.53693764684064" width="150" height="52" rx="12" fill="#2f7f7a" stroke="rgba(255,255,255,.35)"></rect><text x="575.4578706170074" y="178.53693764684064" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent 分析</text><text x="575.4578706170074" y="196.53693764684064" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">问题定位</text><rect x="548.7319780454559" y="316.27897745169975" width="150" height="52" rx="12" fill="#9a7434" stroke="rgba(255,255,255,.35)"></rect><text x="623.7319780454559" y="339.27897745169975" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">提交受控作业</text><text x="623.7319780454559" y="357.27897745169975" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">预算与状态</text><rect x="413.4709347793896" y="445.18408490145964" width="150" height="52" rx="12" fill="#5c7383" stroke="rgba(255,255,255,.35)"></rect><text x="488.4709347793896" y="468.18408490145964" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">EDA 工具执行</text><text x="488.4709347793896" y="486.18408490145964" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">仿真 · 综合</text><rect x="196.5290652206104" y="445.1840849014596" width="150" height="52" rx="12" fill="#3f6f96" stroke="rgba(255,255,255,.35)"></rect><text x="271.5290652206104" y="468.1840849014596" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">独立验证</text><text x="271.5290652206104" y="486.1840849014596" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">证据检查</text><rect x="61.26802195454408" y="316.27897745169975" width="150" height="52" rx="12" fill="#4f8a6f" stroke="rgba(255,255,255,.35)"></rect><text x="136.26802195454408" y="339.27897745169975" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">候选修改</text><text x="136.26802195454408" y="357.27897745169975" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">通过？</text><rect x="109.54212938299253" y="155.53693764684067" width="150" height="52" rx="12" fill="#8a4a4a" stroke="rgba(255,255,255,.35)"></rect><text x="184.54212938299253" y="178.53693764684067" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">工程师复核</text><text x="184.54212938299253" y="196.53693764684067" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CI 检查</text><path d="M457.00451889927166,121.68580024665928 Q481.16593538105053,136.3776738357043 498.45335171773576,169.85113740018136" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M599.0434783250544,214.10015874885192 Q609.1723423024115,259.03166392633767 600.146370337409,309.7157563496885" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M564.371314818904,365.7353689531769 Q563.0003950893278,413.9706364481104 547.8315980059415,447.7276933999825" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M406.4709347793896,471.18408490145964 Q380,481.18408490145964 353.5290652206104,471.1840849014596" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M212.1684019940585,447.72769339998246 Q196.99960491067222,413.9706364481104 195.62868518109596,365.7353689531769" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M159.85362966259098,309.7157563496885 Q150.8276576975885,259.03166392633767 160.95652167494563,214.10015874885195" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M261.5466482822642,169.8511374001814 Q278.8340646189494,136.3776738357043 302.99548110072834,121.68580024665928" fill="none" stroke="#5d7f96" stroke-width="1.8" marker-end="url(#lA)"></path><path d="M312,444 C470,419 480,379 480,245 Q480,207 500,196" fill="none" stroke="var(--chart-red)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#lR)"></path><text x="420" y="206" text-anchor="middle" font-size="13" fill="var(--chart-red)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">失败，回查日志</text><text x="30" y="592" font-size="13" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">回归通过后，工程师复核候选修改，再交给 CI 检查。</text></svg>
-</div>
-<p class="v-caption">图 4 · 如果回归超时，保留退出状态和出错前的日志，交回分析环节。</p>
-</div>
-
+<figure class="v-figure v-chart-scroll"><p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p><div class="v-chart-viewport" tabindex="0" role="region" aria-label="固定设计版本、目标和验收条件。回归失败或超时就携日志返回分析，通过后交给工程师复核和 CI 检查。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 384" role="img" aria-label="固定设计版本、目标和验收条件。回归失败或超时就携日志返回分析，通过后交给工程师复核和 CI 检查。" font-size="16" fill="var(--text-primary)">
+  <desc>执行前锁定设计和预算。运行结果须独立验证。失败和超时不自动重跑，成功的候选修改仍需复核。</desc>
+  <defs>
+    <marker id="reg-next" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="var(--chart-blue)"></path></marker>
+    <marker id="reg-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="var(--chart-amber)"></path></marker>
+  </defs>
+  <text x="12" y="28" font-size="21" font-weight="650">回归超时，下一步看什么？</text>
+  <text x="12" y="61" fill="var(--text-secondary)">运行前固定设计版本、约束、时间预算和验收条件。</text>
+  <g fill="var(--surface-soft)" stroke="var(--chart-blue)" stroke-width="1.4">
+    <rect x="16" y="103" width="178" height="84" rx="3"></rect>
+    <rect x="280" y="103" width="178" height="84" rx="3"></rect>
+    <rect x="544" y="103" width="178" height="84" rx="3"></rect>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="18" font-weight="600">
+      <text x="105" y="137">Agent 分析</text><text x="369" y="137">EDA 工具执行</text><text x="633" y="137">独立验证</text>
+    </g>
+    <g fill="var(--text-secondary)">
+      <text x="105" y="164">定位问题</text><text x="369" y="164">仿真或综合</text><text x="633" y="164">查报告和退出状态</text>
+      <text x="237" y="133">提交</text><text x="500" y="133">取证</text>
+    </g>
+  </g>
+  <g stroke="var(--chart-blue)" stroke-width="2.2" fill="none" marker-end="url(#reg-next)">
+    <path d="M194 146H278"></path><path d="M458 146H542"></path>
+  </g>
+  <path d="M588 187V252H105V189" fill="none" stroke="var(--chart-amber)" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#reg-back)"></path>
+  <text x="342" y="237" fill="var(--chart-amber)" text-anchor="middle" font-weight="600">失败或超时，带着退出状态和日志回查</text>
+  <path d="M673 187V321H497" fill="none" stroke="var(--chart-blue)" stroke-width="2.2" marker-end="url(#reg-next)"></path>
+  <text x="655" y="303" text-anchor="end" fill="var(--chart-blue)">通过</text>
+  <text x="480" y="327" text-anchor="end" font-size="18" font-weight="600">复核候选修改</text>
+  <path d="M346 321H240" fill="none" stroke="var(--chart-blue)" stroke-width="2.2" marker-end="url(#reg-next)"></path>
+  <text x="221" y="327" text-anchor="end" font-size="18" font-weight="600">CI 检查</text>
+  <text x="480" y="354" text-anchor="end" fill="var(--text-secondary)">工程师确认</text>
+</svg></div><figcaption class="v-caption">图 4 · 如果回归超时，保留退出状态和出错前的日志，交回分析环节。</figcaption></figure>
 <h3 id="执行到哪一步该停">执行到哪一步该停</h3>
 <p>综合和布局布线同时消耗算力和商业许可证。我会事先定好最多试几个方案、占多少核时和许可证时长，连续几轮没有改进就停下来。</p>
 <h3 id="一张回归任务单">一张回归任务单</h3>

@@ -15,7 +15,17 @@ function isDarkMermaidContext() {
 
 function applyMermaidColors() {
   const isDark = isDarkMermaidContext();
-  const palette = isDark ? {
+  const studio = document.body.classList.contains('studio-site');
+  const palette = studio ? {
+    clusterFill  : 'var(--surface)',
+    clusterStroke: 'var(--v-axis)',
+    nodeFill     : 'var(--paper)',
+    nodeStroke   : 'var(--chart-blue)',
+    labelFill    : 'var(--ink)',
+    clusterLabel : 'var(--muted)',
+    edgeLabelFill: 'var(--paper)',
+    lineColor    : 'var(--v-axis)'
+  } : isDark ? {
     clusterFill  : '#0c2233',
     clusterStroke: '#bedef3',
     nodeFill     : '#244d6a',
@@ -58,8 +68,9 @@ function applyMermaidColors() {
     stroke: palette.nodeStroke
   });
   setStyles('.edgeLabel rect', { fill: palette.edgeLabelFill });
+  setStyles('.edgeLabel, .edgeLabel p, .edgeLabel span', { background: palette.edgeLabelFill });
   setStyles('.flowchart-link', { stroke: palette.lineColor });
-  setStyles('.marker, .marker path', {
+  setStyles('.marker, marker path, marker polygon', {
     fill: palette.lineColor,
     stroke: palette.lineColor
   });
@@ -67,11 +78,27 @@ function applyMermaidColors() {
     color: palette.labelFill,
     fill: palette.labelFill
   });
+  if (studio) {
+    // Sequence diagrams use actor boxes, message lines and tspans rather than flowchart nodes.
+    setStyles('rect.actor', {fill: palette.nodeFill, stroke: palette.nodeStroke});
+    setStyles('rect.note', {fill: 'var(--v-soft-amber)', stroke: 'var(--chart-amber)'});
+    setStyles('text.actor tspan, .noteText tspan, .messageText tspan', {fill: palette.labelFill, stroke: 'none'});
+    setStyles('.actor-line', {stroke: palette.lineColor, 'stroke-width': '1px'});
+    setStyles('.messageLine0, .messageLine1', {stroke: palette.lineColor});
+    setStyles('.messageText', {'paint-order': 'stroke', stroke: palette.nodeFill, 'stroke-width': '4px'});
+  }
   setStyles('.cluster-label, .cluster-label text, .cluster-label span', {
     color: palette.clusterLabel,
     fill: palette.clusterLabel
   });
 }
+
+function updateMermaidFocus(diagram) {
+  diagram.tabIndex = diagram.scrollWidth > diagram.clientWidth + 1 ? 0 : -1;
+}
+
+const mermaidResize = 'ResizeObserver' in window
+  ? new ResizeObserver(entries => entries.forEach(({target}) => updateMermaidFocus(target))) : null;
 
 let mermaidRenderTask = null;
 let mermaidRenderQueued = false;
@@ -144,12 +171,20 @@ function renderMermaidDiagrams() {
       theme    : isDark ? CONFIG.mermaid.theme.dark : CONFIG.mermaid.theme.light,
       themeVariables,
       logLevel : 4,
-      flowchart: { curve: 'linear' },
+      flowchart: studio ? {curve: 'linear', padding: 8, nodeSpacing: 24, rankSpacing: 36} : {curve: 'linear'},
       gantt    : { axisFormat: '%m/%d/%Y' },
       sequence : { actorMargin: 50 }
     });
     await mermaid.run({nodes: replacements.map(item => item.diagram)});
     applyMermaidColors();
+    for (const {diagram} of replacements) {
+      // Keep tall, narrow diagrams at native size, and wide labels near 14px.
+      const svg = diagram.querySelector('svg');
+      const width = svg?.viewBox.baseVal.width;
+      if (studio && width) svg.style.setProperty('--v-min', width * .875 + 'px');
+      updateMermaidFocus(diagram);
+      mermaidResize?.observe(diagram);
+    }
 
     // Mermaid's SVG mutations can be committed after its promise resolves in
     // Safari. A frame-later pass keeps the palette stable without affecting

@@ -39,7 +39,7 @@
   <link rel="mask-icon" href="/images/logo.svg?v=20261227-d" color="#111f34">
   
   
-  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.8acd7f87ae8f.css"><link rel="stylesheet" data-static-math-style="" href="/assets/studio/math.f7f25ce000d2.css">
+  <link rel="stylesheet" data-studio-style="" href="/assets/studio/style.f06ea49329a7.css"><link rel="stylesheet" data-static-math-style="" href="/assets/studio/math.f7f25ce000d2.css">
   
   
   
@@ -87,8 +87,8 @@
 
 
   
-  <script defer="" src="/js/visual-diagrams.js"></script>
-  <script defer="" src="/assets/studio/core.03b926efb584.js"></script>
+  <script defer="" src="/js/visual-diagrams.js?v=20261229-figures"></script>
+  <script defer="" src="/assets/studio/core.ab099b5ff648.js"></script>
   
   
   
@@ -246,9 +246,9 @@
     <label>持续带宽 <output id="rf-bw-out">200 GB/s</output><input id="rf-bw" type="range" min="25" max="800" step="5" value="200" aria-label="持续带宽，GB 每秒"></label>
     <label>运算强度 <output id="rf-int-out">8 FLOP/Byte</output><input id="rf-int" type="range" min="0.25" max="64" step="0.25" value="8" aria-label="运算强度，FLOP 每 Byte"></label>
   </div>
-  <p class="v-scroll-hint">图表可横向滚动；键盘聚焦后可用方向键浏览。</p>
-  <div class="arch-plot-wrap"><svg id="rf-plot" viewBox="0 0 720 330" role="img" aria-label="Roofline 性能模型交互图"><g class="rf-grid"><path d="M75 40V270H680M75 226.783H680M75 155.000H680M75 83.217H680"></path></g><path id="rf-band" class="rf-band"></path><path id="rf-roof" class="rf-roof"></path><line id="rf-ridge" class="rf-ridge" y1="40" y2="270"></line><circle id="rf-dot" r="7"></circle><text x="375" y="318" text-anchor="middle">运算强度（FLOP/Byte，对数刻度）</text><text transform="translate(20 160) rotate(-90)" text-anchor="middle">吞吐上界（TFLOP/s，对数刻度）</text><text x="75" y="292" text-anchor="middle">0.25</text><text x="226" y="292" text-anchor="middle">1</text><text x="378" y="292" text-anchor="middle">4</text><text x="529" y="292" text-anchor="middle">16</text><text x="680" y="292" text-anchor="middle">64</text><text id="rf-ridge-label" x="0" y="0" dx="-30" dy="-30" text-anchor="middle">ridge</text><text id="rf-point-label" x="0" y="0" stroke="var(--surface-card)" stroke-width="4" paint-order="stroke">workload</text><text x="30" y="274.000">0.005</text><text x="30" y="230.783">0.02</text><text x="30" y="159.000">0.2</text><text x="30" y="87.217">2</text></svg></div>
-  <p class="arch-result" id="rf-result" aria-live="polite"></p>
+  <p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p>
+  <div class="arch-plot-wrap" tabindex="0"><svg id="rf-plot" viewBox="0 0 720 330" role="img" aria-label="Roofline 性能模型交互图"><g class="rf-grid"><path d="M75 40V270H680M75 226.783H680M75 155.000H680M75 83.217H680"></path></g><path id="rf-band" class="rf-band" d="M75 270 L75 198.217 L401.846 104.826 L401.846 270 Z"></path><path id="rf-roof" class="rf-roof" d="M75 198.217 L401.846 104.826 L680 104.826"></path><line id="rf-ridge" class="rf-ridge" y1="40" y2="270" x1="401.846" x2="401.846"></line><circle id="rf-dot" r="7" cx="453.125" cy="104.826"></circle><text x="375" y="318" text-anchor="middle">运算强度（FLOP/Byte，对数刻度）</text><text transform="translate(20 160) rotate(-90)" text-anchor="middle">吞吐上界（TFLOP/s，对数刻度）</text><text x="75" y="292" text-anchor="middle">0.25</text><text x="226" y="292" text-anchor="middle">1</text><text x="378" y="292" text-anchor="middle">4</text><text x="529" y="292" text-anchor="middle">16</text><text x="680" y="292" text-anchor="middle">64</text><text id="rf-ridge-label" x="401.846" y="23" text-anchor="middle">ridge 5.0 FLOP/Byte</text><text id="rf-point-label" x="463.125" y="92.826" stroke="var(--surface-card)" stroke-width="4" paint-order="stroke">1.00 TFLOP/s 上界</text><text x="30" y="274.000">0.005</text><text x="30" y="230.783">0.02</text><text x="30" y="159.000">0.2</text><text x="30" y="87.217">2</text></svg></div>
+  <p class="arch-result" id="rf-result" aria-live="polite">当前工作负载的 Roofline 上界约为 1.00 TFLOP/s，受计算峰值限制。ridge point ≈ 5.0 FLOP/Byte。</p>
   <p class="v-caption">圆点标出当前上界，竖虚线标出折点。调节峰值算力时，留意折点和圆点的相对位置。</p>
 </div>
 
@@ -309,11 +309,11 @@
     <button type="button" data-level="llc" aria-pressed="false">LLC · 300 GB/s</button>
     <button type="button" data-level="hbm" aria-pressed="true">HBM · 100 GB/s</button>
   </div>
-  <p class="v-scroll-hint">图表可横向滚动；键盘聚焦后可用方向键浏览。</p>
-  <div class="arch-plot-wrap"><svg id="ml-plot" viewBox="0 0 720 340" role="img" aria-label="多级 Roofline 交互图"><g class="ml-grid"><path d="M75 40V280H680M75 240.748H680M75 175.553H680M75 110.358H680M75 45.162H680"></path></g><path id="ml-roof-l1" class="ml-roof ml-l1"></path><path id="ml-roof-l2" class="ml-roof ml-l2"></path><path id="ml-roof-llc" class="ml-roof ml-llc"></path><path id="ml-roof-hbm" class="ml-roof ml-hbm"></path><circle id="ml-dot-l1" class="ml-dot ml-l1" r="5"></circle><circle id="ml-dot-l2" class="ml-dot ml-l2" r="5"></circle><circle id="ml-dot-llc" class="ml-dot ml-llc" r="5"></circle><circle id="ml-dot-hbm" class="ml-dot ml-hbm" r="5"></circle><text id="ml-point-label" x="0" y="0" stroke="var(--surface-card)" stroke-width="4" paint-order="stroke">HBM</text><text x="375" y="326" text-anchor="middle">运算强度（FLOP/Byte，对数刻度）</text><text transform="translate(20 170) rotate(-90)" text-anchor="middle">吞吐（TFLOP/s，对数刻度）</text><text x="75" y="300" text-anchor="middle">0.25</text><text x="195" y="300" text-anchor="middle">2</text><text x="315" y="300" text-anchor="middle">16</text><text x="435" y="300" text-anchor="middle">128</text><text x="555" y="300" text-anchor="middle">1024</text><text x="675" y="300" text-anchor="middle">8192</text><text x="30" y="284.000">0.005</text><text x="30" y="244.748">0.02</text><text x="30" y="179.553">0.2</text><text x="30" y="114.358">2</text><text x="30" y="49.162">20</text></svg></div>
-  <div class="table-container"><table class="arch-flow-table"><caption>归一计算量 W = 1 GFLOP；流量采用十进制 MB</caption><thead><tr><th>层级</th><th>流量 Q（MB）</th><th>I（FLOP/Byte）</th><th>上界（TFLOP/s）</th></tr></thead><tbody id="ml-flows"></tbody></table></div>
-  <p class="arch-result" id="ml-result" aria-live="polite"></p>
-  <p class="v-caption">保留默认算力和 L1 运算强度，切到「LLC 复用」。HBM 流量降到了原来的 1/16，这回是哪一层的上界最低？</p>
+  <p class="v-scroll-hint">左右滑动查看完整图表，聚焦后也可用方向键。</p>
+  <div class="arch-plot-wrap" tabindex="0"><svg id="ml-plot" viewBox="0 0 720 340" role="img" aria-label="多级 Roofline 交互图"><g class="ml-grid"><path d="M75 40V280H680M75 240.748H680M75 175.553H680M75 110.358H680M75 45.162H680"></path></g><path id="ml-roof-l1" class="ml-roof ml-l1" d="M75 149.609 L235 71.106 L675 71.106"></path><path id="ml-roof-l2" class="ml-roof ml-l2" d="M75 175.553 L287.877 71.106 L675 71.106"></path><path id="ml-roof-llc" class="ml-roof ml-llc" d="M75 203.324 L344.479 71.106 L675 71.106"></path><path id="ml-roof-hbm" class="ml-roof ml-hbm is-active" d="M75 234.430 L407.877 71.106 L675 71.106"></path><circle id="ml-dot-l1" class="ml-dot ml-l1" r="4" cx="275" cy="71.106" aria-label="L1: I=8, 上界 8.00 TFLOP/s"></circle><circle id="ml-dot-l2" class="ml-dot ml-l2" r="4" cx="275" cy="77.424" aria-label="L2: I=8, 上界 6.40 TFLOP/s"></circle><circle id="ml-dot-llc" class="ml-dot ml-llc" r="4" cx="275" cy="105.195" aria-label="LLC: I=8, 上界 2.40 TFLOP/s"></circle><circle id="ml-dot-hbm" class="ml-dot ml-hbm" r="7" cx="275" cy="136.302" aria-label="HBM: I=8, 上界 0.800 TFLOP/s"></circle><text id="ml-point-label" x="285" y="159.302" stroke="var(--surface-card)" stroke-width="4" paint-order="stroke">HBM 0.800 TFLOP/s</text><text x="375" y="326" text-anchor="middle">运算强度（FLOP/Byte，对数刻度）</text><text transform="translate(20 170) rotate(-90)" text-anchor="middle">吞吐（TFLOP/s，对数刻度）</text><text x="75" y="300" text-anchor="middle">0.25</text><text x="195" y="300" text-anchor="middle">2</text><text x="315" y="300" text-anchor="middle">16</text><text x="435" y="300" text-anchor="middle">128</text><text x="555" y="300" text-anchor="middle">1024</text><text x="675" y="300" text-anchor="middle">8192</text><text x="30" y="284.000">0.005</text><text x="30" y="244.748">0.02</text><text x="30" y="179.553">0.2</text><text x="30" y="114.358">2</text><text x="30" y="49.162">20</text></svg></div>
+  <div class="table-container"><table class="arch-flow-table v-booktabs"><caption>归一计算量 W = 1 GFLOP，流量采用十进制 MB</caption><thead><tr><th scope="col">层级</th><th scope="col">流量 Q（MB）</th><th scope="col">I（FLOP/Byte）</th><th scope="col">上界（TFLOP/s）</th></tr></thead><tbody id="ml-flows"><tr><th scope="row">L1</th><td>125.000</td><td>8.00</td><td>8.00</td></tr><tr><th scope="row">L2</th><td>125.000</td><td>8.00</td><td>6.40</td></tr><tr><th scope="row">LLC</th><td>125.000</td><td>8.00</td><td>2.40</td></tr><tr><th scope="row">HBM</th><td>125.000</td><td>8.00</td><td>0.800</td></tr></tbody></table></div>
+  <p class="arch-result" id="ml-result" aria-live="polite">各层使用 I=W/Q，简化整体上界为 0.800 TFLOP/s，由 HBM 限制。当前假设各层流量相同，便于比较带宽上界。</p>
+  <p class="v-caption">图左侧从上到下依次是 L1、L2、LLC、HBM 的带宽上界。保留默认算力和 L1 运算强度，切到「LLC 复用」。HBM 流量降到了原来的 1/16，这回是哪一层的上界最低？</p>
 </div>
 
 <p>「流式访问」时，HBM 把上界压到了 0.8 TFLOP/s。切到「LLC 复用」，HBM 的带宽没变，按 HBM 流量算的运算强度从 8 涨到了 128 FLOP/Byte。现在最先碰到的是 LLC 的上界，300 GB/s × 8 FLOP/Byte = 2.4 TFLOP/s。</p>
@@ -487,7 +487,7 @@
 <li>Intel, Intel 64 and IA-32 Architectures Optimization Reference Manual. <a target="_blank" rel="noopener" href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html</a></li>
 <li>NVIDIA, CUDA C++ Programming Guide, Performance Guidelines. <a target="_blank" rel="noopener" href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/">https://docs.nvidia.com/cuda/cuda-c-programming-guide/</a></li>
 </ol>
-<script defer="" src="/js/architecture-models.js"></script>
+<script defer="" src="/js/architecture-models.js?v=20261229-figures"></script>
 
     </div>
 
