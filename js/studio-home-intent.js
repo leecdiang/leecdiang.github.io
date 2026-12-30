@@ -32,7 +32,7 @@
     return link ? el.scrollHeight - el.clientHeight - el.scrollTop : el.scrollTop;
   }
   function excluded(target) {
-    if (target?.closest?.('a,button,input,textarea,select,summary,dialog,[role="button"],[role="slider"],[contenteditable],[data-no-transition]')) return true;
+    if (target?.closest?.('.entries,a,button,input,textarea,select,summary,dialog,[role="button"],[role="slider"],[contenteditable],[data-no-transition]')) return true;
     for (let el = target; el && el !== document.body && el !== root; el = el.parentElement) {
       if (el.nodeType !== 1) continue;
       const style = getComputedStyle(el);
@@ -211,4 +211,88 @@
   document.addEventListener('keydown', reset);
   document.addEventListener('click', () => { if (!root.hasAttribute('data-edge-about')) reset(); }, true);
   reduce.addEventListener('change', restore);
+})();
+
+/* Keep the skateboard's direction tied to its painted position, even mid-glide. */
+(() => {
+  const cat = document.querySelector('#landing .skater');
+  const nav = cat?.parentElement;
+  if (!nav) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = 'cubic-bezier(.22,.64,.36,1)';
+  let glide;
+  if (cat.animate && !reduce.matches && matchMedia('(hover:none)').matches) {
+    glide = cat.animate([{transform:'translateX(-48px)'}, {transform:'none'}],
+      {duration:550, easing:ease});
+  }
+
+  function move(to, instant = false) {
+    const box = nav.getBoundingClientRect();
+    if (!box.width) return;
+    const x = to == null ? box.width / 2 : Math.max(24, Math.min(to - box.left, box.width - 24));
+    const dx = box.left + x - cat.getBoundingClientRect().left;
+    if (Math.abs(dx) > .5) cat.classList.toggle('facing-left', dx < 0);
+    glide?.cancel();
+    cat.style.left = x / box.width * 100 + '%';
+    if (instant || reduce.matches || !cat.animate || (to == null && Math.abs(dx) < 2)) return;
+    const tilt = cat.classList.contains('facing-left') ? 4 : -4;
+    glide = cat.animate([
+      {transform: `translateX(${-dx}px)`},
+      {transform: `translate(${-dx * .6}px, -3px) rotate(${tilt}deg)`, offset: .4},
+      {transform: 'none'}
+    ], {duration: Math.min(390, 175 + Math.abs(dx)), easing:ease});
+  }
+  function visit(link, instant) {
+    const start = link.querySelector('svg').getBoundingClientRect().left;
+    const end = link.querySelector('span').getBoundingClientRect().right;
+    move((start + end) / 2, instant);
+  }
+  for (const link of nav.querySelectorAll('a')) {
+    link.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'touch') visit(link);
+    });
+    link.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') visit(link);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) visit(link, true);
+    });
+  }
+  function rest() {
+    const focus = nav.querySelector('a:focus-visible');
+    if (focus) visit(focus, true);
+    else move();
+  }
+  nav.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'touch') rest();
+  });
+  nav.addEventListener('focusout', e => {
+    if (!nav.contains(e.relatedTarget)) rest();
+  });
+
+  // The gap below the links is a separate drag area. Leave taps and vertical scroll native.
+  nav.addEventListener('pointerdown', e => {
+    if (e.target !== nav || !e.isPrimary || e.button !== 0) return;
+    nav.setPointerCapture(e.pointerId);
+    cat.classList.add('dragging');
+    move(e.clientX, true);
+  });
+  nav.addEventListener('pointermove', e => {
+    if (nav.hasPointerCapture(e.pointerId)) move(e.clientX, true);
+  });
+  nav.addEventListener('lostpointercapture', e => {
+    if (e.target !== nav) return;
+    cat.classList.remove('dragging');
+    rest();
+  });
+  nav.addEventListener('pointercancel', e => { if (e.target !== nav) rest(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) move(null, true); });
+  window.addEventListener('studio:language', rest);
+  window.addEventListener('resize', rest);
+  reduce.addEventListener('change', rest);
+  const about = nav.querySelector('.home-primary');
+  if (about) new MutationObserver(() => {
+    if (document.documentElement.hasAttribute('data-about-ready')) visit(about);
+    else rest();
+  }).observe(document.documentElement, {attributeFilter:['data-about-ready']});
 })();
