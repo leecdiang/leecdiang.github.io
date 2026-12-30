@@ -19,10 +19,11 @@
 #landing .print img { display:block;width:100%;height:auto; aspect-ratio:1.43; object-fit:cover;object-position:66% 52% }
 #landing .print::after {content:"";pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgb(94 62 31 / 6%);border-radius:inherit}
 #landing .identity {grid-row:1;grid-column:1;position:relative;isolation:isolate;min-width:0;inset:auto;margin:0;transform:none;padding:0;width:auto;max-width:none;text-align:left}
-#landing h1{color:var(--text);line-height:1.1; font-size:clamp(48px,5.25vw,68px); font-weight:550; letter-spacing:-.03em; margin:0 0 16px; white-space:nowrap}
+#landing h1{color:var(--text);line-height:1.1; font-size:clamp(48px,5.25vw,68px); font-weight:550; letter-spacing:-.022em; margin:0 0 12px; white-space:nowrap}
 #landing .identity #home-name span { color:var(--candle); }
-#landing .bio {font-size:var(--type-body);line-height:1.65;font-weight:400;letter-spacing:0;color:var(--ink);margin:0;text-wrap:pretty}
+#landing .bio {font-size:var(--type-body);line-height:1.65;font-weight:400;letter-spacing:0;color:var(--muted);margin:0;text-wrap:pretty}
 #landing .bio span{display:inline-block}
+:lang(en)#landing .bio span{display:block}
 #landing .entries, #landing .wave-clock {
   display:flex;
   align-items:center;
@@ -33,9 +34,7 @@
 #landing .entries {
   position:relative;
   gap:0;
-  margin:16px 0 0;
-  padding-bottom:52px;
-  touch-action:pan-y pinch-zoom;
+  margin:32px 0 0;
 }
 #landing .entries a {
   flex:1 0 auto;
@@ -56,42 +55,44 @@
 #landing .entries a:nth-child(2) {flex-grow:2;justify-content:center}
 #landing .entries a:last-of-type {justify-content:flex-end}
 #landing .entries a:focus-visible {outline-offset:0}
-#landing .entries a:is(:hover,:focus-visible,:active),
+@media(hover:hover) {
+  #landing .entries a:hover {color:var(--candle)}
+}
+#landing .entries a:is(:focus-visible,:active),
 [data-about-ready] #landing .home-primary {color:var(--candle);opacity:1}
 #landing .identity :focus-visible {outline-color:var(--candle)}
-/* The artwork's centre and wheels are at 53% and 76% of the original 404 mask. */
-#landing .skater {
+#landing .entry-pointer {
   position:absolute;
-  left:50%;
-  bottom:24px;
-  width:0;
-  height:0;
+  top:calc(100% - 4px);
+  left:0;
+  width:11px;
+  height:8px;
+  translate:-50% 0;
+  background:var(--candle);
+  clip-path:polygon(50% 0,100% 100%,50% 80%,0 100%);
   pointer-events:none;
 }
-#landing .skater::before {
-  content:"";
-  position:absolute;
-  bottom:0;
-  width:48px;
-  aspect-ratio:1;
-  translate:-53% 24%;
-  transform-origin:53% 76%;
-  transform:scaleX(var(--face,1)) rotate(2deg);
-  clip-path:inset(0 0 20%);
-  mask:url(/images/skateboard-cat-mask.png) center/contain no-repeat;
-  background:var(--candle);
-}
-#landing .skater.facing-left {--face:-1}
-#landing .skater.dragging::before {bottom:6px}
+#landing .entries a:focus-visible ~ .entry-pointer {top:calc(100% + 6px)}
 @media(prefers-reduced-motion:no-preference) {
-  #landing .skater::before {transition:bottom .12s ease}
+  #landing .entries a {transition:color .16s ease}
+  #landing .entry-pointer {
+    transition:transform .32s cubic-bezier(.2,.85,.28,1.055),opacity .14s,display .14s;
+    transition-behavior:allow-discrete;
+    animation:entry-appear .18s ease-out;
+  }
+  #landing .entry-pointer[hidden] {opacity:0}
+  @keyframes entry-appear {from {opacity:0;translate:-50% 3px}}
 }
 #landing .wave-clock {
   gap:24px;
+  margin-top:32px;
+  color:var(--muted);
 }
 #landing .wave-clock:has(time:not([datetime])) { visibility:hidden }
 #landing .traces {
   display:grid;
+  align-items:center;
+  min-height:44px;
   flex:1;
   min-width:0;
   padding:0;
@@ -102,13 +103,13 @@
 }
 #landing .traces svg {
   width:100%;
-  height:48px;
+  height:30px;
   overflow:hidden;
   mask-image:linear-gradient(to right,transparent,currentColor 16%,currentColor 84%,transparent);
 }
 #landing .traces[aria-pressed=true] .square,
 #landing .traces[aria-pressed=false] .eye { display:none }
-#landing .sweep {stroke-opacity:.09}
+#landing .sweep {stroke-opacity:.12}
 #landing .eye .pulse {
   stroke:var(--candle);
   stroke-width:1.65;
@@ -118,7 +119,7 @@
 #landing .square { stroke-width:1.1 }
 #landing .channel:first-child .square {opacity:.6}
 #landing .channel:nth-child(2) .square {opacity:.8}
-#landing .wave-clock time {display:flex;align-items:center;font:400 20px/24px var(--font-figures)}
+#landing .wave-clock time {display:flex;align-items:center;font:400 16px/24px var(--font-figures)}
 #landing .wave-clock :is(b,i) {font:inherit}
 #landing .wave-clock b:last-child {opacity:.76}
 #landing .wave-clock i {opacity:.62}
@@ -149,7 +150,6 @@
  #landing .feature{grid-template-columns:minmax(0,1fr) 52%;gap:24px}
  #landing .print img{aspect-ratio:1.2}
  #landing .entries a{font-size:14px}
- #landing .bio span{display:block}
  #landing .recent a{font-size:15px}
  #landing .places img{width:164px}
 }
@@ -171,26 +171,22 @@
  #landing .credit{grid-area:3/1}
 }
 @media (max-width:700px) and (min-height:501px), (max-width:519px){
+ #landing {--clock-row:34px;grid-template-rows:calc(60px + var(--clock-row)) 1fr auto}
+ #landing .top {grid-template-rows:36px var(--clock-row);align-content:center;row-gap:0}
+ #landing .tools {grid-area:1/2/3/3}
+ #landing .identity .wave-clock {display:none}
+ #landing .wave-clock {grid-area:2/1;width:min(180px,100%);gap:14px;margin:0}
+ #landing .wave-clock time {font-size:14px}
+ #landing .traces svg {height:23px}
  #landing .feature{display:grid;position:relative;grid-template-columns:100%;gap:0;padding:0;isolation:isolate}
  #landing .print,#landing .identity{grid-area:1/1}
  #landing .print {width:100%;height:100%;border-radius:0}
  #landing .print img{height:100%;object-position:50% 64%}
- #landing .identity{padding:0 var(--page-gutter) 20px;align-self:end;--text:#fff}
- #landing .identity #home-name{color:#fff;font-size:clamp(38px,12vw,52px);margin:0 0 12px}
+ #landing .identity{padding:0 var(--page-gutter) 26px;align-self:end;--text:#fff}
+ #landing .identity #home-name{color:#fff;font-size:clamp(38px,12vw,52px);margin:0 0 10px}
  #landing .identity .bio {font-size:15px;line-height:24px;color:#f7f7fa;text-wrap:balance}
- #landing .entries{width:100%;margin-top:12px;padding-bottom:44px}
- #landing .skater{bottom:20px}
- #landing .skater::before{width:44px}
+ #landing .entries{width:100%;margin-top:24px}
  #landing .entries a{font-size:15px}
- #landing .wave-clock{width:100%;gap:16px}
- #landing .wave-clock time{font-size:18px}
- #landing .traces svg{height:44px}
- :lang(en)#landing .bio span{white-space:normal;display:block}
-}
-@media (max-width:700px) and (min-height:740px) {
- #landing .entries{padding-bottom:48px}
- #landing .skater{bottom:22px}
- #landing .skater::before{width:48px}
 }
 @media (max-width:365px){
  #landing .entries a{font-size:14px}
@@ -245,7 +241,7 @@
   #landing .feature {
     --overlap:clamp(104px,30svh - 83px,180px);
     grid-template-rows:minmax(0,1fr) auto;
-    height:clamp(495px,71svh,680px);
+    height:calc(clamp(495px,71svh,680px) - var(--clock-row));
     border-radius:9px;
     overflow:hidden;
     background:#131519;
@@ -274,13 +270,11 @@
   #landing h1 {font-size:clamp(32px,5.4vw,48px);margin-bottom:8px}
   #landing .bio {font-size:14px;line-height:24px}
   #landing .bio span {display:block}
-  #landing .entries {margin-top:12px;padding-bottom:44px}
-  #landing .skater {bottom:20px}
-  #landing .skater::before {width:38px}
+  #landing .entries {margin-top:12px}
   #landing .entries a {font-size:13px;gap:4px}
-  #landing .wave-clock {gap:12px}
-  #landing .wave-clock time {font-size:18px}
-  #landing .traces svg {height:44px}
+  #landing .wave-clock {gap:18px;margin-top:18px}
+  #landing .wave-clock time {font-size:14px}
+  #landing .traces svg {height:24px}
   #landing .notes {margin-top:12px}
 }
 @media(max-width:360px) {
